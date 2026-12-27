@@ -379,7 +379,9 @@ namespace matplot {
         size_t n = n_vertices();
         nodesoup::adj_list_t g(n);
         for (size_t i = 0; i < edges_.size(); ++i) {
+            // Kamada-Kawai only reads the edges from a lower to a higher index
             g[edges_[i].first].emplace_back(edges_[i].second);
+            g[edges_[i].second].emplace_back(edges_[i].first);
         }
         std::vector<double> radiuses = nodesoup::size_radiuses(g);
         double k = layout_k_;
