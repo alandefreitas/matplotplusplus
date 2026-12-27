@@ -2,6 +2,7 @@
 // Created by Alan Freitas on 2020-07-07.
 //
 
+#include <algorithm>
 #include <cmath>
 #include <iomanip>
 #include <matplot/axes_objects/network.h>
@@ -13,6 +14,29 @@
 #include <sstream>
 
 namespace matplot {
+    namespace {
+        /// Neighbors of each vertex, regardless of the edge direction
+        ///
+        /// Each layout algorithm only reads the edges in one direction: from
+        /// a lower to a higher index or the opposite. So each edge has to be
+        /// in both lists, and only once, or it would pull the vertices twice.
+        nodesoup::adj_list_t
+        neighbors(const std::vector<std::pair<size_t, size_t>> &edges,
+                  size_t n_vertices) {
+            nodesoup::adj_list_t g(n_vertices);
+            for (const auto &[from, to] : edges) {
+                g[from].emplace_back(to);
+                g[to].emplace_back(from);
+            }
+            for (auto &adjacent : g) {
+                std::sort(adjacent.begin(), adjacent.end());
+                adjacent.erase(std::unique(adjacent.begin(), adjacent.end()),
+                               adjacent.end());
+            }
+            return g;
+        }
+    } // namespace
+
     network::network(class axes_type *parent) : axes_object(parent) {}
 
     network::network(class axes_type *parent,
@@ -336,10 +360,7 @@ namespace matplot {
         z_data_.clear();
 
         size_t n = n_vertices();
-        nodesoup::adj_list_t g(n);
-        for (size_t i = 0; i < edges_.size(); ++i) {
-            g[edges_[i].first].emplace_back(edges_[i].second);
-        }
+        nodesoup::adj_list_t g = neighbors(edges_, n);
         std::vector<double> radiuses = nodesoup::size_radiuses(g);
         double k = layout_k_;
         if (k == -1.0) {
@@ -377,12 +398,7 @@ namespace matplot {
         z_data_.clear();
 
         size_t n = n_vertices();
-        nodesoup::adj_list_t g(n);
-        for (size_t i = 0; i < edges_.size(); ++i) {
-            // Kamada-Kawai only reads the edges from a lower to a higher index
-            g[edges_[i].first].emplace_back(edges_[i].second);
-            g[edges_[i].second].emplace_back(edges_[i].first);
-        }
+        nodesoup::adj_list_t g = neighbors(edges_, n);
         std::vector<double> radiuses = nodesoup::size_radiuses(g);
         double k = layout_k_;
         if (k == -1.0) {
