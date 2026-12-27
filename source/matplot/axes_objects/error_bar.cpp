@@ -63,6 +63,9 @@ namespace matplot {
             res += "'-' with xerrorbars linecolor rgb \"" +
                    to_string(line_spec_.color()) + "\" pointsize 0";
         }
+        if (!res.empty() && use_y2()) {
+            res += " axes x1y2";
+        }
         // plot line over the errorbar
         res += ", " + line::plot_string();
         return res;
