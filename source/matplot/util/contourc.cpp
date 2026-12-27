@@ -337,10 +337,9 @@ namespace matplot {
         double x_diff = std::abs(_x[0][1] - _x[0][0]);
         double y_diff = std::abs(_y[1][0] - _y[0][0]);
         // Convert ContourLine to vertices_list
-        size_t i = 0;
         size_t inserted = 0;
         for (ContourLine::const_iterator point = contour_line.begin();
-             point != contour_line.end(); ++point, ++i) {
+             point != contour_line.end(); ++point) {
             bool is_origin = point->x == 0. && point->y == 0.;
             bool is_x_jump_to_origin =
                 is_origin && inserted != 0 &&

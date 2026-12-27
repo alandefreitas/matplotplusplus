@@ -6,7 +6,7 @@
 #include <matplot/axes_objects/line.h>
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
-#include <regex>
+#include <matplot/util/regex.h>
 #include <sstream>
 
 namespace matplot {

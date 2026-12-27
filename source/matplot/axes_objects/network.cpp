@@ -9,7 +9,7 @@
 #include <matplot/util/common.h>
 #include <nodesoup.hpp>
 #include <random>
-#include <regex>
+#include <matplot/util/regex.h>
 #include <sstream>
 
 namespace matplot {

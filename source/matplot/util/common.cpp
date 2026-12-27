@@ -10,7 +10,7 @@
 #include <matplot/util/common.h>
 #include <matplot/util/popen.h>
 #include <random>
-#include <regex>
+#include <matplot/util/regex.h>
 #include <set>
 #include <string>
 
@@ -20,10 +20,17 @@
 #pragma warning(disable : 4458)
 #pragma warning(disable : 4456)
 #pragma warning(disable : 4702)
+#elif defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 7
+// False positives on CImg::cimg_snprintf calls, e.g. in _load_gif_external
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat-truncation"
+#pragma GCC diagnostic ignored "-Wformat-overflow"
 #endif
 #include <CImg.h>
 #ifdef _MSC_VER
 #pragma warning(pop)
+#elif defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 7
+#pragma GCC diagnostic pop
 #endif
 
 namespace matplot {

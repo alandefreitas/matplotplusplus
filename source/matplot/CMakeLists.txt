@@ -38,6 +38,7 @@ add_library(matplot
         util/keywords.h
         util/popen.h
         util/popen.cpp
+        util/regex.h
         util/type_traits.h
         util/world_cities.cpp
         util/world_map_10m.cpp

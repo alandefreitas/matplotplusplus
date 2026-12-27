@@ -7,7 +7,6 @@
 #include <matplot/util/common.h>
 #include <matplot/util/popen.h>
 #include <iostream>
-#include <charconv>
 #include <thread>
 #include <cstring>
 #include <cstdlib>
@@ -355,7 +354,9 @@ namespace matplot::backend {
 
     template <typename T>
     void convert_to(std::string_view text, T& value) {
-        std::from_chars(text.data(), text.data() + text.length(), value);
+        // std::from_chars is not available in GCC 7
+        value = static_cast<T>(
+            std::strtol(std::string{text}.c_str(), nullptr, 10));
     }
 
     std::tuple<int, int, int> gnuplot::gnuplot_version() {

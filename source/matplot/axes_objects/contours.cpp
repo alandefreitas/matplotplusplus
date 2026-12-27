@@ -10,7 +10,7 @@
 #include <matplot/freestanding/plot.h>
 #include <matplot/util/common.h>
 #include <numeric>
-#include <regex>
+#include <matplot/util/regex.h>
 #include <sstream>
 #include <unordered_set>
 
@@ -388,7 +388,7 @@ namespace matplot {
                 }
             }
             if (!any_inside) {
-                levels_ = {zmin()};
+                levels_.assign(1, zmin());
             }
         }
 
