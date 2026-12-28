@@ -40,7 +40,12 @@ endif ()
 #-------------------------------------------------
 # Library
 #-------------------------------------------------
-add_library(matplot ${MATPLOT_SOURCES})
+if (MATPLOTPP_BUILD_SHARED_LIBS)
+    set(MATPLOT_LIBRARY_TYPE SHARED)
+else ()
+    set(MATPLOT_LIBRARY_TYPE STATIC)
+endif ()
+add_library(matplot ${MATPLOT_LIBRARY_TYPE} ${MATPLOT_SOURCES})
 add_library(Matplot++::matplot ALIAS matplot)
 add_library(Matplot++::matplot++ ALIAS matplot)
 set_target_properties(matplot PROPERTIES

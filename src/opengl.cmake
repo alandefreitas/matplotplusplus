@@ -76,7 +76,7 @@ endif ()
 file(GLOB MATPLOT_OPENGL_SOURCES CONFIGURE_DEPENDS
         ${PROJECT_SOURCE_DIR}/include/matplot/backend/opengl*.h
         ${CMAKE_CURRENT_SOURCE_DIR}/matplot/backend/opengl*.cpp)
-add_library(matplot_opengl ${MATPLOT_OPENGL_SOURCES})
+add_library(matplot_opengl ${MATPLOT_LIBRARY_TYPE} ${MATPLOT_OPENGL_SOURCES})
 target_link_libraries(matplot_opengl PUBLIC matplot glad::glad glfw ${CMAKE_DL_LIBS})
 
 if (MATPLOTPP_BUILD_INSTALLER)

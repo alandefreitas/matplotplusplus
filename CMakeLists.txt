@@ -47,6 +47,8 @@ option(MATPLOTPP_BUILD_PACKAGE "Build package" ${MASTER_PROJECT})
 # How to build
 option(MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS "Use pedantic warnings. This is useful for developers because many of these warnings will be in continuous integration anyway." ${DEBUG_MODE})
 option(MATPLOTPP_BUILD_SHARED_LIBS "Build shared libraries" ${BUILD_SHARED_LIBS})
+# The dependencies we find or download follow the same option
+set(BUILD_SHARED_LIBS ${MATPLOTPP_BUILD_SHARED_LIBS})
 option(MATPLOTPP_BUILD_WITH_SANITIZERS "Use pedantic warnings." ${DEBUG_MODE})
 
 # MSVC hacks
@@ -145,7 +147,7 @@ if (MATPLOTPP_BUILD_INSTALLER)
 
     # Packages a static Matplot++ needs, and the modules to find them
     set(MATPLOT_CIMG_PACKAGES)
-    if (NOT BUILD_SHARED_LIBS)
+    if (NOT MATPLOTPP_BUILD_SHARED_LIBS)
         get_property(MATPLOT_CIMG_PACKAGES GLOBAL PROPERTY MATPLOT_CIMG_PACKAGES)
         foreach (package ${MATPLOT_CIMG_PACKAGES})
             if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tools/cmake/Find${package}.cmake)

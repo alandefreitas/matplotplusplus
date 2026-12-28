@@ -2,7 +2,7 @@
 # - This does not propagate to other targets
 function(target_pedantic_warnings TARGET_NAME)
     # Set warning levels to about the same level for MSVC, GCC, and Clang
-    if (BUILD_SHARED_LIBS AND WIN32 AND MSVC)
+    if (MATPLOTPP_BUILD_SHARED_LIBS AND WIN32 AND MSVC)
         # STL classes don't need to have dll-interface to be used by clients of Matplot++ classes
         target_compile_options(${TARGET_NAME} PRIVATE /wd4251)
         target_compile_options(${TARGET_NAME} PRIVATE /wd2220)

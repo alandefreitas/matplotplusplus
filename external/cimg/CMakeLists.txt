@@ -109,7 +109,7 @@ else()
 endif()
 
 # Install (only necessary for static lib build)
-if(MASTER_PROJECT AND NOT BUILD_SHARED_LIBS)
+if(MASTER_PROJECT AND NOT MATPLOTPP_BUILD_SHARED_LIBS)
   install(TARGETS cimg
       EXPORT Matplot++Targets)
 endif()

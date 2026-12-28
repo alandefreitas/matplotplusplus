@@ -28,7 +28,7 @@ else()
   # https://docs.microsoft.com/en-us/cpp/c-runtime-library/math-constants?view=vs-2019
   target_compile_definitions(nodesoup PRIVATE _USE_MATH_DEFINES)
 
-  if (${BUILD_SHARED_LIBS})
+  if (MATPLOTPP_BUILD_SHARED_LIBS)
     set_target_properties(nodesoup PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
   endif ()
 
@@ -38,7 +38,7 @@ else()
 endif()
 
 # Install (only necessary for static lib build)
-if(MASTER_PROJECT AND NOT BUILD_SHARED_LIBS)
+if(MASTER_PROJECT AND NOT MATPLOTPP_BUILD_SHARED_LIBS)
   install(TARGETS nodesoup
       EXPORT Matplot++Targets
       ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/Matplot++)
