@@ -40,6 +40,11 @@ namespace matplot {
                                 : std::vector<double>({})) {}
 
     std::string error_bar::plot_string() {
+        // the color might come from the axes, so set it before the bars use it
+        maybe_update_line_spec();
+        const auto &bar_color = line_spec_.has_line() || line_spec_.user_color()
+                                    ? line_spec_.color()
+                                    : line_spec_.marker_color();
         // plot errorbar behind the line
         std::string res;
         const bool has_y_bar = !y_negative_delta_.empty();
@@ -47,27 +52,30 @@ namespace matplot {
         const bool has_xy_bar = has_y_bar && has_x_bar;
         if (has_xy_bar) {
             res += "'-' with xyerrorbars linecolor rgb \"" +
-                   to_string(line_spec_.color()) + "\" pointsize 0";
+                   to_string(bar_color) + "\" pointsize 0";
         } else if (has_y_bar) {
             // filled curve error bar is only relevant in yerrorbars
             if (!filled_curve_) {
                 res += "'-' with yerrorbars linecolor rgb \"" +
-                       to_string(line_spec_.color()) + "\" pointsize 0";
+                       to_string(bar_color) + "\" pointsize 0";
             } else {
-                color_array c = line_spec_.color();
+                color_array c = bar_color;
                 c[0] = filled_curve_alpha_;
                 res += "'-' with filledcurve linecolor rgb \"" + to_string(c) +
                        "\"";
             }
         } else if (has_x_bar) {
             res += "'-' with xerrorbars linecolor rgb \"" +
-                   to_string(line_spec_.color()) + "\" pointsize 0";
+                   to_string(bar_color) + "\" pointsize 0";
         }
-        if (!res.empty() && use_y2()) {
-            res += " axes x1y2";
+        if (!res.empty()) {
+            if (use_y2()) {
+                res += " axes x1y2";
+            }
+            res += ", ";
         }
         // plot line over the errorbar
-        res += ", " + line::plot_string();
+        res += line::plot_string();
         return res;
     }
 
