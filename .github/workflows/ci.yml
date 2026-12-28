@@ -9,7 +9,7 @@ on:
 
   pull_request:
     branches:
-      - develop
+      - master
 
 concurrency:
   group: ${{format('{0}:{1}', github.repository, github.ref)}}
@@ -168,7 +168,7 @@ jobs:
 
       # One package per operating system: CPack names the files after the OS only
       - name: Archive packages
-        if: ${{ matrix.is-main && contains(fromJSON('["gcc", "msvc", "apple-clang"]'), matrix.compiler) && github.event_name == 'push' && (contains(fromJSON('["master", "develop"]'), github.ref_name) || startsWith(github.ref, 'refs/tags/')) }}
+        if: ${{ matrix.is-main && contains(fromJSON('["gcc", "msvc", "apple-clang"]'), matrix.compiler) && github.event_name == 'push' && (github.ref_name == 'master' || startsWith(github.ref, 'refs/tags/')) }}
         uses: actions/upload-artifact@v7
         with:
           name: release-packages-${{ matrix.compiler }}-${{ runner.os }}
@@ -250,7 +250,7 @@ jobs:
 
   docs:
     needs: build
-    if: ${{ github.event_name == 'push' && (contains(fromJSON('["master", "develop"]'), github.ref_name) || startsWith(github.ref, 'refs/tags/')) }}
+    if: ${{ github.event_name == 'push' && (github.ref_name == 'master' || startsWith(github.ref, 'refs/tags/')) }}
     defaults:
       run:
         shell: bash
@@ -314,7 +314,7 @@ jobs:
 
   releases:
     needs: build
-    if: ${{ github.event_name == 'push' && (contains(fromJSON('["master", "develop"]'), github.ref_name) || startsWith(github.ref, 'refs/tags/')) }}
+    if: ${{ github.event_name == 'push' && (github.ref_name == 'master' || startsWith(github.ref, 'refs/tags/')) }}
     defaults:
       run:
         shell: bash
