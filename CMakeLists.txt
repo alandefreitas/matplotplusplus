@@ -139,6 +139,18 @@ if (MATPLOTPP_BUILD_INSTALLER)
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/Matplot++ConfigVersion.cmake
             DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
 
+    # Packages a static Matplot++ needs, and the modules to find them
+    set(MATPLOT_CIMG_PACKAGES)
+    if (NOT BUILD_SHARED_LIBS)
+        get_property(MATPLOT_CIMG_PACKAGES GLOBAL PROPERTY MATPLOT_CIMG_PACKAGES)
+        foreach (package ${MATPLOT_CIMG_PACKAGES})
+            if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Find${package}.cmake)
+                install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Find${package}.cmake
+                        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
+            endif ()
+        endforeach ()
+    endif ()
+
     # Create Matplot++Config.cmake from Matplot++Config.cmake.in
     set(INCLUDE_INSTALL_DIR include/)
     set(LIB_INSTALL_DIR lib/)
