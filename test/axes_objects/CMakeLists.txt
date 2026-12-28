@@ -1,0 +1,5 @@
+add_executable(matplot_plot_commands_test plot_commands.cpp)
+target_link_libraries(matplot_plot_commands_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_plot_commands_test)
+add_test(NAME plot_commands COMMAND matplot_plot_commands_test)
+set_tests_properties(plot_commands PROPERTIES ENVIRONMENT "GNUTERM=dumb")
