@@ -380,7 +380,7 @@ Then add this header to your source files:
 #include <matplot/matplot.h>
 ```
 
-You can see a complete example in [`test/integration/CMakeLists.txt`](test/integration/CMakeLists.txt).
+You can see a complete example in [`tests/integration/CMakeLists.txt`](tests/integration/CMakeLists.txt).
 
 CMake should be able to locate the `Matplot++Config.cmake` script automatically if you installed the library under `/usr/local/` (Linux / Mac OS). Unfortunately, there is no easy default directory for `find_package` on Windows.
 
@@ -630,7 +630,7 @@ The build script will also look for these *optional* dependencies for manipulati
 
 **Embedded Dependencies**
 
-There are two dependencies in [`source/3rd_party`](source/3rd_party). These dependencies are bundled, so you don't have to worry about them:
+There are two dependencies in [`external`](external). These dependencies are bundled, so you don't have to worry about them:
 
 * olvb/nodesoup
 * dtschump/CImg
@@ -663,7 +663,7 @@ sudo apt-get install libglfw3-dev
     !!! note ""
         Download GLFW3 from https://www.glfw.org
 
-You can also see all dependencies in [`source/3rd_party/CMakeLists.txt`](source/3rd_party/CMakeLists.txt).
+You can also see all dependencies in [`external/CMakeLists.txt`](external/CMakeLists.txt).
 
 ##### Build and Install
 
@@ -9234,7 +9234,7 @@ Although some of these functions might be helpful, most functions only operate o
 
 ### Backends
 
-This library currently include a GnuPlot backend and an experimental OpenGL backend. Coming up with new backends is a continuous process. See the complete [article](docs/white-paper.md) for a description of the [backend interface](source/matplot/backend/backend_interface.h), a description of the current default backend ([Gnuplot pipe](source/matplot/backend/gnuplot.h)), and what's involved in possible [new backends](docs/white-paper.md#backends). See the directory [`source/matplot/backend`](source/matplot/backend) for some examples. Also, have a look at this example [`test/backends/main.cpp`](test/backends/ogl_main.cpp).
+This library currently include a GnuPlot backend and an experimental OpenGL backend. Coming up with new backends is a continuous process. See the complete [article](docs/white-paper.md) for a description of the [backend interface](include/matplot/backend/backend_interface.h), a description of the current default backend ([Gnuplot pipe](include/matplot/backend/gnuplot.h)), and what's involved in possible [new backends](docs/white-paper.md#backends). See the directory [`src/matplot/backend`](src/matplot/backend) for some examples. Also, have a look at this example [`tests/backends/main.cpp`](tests/backends/ogl_main.cpp).
 
 If you're in a hurry, here is a summary of the backends we have and the backends we have been considering or are working on:
 
@@ -9245,7 +9245,7 @@ If you're in a hurry, here is a summary of the backends we have and the backends
 * OpenGL
     * Pros: Efficient for many FPS.
     * Cons: Blocks the main thread on some operating systems
-    * *The experimental OpenGL backend already works for some plot categories.* <sup>see [1](test/backends/ogl_main.cpp) </sup>
+    * *The experimental OpenGL backend already works for some plot categories.* <sup>see [1](tests/backends/ogl_main.cpp) </sup>
 * Qt
     * Same as OpenGL <sup>see [1](https://doc.qt.io/qt-5/qtgui-index.html#opengl-and-opengl-es-integration), [2](https://doc.qt.io/qt-5/qtopengl-index.html) </sup>
 * AGG
@@ -9272,8 +9272,8 @@ Feel free to contribute with new features to this library. For complex features 
 There are many ways in which you can contribute to this library:
 
 * Testing the library in new environments <sup>see [1](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22cross-platform+issue+-+windows%22), [2](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22cross-platform+issue+-+linux%22), [3](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22cross-platform+issue+-+macos%22) </sup>
-* Contributing with interesting examples <sup>see [1](source/examples)</sup>
-* Designing new backends <sup>see [1](source/matplot/backend/backend_interface.h), [2](test/backends/ogl_main.cpp), [3](#backends), [4](docs/white-paper.md#backends)</sup>
+* Contributing with interesting examples <sup>see [1](examples)</sup>
+* Designing new backends <sup>see [1](include/matplot/backend/backend_interface.h), [2](tests/backends/ogl_main.cpp), [3](#backends), [4](docs/white-paper.md#backends)</sup>
 * Finding problems in this documentation <sup>see [1](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22enhancement+-+documentation%22) </sup>
 * Writing algorithms for new plot categories <sup>see [1](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22enhancement+-+plot+categories%22) </sup>
 * Finding bugs in general <sup>see [1](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+-+compilation+error%22), [2](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+-+compilation+warning%22), [3](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+-+runtime+error%22), [4](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22bug+-+runtime+warning%22) </sup>

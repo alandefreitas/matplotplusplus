@@ -1,0 +1,8 @@
+if(NOT MINGW)
+  find_package(Filesystem REQUIRED)
+endif()
+add_executable(generate_examples src/main.cpp)
+if(TARGET std::filesystem)
+  target_link_libraries(generate_examples std::filesystem)
+endif()
+target_compile_features(generate_examples PRIVATE cxx_std_17)

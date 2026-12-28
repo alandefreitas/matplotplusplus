@@ -3,7 +3,7 @@
 #######################################################
 # Project information
 cmake_minimum_required(VERSION 3.15)
-include(cmake/functions/ensure_build_type.cmake)
+include(utils/cmake/functions/ensure_build_type.cmake)
 project(Matplot++ VERSION 1.2.0)
 set(MATPLOT_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 set(MATPLOT_VERSION ${CMAKE_PROJECT_VERSION})
@@ -15,14 +15,16 @@ set(MATPLOT_VERSION ${CMAKE_PROJECT_VERSION})
 include(CMakePackageConfigHelpers)
 include(GNUInstallDirs)
 
-# Append ./cmake directory to our include paths for the find_package scripts
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+# Append our directories with find_package scripts to the module paths
+list(APPEND CMAKE_MODULE_PATH
+    ${CMAKE_CURRENT_SOURCE_DIR}/tools/cmake
+    ${CMAKE_CURRENT_SOURCE_DIR}/utils/cmake)
 
 # Functions to find or download packages if we can't find_package
 include(FetchContent)
 
 # Our custom cmake functions
-include(cmake/functions.cmake)
+include(utils/cmake/functions.cmake)
 
 #######################################################
 ### Declare options                                 ###
@@ -102,7 +104,8 @@ endif()
 #######################################################
 ### Libraries                                       ###
 #######################################################
-add_subdirectory(source)
+add_subdirectory(external)
+add_subdirectory(src)
 
 #######################################################
 ### Tests                                           ###
@@ -110,7 +113,8 @@ add_subdirectory(source)
 if (MATPLOTPP_BUILD_TESTS)
     include(CTest)
     enable_testing()
-    add_subdirectory(test)
+    add_subdirectory(tests)
+    add_subdirectory(utils/generate_examples)
 endif ()
 
 #######################################################
@@ -144,8 +148,8 @@ if (MATPLOTPP_BUILD_INSTALLER)
     if (NOT BUILD_SHARED_LIBS)
         get_property(MATPLOT_CIMG_PACKAGES GLOBAL PROPERTY MATPLOT_CIMG_PACKAGES)
         foreach (package ${MATPLOT_CIMG_PACKAGES})
-            if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Find${package}.cmake)
-                install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Find${package}.cmake
+            if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tools/cmake/Find${package}.cmake)
+                install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/tools/cmake/Find${package}.cmake
                         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
             endif ()
         endforeach ()

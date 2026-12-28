@@ -19,6 +19,24 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone matplot++
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Lint
+        env:
+          # A pull request is compared with its base, a push to master with the
+          # commit before it, and any other push with master
+          BASE: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/master' && github.event.before) || 'origin/master' }}
+        run: |
+          git cat-file -e "$BASE^{commit}" || BASE=HEAD~1
+          python3 -I utils/lint/lint.py --base "$BASE"
+
   cpp-matrix:
     runs-on: ubuntu-latest
     name: Generate Test Matrix
@@ -182,8 +200,8 @@ jobs:
         uses: alandefreitas/cpp-actions/cmake-workflow@v1.9.7
         if: ${{ !matrix.ubsan && !matrix.asan }}
         with:
-          source-dir: test/integration
-          ref-source-dir: ./test/integration
+          source-dir: tests/integration
+          ref-source-dir: ./tests/integration
           cmake-version: ${{ (matrix.cxxstd == '23' && '>=3.20') || '>=3.15' }}
           generator: ${{ matrix.generator }}
           generator-toolset: ${{ matrix.generator-toolset }}
@@ -207,7 +225,7 @@ jobs:
         with:
           # Library traces only: the action writes debug messages for every event,
           # and the traces of all the examples are too many for Node
-          build-dir: build/source
+          build-dir: build/src
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # Tracing would print every trace event to the log
           trace-commands: false
@@ -224,8 +242,9 @@ jobs:
         with:
           cxx: ${{ steps.setup-cpp.outputs.cxx || matrix.cxx }}
           build-dir: build
-          include: source/**
-          exclude: source/3rd_party/**
+          include: |
+            src/**
+            include/**
           html-report: true
           codecov-token: ${{ secrets.CODECOV_TOKEN }}
           codecov-flags: cpp
@@ -310,7 +329,7 @@ jobs:
         run: pip install mkdocs-awesome-pages-plugin
 
       - name: Deploy mkdocs to gh-pages branch
-        run: mkdocs gh-deploy --force
+        run: mkdocs gh-deploy --force --config-file docs/mkdocs.yml
 
   releases:
     needs: build
