@@ -96,7 +96,7 @@ namespace matplot {
                                          " linecolor palette ");
             }
             if (use_y2_) {
-                str += " xlim x1y2";
+                str += " axes x1y2";
             }
             res += str;
             if (first) {
@@ -105,6 +105,9 @@ namespace matplot {
         }
         if (show_labels_ || !edge_labels_.empty()) {
             res += ", '-' with labels left font \"Helvetica,11\" offset char 1";
+            if (use_y2_) {
+                res += " axes x1y2";
+            }
         }
         return res;
     }

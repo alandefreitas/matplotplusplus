@@ -101,7 +101,7 @@ namespace matplot {
         }
 
         if (use_y2_) {
-            ss << " xlim x1y2";
+            ss << " axes x1y2";
         }
         return ss.str();
     }
