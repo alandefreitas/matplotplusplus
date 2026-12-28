@@ -11,6 +11,7 @@ cmake-build-debug-*
 cmake-build-release-*
 build*/
 out
+/install
 
 # IDE settings
 .idea
@@ -22,6 +23,10 @@ CMakeSettings.json
 gh-md-toc
 /.vs
 /CMakeSettings.json
+/CMakeUserPresets.json
+/launch.vs.json
+/.run
+/.code
 .PVS-Studio
 
 # Hidden files
@@ -60,3 +65,23 @@ gh-md-toc
 *.out
 *.app
 
+# Local files
+/local
+/temp
+/justfile
+/.gdbinit
+/.lldbinit
+/.roadmap
+/.claude
+/AGENTS.md
+/CLAUDE.md
+
+# Python
+/.venv
+__pycache__/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node
+/node_modules
