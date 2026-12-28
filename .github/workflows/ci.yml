@@ -284,21 +284,6 @@ jobs:
       - name: Clone matplot++
         uses: actions/checkout@v7
 
-      - name: Generate Table of Contents
-        uses: technote-space/toc-generator@v4.3.1
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MAX_HEADER_LEVEL: 3
-          FOLDING: true
-
-      - name: Update Contributors
-        uses: akhilmhdh/contributors-readme-action@v2.3.11
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          image_size: 100
-          columns_per_row: 6
-
       - name: Download mdsplit
         uses: carlosperate/download-file-action@v2
         id: download-mdsplit
