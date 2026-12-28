@@ -9417,13 +9417,6 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/aalbaali">
-                    <img src="https://avatars.githubusercontent.com/u/36138453?v=4" width="100;" alt="aalbaali"/>
-                    <br />
-                    <sub><b>Amro Al-Baali</b></sub>
-                </a>
-            </td>
-            <td align="center">
                 <a href="https://github.com/RTrioux">
                     <img src="https://avatars.githubusercontent.com/u/37375368?v=4" width="100;" alt="RTrioux"/>
                     <br />
@@ -9437,8 +9430,6 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Saad</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/traversaro">
                     <img src="https://avatars.githubusercontent.com/u/1857049?v=4" width="100;" alt="traversaro"/>
@@ -9446,6 +9437,8 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Silvio Traversaro</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/solosuper">
                     <img src="https://avatars.githubusercontent.com/u/11663739?v=4" width="100;" alt="solosuper"/>
@@ -9481,8 +9474,6 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>William Winslade</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/Zacrain">
                     <img src="https://avatars.githubusercontent.com/u/43988454?v=4" width="100;" alt="Zacrain"/>
@@ -9490,6 +9481,8 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Zacrain</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/diverger">
                     <img src="https://avatars.githubusercontent.com/u/335566?v=4" width="100;" alt="diverger"/>
@@ -9525,8 +9518,6 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>kwoodle</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/myd7349">
                     <img src="https://avatars.githubusercontent.com/u/5435649?v=4" width="100;" alt="myd7349"/>
@@ -9534,11 +9525,27 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>myd7349</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/shencike">
+                    <img src="https://avatars.githubusercontent.com/u/163696176?v=4" width="100;" alt="shencike"/>
+                    <br />
+                    <sub><b>shenci</b></sub>
+                </a>
+            </td>
             <td align="center">
                 <a href="https://github.com/wjdragon">
                     <img src="https://avatars.githubusercontent.com/u/88807697?v=4" width="100;" alt="wjdragon"/>
                     <br />
                     <sub><b>wjdragon</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/aalbaali">
+                    <img src="https://avatars.githubusercontent.com/u/36138453?v=4" width="100;" alt="aalbaali"/>
+                    <br />
+                    <sub><b>Amro Al-Baali</b></sub>
                 </a>
             </td>
             <td align="center">
@@ -9562,6 +9569,8 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>BjC6rn Sundin</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/blaiselcq">
                     <img src="https://avatars.githubusercontent.com/u/70012135?v=4" width="100;" alt="blaiselcq"/>
@@ -9569,8 +9578,6 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Blaise LCQ</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/csernib">
                     <img src="https://avatars.githubusercontent.com/u/26774231?v=4" width="100;" alt="csernib"/>
@@ -9606,6 +9613,8 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Hongji Chen</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/saxbophone">
                     <img src="https://avatars.githubusercontent.com/u/8693463?v=4" width="100;" alt="saxbophone"/>
@@ -9613,8 +9622,6 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Joshua Saxby</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/MaBnt">
                     <img src="https://avatars.githubusercontent.com/u/28400222?v=4" width="100;" alt="MaBnt"/>
@@ -9650,6 +9657,8 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Neko Box Coder</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/kaffehalv">
                     <img src="https://avatars.githubusercontent.com/u/33203776?v=4" width="100;" alt="kaffehalv"/>
@@ -9657,8 +9666,6 @@ If contributing to the documentation, please edit [`README.md`](README.md) direc
                     <sub><b>Niclas Wall Wennerdal</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/ankane">
                     <img src="https://avatars3.githubusercontent.com/u/220358?v=4" width="100;" alt="ankane"/>
