@@ -1,0 +1,7 @@
+/* The plots are transparent and their text is dark, so they need a light background */
+[data-md-color-scheme="slate"] .md-typeset img[src*="examples/"],
+[data-md-color-scheme="slate"] .md-typeset img[src*="img/"] {
+  background-color: #fff;
+  border-radius: 0.2rem;
+  filter: brightness(0.8);
+}

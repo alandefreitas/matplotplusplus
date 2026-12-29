@@ -15,7 +15,20 @@ theme:
     - navigation.footer
     - navigation.tabs
   palette:
-    scheme: preference
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-night
+        name: Switch to system preference
   icon:
     repo: fontawesome/brands/git-alt
     logo: fontawesome/solid/code
@@ -39,6 +52,9 @@ markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - meta
+
+extra_css:
+  - stylesheets/extra.css
 
 extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
