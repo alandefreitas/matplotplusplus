@@ -663,7 +663,7 @@ sudo apt-get install libglfw3-dev
     !!! note ""
         Download GLFW3 from https://www.glfw.org
 
-You can also see all dependencies in [`external/CMakeLists.txt`](external/CMakeLists.txt).
+You can also see all dependencies in [`external/cimg/CMakeLists.txt`](external/cimg/CMakeLists.txt).
 
 ##### Build and Install
 
@@ -3701,7 +3701,7 @@ compass(u, v);
 <details>
     <summary>See result</summary>
 
-[![example_compass_1](docs/examples/polar_plots/compass/compass_1.png)](examples/polar_plots/compass/compass_1.cpp)
+[![example_compass_1](docs/examples/polar_plots/compass/compass_1_thumb.png)](examples/polar_plots/compass/compass_1.cpp)
 
 **More Examples:**
 
