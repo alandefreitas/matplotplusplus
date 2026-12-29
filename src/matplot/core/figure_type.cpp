@@ -757,9 +757,9 @@ namespace matplot {
         bool p = this->quiet_mode();
         this->quiet_mode(true);
 
-        // data
-        size_t n_rows = X.size();
-        size_t n_cols = Y.size();
+        // each column has a variable of X and each row has a variable of Y
+        size_t n_rows = Y.size();
+        size_t n_cols = X.size();
 
         // results
         std::vector<std::vector<scatter_handle>> S(
@@ -790,14 +790,14 @@ namespace matplot {
             n_rows, std::vector<axes_handle>(n_cols, nullptr));
         for (size_t i = 0; i < n_rows; ++i) {
             for (size_t j = 0; j < n_cols; ++j) {
-                axs[i][j] = this->add_subplot(n_rows, n_cols, i * n_rows + j);
+                axs[i][j] = this->add_subplot(n_rows, n_cols, i * n_cols + j);
                 if (i != j || !histogram_on_diagonals) {
                     scatter_handle s = axs[i][j]->scatter(X[j], Y[i]);
                     S[i][j] = s;
                     s->line_style(line_spec);
                     // set limits
-                    axs[i][j]->x_axis().limits({X_min[i], X_max[i]});
-                    axs[i][j]->y_axis().limits({Y_min[j], Y_max[j]});
+                    axs[i][j]->x_axis().limits({X_min[j], X_max[j]});
+                    axs[i][j]->y_axis().limits({Y_min[i], Y_max[i]});
                 } else {
                     histogram_handle h = axs[i][j]->hist(X[i]);
                     H[i] = h;
@@ -840,18 +840,14 @@ namespace matplot {
 
         // get limits from the histograms and use the more extreme limit
         if (histogram_on_diagonals) {
-            std::vector<double> H_min(X.size());
-            std::vector<double> H_max(X.size());
-            for (size_t i = 0; i < X.size(); ++i) {
-                histogram_handle h = std::dynamic_pointer_cast<histogram>(
-                    *axs[0][0]->children().begin());
-                H_min[i] = *h->bin_edges().begin();
-                H_max[i] = *std::prev(h->bin_edges().end());
+            for (size_t i = 0; i < std::min(n_rows, n_cols); ++i) {
+                const std::vector<double> edges = H[i]->bin_edges();
+                X_min[i] = std::min(X_min[i], edges.front());
+                X_max[i] = std::max(X_max[i], edges.back());
             }
-            for (size_t i = 0; i < axs.size(); ++i) {
-                for (size_t j = 0; j < axs.size(); ++j) {
-                    axs[i][j]->x_axis().limits({std::min(X_min[j], H_min[j]),
-                                                std::max(X_max[j], H_max[j])});
+            for (size_t i = 0; i < n_rows; ++i) {
+                for (size_t j = 0; j < n_cols; ++j) {
+                    axs[i][j]->x_axis().limits({X_min[j], X_max[j]});
                 }
             }
         }
@@ -859,7 +855,7 @@ namespace matplot {
         // compact subplots
         float l_margin = axs[0][0]->x_origin();
         float r_margin =
-            1.f - axs[0][n_cols - 1]->y_origin() - axs[0][n_cols - 1]->width();
+            1.f - axs[0][n_cols - 1]->x_origin() - axs[0][n_cols - 1]->width();
         float b_margin = axs[n_rows - 1][0]->y_origin();
         float t_margin = 1.f - axs[0][0]->y_origin() - axs[0][0]->height();
         float subplot_width = (1.f - l_margin - r_margin) / n_cols;

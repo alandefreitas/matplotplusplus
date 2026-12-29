@@ -78,8 +78,8 @@ namespace matplot {
         std::string res;
         for (size_t i = 0; i < ys_.size(); ++i) {
             res += " '-' with boxes linewidth " + num2str(line_width_) +
-                   " fillstyle solid border rgb '" + to_string(edge_color_) +
-                   "'";
+                   " fillstyle transparent solid 1.0 border rgb '" +
+                   to_string(edge_color_) + "'";
 
             res += " fillcolor '" + to_string(face_colors_[i]) + "'";
             if (i != ys_.size() - 1) {
@@ -92,7 +92,8 @@ namespace matplot {
     std::string bars::legend_string(std::string_view title) {
         std::string res;
         for (size_t i = 0; i < ys_.size(); ++i) {
-            res += " keyentry with boxes fillstyle solid border rgb '" +
+            res += " keyentry with boxes fillstyle transparent solid 1.0 "
+                   "border rgb '" +
                    to_string(edge_color_) + "' fillcolor '" +
                    to_string(face_colors_[i]) + "' title \"" + escape(title) +
                    "\"";
@@ -143,8 +144,7 @@ namespace matplot {
 
     std::string bars::data_string() {
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         double m = x_minimum_difference();
         double cw = cluster_width();
         for (size_t bar_group = 0; bar_group < ys_.size(); ++bar_group) {

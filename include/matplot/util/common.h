@@ -55,7 +55,15 @@ namespace matplot {
         ss.precision(10);
         ss << std::fixed;
         ss << num;
-        return ss.str();
+        std::string str = ss.str();
+        // remove trailing zeros, so that 2.5 is "2.5" and not "2.5000000000"
+        if (str.find('.') != std::string::npos) {
+            str.erase(str.find_last_not_of('0') + 1);
+            if (str.back() == '.') {
+                str.pop_back();
+            }
+        }
+        return str;
     }
 
     template <class T>

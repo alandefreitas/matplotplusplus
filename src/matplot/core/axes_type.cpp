@@ -162,6 +162,16 @@ namespace matplot {
         }
     }
 
+    /// Count the line breaks in a label, written as "\n" or as "\\n"
+    static size_t count_line_breaks(const std::string &label) {
+        size_t count = std::count(label.begin(), label.end(), '\n');
+        for (size_t pos = label.find("\\n"); pos != std::string::npos;
+             pos = label.find("\\n", pos + 2)) {
+            ++count;
+        }
+        return count;
+    }
+
     std::tuple<double, double, double, double, double, double>
     axes_type::calculate_margins() {
         // There are conditions on which the xlim are smaller than requested
@@ -232,12 +242,21 @@ namespace matplot {
             }
         }
 
+        // Open room for the other lines of a multi-line x label
+        double xlabel_bmargin = 0.;
+        if (!is_3d() || is_3d_map()) {
+            constexpr double line_spacing = 1.5;
+            const double line_height =
+                line_spacing * x_axis_.label_font_size() / parent_->height();
+            xlabel_bmargin = line_height * count_line_breaks(x_axis_.label());
+        }
+
         const double lmargin =
             x + width() * lmargin_multiplier + colorbar_lmargin;
         const double rmargin =
             x + width() - width() * rmargin_multiplier - colorbar_rmargin;
-        const double bmargin =
-            y + height() * bmargin_multiplier + colorbar_bmargin;
+        const double bmargin = y + height() * bmargin_multiplier +
+                               colorbar_bmargin + xlabel_bmargin;
         const double tmargin =
             y + height() - height() * tmargin_multiplier - colorbar_tmargin;
 
@@ -1198,6 +1217,23 @@ namespace matplot {
                              });
         return {(*xminit)->xmin(), (*xmaxit)->xmax(), (*yminit)->ymin(),
                 (*ymaxit)->ymax()};
+    }
+
+    std::array<double, 2> axes_type::child_z_limits() const {
+        if (children_.empty()) {
+            return {-10, +10};
+        }
+        auto zminit =
+            std::min_element(children_.begin(), children_.end(),
+                             [](axes_object_handle a, axes_object_handle b) {
+                                 return a->zmin() < b->zmin();
+                             });
+        auto zmaxit =
+            std::max_element(children_.begin(), children_.end(),
+                             [](axes_object_handle a, axes_object_handle b) {
+                                 return a->zmax() < b->zmax();
+                             });
+        return {(*zminit)->zmin(), (*zmaxit)->zmax()};
     }
 
     axes_type::axes_type() : axes_type(nullptr) {
@@ -2179,7 +2215,13 @@ namespace matplot {
         touch();
     }
 
-    std::array<double, 2> axes_type::zlim() const { return z_axis().limits(); }
+    std::array<double, 2> axes_type::zlim() const {
+        if (z_axis_.limits_mode_auto()) {
+            return this->child_z_limits();
+        } else {
+            return z_axis().limits();
+        }
+    }
 
     void axes_type::zlim(const std::array<double, 2> &lim) {
         z_axis().limits(lim);
@@ -4114,17 +4156,7 @@ namespace matplot {
         this->x_axis().limits({xmin, xmax});
         this->y_axis().limits({ymin, ymax});
         if (this->is_3d() && !this->is_3d_map()) {
-            auto zminit = std::min_element(
-                this->children().begin(), this->children().end(),
-                [](axes_object_handle a, axes_object_handle b) {
-                    return a->zmin() < b->zmin();
-                });
-            auto zmaxit = std::max_element(
-                this->children().begin(), this->children().end(),
-                [](axes_object_handle a, axes_object_handle b) {
-                    return a->zmax() < b->zmax();
-                });
-            this->z_axis().limits({(*zminit)->zmin(), (*zmaxit)->zmax()});
+            this->z_axis().limits(this->child_z_limits());
         }
     }
 

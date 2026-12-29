@@ -106,7 +106,8 @@ namespace matplot {
             } else if (fill_ &&
                        style == line_spec::style_to_plot::plot_line_only) {
                 str = " '-' with filledcurves " +
-                      line_spec_.plot_string(style, false);
+                      line_spec_.plot_string(style, false) +
+                      " fillstyle transparent solid 1.0 noborder";
             } else {
                 str = " '-' " + line_spec_.plot_string(style, true);
             }
@@ -163,8 +164,7 @@ namespace matplot {
         const bool x_is_manual = !x_data_.empty();
 
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         for (const auto &style : styles_to_plot()) {
             if (visible_) {
                 const bool data_is_for_markers =
@@ -335,6 +335,20 @@ namespace matplot {
                 return -1;
             }
         }
+    }
+
+    double line::zmax() {
+        if (z_data_.empty()) {
+            return axes_object::zmax();
+        }
+        return *std::max_element(z_data_.begin(), z_data_.end());
+    }
+
+    double line::zmin() {
+        if (z_data_.empty()) {
+            return axes_object::zmin();
+        }
+        return *std::min_element(z_data_.begin(), z_data_.end());
     }
 
     enum axes_object::axes_category line::axes_category() {

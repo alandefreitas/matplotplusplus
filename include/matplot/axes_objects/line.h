@@ -46,6 +46,8 @@ namespace matplot {
         double xmin() override;
         double ymax() override;
         double ymin() override;
+        double zmax() override;
+        double zmin() override;
         enum axes_object::axes_category axes_category() override;
         bool requires_colormap() override;
 

@@ -59,7 +59,7 @@ namespace matplot {
         ss << std::fixed;
         if (!is_polar()) {
             if (!stairs_only_) {
-                ss << " '-' with boxes fillstyle solid";
+                ss << " '-' with boxes fillstyle transparent solid 1.0";
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             } else {
@@ -69,7 +69,7 @@ namespace matplot {
             }
         } else {
             if (!stairs_only_) {
-                ss << " '-' with filledcurves fillstyle solid";
+                ss << " '-' with filledcurves fillstyle transparent solid 1.0";
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             } else {
@@ -81,7 +81,8 @@ namespace matplot {
     }
 
     std::string histogram::legend_string(std::string_view title) {
-        return " keyentry with boxes fillstyle solid border rgb '" +
+        return " keyentry with boxes fillstyle transparent solid 1.0 border "
+               "rgb '" +
                to_string(edge_color_) + "' fillcolor '" +
                to_string(face_color_) + "' title \"" + escape(title) + "\"";
     }
@@ -89,8 +90,7 @@ namespace matplot {
     std::string histogram::data_string() {
         make_sure_data_is_preprocessed();
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         if (!is_polar()) {
             for (size_t i = 0; i < values_.size(); ++i) {
                 // <box center>    <box height>    <box width>

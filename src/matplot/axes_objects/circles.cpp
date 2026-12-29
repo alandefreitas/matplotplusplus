@@ -29,8 +29,8 @@ namespace matplot {
         str += color_.empty() ? "\"" + to_string(face_color_) + "\""
                               : " variable ";
         str += " linewidth " + num2str(line_width_) +
-               " fillstyle solid border linecolor '" + to_string(line_color_) +
-               "'";
+               " fillstyle transparent solid 1.0 border linecolor '" +
+               to_string(line_color_) + "'";
         if (labels_) {
             str += ", " + labels_->plot_string();
         }
@@ -38,15 +38,15 @@ namespace matplot {
     }
 
     std::string circles::legend_string(std::string_view title) {
-        return " keyentry with circles linecolor var lw 4 fillstyle solid "
+        return " keyentry with circles linecolor var lw 4 fillstyle "
+               "transparent solid 1.0 "
                "border linecolor 'black' title \"" +
                escape(title) + "\"";
     }
 
     std::string circles::data_string() {
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         for (size_t i = 0; i < x_.size(); ++i) {
             auto value_or_default = [](const std::vector<double> &v,
                                        size_t index, double default_value) {

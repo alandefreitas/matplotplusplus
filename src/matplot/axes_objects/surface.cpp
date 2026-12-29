@@ -83,6 +83,10 @@ namespace matplot {
         const bool palette_map_3d = palette_map_at_bottom_ ||
                                     palette_map_at_surface_ ||
                                     palette_map_at_top_;
+        // gnuplot terminals such as svg ignore the transparency of the edges,
+        // so edges with the color "none" are left out of the plot
+        const bool edges_hidden =
+            line_spec_.user_color() && line_spec_.color()[0] >= 1.f;
         if (palette_map_3d) {
             ss << "    set pm3d";
             ss << " noborder";
@@ -107,7 +111,7 @@ namespace matplot {
             // hidden3d hides what's behind / makes the surface solid
             // - this makes the surface easier to visualize
             // - 1 is the linestyle for pm3d lines
-            if (!fences_) {
+            if (!fences_ && !edges_hidden) {
                 // We used to create a line style for the surface
                 // We now create the line style directly in the plot command
                 // ss << " hidden3d " << line_index;
@@ -285,7 +289,11 @@ namespace matplot {
                         ss << "t";
                     }
                     // ss << " linestyle " << line_index;
-                    if (line_spec_.user_color()) {
+                    const bool edges_hidden =
+                        line_spec_.user_color() && line_spec_.color()[0] >= 1.f;
+                    if (edges_hidden) {
+                        // "set pm3d noborder" already leaves the edges out
+                    } else if (line_spec_.user_color()) {
                         ss << " "
                            << line_spec_.plot_string(
                                   line_spec::style_to_plot::plot_line_only,
@@ -350,8 +358,7 @@ namespace matplot {
 
     std::string surface::grid_data_string() {
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         const bool contour = (contour_base_ || contour_surface_);
         const bool palette_map_3d = palette_map_at_bottom_ ||
                                     palette_map_at_surface_ ||
@@ -475,8 +482,7 @@ namespace matplot {
 
     std::string surface::ribbon_data_string() {
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         auto send_point = [](std::stringstream &ss, double x, double y,
                              double z, double c) {
             ss << "    " << x;

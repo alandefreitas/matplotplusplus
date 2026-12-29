@@ -167,8 +167,7 @@ namespace matplot {
 
         // stream matrix
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         double x_width_ = x_width();
         double y_width_ = y_width();
         const auto &[cb_min, cb_max] = parent_->color_box_range();
@@ -237,8 +236,8 @@ namespace matplot {
 
                     if (normalized_value <= normalized_threshold) {
                         ss << "    " << x_ + x_width_ * j << "  "
-                           << y_ + y_width_ * i << "  \"" << matrix_[i][j]
-                           << "\"\n";
+                           << y_ + y_width_ * i << "  \""
+                           << num2str(matrix_[i][j], "%g") << "\"\n";
                     }
                 }
                 ss << "\n";
@@ -261,8 +260,8 @@ namespace matplot {
 
                     if (normalized_value > normalized_threshold) {
                         ss << "    " << x_ + x_width_ * j << "  "
-                           << y_ + y_width_ * i << "  \"" << matrix_[i][j]
-                           << "\"\n";
+                           << y_ + y_width_ * i << "  \""
+                           << num2str(matrix_[i][j], "%g") << "\"\n";
                     }
                 }
                 ss << "\n";
@@ -275,8 +274,7 @@ namespace matplot {
 
     std::string matrix::image_data_string() {
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         auto [h, w] = size(matrices_[0]);
         double x_width_ = x_width();
         double y_width_ = y_width();

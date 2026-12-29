@@ -62,7 +62,7 @@ namespace matplot {
                 color_array c = bar_color;
                 c[0] = filled_curve_alpha_;
                 res += "'-' with filledcurve linecolor rgb \"" + to_string(c) +
-                       "\"";
+                       "\" fillstyle transparent solid 1.0 noborder";
             }
         } else if (has_x_bar) {
             res += "'-' with xerrorbars linecolor rgb \"" +
@@ -90,8 +90,7 @@ namespace matplot {
         const bool has_x_bar = !x_negative_delta_.empty();
         const bool has_xy_bar = has_y_bar && has_x_bar;
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         if (has_xy_bar) {
             for (size_t i = 0; i < y_data_.size(); ++i) {
                 ss << "    " << x_data_[i] << " " << y_data_[i] << " "

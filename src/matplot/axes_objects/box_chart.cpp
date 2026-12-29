@@ -29,7 +29,8 @@ namespace matplot {
                 res += ", ";
             }
             if (box_style_ == box_chart::box_style_option::filled) {
-                res += " '-' with boxplot fillstyle solid border rgb '" +
+                res += " '-' with boxplot fillstyle transparent solid 1.0 "
+                       "border rgb '" +
                        to_string(edge_color_) + "' fillcolor '" +
                        to_string(face_color_) + " linewidth " +
                        num2str(edge_width_) + "' pointsize " +
@@ -127,8 +128,7 @@ namespace matplot {
         }
         std::vector<double> unique_groups = unique(x_data_);
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         // for each group
         for (size_t i = 0; i < unique_groups.size(); ++i) {
             // for each point

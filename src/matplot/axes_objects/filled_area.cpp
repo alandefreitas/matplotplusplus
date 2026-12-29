@@ -40,7 +40,8 @@ namespace matplot {
 
         // plot fill curve
         std::string res = "'-' with filledcurve linecolor rgb \"" +
-                          to_string(face_color_) + "\"";
+                          to_string(face_color_) +
+                          "\" fillstyle transparent solid 1.0 noborder";
 
         // plot base line
         if (plot_base_line_ && line_spec_.has_line()) {
@@ -58,8 +59,7 @@ namespace matplot {
 
     std::string filled_area::data_string() {
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
 
         std::vector<double> stacked_data;
         if (!stacked_) {

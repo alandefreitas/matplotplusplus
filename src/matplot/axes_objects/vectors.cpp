@@ -115,8 +115,7 @@ namespace matplot {
 
     std::string vectors::data_string() {
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         if (visible_) {
             for (size_t i = 0; i < v_data_.size(); ++i) {
                 double x_value = x_data_.size() > i ? x_data_[i]
@@ -296,6 +295,20 @@ namespace matplot {
                 return -1;
             }
         }
+    }
+
+    double vectors::zmax() {
+        if (z_data_.empty()) {
+            return axes_object::zmax();
+        }
+        return *std::max_element(z_data_.begin(), z_data_.end());
+    }
+
+    double vectors::zmin() {
+        if (z_data_.empty()) {
+            return axes_object::zmin();
+        }
+        return *std::min_element(z_data_.begin(), z_data_.end());
     }
 
     enum axes_object::axes_category vectors::axes_category() {

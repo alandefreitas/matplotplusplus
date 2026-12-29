@@ -778,8 +778,7 @@ namespace matplot {
         auto [lower_levels, upper_levels] = get_lowers_and_uppers();
 
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         if (filled_) {
             // Plot the line segments
             // Create one filled curve for each segment of a contour.
@@ -839,7 +838,19 @@ namespace matplot {
                         bool is_jump_to_border =
                             (next_x <= _xmin) || (next_x >= _xmax) ||
                             (next_y <= _ymin) || (next_y >= _ymax);
-                        if (is_jump_to_border) {
+                        // If the polygon starts and ends in the same border,
+                        // the border already closes it. Going around the other
+                        // borders would cover the whole plot.
+                        double first_x =
+                            filled_lines_[line_index].first[begin_index];
+                        double first_y =
+                            filled_lines_[line_index].second[begin_index];
+                        bool border_closes_it =
+                            (first_x <= _xmin && next_x <= _xmin) ||
+                            (first_x >= _xmax && next_x >= _xmax) ||
+                            (first_y <= _ymin && next_y <= _ymin) ||
+                            (first_y >= _ymax && next_y >= _ymax);
+                        if (is_jump_to_border && !border_closes_it) {
                             // Parents are supposed to go anticlockwise
                             // Last move cannot be to the left
                             bool going_anticlockwise = next_x < x;
@@ -1173,9 +1184,9 @@ namespace matplot {
                     ss << "    " << labels_xs[i][j] << "  " << labels_ys[i][j]
                        << " \"";
                     if (iequals(font_weight_, "bold")) {
-                        ss << "{/:Bold " << _levels[i] << "}";
+                        ss << "{/:Bold " << num2str(levels_[i], "%g") << "}";
                     } else {
-                        ss << levels_[i];
+                        ss << num2str(levels_[i], "%g");
                     }
                     ss << "\"";
                     ss << " " << labels_degrees[i][j];
@@ -1682,10 +1693,10 @@ namespace matplot {
                 size_t line_idx = std::get<0>(parent_segment);
                 size_t start_idx = std::get<1>(parent_segment);
                 size_t end_idx = std::get<2>(parent_segment);
-                double ax_max = filled_lines_[line_idx].first[0];
-                double ax_min = filled_lines_[line_idx].first[0];
-                double ay_max = filled_lines_[line_idx].second[0];
-                double ay_min = filled_lines_[line_idx].second[0];
+                double ax_max = filled_lines_[line_idx].first[start_idx];
+                double ax_min = filled_lines_[line_idx].first[start_idx];
+                double ay_max = filled_lines_[line_idx].second[start_idx];
+                double ay_min = filled_lines_[line_idx].second[start_idx];
                 for (size_t i = start_idx; i < end_idx; ++i) {
                     double x = filled_lines_[line_idx].first[i];
                     double y = filled_lines_[line_idx].second[i];
@@ -1705,16 +1716,32 @@ namespace matplot {
                 double area = (ax_max - ax_min) * (ay_max - ay_min);
                 std::get<2>(parent_and_children) = area;
             }
+            // The area of the polygon itself
+            auto polygon_area = [&](const parent_and_children_type &segment) {
+                const auto &[line_idx, start_idx, end_idx] =
+                    std::get<0>(segment);
+                const auto &[xs, ys] = filled_lines_[line_idx];
+                double area = 0.;
+                for (size_t i = start_idx; i < end_idx; ++i) {
+                    const size_t next = i + 1 < end_idx ? i + 1 : start_idx;
+                    area += xs[i] * ys[next] - xs[next] * ys[i];
+                }
+                return std::abs(area) / 2.;
+            };
             // Sort line segments by their bounding rectangle areas
             // We plot the largest ones first because if A is inside B,
             // B's bounding rectangle will be larger. We plot B before A,
             // because the fillcolors of B cannot be in front of A, which
-            // is more internal.
-            std::sort(line_segments_.begin(), line_segments_.end(),
-                      [&](const parent_and_children_type &a,
-                          const parent_and_children_type &b) {
-                          return std::get<2>(a) > std::get<2>(b);
-                      });
+            // is more internal. Polygons that touch all the borders have the
+            // same bounding rectangle, so their own areas break the tie.
+            std::stable_sort(line_segments_.begin(), line_segments_.end(),
+                             [&](const parent_and_children_type &a,
+                                 const parent_and_children_type &b) {
+                                 if (std::get<2>(a) != std::get<2>(b)) {
+                                     return std::get<2>(a) > std::get<2>(b);
+                                 }
+                                 return polygon_area(a) > polygon_area(b);
+                             });
         }
         // Generate normal lines
         // Do not use the extended levels we used for the filled lines

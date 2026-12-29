@@ -65,6 +65,16 @@ namespace matplot {
         return line::ymax();
     }
 
+    double function_line::zmax() {
+        make_sure_data_is_preprocessed();
+        return line::zmax();
+    }
+
+    double function_line::zmin() {
+        make_sure_data_is_preprocessed();
+        return line::zmin();
+    }
+
     enum axes_object::axes_category function_line::axes_category() {
         if (polar_) {
             return axes_object::axes_category::polar;

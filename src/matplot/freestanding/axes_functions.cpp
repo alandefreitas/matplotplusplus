@@ -606,17 +606,7 @@ namespace matplot {
         ax->x_axis().limits({xmin, xmax});
         ax->y_axis().limits({ymin, ymax});
         if (ax->is_3d() && !ax->is_3d_map()) {
-            auto zminit = std::min_element(
-                ax->children().begin(), ax->children().end(),
-                [](axes_object_handle a, axes_object_handle b) {
-                    return a->zmin() < b->zmin();
-                });
-            auto zmaxit = std::max_element(
-                ax->children().begin(), ax->children().end(),
-                [](axes_object_handle a, axes_object_handle b) {
-                    return a->zmax() < b->zmax();
-                });
-            ax->z_axis().limits({(*zminit)->zmin(), (*zmaxit)->zmax()});
+            ax->z_axis().limits(ax->child_z_limits());
         }
     }
 

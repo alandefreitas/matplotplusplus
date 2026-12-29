@@ -90,6 +90,9 @@ namespace matplot {
         /// Child limits (x_min, x_max, y_min, y_max)
         std::array<double, 4> child_limits() const;
 
+        /// \brief Get the z limits of all the child objects
+        std::array<double, 2> child_z_limits() const;
+
       public /* axes limits and axis ratios */:
         /// \brief Sets limits on x-axis and y-axis
         void axis(const std::array<double, 4> &limits_x_y);

@@ -83,8 +83,6 @@ namespace matplot {
         network &edge_labels(const IterableValues<C> &e_labels) {
             std::vector<std::string> str_labels;
             std::stringstream ss;
-            ss.precision(10);
-            ss << std::fixed;
             for (const auto &edge_label : e_labels) {
                 ss << "{/:Italic " << edge_label << " }";
                 str_labels.emplace_back(ss.str());
@@ -101,8 +99,6 @@ namespace matplot {
         network &node_labels(const IterableValues<C> &e_labels) {
             std::vector<std::string> str_labels;
             std::stringstream ss;
-            ss.precision(10);
-            ss << std::fixed;
             for (const auto &edge_label : e_labels) {
                 ss << edge_label;
                 str_labels.emplace_back(ss.str());

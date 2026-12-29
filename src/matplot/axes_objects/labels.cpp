@@ -98,18 +98,22 @@ namespace matplot {
             font_size_factor = (xrange_increase + yrange_increase) / 2.;
         }
         std::stringstream ss;
-        ss.precision(10);
-        ss << std::fixed;
+        ss.precision(15);
         const bool custom_sizes = !sizes_.empty();
         const bool custom_colors = !colors_.empty();
         for (size_t i = 0; i < labels_.size(); ++i) {
             ss << "    " << x_[i] << "  " << y_[i] << "  \"";
             if (custom_sizes) {
-                ss << "{/=" << round(sizes_[i] / font_size_factor) << " ";
+                // gnuplot centers the text as if it had the default font size,
+                // so large words end up above their positions. A subscript
+                // moves the text down in proportion to its own size.
+                const std::string size =
+                    num2str(round(sizes_[i] / font_size_factor));
+                ss << "{/=" << size << " _{/=" << size << " ";
             }
             ss << escape(labels_[i]);
             if (custom_sizes) {
-                ss << "}";
+                ss << "}}";
             }
             ss << "\"  ";
             if (custom_colors) {
