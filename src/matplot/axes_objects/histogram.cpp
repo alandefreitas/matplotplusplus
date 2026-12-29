@@ -218,16 +218,35 @@ namespace matplot {
                 break;
             }
             case binning_mode_type::use_bin_limits: {
-                bin_edges_ = histogram_edges(data_, bin_limits_min_,
-                                             bin_limits_max_, algorithm_, true);
+                double minx = *std::min_element(data_.begin(), data_.end());
+                double maxx = *std::max_element(data_.begin(), data_.end());
+                if (std::isfinite(bin_limits_min_)) {
+                    minx = bin_limits_min_;
+                }
+                if (std::isfinite(bin_limits_max_)) {
+                    maxx = bin_limits_max_;
+                }
+                if (minx > maxx) {
+                    std::swap(minx, maxx);
+                }
+                bin_edges_ =
+                    num_bins_ != 0
+                        ? linspace(minx, maxx, num_bins_ + 1)
+                        : histogram_edges(data_, minx, maxx, algorithm_, true);
                 break;
             }
             case binning_mode_type::use_fixed_num_bins: {
                 double minx = *std::min_element(data_.begin(), data_.end());
                 double maxx = *std::max_element(data_.begin(), data_.end());
                 double xrange = maxx - minx;
-                bin_edges_ =
-                    bin_picker(minx, maxx, num_bins_, xrange / num_bins_);
+                if (num_bins_ != 0) {
+                    bin_edges_ =
+                        bin_picker(minx, maxx, num_bins_, xrange / num_bins_);
+                } else {
+                    // no target: the algorithm decides
+                    bin_edges_ =
+                        histogram_edges(data_, minx, maxx, algorithm_, false);
+                }
                 break;
             }
             case binning_mode_type::use_fixed_bin_width: {
@@ -263,9 +282,10 @@ namespace matplot {
         }
     }
 
-    /// Calculate edges given max values and a target width
-    /// This will round the bin edges to values more appropriate for
-    /// visualization
+    /** Calculate edges given max values and a target width
+        This will round the bin edges to values more appropriate for
+        visualization
+    */
     std::vector<double> histogram::bin_picker(double xmin, double xmax,
                                               size_t nbins, double bin_width) {
         double xscale = std::max(std::abs(xmin), std::abs(xmax));
@@ -348,10 +368,11 @@ namespace matplot {
                                      double maxlimit, double bin_width) {
         double xscale = std::max(std::abs(xmin), std::abs(xmax));
         double xrange = xmax - xmin;
-        bin_width = std::max(bin_width, nextafter(xscale, xscale + 1 - xscale));
+        const double spacing = nextafter(xscale, xscale + 1) - xscale;
+        bin_width = std::max(bin_width, spacing);
         bool non_constant_data =
-            xrange > std::max(sqrt(nextafter(xscale, xscale + 1 - xscale)),
-                              std::numeric_limits<double>::min());
+            xrange >
+            std::max(sqrt(spacing), std::numeric_limits<double>::min());
         if (non_constant_data) {
             size_t nbins = std::max(
                 static_cast<size_t>(((maxlimit - minlimit) / bin_width) + 0.5),
@@ -431,8 +452,8 @@ namespace matplot {
                 return iota(floor(minx) - .5 * binwidth, binwidth,
                             ceil(maxx) + .5 * binwidth);
             } else {
-                double minxi = binwidth * ceil(minx / binwidth) + 0.5;
-                double maxxi = binwidth * floor(maxx / binwidth) - 0.5;
+                double minxi = binwidth * ceil(minx / binwidth) + 0.5 * binwidth;
+                double maxxi = binwidth * floor(maxx / binwidth) - 0.5 * binwidth;
                 std::vector<double> edges = {minx};
                 auto mid = iota(minxi, binwidth, maxxi);
                 edges.insert(edges.end(), mid.begin(), mid.end());
@@ -458,7 +479,7 @@ namespace matplot {
                                              double minx, double maxx,
                                              bool hard_limits) {
         size_t nbins =
-            static_cast<size_t>(std::max(ceil(log2(x.size()) + 1.), 1.));
+            static_cast<size_t>(std::max(ceil(sqrt(x.size())), 1.));
         if (!hard_limits) {
             double binwidth = (maxx - minx) / nbins;
             if (std::isfinite(binwidth)) {
@@ -581,7 +602,7 @@ namespace matplot {
             break;
         case normalization::cdf:
             double sum = 0.0;
-            for (size_t i = 1; i < bin_count.size(); ++i) {
+            for (size_t i = 0; i < bin_count.size(); ++i) {
                 sum += bin_count[i];
                 values[i] = sum / data_size;
             }
@@ -591,7 +612,8 @@ namespace matplot {
     }
 
     size_t histogram::num_bins() {
-        if (binning_mode_ == binning_mode_type::use_fixed_num_bins) {
+        if (binning_mode_ == binning_mode_type::use_fixed_num_bins &&
+            num_bins_ != 0) {
             return num_bins_;
         } else {
             make_sure_data_is_preprocessed();
@@ -603,6 +625,7 @@ namespace matplot {
 
     class histogram &histogram::data(const std::vector<double> &data) {
         data_ = data;
+        values_.clear();
         touch();
         return *this;
     }
@@ -641,6 +664,8 @@ namespace matplot {
     class histogram &
     histogram::algorithm(matplot::histogram::binning_algorithm algorithm) {
         algorithm_ = algorithm;
+        // explicit bins, widths and edges do not depend on the algorithm
+        values_.clear();
         touch();
         return *this;
     }
@@ -675,6 +700,11 @@ namespace matplot {
 
     class histogram &histogram::bin_limits_min(double bin_limits_min) {
         bin_limits_min_ = bin_limits_min;
+        // explicit edges already have their limits
+        if (binning_mode_ != binning_mode_type::use_fixed_edges) {
+            values_.clear();
+            binning_mode_ = binning_mode_type::use_bin_limits;
+        }
         touch();
         return *this;
     }
@@ -683,6 +713,11 @@ namespace matplot {
 
     class histogram &histogram::bin_limits_max(double bin_limits_max) {
         bin_limits_max_ = bin_limits_max;
+        // explicit edges already have their limits
+        if (binning_mode_ != binning_mode_type::use_fixed_edges) {
+            values_.clear();
+            binning_mode_ = binning_mode_type::use_bin_limits;
+        }
         touch();
         return *this;
     }
@@ -705,6 +740,7 @@ namespace matplot {
 
     class histogram &histogram::face_color(const color_array &face_color) {
         face_color_ = face_color;
+        manual_face_color_ = true;
         touch();
         return *this;
     }
@@ -720,6 +756,11 @@ namespace matplot {
     }
 
     class histogram &histogram::face_alpha(float alpha) {
+        // get the automatic color first, or it would replace the alpha
+        if (!manual_face_color_) {
+            face_color_ = parent_->get_color_and_bump();
+            manual_face_color_ = true;
+        }
         face_color_[0] = alpha;
         touch();
         return *this;

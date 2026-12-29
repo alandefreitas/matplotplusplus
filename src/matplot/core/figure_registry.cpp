@@ -70,6 +70,16 @@ namespace matplot {
     }
 
     figure_handle figure(class figure_type *h) {
+        // A figure we already know, such as axes->parent(), has an owner
+        for (const auto &[index, handle] : detail::global_figure_handles()) {
+            (void)index;
+            if (handle.get() == h) {
+                return figure(handle);
+            }
+        }
+        if (detail::current_figure_handle().get() == h) {
+            return detail::current_figure_handle();
+        }
         return figure(figure_handle{h});
     }
 

@@ -5714,7 +5714,7 @@ namespace matplot {
         line_handle polarscatter(const IterableValues<T1> &theta,
                                  const IterableValues<T2> &rho,
                                  std::string_view line_spec) {
-            return polarscatter(to_vector_1d(theta), to_vector_1d(rho), size,
+            return polarscatter(to_vector_1d(theta), to_vector_1d(rho),
                                 line_spec);
         }
 
@@ -5771,8 +5771,8 @@ namespace matplot {
         */
         template <class T1, class T2, class T3>
         contours_handle
-        contour(const IterableIterables<T1> &X, const IterableIterables<T1> &Y,
-                const IterableIterables<T1> &Z, std::string_view line_spec) {
+        contour(const IterableIterables<T1> &X, const IterableIterables<T2> &Y,
+                const IterableIterables<T3> &Z, std::string_view line_spec) {
             return contour(to_vector_2d(X), to_vector_2d(Y), to_vector_2d(Z),
                            line_spec);
         }
@@ -6107,15 +6107,15 @@ namespace matplot {
             @param line_spec Gnuplot line style; empty uses the colormap
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<double>>>
         surface_handle surf(const IterableIterables<T1> &X,
                             const IterableIterables<T2> &Y,
                             const IterableIterables<T3> &Z,
                             const IterableIterables<T4> &C = {},
                             std::string_view line_spec = "") {
-            return IterableIterables<T1>(to_vector_2d(X), to_vector_2d(Y),
-                                         to_vector_2d(Z), to_vector_2d(C),
-                                         line_spec);
+            return surf(to_vector_2d(X), to_vector_2d(Y), to_vector_2d(Z),
+                        to_vector_2d(C), line_spec);
         }
 
         /** Create a surface plot with a contour at the base
@@ -6198,7 +6198,7 @@ namespace matplot {
         */
         template <class T1>
         matrix_handle imshow(const IterableIterables<T1> &gray_scale_img) {
-            return imshow(to_vector_2d<T1, unsigned char>(gray_scale_img));
+            return imshow(detail::to_image_channel(gray_scale_img));
         }
 
         /** Show an image from red, green, blue and alpha channels
@@ -6210,16 +6210,17 @@ namespace matplot {
             for no transparency
             @return Handle to the matrix object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<unsigned char>>>
         matrix_handle imshow(const IterableIterables<T1> &r_channel,
                              const IterableIterables<T2> &g_channel,
                              const IterableIterables<T3> &b_channel,
                              const IterableIterables<T4> &a_channel =
                                  std::vector<std::vector<unsigned char>>{}) {
-            return imshow(to_vector_2d<T1, unsigned char>(r_channel),
-                          to_vector_2d<T1, unsigned char>(g_channel),
-                          to_vector_2d<T1, unsigned char>(b_channel),
-                          to_vector_2d<T1, unsigned char>(a_channel));
+            return imshow(detail::to_image_channel(r_channel),
+                          detail::to_image_channel(g_channel),
+                          detail::to_image_channel(b_channel),
+                          detail::to_image_channel(a_channel));
         }
 
         /** Show an image from a list of channel matrices
@@ -6234,7 +6235,7 @@ namespace matplot {
             std::vector<std::vector<std::vector<unsigned char>>> v_img(
                 img.size());
             for (size_t i = 0; i < img.size(); ++i) {
-                v_img[i] = to_vector_2d<T1, unsigned char>(img[i]);
+                v_img[i] = detail::to_image_channel(img[i]);
             }
             return imshow(v_img);
         }

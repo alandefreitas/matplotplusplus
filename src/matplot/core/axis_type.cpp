@@ -33,10 +33,15 @@ namespace matplot {
                          bool visible)
         : limits_({min, max}), visible_(visible), parent_(parent) {}
 
-    void axis_type::touch() { parent_->touch(); }
+    void axis_type::touch() {
+        if (parent_) {
+            parent_->touch();
+        }
+    }
 
     std::array<double, 2> axis_type::limits() const {
-        if (parent_->parent()->backend()->consumes_gnuplot_commands()) {
+        if (!parent_ ||
+            parent_->parent()->backend()->consumes_gnuplot_commands()) {
             return limits_;
         } else {
             if (!std::isfinite(limits_[0]) || !std::isfinite(limits_[1])) {
@@ -56,20 +61,20 @@ namespace matplot {
 
     bool axis_type::limits_mode_auto() const {
         return limits_mode_auto_ ||
-               (!std::isfinite(limits_[0]) && !std::isfinite(limits_[0]));
+               (!std::isfinite(limits_[0]) && !std::isfinite(limits_[1]));
     }
 
     bool axis_type::limits_mode_manual() const { return !limits_mode_auto_; }
 
     class axis_type &axis_type::limits_mode_auto(bool limits_mode_auto) {
         limits_mode_auto_ = limits_mode_auto;
-        parent_->touch();
+        touch();
         return *this;
     }
 
     class axis_type &axis_type::limits_mode_manual(bool limits_mode_manual) {
         limits_mode_auto_ = !limits_mode_manual;
-        parent_->touch();
+        touch();
         return *this;
     }
 
@@ -103,7 +108,7 @@ namespace matplot {
 
     class axis_type &axis_type::reverse(bool reverse) {
         reverse_ = reverse;
-        parent_->touch();
+        touch();
         return *this;
     }
 

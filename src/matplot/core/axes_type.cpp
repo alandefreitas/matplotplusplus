@@ -162,7 +162,7 @@ namespace matplot {
         }
     }
 
-    /// Count the line breaks in a label, written as "\n" or as "\\n"
+    /** Count the line breaks in a label, written as "\n" or as "\\n" */
     static size_t count_line_breaks(const std::string &label) {
         size_t count = std::count(label.begin(), label.end(), '\n');
         for (size_t pos = label.find("\\n"); pos != std::string::npos;
@@ -805,10 +805,14 @@ namespace matplot {
                     cmd += " nobox";
                 }
                 if (legend_->num_columns() != 0) {
-                    size_t n_strings = legend_->size();
-                    for (size_t i = 0; i < children_.size(); ++i) {
-                        n_strings += !children_[i]->display_name().empty();
+                    // a child uses its own name or else the next string
+                    size_t n_names = 0;
+                    for (const auto &child : children_) {
+                        n_names += !child->display_name().empty();
                     }
+                    const size_t n_strings =
+                        n_names + std::min(legend_->size(),
+                                           children_.size() - n_names);
                     cmd += " maxrows " +
                            num2str(ceil(static_cast<double>(n_strings) /
                                         legend_->num_columns()));
@@ -2822,7 +2826,7 @@ namespace matplot {
         return obj;
     }
 
-    /// Histogram - Choose binning algorithm and normalization algorithm
+    /** Histogram - Choose binning algorithm and normalization algorithm */
     histogram_handle
     axes_type::hist(const std::vector<double> &data,
                     histogram::binning_algorithm algorithm,
@@ -2834,8 +2838,9 @@ namespace matplot {
         return l;
     }
 
-    /// Histogram - Fixed number of bins
-    /// If n_bins = 0, automatic number of bins
+    /** Histogram - Fixed number of bins
+        If n_bins = 0, automatic number of bins
+    */
     histogram_handle axes_type::hist(const std::vector<double> &data,
                                      size_t n_bins) {
         axes_silencer temp_silencer_{this};
@@ -2845,7 +2850,7 @@ namespace matplot {
         return l;
     }
 
-    /// Histogram - Fixed edges
+    /** Histogram - Fixed edges */
     histogram_handle axes_type::hist(const std::vector<double> &data,
                                      const std::vector<double> &edges) {
         axes_silencer temp_silencer_{this};
@@ -2855,7 +2860,7 @@ namespace matplot {
         return l;
     }
 
-    /// Histogram - Normalization algorithm
+    /** Histogram - Normalization algorithm */
     histogram_handle
     axes_type::hist(const std::vector<double> &data,
                     enum histogram::normalization normalization_alg) {
@@ -2864,7 +2869,7 @@ namespace matplot {
                           normalization_alg);
     }
 
-    /// Histogram - Categorical histogram from strings
+    /** Histogram - Categorical histogram from strings */
     histogram_handle
     axes_type::hist(const std::vector<std::string> &data,
                     enum histogram::normalization normalization_alg) {
@@ -2945,10 +2950,12 @@ namespace matplot {
 
         // the point sizes must be proportional to the max value and the
         // area available for each point
-        double x_bin_width =
-            edges_x[edges_x.size() / 2 + 1] - edges_x[edges_x.size() / 2];
-        double y_bin_width =
-            edges_y[edges_y.size() / 2 + 1] - edges_y[edges_y.size() / 2];
+        auto middle_bin_width = [](const std::vector<double> &edges) {
+            const size_t i = std::min(edges.size() / 2 + 1, edges.size() - 1);
+            return edges[i] - edges[i - 1];
+        };
+        double x_bin_width = middle_bin_width(edges_x);
+        double y_bin_width = middle_bin_width(edges_y);
         double reference_width = std::max(x_bin_width, y_bin_width);
 
         // create bin positions and their sizes
@@ -3139,7 +3146,7 @@ namespace matplot {
         return l;
     }
 
-    /// Bar stacked - Many Y - Automatic x
+    /** Bar stacked - Many Y - Automatic x */
     std::vector<bars_handle>
     axes_type::barstacked(const std::vector<std::vector<double>> &Y) {
         axes_silencer temp_silencer_{this};
@@ -3199,7 +3206,7 @@ namespace matplot {
         return hs;
     }
 
-    /// Bar stacked - One x - Many Y
+    /** Bar stacked - One x - Many Y */
     std::vector<bars_handle>
     axes_type::barstacked(const std::vector<double> &x,
                           const std::vector<std::vector<double>> &Y) {
@@ -3297,7 +3304,7 @@ namespace matplot {
         return pcolor;
     }
 
-    /// Core parallel plot function
+    /** Core parallel plot function */
     parallel_lines_handle
     axes_type::parallelplot(const std::vector<std::vector<double>> &X,
                             const std::vector<double> &colors,
@@ -3316,7 +3323,7 @@ namespace matplot {
         return l;
     }
 
-    /// Parallel plot - default line colors
+    /** Parallel plot - default line colors */
     parallel_lines_handle
     axes_type::parallelplot(const std::vector<std::vector<double>> &X,
                             std::string_view line_spec) {
@@ -3460,7 +3467,7 @@ namespace matplot {
         }
     }
 
-    /// Core scatter3 function
+    /** Core scatter3 function */
     line_handle axes_type::scatter3(const std::vector<double> &x,
                                     const std::vector<double> &y,
                                     const std::vector<double> &z,
@@ -3483,7 +3490,7 @@ namespace matplot {
         return l;
     }
 
-    /// Scatter3 - Default sizes and colors
+    /** Scatter3 - Default sizes and colors */
     line_handle axes_type::scatter3(const std::vector<double> &x,
                                     const std::vector<double> &y,
                                     const std::vector<double> &z,
@@ -3614,7 +3621,7 @@ namespace matplot {
         return this->wordcloud(tokens, to_vector_1d(count), custom_colors);
     }
 
-    /// Core pareto function
+    /** Core pareto function */
     std::pair<bars_handle, line_handle>
     axes_type::pareto(const std::vector<double> &y,
                       const std::vector<std::string> &names, double p_threshold,
@@ -3683,7 +3690,7 @@ namespace matplot {
         return std::make_pair(b, l);
     }
 
-    /// Core plot function
+    /** Core plot function */
     line_handle axes_type::stem(const std::vector<double> &x,
                                 const std::vector<double> &y,
                                 std::string_view line_spec) {
@@ -3694,7 +3701,7 @@ namespace matplot {
         return l;
     }
 
-    /// Basic plot function with automatic x
+    /** Basic plot function with automatic x */
     line_handle axes_type::stem(const std::vector<double> &y,
                                 std::string_view line_spec) {
         axes_silencer temp_silencer_{this};
@@ -3707,7 +3714,7 @@ namespace matplot {
         return l;
     }
 
-    /// Stem - Plot lists of lists
+    /** Stem - Plot lists of lists */
     std::vector<line_handle>
     axes_type::stem(const std::vector<double> &x,
                     const std::vector<std::vector<double>> &Y,
@@ -3723,7 +3730,7 @@ namespace matplot {
         return hs;
     }
 
-    /// Plot lists of lists with automatic x
+    /** Plot lists of lists with automatic x */
     std::vector<line_handle>
     axes_type::stem(const std::vector<std::vector<double>> &Y,
                     std::string_view line_spec) {
@@ -3738,7 +3745,7 @@ namespace matplot {
         return hs;
     }
 
-    /// Stem 3d - Core function
+    /** Stem 3d - Core function */
     line_handle axes_type::stem3(const std::vector<double> &x,
                                  const std::vector<double> &y,
                                  const std::vector<double> &z,
@@ -3749,7 +3756,7 @@ namespace matplot {
         return l;
     }
 
-    /// 3d-stem lists of Xs and Ys
+    /** 3d-stem lists of Xs and Ys */
     std::vector<line_handle>
     axes_type::stem3(const std::vector<std::vector<double>> &X,
                      const std::vector<std::vector<double>> &Y,
@@ -3762,14 +3769,14 @@ namespace matplot {
         return hs;
     }
 
-    /// Stem 3d - Automatic x and y
+    /** Stem 3d - Automatic x and y */
     line_handle axes_type::stem3(const std::vector<double> &z,
                                  std::string_view line_spec) {
         return this->stem3(iota(1., static_cast<double>(z.size())),
                            std::vector<double>(z.size(), 1.), z, line_spec);
     }
 
-    /// Stem 3d - Automatic x and y - Many Zs
+    /** Stem 3d - Automatic x and y - Many Zs */
     line_handle axes_type::stem3(const std::vector<std::vector<double>> &Z,
                                  std::string_view line_spec) {
         axes_silencer temp_silencer_{this};
@@ -3786,7 +3793,7 @@ namespace matplot {
         return this->stem3(x, y, z, line_spec);
     }
 
-    /// Core geoplot function
+    /** Core geoplot function */
     circles_handle axes_type::geobubble(const std::vector<double> &latitude,
                                         const std::vector<double> &longitude,
                                         const std::vector<double> &sizes,
@@ -3828,7 +3835,7 @@ namespace matplot {
         return h;
     }
 
-    /// Core geoplot function
+    /** Core geoplot function */
     line_handle axes_type::geodensityplot(const std::vector<double> &latitude,
                                           const std::vector<double> &longitude,
                                           const std::vector<double> &weights) {
@@ -3891,7 +3898,7 @@ namespace matplot {
         return s;
     }
 
-    /// Plot world map on the axes
+    /** Plot world map on the axes */
     line_handle axes_type::geoplot() {
         axes_silencer temp_silencer_{this};
 
@@ -3920,7 +3927,7 @@ namespace matplot {
         return a;
     }
 
-    /// Core geoplot function - Plot lines on world map
+    /** Core geoplot function - Plot lines on world map */
     line_handle axes_type::geoplot(const std::vector<double> &latitude,
                                    const std::vector<double> &longitude,
                                    std::string_view line_spec) {
@@ -3934,8 +3941,9 @@ namespace matplot {
         return l;
     }
 
-    /// Adjust limits and reload that region of the world map in the proper
-    /// resolution
+    /** Adjust limits and reload that region of the world map in the proper
+        resolution
+    */
     void axes_type::geolimits(const std::array<double, 2> &latitude,
                               const std::array<double, 2> &longitude) {
         axes_silencer temp_silencer_{this};
@@ -4079,7 +4087,7 @@ namespace matplot {
         this->geolimits(to_array<2>(latitude), to_array<2>(longitude));
     }
 
-    /// Core geoscatter function
+    /** Core geoscatter function */
     line_handle axes_type::geoscatter(const std::vector<double> &latitude,
                                       const std::vector<double> &longitude,
                                       const std::vector<double> &sizes,
@@ -4112,16 +4120,16 @@ namespace matplot {
         }
     }
 
-    /// \brief Make x/y/z-axis limits automatic
+    /** Make x/y/z-axis limits automatic */
     void axes_type::axis(keyword_automatic_type v) { this->limits_mode(v); }
 
-    /// \brief Make x/y/z-axis limits manual
+    /** Make x/y/z-axis limits manual */
     void axes_type::axis(keyword_manual_type v) { this->limits_mode(v); }
 
-    /// \brief Reverse y-axis
+    /** Reverse y-axis */
     void axes_type::axis(keyword_ij_type) { this->y_axis().reverse(true); }
 
-    /// \brief Make x/y-axis ratio = 1 by changing the axis limits
+    /** Make x/y-axis ratio = 1 by changing the axis limits */
     void axes_type::axis(keyword_equal_type) {
         if (this->children().empty()) {
             return;
@@ -4147,7 +4155,7 @@ namespace matplot {
         }
     }
 
-    /// \brief Make x/y/z-axis limits tight from x/y/z-min to x/y/z-max
+    /** Make x/y/z-axis limits tight from x/y/z-min to x/y/z-max */
     void axes_type::axis(keyword_tight_type) {
         if (this->children().empty()) {
             return;
@@ -4160,7 +4168,7 @@ namespace matplot {
         }
     }
 
-    /// \brief Make x/y-axis square with ratio 1 by changing the axes size
+    /** Make x/y-axis square with ratio 1 by changing the axes size */
     void axes_type::axis(keyword_square_type) {
         axis(equal);
         float w = this->width() * this->parent()->width();
@@ -4181,7 +4189,7 @@ namespace matplot {
         }
     }
 
-    /// Compass plot function
+    /** Compass plot function */
     vectors_handle axes_type::compass(const std::vector<double> &x,
                                       const std::vector<double> &y,
                                       std::string_view line_spec) {
@@ -4209,7 +4217,7 @@ namespace matplot {
         return l;
     }
 
-    /// Ezpolar - Plot function on polar plot
+    /** Ezpolar - Plot function on polar plot */
     string_function_handle axes_type::ezpolar(std::string_view equation,
                                               std::string_view line_spec) {
         axes_silencer temp_silencer_{this};
@@ -4352,7 +4360,7 @@ namespace matplot {
         return this->ezpolar(equations, to_array<2>(x_range), line_specs);
     }
 
-    /// Polar histogram - Core function
+    /** Polar histogram - Core function */
     histogram_handle axes_type::polarhistogram(const std::vector<double> &theta,
                                                size_t nbins) {
         axes_silencer temp_silencer_{this};
@@ -4374,7 +4382,7 @@ namespace matplot {
         return h;
     }
 
-    /// Polar plot - Core function
+    /** Polar plot - Core function */
     line_handle axes_type::polarplot(const std::vector<double> &theta,
                                      const std::vector<double> &rho,
                                      std::string_view line_spec) {
@@ -4394,13 +4402,13 @@ namespace matplot {
         return l;
     }
 
-    /// Polar plot - Automatic theta
+    /** Polar plot - Automatic theta */
     line_handle axes_type::polarplot(const std::vector<double> &rho,
                                      std::string_view line_spec) {
         return this->polarplot(linspace(0, 2 * pi, rho.size()), rho, line_spec);
     }
 
-    /// Polar plot - Complex numbers
+    /** Polar plot - Complex numbers */
     line_handle axes_type::polarplot(const std::vector<std::complex<double>> &z,
                                      std::string_view line_spec) {
         std::vector<double> theta;
@@ -4412,7 +4420,7 @@ namespace matplot {
         return this->polarplot(theta, rho, line_spec);
     }
 
-    /// Polar scatter - Core function
+    /** Polar scatter - Core function */
     line_handle axes_type::polarscatter(const std::vector<double> &theta,
                                         const std::vector<double> &rho,
                                         const std::vector<double> &sizes,
@@ -4435,7 +4443,7 @@ namespace matplot {
         return l;
     }
 
-    /// Polar scatter - Single size - Default colors
+    /** Polar scatter - Single size - Default colors */
     line_handle axes_type::polarscatter(const std::vector<double> &theta,
                                         const std::vector<double> &rho,
                                         double size,
@@ -4444,14 +4452,14 @@ namespace matplot {
                                   {}, line_spec);
     }
 
-    /// Polar scatter - Default size and colors
+    /** Polar scatter - Default size and colors */
     line_handle axes_type::polarscatter(const std::vector<double> &theta,
                                         const std::vector<double> &rho,
                                         std::string_view line_spec) {
         return this->polarscatter(theta, rho, {}, {}, line_spec);
     }
 
-    /// Contour - Core function - Manual levels
+    /** Contour - Core function - Manual levels */
     contours_handle
     axes_type::contour(const std::vector<std::vector<double>> &X,
                        const std::vector<std::vector<double>> &Y,
@@ -4476,7 +4484,8 @@ namespace matplot {
         return l;
     }
 
-    /// Contour - Manual number of levels (or 0 for automatic number of levels)
+    /** Contour - Manual number of levels (or 0 for automatic number of levels)
+    */
     contours_handle
     axes_type::contour(const std::vector<std::vector<double>> &X,
                        const std::vector<std::vector<double>> &Y,
@@ -4485,7 +4494,7 @@ namespace matplot {
         return this->contour(X, Y, Z, {}, line_spec, n_levels);
     }
 
-    /// Contour - Automatic levels and number of levels
+    /** Contour - Automatic levels and number of levels */
     contours_handle
     axes_type::contour(const std::vector<std::vector<double>> &X,
                        const std::vector<std::vector<double>> &Y,
@@ -4494,7 +4503,7 @@ namespace matplot {
         return this->contour(X, Y, Z, 0, line_spec);
     }
 
-    /// Contour filled - Manual levels
+    /** Contour filled - Manual levels */
     contours_handle
     axes_type::contourf(const std::vector<std::vector<double>> &X,
                         const std::vector<std::vector<double>> &Y,
@@ -4511,7 +4520,7 @@ namespace matplot {
         return l;
     }
 
-    /// Contour filled - Manual number of levels
+    /** Contour filled - Manual number of levels */
     contours_handle
     axes_type::contourf(const std::vector<std::vector<double>> &X,
                         const std::vector<std::vector<double>> &Y,
@@ -4520,7 +4529,7 @@ namespace matplot {
         return this->contourf(X, Y, Z, {}, line_spec, n_levels);
     }
 
-    /// Contour filled - Automatic number of levels
+    /** Contour filled - Automatic number of levels */
     contours_handle
     axes_type::contourf(const std::vector<std::vector<double>> &X,
                         const std::vector<std::vector<double>> &Y,
@@ -4531,8 +4540,9 @@ namespace matplot {
 
     using fcontour_function_type = std::function<double(double, double)>;
 
-    /// Lambda function contour - Manual levels (or empty list for automatic) /
-    /// Manual number of levels (or 0 for automatic)
+    /** Lambda function contour - Manual levels (or empty list for automatic) /
+        Manual number of levels (or 0 for automatic)
+    */
     contours_handle axes_type::fcontour(fcontour_function_type fn,
                                         const std::array<double, 4> &xy_range,
                                         std::vector<double> levels,
@@ -4555,7 +4565,7 @@ namespace matplot {
         return l;
     }
 
-    /// Lambda function contour - Manual number of levels (default = 9)
+    /** Lambda function contour - Manual number of levels (default = 9) */
     contours_handle axes_type::fcontour(fcontour_function_type fn,
                                         size_t n_levels,
                                         std::string_view line_spec) {
@@ -4563,13 +4573,13 @@ namespace matplot {
                               std::vector<double>{}, line_spec, n_levels);
     }
 
-    /// Lambda function contour - Automatic number of levels and levels
+    /** Lambda function contour - Automatic number of levels and levels */
     contours_handle axes_type::fcontour(fcontour_function_type fn,
                                         std::string_view line_spec) {
         return this->fcontour(fn, 9, line_spec);
     }
 
-    /// Feather - Core function
+    /** Feather - Core function */
     vectors_handle axes_type::feather(const std::vector<double> &u,
                                       const std::vector<double> &v,
                                       std::string_view line_spec) {
@@ -4593,7 +4603,7 @@ namespace matplot {
         return l;
     }
 
-    /// Quiver - Core function
+    /** Quiver - Core function */
     vectors_handle axes_type::quiver(const std::vector<double> &x,
                                      const std::vector<double> &y,
                                      const std::vector<double> &u,
@@ -4648,7 +4658,7 @@ namespace matplot {
         return l;
     }
 
-    /// Quiver - 2d x,y,u,v
+    /** Quiver - 2d x,y,u,v */
     vectors_handle axes_type::quiver(const std::vector<std::vector<double>> &x,
                                      const std::vector<std::vector<double>> &y,
                                      const std::vector<std::vector<double>> &u,
@@ -4660,7 +4670,7 @@ namespace matplot {
                             scale, line_spec);
     }
 
-    /// Quiver - 2d x,y,u,v with no color mapping
+    /** Quiver - 2d x,y,u,v with no color mapping */
     vectors_handle axes_type::quiver(const std::vector<std::vector<double>> &x,
                                      const std::vector<std::vector<double>> &y,
                                      const std::vector<std::vector<double>> &u,
@@ -4670,7 +4680,7 @@ namespace matplot {
                             scale, line_spec);
     }
 
-    /// Quiver - x,y,u,v
+    /** Quiver - x,y,u,v */
     vectors_handle axes_type::quiver(const std::vector<double> &x,
                                      const std::vector<double> &y,
                                      const std::vector<double> &u,
@@ -4680,7 +4690,7 @@ namespace matplot {
                             line_spec);
     }
 
-    /// Quiver 3d - Core function
+    /** Quiver 3d - Core function */
     vectors_handle axes_type::quiver3(
         const std::vector<double> &x, const std::vector<double> &y,
         const std::vector<double> &z, const std::vector<double> &u,
@@ -4751,7 +4761,7 @@ namespace matplot {
         return l;
     }
 
-    /// Quiver 3d - 2d vectors
+    /** Quiver 3d - 2d vectors */
     vectors_handle axes_type::quiver3(const std::vector<std::vector<double>> &x,
                                       const std::vector<std::vector<double>> &y,
                                       const std::vector<std::vector<double>> &z,
@@ -4767,7 +4777,7 @@ namespace matplot {
                              scale, line_spec);
     }
 
-    /// Quiver 3d - 2d vectors with no color mapping
+    /** Quiver 3d - 2d vectors with no color mapping */
     vectors_handle axes_type::quiver3(const std::vector<std::vector<double>> &x,
                                       const std::vector<std::vector<double>> &y,
                                       const std::vector<std::vector<double>> &z,
@@ -4780,7 +4790,7 @@ namespace matplot {
                              flatten(v), flatten(w), scale, line_spec);
     }
 
-    /// Quiver 3d - Automatic x and y - 2d vectors
+    /** Quiver 3d - Automatic x and y - 2d vectors */
     vectors_handle axes_type::quiver3(const std::vector<std::vector<double>> &z,
                                       const std::vector<std::vector<double>> &u,
                                       const std::vector<std::vector<double>> &v,
@@ -4795,7 +4805,7 @@ namespace matplot {
         return this->quiver3(xx, yy, z, u, v, w, c, scale, line_spec);
     }
 
-    /// Quiver 3d - Automatic x and y - 2d vectors no color mapping
+    /** Quiver 3d - Automatic x and y - 2d vectors no color mapping */
     vectors_handle axes_type::quiver3(const std::vector<std::vector<double>> &z,
                                       const std::vector<std::vector<double>> &u,
                                       const std::vector<std::vector<double>> &v,
@@ -4806,7 +4816,7 @@ namespace matplot {
                              scale, line_spec);
     }
 
-    /// Quiver 3d - no color mapping
+    /** Quiver 3d - no color mapping */
     vectors_handle axes_type::quiver3(
         const std::vector<double> &x, const std::vector<double> &y,
         const std::vector<double> &z, const std::vector<double> &u,
@@ -4817,7 +4827,7 @@ namespace matplot {
         return l;
     }
 
-    /// Fence - Core function
+    /** Fence - Core function */
     surface_handle axes_type::fence(const std::vector<std::vector<double>> &X,
                                     const std::vector<std::vector<double>> &Y,
                                     const std::vector<std::vector<double>> &Z,
@@ -4834,7 +4844,7 @@ namespace matplot {
     // z = f(x,y)
     using fmesh_function_type = std::function<double(double, double)>;
 
-    /// Lambda function mesh - Core function
+    /** Lambda function mesh - Core function */
     surface_handle axes_type::fmesh(fcontour_function_type fn,
                                     const std::array<double, 2> &x_range,
                                     const std::array<double, 2> &y_range,
@@ -4852,7 +4862,7 @@ namespace matplot {
         return l;
     }
 
-    /// Lambda function mesh - parametric function
+    /** Lambda function mesh - parametric function */
     surface_handle axes_type::fmesh(fcontour_function_type funx,
                                     fcontour_function_type funy,
                                     fcontour_function_type funz,
@@ -4874,8 +4884,9 @@ namespace matplot {
         return l;
     }
 
-    /// Lambda function mesh
-    /// Grid / Both ranges in the same array size 4
+    /** Lambda function mesh
+        Grid / Both ranges in the same array size 4
+    */
     surface_handle axes_type::fmesh(fcontour_function_type fn,
                                     const std::array<double, 4> &xy_range,
                                     double mesh_density) {
@@ -4883,8 +4894,9 @@ namespace matplot {
                            {xy_range[2], xy_range[3]}, mesh_density);
     }
 
-    /// Lambda function mesh - Parametric
-    /// Parametric / Both ranges in the same array size 4
+    /** Lambda function mesh - Parametric
+        Parametric / Both ranges in the same array size 4
+    */
     surface_handle axes_type::fmesh(fcontour_function_type funx,
                                     fcontour_function_type funy,
                                     fcontour_function_type funz,
@@ -4894,16 +4906,18 @@ namespace matplot {
                            {uv_range[2], uv_range[3]}, mesh_density);
     }
 
-    /// Function mesh
-    /// Grid / Both ranges in the same array size 2
+    /** Function mesh
+        Grid / Both ranges in the same array size 2
+    */
     surface_handle axes_type::fmesh(fcontour_function_type fn,
                                     const std::array<double, 2> &xy_range,
                                     double mesh_density) {
         return this->fmesh(fn, xy_range, xy_range, mesh_density);
     }
 
-    /// Function mesh
-    /// Parametric / Both ranges in the same array size 2
+    /** Function mesh
+        Parametric / Both ranges in the same array size 2
+    */
     surface_handle axes_type::fmesh(fcontour_function_type funx,
                                     fcontour_function_type funy,
                                     fcontour_function_type funz,
@@ -4915,7 +4929,7 @@ namespace matplot {
     // z = f(x,y)
     using fsurf_function_type = std::function<double(double, double)>;
 
-    /// Function surf - Core function
+    /** Function surf - Core function */
     surface_handle axes_type::fsurf(fcontour_function_type fn,
                                     const std::array<double, 2> &x_range,
                                     const std::array<double, 2> &y_range,
@@ -4934,8 +4948,9 @@ namespace matplot {
         return l;
     }
 
-    /// Function surf - Parametric
-    /// Core parametric function
+    /** Function surf - Parametric
+        Core parametric function
+    */
     surface_handle axes_type::fsurf(fcontour_function_type funx,
                                     fcontour_function_type funy,
                                     fcontour_function_type funz,
@@ -4958,8 +4973,9 @@ namespace matplot {
         return l;
     }
 
-    /// Function surf
-    /// Grid / Both ranges in the same array size 4
+    /** Function surf
+        Grid / Both ranges in the same array size 4
+    */
     surface_handle axes_type::fsurf(fcontour_function_type fn,
                                     const std::array<double, 4> &xy_range,
                                     std::string_view line_spec,
@@ -4968,7 +4984,7 @@ namespace matplot {
                            {xy_range[2], xy_range[3]}, line_spec, mesh_density);
     }
 
-    /// Parametric / Both ranges in the same array size 4
+    /** Parametric / Both ranges in the same array size 4 */
     surface_handle axes_type::fsurf(fcontour_function_type funx,
                                     fcontour_function_type funy,
                                     fcontour_function_type funz,
@@ -4979,8 +4995,9 @@ namespace matplot {
                            {uv_range[2], uv_range[3]}, line_spec, mesh_density);
     }
 
-    /// Function surf
-    /// Grid / Both ranges in the same array size 2
+    /** Function surf
+        Grid / Both ranges in the same array size 2
+    */
     surface_handle axes_type::fsurf(fcontour_function_type fn,
                                     const std::array<double, 2> &xy_range,
                                     std::string_view line_spec,
@@ -4988,8 +5005,9 @@ namespace matplot {
         return this->fsurf(fn, xy_range, xy_range, line_spec, mesh_density);
     }
 
-    /// Function surf
-    /// Parametric / Both ranges in the same array size 2
+    /** Function surf
+        Parametric / Both ranges in the same array size 2
+    */
     surface_handle axes_type::fsurf(fcontour_function_type funx,
                                     fcontour_function_type funy,
                                     fcontour_function_type funz,
@@ -5000,7 +5018,7 @@ namespace matplot {
                            mesh_density);
     }
 
-    /// Mesh - Core function
+    /** Mesh - Core function */
     surface_handle axes_type::mesh(const std::vector<std::vector<double>> &X,
                                    const std::vector<std::vector<double>> &Y,
                                    const std::vector<std::vector<double>> &Z,
@@ -5015,7 +5033,7 @@ namespace matplot {
         return l;
     }
 
-    /// Mesh with contour
+    /** Mesh with contour */
     surface_handle axes_type::meshc(const std::vector<std::vector<double>> &X,
                                     const std::vector<std::vector<double>> &Y,
                                     const std::vector<std::vector<double>> &Z,
@@ -5031,8 +5049,9 @@ namespace matplot {
         return l;
     }
 
-    /// Mesh with curtain
-    /// Core function
+    /** Mesh with curtain
+        Core function
+    */
     surface_handle axes_type::meshz(const std::vector<std::vector<double>> &X,
                                     const std::vector<std::vector<double>> &Y,
                                     const std::vector<std::vector<double>> &Z,
@@ -5045,7 +5064,7 @@ namespace matplot {
         return l;
     }
 
-    /// Ribbon
+    /** Ribbon */
     surface_handle axes_type::ribbon(const std::vector<std::vector<double>> &X,
                                      const std::vector<std::vector<double>> &Y,
                                      const std::vector<std::vector<double>> &Z,
@@ -5061,7 +5080,7 @@ namespace matplot {
         return l;
     }
 
-    /// Surf - Core function
+    /** Surf - Core function */
     surface_handle axes_type::surf(const std::vector<std::vector<double>> &X,
                                    const std::vector<std::vector<double>> &Y,
                                    const std::vector<std::vector<double>> &Z,
@@ -5076,7 +5095,7 @@ namespace matplot {
         return l;
     }
 
-    /// Surf with contour - Core function
+    /** Surf with contour - Core function */
     surface_handle axes_type::surfc(const std::vector<std::vector<double>> &X,
                                     const std::vector<std::vector<double>> &Y,
                                     const std::vector<std::vector<double>> &Z,
@@ -5091,7 +5110,7 @@ namespace matplot {
         return l;
     }
 
-    /// Waterfall - Core function
+    /** Waterfall - Core function */
     surface_handle
     axes_type::waterfall(const std::vector<std::vector<double>> &X,
                          const std::vector<std::vector<double>> &Y,
@@ -5105,7 +5124,7 @@ namespace matplot {
         return l;
     }
 
-    /// Graph - Undirected - Core function
+    /** Graph - Undirected - Core function */
     network_handle
     axes_type::graph(const std::vector<std::pair<size_t, size_t>> &edges,
                      const std::vector<double> &weights, size_t n_vertices,
@@ -5133,7 +5152,7 @@ namespace matplot {
         return this->graph(edges, vector_1d{}, 0, line_spec);
     }
 
-    /// B&W image show - Core function
+    /** B&W image show - Core function */
     matrix_handle axes_type::imshow(
         const std::vector<std::vector<unsigned char>> &gray_scale_img) {
         axes_silencer temp_silencer_{this};
@@ -5160,7 +5179,7 @@ namespace matplot {
         return img;
     }
 
-    /// Core RGB / RGBA imshow function
+    /** Core RGB / RGBA imshow function */
     matrix_handle axes_type::imshow(
         const std::vector<std::vector<unsigned char>> &r_channel,
         const std::vector<std::vector<unsigned char>> &g_channel,
@@ -5186,7 +5205,7 @@ namespace matplot {
         return img;
     }
 
-    /// Image show from 2d vectors with image channels
+    /** Image show from 2d vectors with image channels */
     matrix_handle axes_type::imshow(
         const std::vector<std::vector<std::vector<unsigned char>>> &img) {
         axes_silencer temp_silencer_{this};
@@ -5201,13 +5220,13 @@ namespace matplot {
         }
     }
 
-    /// Image show from filename
+    /** Image show from filename */
     matrix_handle axes_type::imshow(const std::string &filename) {
         image_channels_t image = imread(filename);
         return this->imshow(image);
     }
 
-    /// Display array as image
+    /** Display array as image */
     matrix_handle axes_type::image(const std::vector<std::vector<double>> &C,
                                    bool scaled_colorbar) {
         axes_silencer temp_silencer_{this};
@@ -5232,7 +5251,7 @@ namespace matplot {
         return img;
     }
 
-    /// Display 3 arrays as image
+    /** Display 3 arrays as image */
     matrix_handle
     axes_type::image(const std::vector<std::vector<double>> &r_channel,
                      const std::vector<std::vector<double>> &g_channel,
@@ -5260,7 +5279,7 @@ namespace matplot {
         return img;
     }
 
-    /// Show 2d-array as image
+    /** Show 2d-array as image */
     matrix_handle axes_type::image(double x_min, double x_max, double y_min,
                                    double y_max,
                                    const std::vector<std::vector<double>> &C,
@@ -5297,7 +5316,7 @@ namespace matplot {
         return img;
     }
 
-    /// Show image from tuple of rgb 2d vectors
+    /** Show image from tuple of rgb 2d vectors */
     matrix_handle
     axes_type::image(const std::tuple<std::vector<std::vector<double>>,
                                       std::vector<std::vector<double>>,
@@ -5306,11 +5325,12 @@ namespace matplot {
                            false);
     }
 
-    /// Annotate plot with text
-    /// \param x Positions
-    /// \param y Positions
-    /// \param texts Texts
-    /// \return
+    /** Annotate plot with text
+        @param x Positions
+        @param y Positions
+        @param texts Texts
+        @return
+    */
     labels_handle axes_type::text(const vector_1d &x, const vector_1d &y,
                                   const std::vector<std::string> &texts) {
         axes_silencer temp_silencer_{this};
@@ -5325,20 +5345,20 @@ namespace matplot {
         return l;
     }
 
-    /// Annotate plot with single text
+    /** Annotate plot with single text */
     labels_handle axes_type::text(double x, double y, std::string_view str) {
         return this->text(std::vector{x}, std::vector{y},
                           std::vector{std::string(str)});
     }
 
-    /// Annotate plot with same text at many positions
+    /** Annotate plot with same text at many positions */
     labels_handle axes_type::text(const vector_1d &x, const vector_1d &y,
                                   std::string_view str) {
         return this->text(x, y,
                           std::vector<std::string>(x.size(), std::string(str)));
     }
 
-    /// Annotate plot with arrow
+    /** Annotate plot with arrow */
     vectors_handle axes_type::arrow(double x1, double y1, double x2,
                                     double y2) {
         axes_silencer temp_silencer_{this};
@@ -5357,7 +5377,7 @@ namespace matplot {
         return q;
     }
 
-    /// Annotate plot with single line between two points
+    /** Annotate plot with single line between two points */
     line_handle axes_type::line(double x1, double y1, double x2, double y2) {
         axes_silencer temp_silencer_{this};
         bool p2 = this->next_plot_replace();
@@ -5370,7 +5390,7 @@ namespace matplot {
         return l;
     }
 
-    /// Annotate plot with text and arrow
+    /** Annotate plot with text and arrow */
     std::pair<labels_handle, vectors_handle>
     axes_type::textarrow(double x1, double y1, double x2, double y2,
                          std::string_view str) {
@@ -5389,7 +5409,7 @@ namespace matplot {
         return std::make_pair(t, q);
     }
 
-    /// Annotate plot with rectangle
+    /** Annotate plot with rectangle */
     line_handle axes_type::rectangle(double x, double y, double w, double h,
                                      double curvature) {
         axes_silencer temp_silencer_{this};
@@ -5488,14 +5508,14 @@ namespace matplot {
         return l;
     }
 
-    /// Create boxplot from vector 1d
+    /** Create boxplot from vector 1d */
     box_chart_handle axes_type::boxplot(const std::vector<double> &data) {
         box_chart_handle l = std::make_shared<class box_chart>(this, data);
         this->emplace_object(l);
         return l;
     }
 
-    /// Create boxplot from vector 2d
+    /** Create boxplot from vector 2d */
     box_chart_handle
     axes_type::boxplot(const std::vector<std::vector<double>> &data) {
         std::vector<double> y_data;
@@ -5516,7 +5536,7 @@ namespace matplot {
         return l;
     }
 
-    /// Create boxplot with groups
+    /** Create boxplot with groups */
     box_chart_handle axes_type::boxplot(const std::vector<double> &data,
                                         const std::vector<double> &groups) {
         box_chart_handle l =
@@ -5525,7 +5545,7 @@ namespace matplot {
         return l;
     }
 
-    /// Create boxplot with group strings
+    /** Create boxplot with group strings */
     box_chart_handle
     axes_type::boxplot(const std::vector<double> &y_data,
                        const std::vector<std::string> &groups) {

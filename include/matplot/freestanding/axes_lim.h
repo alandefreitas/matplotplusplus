@@ -39,7 +39,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void xlim(axes_handle ax, Args&&... args) {
+    template <class... Args> void xlim(axes_handle ax, Args&&... args) {
         ax->xlim(std::forward<Args>(args)...);
     }
 
@@ -86,7 +86,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void cblim(axes_handle ax, Args&&... args) {
+    template <class... Args> void cblim(axes_handle ax, Args&&... args) {
         ax->cblim(std::forward<Args>(args)...);
     }
 
@@ -133,7 +133,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void caxis(axes_handle ax, Args&&... args) {
+    template <class... Args> void caxis(axes_handle ax, Args&&... args) {
         ax->cblim(std::forward<Args>(args)...);
     }
 
@@ -180,7 +180,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void x2lim(axes_handle ax, Args&&... args) {
+    template <class... Args> void x2lim(axes_handle ax, Args&&... args) {
         ax->x2lim(std::forward<Args>(args)...);
     }
 
@@ -227,7 +227,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void ylim(axes_handle ax, Args&&... args) {
+    template <class... Args> void ylim(axes_handle ax, Args&&... args) {
         ax->ylim(std::forward<Args>(args)...);
     }
 
@@ -274,7 +274,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void y2lim(axes_handle ax, Args&&... args) {
+    template <class... Args> void y2lim(axes_handle ax, Args&&... args) {
         ax->y2lim(std::forward<Args>(args)...);
     }
 
@@ -321,7 +321,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void zlim(axes_handle ax, Args&&... args) {
+    template <class... Args> void zlim(axes_handle ax, Args&&... args) {
         ax->zlim(std::forward<Args>(args)...);
     }
 
@@ -368,7 +368,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void rlim(axes_handle ax, Args&&... args) {
+    template <class... Args> void rlim(axes_handle ax, Args&&... args) {
         ax->rlim(std::forward<Args>(args)...);
     }
 
@@ -415,7 +415,7 @@ namespace matplot {
         @param ax Axes to change
         @param args Limits, `automatic` or `manual`
     */
-    template <class T, class... Args> void tlim(axes_handle ax, Args&&... args) {
+    template <class... Args> void tlim(axes_handle ax, Args&&... args) {
         ax->tlim(std::forward<Args>(args)...);
     }
 

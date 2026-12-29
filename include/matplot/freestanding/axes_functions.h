@@ -358,6 +358,14 @@ namespace matplot {
     */
     MATPLOT_EXPORTS
     void tiledlayout(size_t rows, size_t cols);
+    /** Start a tiled layout with a fixed number of rows and one column
+
+        It has the same effect as `tiledlayout(rows, 1)`.
+
+        @param rows Number of tile rows
+    */
+    MATPLOT_EXPORTS
+    void tiledlayout(size_t rows);
     /** Add the next tile to the tiled layout of the current figure
 
         With the layout from `tiledlayout()` without arguments, the grid
@@ -1213,6 +1221,31 @@ namespace matplot {
     */
     MATPLOT_EXPORTS
     legend_handle legend(const std::vector<std::string> &names);
+    /** Set the legend names on given axes from a list
+
+        With an empty list, as in `legend(ax, {})`, the entries use the
+        display name of each object. Without this function, `{}` would be
+        read as `false` and hide the legend.
+
+        @param ax Axes that receive the legend
+        @param names Legend entries in the order of the plotted objects
+        @return Handle to the legend
+    */
+    MATPLOT_EXPORTS
+    legend_handle legend(axes_handle ax,
+                         std::initializer_list<std::string> names);
+    /** Set the legend names on the current axes from a list
+
+        With an empty list, as in `legend({})`, the entries use the display
+        name of each object. Without this function, `{}` would be read as
+        `false` and hide the legend.
+
+        @param names Legend entries in the order of the plotted objects
+        @return Handle to the legend
+    */
+    MATPLOT_EXPORTS
+    legend_handle legend(std::initializer_list<std::string> names);
+
     /** Show or hide the legend of given axes
 
         When the axes has no legend, this creates one without names, which

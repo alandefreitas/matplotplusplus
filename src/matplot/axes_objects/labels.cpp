@@ -10,6 +10,8 @@
 #include <sstream>
 
 namespace matplot {
+    labels::labels(class axes_type *parent) : axes_object(parent) {}
+
     labels::labels(class axes_type *parent, const std::vector<double> &x,
                    const std::vector<double> &y,
                    const std::vector<std::string> &labels,
@@ -17,6 +19,10 @@ namespace matplot {
                    const std::vector<double> &sizes)
         : axes_object(parent), x_(x), y_(y), labels_(labels), colors_(colors),
           sizes_(sizes) {}
+
+    size_t labels::n_labels() const {
+        return std::min({labels_.size(), x_.size(), y_.size()});
+    }
 
     std::string labels::set_variables_string() {
         std::string res;
@@ -28,7 +34,7 @@ namespace matplot {
                     return static_cast<double>(round(parent_->font_size()));
                 }
             };
-            for (size_t i = 0; i < labels_.size(); ++i) {
+            for (size_t i = 0; i < n_labels(); ++i) {
                 double s = word_size(i);
                 res += "    set object " + num2str(1000 + i) +
                        " rectangle at " + num2str(x_[i]) + ", " +
@@ -99,9 +105,10 @@ namespace matplot {
         }
         std::stringstream ss;
         ss.precision(15);
-        const bool custom_sizes = !sizes_.empty();
         const bool custom_colors = !colors_.empty();
-        for (size_t i = 0; i < labels_.size(); ++i) {
+        for (size_t i = 0; i < n_labels(); ++i) {
+            // labels without a size use the font size of the object
+            const bool custom_sizes = i < sizes_.size();
             ss << "    " << x_[i] << "  " << y_[i] << "  \"";
             if (custom_sizes) {
                 // gnuplot centers the text as if it had the default font size,
@@ -117,7 +124,7 @@ namespace matplot {
             }
             ss << "\"  ";
             if (custom_colors) {
-                ss << colors_[i];
+                ss << (i < colors_.size() ? colors_[i] : colors_[0]);
             }
             ss << "\n";
         }
@@ -128,7 +135,7 @@ namespace matplot {
     std::string labels::unset_variables_string() {
         std::string res;
         if (rectangles_) {
-            for (size_t i = 0; i < labels_.size(); ++i) {
+            for (size_t i = 0; i < n_labels(); ++i) {
                 res += "    unset object " + num2str(1000 + i) + "\n";
             }
         }
@@ -138,7 +145,9 @@ namespace matplot {
     double labels::xmax() {
         auto it = std::max_element(x_.begin(), x_.end());
         if (it != x_.end()) {
-            return *it + 0.2 + labels_[it - x_.begin()].size() * 0.01;
+            const size_t i = it - x_.begin();
+            const size_t length = i < labels_.size() ? labels_[i].size() : 0;
+            return *it + 0.2 + length * 0.01;
         } else {
             return axes_object::xmax();
         }

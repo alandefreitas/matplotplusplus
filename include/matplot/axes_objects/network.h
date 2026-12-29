@@ -974,6 +974,7 @@ namespace matplot {
         std::vector<double> z_data_{};
 
         /** Style */
+        std::vector<size_t> marker_indices_{};
         std::vector<float> marker_sizes_{};
         std::vector<double> marker_colors_{};
         bool show_labels_{true};

@@ -153,7 +153,10 @@ namespace matplot {
             size_t rgb_begin = 0;
             bool string_might_have_color = false;
             bool has_alpha = false;
-            if (s[0] == '0' && s[1] == 'x') {
+            if (s.empty()) {
+                return {0, 0, 0, 0};
+            }
+            if (s[0] == '0' && s.size() > 1 && s[1] == 'x') {
                 string_might_have_color = true;
                 if (s.size() == 8) {
                     // e.g. "0x000000"
@@ -181,7 +184,7 @@ namespace matplot {
                 rgb_begin = 0;
             } else if (s.size() == 8) {
                 string_might_have_color = true;
-                has_alpha = false;
+                has_alpha = true;
                 rgb_begin = 0;
             }
             if (string_might_have_color) {
@@ -3024,6 +3027,9 @@ namespace matplot {
         }
         if (value < min) {
             value = min;
+        }
+        if (cm.empty()) {
+            return {0, 0, 0, 0};
         }
         if (value > max) {
             value = max;

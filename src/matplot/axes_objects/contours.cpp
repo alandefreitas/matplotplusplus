@@ -29,6 +29,7 @@ namespace matplot {
     contours::contours(class axes_type *parent, const vector_2d &Z,
                        std::string_view line_spec)
         : axes_object(parent), line_spec_(this, line_spec), Z_data_(Z) {
+        automatic_xy_ = true;
         initialize_preprocessed_data();
         contour_generator_ =
             QuadContourGenerator(X_data_, Y_data_, Z_data_, _corner_mask,
@@ -258,7 +259,29 @@ namespace matplot {
         return ss.str();
     }
 
+    void contours::maybe_update_grid() {
+        if (!grid_changed_ || Z_data_.empty()) {
+            return;
+        }
+        if (automatic_xy_) {
+            initialize_x_y();
+        }
+        // While the setters replace X, Y and Z one by one, their shapes might
+        // not match. The previous grid is plotted until they do.
+        const bool shapes_match =
+            size(X_data_) == size(Z_data_) && size(Y_data_) == size(Z_data_);
+        if (!shapes_match) {
+            return;
+        }
+        initialize_preprocessed_data();
+        contour_generator_ =
+            QuadContourGenerator(X_data_, Y_data_, Z_data_, _corner_mask,
+                                 static_cast<long>(nchunk_));
+        grid_changed_ = false;
+    }
+
     void contours::make_sure_data_is_preprocessed() {
+        maybe_update_grid();
         if (levels_.empty() || n_levels_ == 0 || layers_.empty()) {
             process_contour_levels();
         }
@@ -276,6 +299,7 @@ namespace matplot {
             levels_.clear();
         }
         lines_.clear();
+        filled_lines_.clear();
         codes_.clear();
     }
 
@@ -449,9 +473,15 @@ namespace matplot {
         }
     }
 
-    double contours::zmin() { return zmin_; }
+    double contours::zmin() {
+        maybe_update_grid();
+        return zmin_;
+    }
 
-    double contours::zmax() { return zmax_; }
+    double contours::zmax() {
+        maybe_update_grid();
+        return zmax_;
+    }
 
     std::pair<vector_1d, vector_1d> contours::get_lowers_and_uppers() {
         vector_1d lowers(_levels.begin(), _levels.end() - 1);
@@ -502,9 +532,10 @@ namespace matplot {
         return ss.str();
     }
 
-    /// If a line is lower (true) or upper level (false)
-    /// We have to know if it's lower or upper level
-    /// to decide its color.
+    /** If a line is lower (true) or upper level (false)
+        We have to know if it's lower or upper level
+        to decide its color.
+    */
     bool contours::is_lower_level(size_t line_index, size_t segment_begin,
                                   size_t segment_end) {
         // The parent non-hole is not always the lower or upper level.
@@ -604,24 +635,25 @@ namespace matplot {
         }
     }
 
-    /// Generate points to close a polygon if not closed yet
-    ///
-    /// Some polygons might not be closed yet.
-    /// Large polygons that end on borders might not be going around
-    /// the borders properly as it should. That's fine for lines
-    /// but it's not fine for filled curves.
-    /// In these cases, we have to sanitize and continue clockwise or
-    /// anticlockwise around the borders until we reach the initial point.
-    ///
-    /// If they start or end outside the borders, there is nothing
-    /// to do because we don't know the appropriate path to close
-    /// the polygon. For this reason, these interior areas are
-    /// already closed.
-    ///
-    /// If they start and end at the borders, as we know it is
-    /// going clockwise, we know how to close it because we can
-    /// go around the borders. In these cases, the contourc
-    /// algorithm does not close the polygons for us.
+    /** Generate points to close a polygon if not closed yet
+
+        Some polygons might not be closed yet.
+        Large polygons that end on borders might not be going around
+        the borders properly as it should. That's fine for lines
+        but it's not fine for filled curves.
+        In these cases, we have to sanitize and continue clockwise or
+        anticlockwise around the borders until we reach the initial point.
+
+        If they start or end outside the borders, there is nothing
+        to do because we don't know the appropriate path to close
+        the polygon. For this reason, these interior areas are
+        already closed.
+
+        If they start and end at the borders, as we know it is
+        going clockwise, we know how to close it because we can
+        go around the borders. In these cases, the contourc
+        algorithm does not close the polygons for us.
+    */
     std::pair<vector_1d, vector_1d>
     contours::fill_border_jump(double start_x, double start_y, double end_x,
                                double end_y, double x_min, double x_max,
@@ -734,6 +766,7 @@ namespace matplot {
     }
 
     std::string contours::data_string() {
+        make_sure_data_is_preprocessed();
         // If there is a jump from a border to the other, we need to complete
         // the curve from one point to another to avoid filled curves that don't
         // make sense.
@@ -1161,7 +1194,7 @@ namespace matplot {
                             labels_ys[i].emplace_back(y);
                             double rho =
                                 vector_radians(direction_u, direction_v);
-                            double degrees = deg2rad(rho);
+                            double degrees = rho * 180. / pi;
                             constexpr double min_degree = -90;
                             constexpr double max_degree = +90;
                             while (degrees < min_degree) {
@@ -1268,6 +1301,9 @@ namespace matplot {
 
     class contours &contours::Y_data(const vector_2d &Y_data) {
         Y_data_ = Y_data;
+        automatic_xy_ = false;
+        grid_changed_ = true;
+        clear_preprocessed_data();
         touch();
         return *this;
     }
@@ -1276,6 +1312,9 @@ namespace matplot {
 
     class contours &contours::X_data(const vector_2d &X_data) {
         X_data_ = X_data;
+        automatic_xy_ = false;
+        grid_changed_ = true;
+        clear_preprocessed_data();
         touch();
         return *this;
     }
@@ -1284,6 +1323,8 @@ namespace matplot {
 
     class contours &contours::Z_data(const vector_2d &Z_data) {
         Z_data_ = Z_data;
+        grid_changed_ = true;
+        clear_preprocessed_data();
         touch();
         return *this;
     }
@@ -1303,6 +1344,9 @@ namespace matplot {
 
     class contours &contours::x_data(const std::vector<vector_1d> &x_data) {
         X_data_ = x_data;
+        automatic_xy_ = false;
+        grid_changed_ = true;
+        clear_preprocessed_data();
         touch();
         return *this;
     }
@@ -1311,6 +1355,9 @@ namespace matplot {
 
     class contours &contours::y_data(const std::vector<vector_1d> &y_data) {
         Y_data_ = y_data;
+        automatic_xy_ = false;
+        grid_changed_ = true;
+        clear_preprocessed_data();
         touch();
         return *this;
     }
@@ -1319,6 +1366,8 @@ namespace matplot {
 
     class contours &contours::z_data(const std::vector<vector_1d> &z_data) {
         Z_data_ = z_data;
+        grid_changed_ = true;
+        clear_preprocessed_data();
         touch();
         return *this;
     }
@@ -1593,7 +1642,7 @@ namespace matplot {
         }
     }
 
-    /// Check that the shapes of the input arrays match; if x and y are 1D,
+    /** Check that the shapes of the input arrays match; if x and y are 1D, */
     //        convert them to 2D using meshgrid.
     void contours::check_xyz() {
         if (Z_data_.size() < 2 || Z_data_[0].size() < 2) {
@@ -1622,6 +1671,7 @@ namespace matplot {
 
     void contours::process_all_segs_and_all_kinds() {
         lines_.clear();
+        filled_lines_.clear();
         codes_.clear();
         if (filled_) {
             auto [lowers, uppers] = get_lowers_and_uppers();

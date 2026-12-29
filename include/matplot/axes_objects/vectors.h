@@ -852,6 +852,12 @@ namespace matplot {
         void maybe_update_line_spec();
 
       protected:
+        /** Radius of a circle with all vectors, rounded to a nice value
+
+            @return Rounded radius, or 1 if all vectors have length zero at
+            the origin
+        */
+        double polar_radius() const;
 
         /** Line style */
         class line_spec line_spec_;

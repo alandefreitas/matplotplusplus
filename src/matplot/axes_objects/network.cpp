@@ -207,7 +207,13 @@ namespace matplot {
         // plot vertices
         const bool marker_size_is_variable = !marker_sizes_.empty();
         const bool marker_color_is_variable = !marker_colors_.empty();
-        for (size_t i = 0; i < x_data_.size(); ++i) {
+        const size_t n_markers =
+            marker_indices_.empty() ? x_data_.size() : marker_indices_.size();
+        for (size_t m = 0; m < n_markers; ++m) {
+            const size_t i = marker_indices_.empty() ? m : marker_indices_[m];
+            if (i >= x_data_.size()) {
+                continue;
+            }
             ss << "    " << x_data_[i];
             ss << "  " << y_data_[i];
             if (plot_z_data) {
@@ -279,7 +285,9 @@ namespace matplot {
 
     void network::maybe_update_graph_layout() {
         const bool layout_ready = !x_data_.empty();
-        if (!layout_ready) {
+        if (!layout_ready && n_vertices() != 0) {
+            // the layout replaces x and y, but y might come from the user
+            const std::vector<double> user_y = y_data_;
             switch (layout_algorithm_) {
             case layout::random:
                 process_random_layout();
@@ -308,13 +316,21 @@ namespace matplot {
             default:
                 break;
             }
+            if (!user_y.empty() && user_y.size() == y_data_.size()) {
+                y_data_ = user_y;
+            }
         }
     }
 
-    /// If the user has not provided a list of nodes
-    /// we assume this is a list from 0 to max(edge)
+    /** If the user has not provided a list of nodes
+        we assume this is a list from 0 to max(edge)
+    */
     void network::infer_n_vertices() {
         // look for highest edge index
+        if (edges_.empty()) {
+            n_vertices_ = 0;
+            return;
+        }
         size_t n_vertices = edges_[0].first;
         for (const auto &[edge_index_a, edge_index_b] : edges_) {
             if (edge_index_a > n_vertices) {
@@ -670,6 +686,17 @@ namespace matplot {
 
     class network &network::n_vertices(size_t n_vertices) {
         n_vertices_ = n_vertices;
+        touch();
+        return *this;
+    }
+
+    const std::vector<size_t> &network::marker_indices() const {
+        return marker_indices_;
+    }
+
+    class network &
+    network::marker_indices(const std::vector<size_t> &marker_indices) {
+        marker_indices_ = marker_indices;
         touch();
         return *this;
     }

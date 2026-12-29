@@ -359,6 +359,11 @@ namespace matplot {
 
       public /* getters and setters bypassing the line_spec */:
       protected:
+        /** Number of labels that have a position
+
+            @return Number of labels that are drawn
+        */
+        size_t n_labels() const;
 
         class line_spec line_spec_;
         std::vector<double> x_{};           // x position

@@ -10,6 +10,32 @@
 #include <sstream>
 
 namespace matplot {
+    namespace {
+        double value_or_default(const std::vector<double> &v, size_t index,
+                                double default_value) {
+            if (v.size() > index) {
+                return v[index];
+            } else if (!v.empty()) {
+                return v[0];
+            } else {
+                return default_value;
+            }
+        }
+
+        /** Largest (or smallest, if sign is -1) coordinate of the circles */
+        double furthest_point(const std::vector<double> &centers, size_t n,
+                              const std::vector<double> &radius, double sign) {
+            double r = -inf;
+            for (size_t i = 0; i < n; ++i) {
+                r = std::max(r, sign * centers[i] +
+                                    value_or_default(radius, i, 1));
+            }
+            return sign * r;
+        }
+    } // namespace
+
+    circles::circles(class axes_type *parent) : axes_object(parent) {}
+
     circles::circles(class axes_type *parent, const std::vector<double> &x,
                      const std::vector<double> &y,
                      const std::vector<double> &radius,
@@ -47,17 +73,7 @@ namespace matplot {
     std::string circles::data_string() {
         std::stringstream ss;
         ss.precision(15);
-        for (size_t i = 0; i < x_.size(); ++i) {
-            auto value_or_default = [](const std::vector<double> &v,
-                                       size_t index, double default_value) {
-                if (v.size() > index) {
-                    return v[index];
-                } else if (!v.empty()) {
-                    return v[0];
-                } else {
-                    return default_value;
-                }
-            };
+        for (size_t i = 0; i < std::min(x_.size(), y_.size()); ++i) {
             if (color_.empty()) {
                 ss << "    " << x_[i] << " " << y_[i] << " "
                    << value_or_default(radius_, i, 1) << " "
@@ -81,9 +97,9 @@ namespace matplot {
     bool circles::requires_colormap() { return true; }
 
     double circles::xmax() {
-        auto it = std::max_element(x_.begin(), x_.end());
-        if (it != x_.end()) {
-            double this_max = *it + radius_[it - x_.begin()];
+        const size_t n = std::min(x_.size(), y_.size());
+        if (n != 0) {
+            double this_max = furthest_point(x_, n, radius_, 1);
             if (labels_) {
                 return std::max(this_max, labels_->xmax());
             } else {
@@ -95,9 +111,9 @@ namespace matplot {
     }
 
     double circles::xmin() {
-        auto it = std::min_element(x_.begin(), x_.end());
-        if (it != x_.end()) {
-            double this_min = *it - radius_[it - x_.begin()];
+        const size_t n = std::min(x_.size(), y_.size());
+        if (n != 0) {
+            double this_min = furthest_point(x_, n, radius_, -1);
             if (labels_) {
                 return std::min(this_min, labels_->xmin());
             } else {
@@ -109,9 +125,9 @@ namespace matplot {
     }
 
     double circles::ymax() {
-        auto it = std::max_element(y_.begin(), y_.end());
-        if (it != y_.end()) {
-            double this_max = *it + radius_[it - y_.begin()];
+        const size_t n = std::min(x_.size(), y_.size());
+        if (n != 0) {
+            double this_max = furthest_point(y_, n, radius_, 1);
             if (labels_) {
                 return std::max(this_max, labels_->ymax());
             } else {
@@ -123,9 +139,9 @@ namespace matplot {
     }
 
     double circles::ymin() {
-        auto it = std::min_element(y_.begin(), y_.end());
-        if (it != y_.end()) {
-            double this_min = *it - radius_[it - y_.begin()];
+        const size_t n = std::min(x_.size(), y_.size());
+        if (n != 0) {
+            double this_min = furthest_point(y_, n, radius_, -1);
             if (labels_) {
                 return std::min(this_min, labels_->ymin());
             } else {

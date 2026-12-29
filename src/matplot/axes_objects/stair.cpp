@@ -47,7 +47,7 @@ namespace matplot {
             }
             if (style == line_spec::style_to_plot::plot_line_only) {
                 // replace lines with steps, according to style
-                switch (stair_style_) {
+                switch (fill_ ? stair_style::fill : stair_style_) {
                 case stair_style::trace_x_first:
                     res += " '-' with steps " +
                            line_spec_.plot_string(style, false);

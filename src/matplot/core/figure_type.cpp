@@ -149,11 +149,12 @@ namespace matplot {
         try {
             auto poutput = backend_->output();
             auto pformat = backend_->output_format();
-            if (backend_->output(filename, format)) {
+            const bool ok = backend_->output(filename, format);
+            if (ok) {
                 draw();
             }
             backend_->output(poutput, pformat);
-            return true;
+            return ok;
         } catch (...) {
             return false;
         }
@@ -163,11 +164,12 @@ namespace matplot {
         try {
             auto pout = backend_->output();
             auto pformat = backend_->output_format();
-            if (backend_->output(filename)) {
+            const bool ok = backend_->output(filename);
+            if (ok) {
                 draw();
             }
             backend_->output(pout, pformat);
-            return true;
+            return ok;
         } catch (...) {
             return false;
         }
@@ -512,6 +514,7 @@ namespace matplot {
         current_tile_index_ = 0;
         tiledlayout_flow_ = rows == 1 && cols == 1;
         children_.clear();
+        current_axes_ = nullptr;
     }
 
     axes_handle figure_type::nexttile() {

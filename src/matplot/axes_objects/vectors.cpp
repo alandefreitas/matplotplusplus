@@ -201,11 +201,26 @@ namespace matplot {
         }
     }
 
+    double vectors::polar_radius() const {
+        // each vector goes from radius y to radius y + v
+        double radius = 0.;
+        for (size_t i = 0; i < v_data_.size(); ++i) {
+            const double origin = i < y_data_.size() ? y_data_[i] : 0.;
+            const double end = origin + v_data_[i];
+            for (double r : {origin, end}) {
+                if (std::isfinite(r)) {
+                    radius = std::max(radius, std::abs(r));
+                }
+            }
+        }
+        return radius != 0. ? round_polar_max(radius) : 1.;
+    }
+
     double vectors::xmax() {
         if (!is_polar()) {
             if (x_data_.empty()) {
-                if (!y_data_.empty()) {
-                    return static_cast<double>(y_data_.size() - 1);
+                if (!v_data_.empty()) {
+                    return static_cast<double>(v_data_.size());
                 } else {
                     return axes_object::xmax();
                 }
@@ -217,21 +232,15 @@ namespace matplot {
                 return +(parent_->r_axis().limits()[1] -
                          parent_->r_axis().limits()[0]);
             }
-            auto [min_rho, max_rho] =
-                std::minmax_element(y_data_.begin(), y_data_.end());
-            if (max_rho != y_data_.end() && min_rho != y_data_.end()) {
-                return +round_polar_max(std::abs(*max_rho));
-            } else {
-                return 1;
-            }
+            return polar_radius();
         }
     }
 
     double vectors::xmin() {
         if (!is_polar()) {
             if (x_data_.empty()) {
-                if (!y_data_.empty()) {
-                    return 0;
+                if (!v_data_.empty()) {
+                    return 1;
                 } else {
                     return axes_object::xmin();
                 }
@@ -243,13 +252,7 @@ namespace matplot {
                 return -(parent_->r_axis().limits()[1] -
                          parent_->r_axis().limits()[0]);
             }
-            auto [min_rho, max_rho] =
-                std::minmax_element(y_data_.begin(), y_data_.end());
-            if (max_rho != y_data_.end() && min_rho != y_data_.end()) {
-                return -round_polar_max(std::abs(*max_rho));
-            } else {
-                return -1;
-            }
+            return -polar_radius();
         }
     }
 
@@ -265,13 +268,7 @@ namespace matplot {
                 return +(parent_->r_axis().limits()[1] -
                          parent_->r_axis().limits()[0]);
             }
-            auto [min_rho, max_rho] =
-                std::minmax_element(y_data_.begin(), y_data_.end());
-            if (max_rho != y_data_.end() && min_rho != y_data_.end()) {
-                return +round_polar_max(std::abs(*max_rho));
-            } else {
-                return 1;
-            }
+            return polar_radius();
         }
     }
 
@@ -287,13 +284,7 @@ namespace matplot {
                 return -(parent_->r_axis().limits()[1] -
                          parent_->r_axis().limits()[0]);
             }
-            auto [min_rho, max_rho] =
-                std::minmax_element(y_data_.begin(), y_data_.end());
-            if (max_rho != y_data_.end() && min_rho != y_data_.end()) {
-                return -round_polar_max(std::abs(*max_rho));
-            } else {
-                return -1;
-            }
+            return -polar_radius();
         }
     }
 
@@ -312,7 +303,7 @@ namespace matplot {
     }
 
     enum axes_object::axes_category vectors::axes_category() {
-        if (z_data_.empty()) {
+        if (z_data_.empty() && w_data_.empty()) {
             if (!polar_) {
                 return axes_object::axes_category::two_dimensional;
             } else {

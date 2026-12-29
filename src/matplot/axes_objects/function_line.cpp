@@ -92,6 +92,9 @@ namespace matplot {
     class function_line &
     function_line::fn(const std::function<double(double)> &fn) {
         fn_x_ = fn;
+        // the points come from the previous function
+        x_data_.clear();
+        t_data_.clear();
         touch();
         return *this;
     }
@@ -128,6 +131,9 @@ namespace matplot {
     }
 
     void function_line::make_sure_data_is_preprocessed() {
+        if (!fn_x_) {
+            return;
+        }
         if (fn_x_ && !fn_y_) {
             bool mesh_is_ok =
                 automatic_mesh_density_ ||
@@ -189,8 +195,10 @@ namespace matplot {
 
     class function_line &
     function_line::automatic_mesh_density(bool automatic_mesh_density) {
-        if (automatic_mesh_density_ == automatic_mesh_density) {
+        if (automatic_mesh_density_ != automatic_mesh_density) {
             automatic_mesh_density_ = automatic_mesh_density;
+            x_data_.clear();
+            t_data_.clear();
             touch();
         }
         return *this;

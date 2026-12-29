@@ -6,8 +6,9 @@
 #include <matplot/freestanding/histcounts.h>
 
 namespace matplot {
-    /// Histogram count with custom binning and custom normalization
-    /// \return Pair with <values per bin, edges>
+    /** Histogram count with custom binning and custom normalization
+        @return Pair with <values per bin, edges>
+    */
     std::pair<std::vector<double>, std::vector<double>>
     histcounts(const std::vector<double> &data,
                enum histogram::binning_algorithm binning_alg,
@@ -23,8 +24,9 @@ namespace matplot {
                               edges);
     }
 
-    /// Histogram count with automatic binning and custom normalization
-    /// \return pair with <values,edges>
+    /** Histogram count with automatic binning and custom normalization
+        @return pair with <values,edges>
+    */
     std::pair<std::vector<double>, std::vector<double>>
     histcounts(const std::vector<double> &data,
                enum histogram::normalization normalization_alg) {
@@ -32,8 +34,9 @@ namespace matplot {
                           normalization_alg);
     }
 
-    /// Histogram count with fixed number of bins
-    /// \return pair with <values,edges>
+    /** Histogram count with fixed number of bins
+        @return pair with <values,edges>
+    */
     std::pair<std::vector<double>, std::vector<double>>
     histcounts(const std::vector<double> &data, size_t nbins,
                enum histogram::normalization normalization_alg) {
@@ -48,8 +51,9 @@ namespace matplot {
                               edges);
     }
 
-    /// Histogram count with fixed edges
-    /// \return normalized values for each edge
+    /** Histogram count with fixed edges
+        @return normalized values for each edge
+    */
     std::vector<double>
     histcounts(const std::vector<double> &data,
                const std::vector<double> &edges,
@@ -59,14 +63,28 @@ namespace matplot {
                                               normalization_alg);
     }
 
-    /// Normalize the number of points in a bin
+    /** Normalize the number of points in a bin */
     std::vector<std::vector<double>>
     histnormalize2(const std::vector<std::vector<size_t>> &bin_count,
                    const std::vector<double> &xbin_edges,
                    const std::vector<double> &ybin_edges, size_t data_size,
                    enum histogram::normalization normalization_algorithm) {
+        if (bin_count.empty()) {
+            return {};
+        }
         std::vector<std::vector<double>> values(
             bin_count.size(), std::vector<double>(bin_count[0].size(), 0));
+        // points in all bins up to (i, j), divided by the total
+        auto cumulative_sum = [&](double total) {
+            for (size_t i = 0; i < bin_count.size(); ++i) {
+                double line_sum = 0.;
+                for (size_t j = 0; j < bin_count[0].size(); ++j) {
+                    line_sum += static_cast<double>(bin_count[i][j]);
+                    values[i][j] = line_sum / total +
+                                   (i != 0 ? values[i - 1][j] : 0.);
+                }
+            }
+        };
         switch (normalization_algorithm) {
         case histogram::normalization::count:
             for (size_t i = 0; i < bin_count.size(); ++i) {
@@ -89,24 +107,7 @@ namespace matplot {
             }
             break;
         case histogram::normalization::cummulative_count:
-            for (size_t i = 0; i < bin_count.size(); ++i) {
-                if (i == 0) {
-                    values[0][0] = static_cast<double>(bin_count[0][0]);
-                } else {
-                    values[i][0] =
-                        static_cast<double>(bin_count[i][0]) + values[i - 1][0];
-                }
-                double line_sum = values[i][0];
-                for (size_t j = 1; j < bin_count[0].size(); ++j) {
-                    if (i == 0) {
-                        values[i][j] = bin_count[i][j] + line_sum;
-                    } else {
-                        values[i][j] =
-                            bin_count[i][j] + line_sum + values[i - 1][j];
-                    }
-                    line_sum += bin_count[i][j];
-                }
-            }
+            cumulative_sum(1.);
             break;
         case histogram::normalization::probability:
             for (size_t i = 0; i < bin_count.size(); ++i) {
@@ -134,39 +135,21 @@ namespace matplot {
             }
             break;
         case histogram::normalization::cdf:
-            for (size_t i = 0; i < bin_count.size(); ++i) {
-                if (i == 0) {
-                    values[0][0] =
-                        static_cast<double>(bin_count[0][0] / data_size);
-                } else {
-                    values[i][0] =
-                        bin_count[i][0] / data_size + values[i - 1][0];
-                }
-                double line_sum = values[i][0];
-                for (size_t j = 1; j < bin_count[0].size(); ++j) {
-                    if (i == 0) {
-                        values[i][j] = (bin_count[i][j] + line_sum) / data_size;
-                    } else {
-                        values[i][j] =
-                            (bin_count[i][j] + line_sum) / data_size +
-                            values[i - 1][j];
-                    }
-                    line_sum += bin_count[i][j];
-                }
-            }
+            cumulative_sum(static_cast<double>(data_size));
             break;
         }
         return values;
     }
 
-    /// Count number of points in each bin defined by the 2 dimensional edges
+    /** Count number of points in each bin defined by the 2 dimensional edges */
     std::vector<std::vector<double>> histcounts2(
         const std::vector<double> &x_data, const std::vector<double> &y_data,
         const std::vector<double> &x_edges, const std::vector<double> &y_edges,
         enum histogram::normalization normalization_algorithm) {
         std::vector<std::vector<size_t>> bin_counts(
             x_edges.size() - 1, std::vector<size_t>(y_edges.size() - 1, 0));
-        for (size_t i = 0; i < x_data.size(); ++i) {
+        const size_t n_points = std::min(x_data.size(), y_data.size());
+        for (size_t i = 0; i < n_points; ++i) {
             double xi = x_data[i];
             double yi = y_data[i];
             // find first edge that does not compare less than v
@@ -182,7 +165,7 @@ namespace matplot {
                 }
             }
         }
-        return histnormalize2(bin_counts, x_edges, y_edges, x_data.size(),
+        return histnormalize2(bin_counts, x_edges, y_edges, n_points,
                               normalization_algorithm);
     }
 } // namespace matplot

@@ -281,9 +281,8 @@ namespace matplot {
 
     float line_spec::alpha() const { return color_[0]; }
 
-    void line_spec::color(const std::array<float, 3> &color) {
-        color_ = {0, color[0], color[1], color[2]};
-        touch();
+    void line_spec::color(const std::array<float, 3> &c) {
+        color(std::array<float, 4>{0, c[0], c[1], c[2]});
     }
 
     void line_spec::color(const std::array<float, 4> &color) {
@@ -303,7 +302,7 @@ namespace matplot {
             std::array<float, 4> a{};
             std::copy(il.begin(), il.end(), a.begin());
             color(a);
-        } else {
+        } else if (il.size() == 3) {
             std::array<float, 3> a{};
             std::copy(il.begin(), il.end(), a.begin());
             color(a);
@@ -311,7 +310,7 @@ namespace matplot {
     }
 
     void line_spec::color(std::string_view c) {
-        color(to_array(string_to_color(c)));
+        color(to_array(c));
     }
 
     void line_spec::color(enum color c) { color(to_array(c)); }
@@ -354,6 +353,9 @@ namespace matplot {
     }
 
     void line_spec::marker_style(std::string_view marker_style) {
+        if (marker_style.empty()) {
+            return;
+        }
         switch (marker_style[0]) {
         case '+':
             marker_style_ = marker_style::plus_sign;
@@ -461,13 +463,11 @@ namespace matplot {
     }
 
     void line_spec::marker_color(std::string_view m) {
-        marker_color_ = to_array(string_to_color(m));
-        touch();
+        marker_color(to_array(m));
     }
 
     void line_spec::marker_color(enum color m) {
-        marker_color_ = to_array(m);
-        touch();
+        marker_color(to_array(m));
     }
 
     void line_spec::marker_alpha(float alpha) {
@@ -492,8 +492,8 @@ namespace matplot {
             std::array<float, 3> ar{};
             std::copy(color.begin(), color.end(), ar.begin());
             marker_face_color(ar);
-        } else {
-            std::array<float, 3> ar{};
+        } else if (color.size() == 4) {
+            std::array<float, 4> ar{};
             std::copy(color.begin(), color.end(), ar.begin());
             marker_face_color(ar);
         }
@@ -509,6 +509,7 @@ namespace matplot {
 
     void line_spec::marker_face_alpha(float alpha) {
         marker_face_color_[0] = alpha;
+        touch();
     }
 
     bool line_spec::marker_face_user_color() const {

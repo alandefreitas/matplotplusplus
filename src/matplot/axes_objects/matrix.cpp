@@ -9,6 +9,16 @@
 #include <sstream>
 
 namespace matplot {
+    namespace {
+        /** Channel of the image, or an empty matrix if it has no such channel */
+        const std::vector<std::vector<double>> &
+        channel(const std::vector<std::vector<std::vector<double>>> &matrices,
+                size_t index) {
+            static const std::vector<std::vector<double>> no_channel;
+            return index < matrices.size() ? matrices[index] : no_channel;
+        }
+    } // namespace
+
     matrix::matrix(class axes_type *parent) : axes_object(parent) {}
 
     matrix::matrix(class axes_type *parent,
@@ -78,7 +88,7 @@ namespace matplot {
         w_ = static_cast<double>(wi);
     }
 
-    /// Constructor for all channels at once
+    /** Constructor for all channels at once */
     matrix::matrix(class axes_type *parent, const image_channels_t &image)
         : axes_object(parent), matrices_(to_vector_3d(image)) {
         parent_->y_axis().reverse(true);
@@ -172,6 +182,10 @@ namespace matplot {
         double y_width_ = y_width();
         const auto &[cb_min, cb_max] = parent_->color_box_range();
         bool use_cb_range = cb_min != cb_max;
+        // a row or column with a single value has no range to scale
+        auto scale = [](double z, double range) {
+            return range != 0. ? z / range : 0.;
+        };
         for (size_t i = 0; i < matrix_.size(); ++i) {
             for (size_t j = 0; j < matrix_[i].size(); ++j) {
                 // z will be normalized
@@ -181,11 +195,11 @@ namespace matplot {
                     break;
                 case color_normalization::columns:
                     z -= value_min[j];
-                    z /= value_max[j] - value_min[j];
+                    z = scale(z, value_max[j] - value_min[j]);
                     break;
                 case color_normalization::rows:
                     z -= value_min[i];
-                    z /= value_max[i] - value_min[i];
+                    z = scale(z, value_max[i] - value_min[i]);
                     break;
                 }
                 ss << "    " << x_ + x_width_ * j << "  " << y_ + y_width_ * i;
@@ -337,7 +351,7 @@ namespace matplot {
     }
 
     const std::vector<std::vector<double>> &matrix::matrix_r() const {
-        return matrices_[0];
+        return channel(matrices_, 0);
     }
 
     class matrix &
@@ -348,7 +362,7 @@ namespace matplot {
     }
 
     const std::vector<std::vector<double>> &matrix::matrix_g() const {
-        return matrices_[1];
+        return channel(matrices_, 1);
     }
 
     class matrix &
@@ -362,7 +376,7 @@ namespace matplot {
     }
 
     const std::vector<std::vector<double>> &matrix::matrix_b() const {
-        return matrices_[2];
+        return channel(matrices_, 2);
     }
 
     class matrix &
@@ -376,7 +390,7 @@ namespace matplot {
     }
 
     const std::vector<std::vector<double>> &matrix::matrix_a() const {
-        return matrices_[3];
+        return channel(matrices_, 3);
     }
 
     class matrix &

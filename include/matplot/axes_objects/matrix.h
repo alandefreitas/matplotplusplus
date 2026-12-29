@@ -409,14 +409,16 @@ namespace matplot {
         std::string image_data_string();
         std::string labels_data_string();
 
-        /** Distance between columns */
+        /** Distance between columns; a single column has width 1 */
         inline double x_width() {
-            return (w_ - 1) / static_cast<double>(matrices_[0][0].size() - 1);
+            const size_t n = matrices_[0][0].size();
+            return n > 1 ? (w_ - 1) / static_cast<double>(n - 1) : 1.;
         }
 
-        /** Distance between rows */
+        /** Distance between rows; a single row has height 1 */
         inline double y_width() {
-            return (h_ - 1) / static_cast<double>(matrices_[0].size() - 1);
+            const size_t n = matrices_[0].size();
+            return n > 1 ? (h_ - 1) / static_cast<double>(n - 1) : 1.;
         }
 
       protected:

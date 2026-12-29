@@ -929,6 +929,8 @@ namespace matplot {
         size_t create_line_index();
 
       protected:
+        /** Set the z limits to the range of the Z data */
+        void update_z_limits();
 
         /** Data in the xlim */
         vector_2d X_data_{};

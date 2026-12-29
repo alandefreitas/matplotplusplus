@@ -18,6 +18,15 @@ namespace matplot {
         : axes_object(parent), X_data_(X), Y_data_(Y), Z_data_(Z), C_data_(C),
           is_parametric_(false), line_spec_(this, line_spec),
           contour_line_spec_(this, "") {
+        update_z_limits();
+    }
+
+    void surface::update_z_limits() {
+        if (Z_data_.empty() || Z_data_[0].empty()) {
+            zmin_ = NaN;
+            zmax_ = NaN;
+            return;
+        }
         zmin_ = Z_data_[0][0];
         zmax_ = Z_data_[0][0];
         for (size_t i = 0; i < Z_data_.size(); ++i) {
@@ -340,7 +349,7 @@ namespace matplot {
             ss << ", '-' with labels ";
             const bool only_contour =
                 !surface_visible_ && !palette_map_at_bottom_ &&
-                !palette_map_at_surface_ && !palette_map_at_surface_;
+                !palette_map_at_surface_ && !palette_map_at_top_;
             if (only_contour && iequals(font_weight_, "normal")) {
                 ss << "boxed ";
             }
@@ -530,7 +539,30 @@ namespace matplot {
     }
 
     std::string surface::data_string() {
-        return !ribbons_ ? grid_data_string() : ribbon_data_string();
+        const std::string data =
+            !ribbons_ ? grid_data_string() : ribbon_data_string();
+        if (visible_) {
+            return data;
+        }
+        // the plot commands still expect their data blocks, so send them empty
+        std::istringstream lines(data);
+        std::string line;
+        std::string empty_blocks;
+        while (std::getline(lines, line)) {
+            const size_t first = line.find_first_not_of(' ');
+            if (first != std::string::npos && line.substr(first) == "e") {
+                empty_blocks += "e\n";
+            }
+        }
+        return empty_blocks;
+    }
+
+    bool surface::visible() const { return visible_; }
+
+    class surface &surface::visible(bool visible) {
+        visible_ = visible;
+        touch();
+        return *this;
     }
 
     void surface::maybe_update_line_spec() {
@@ -632,6 +664,7 @@ namespace matplot {
 
     class surface &surface::Z_data(const vector_2d &Z_data) {
         Z_data_ = Z_data;
+        update_z_limits();
         touch();
         return *this;
     }
@@ -675,6 +708,7 @@ namespace matplot {
 
     class surface &surface::z_data(const std::vector<vector_1d> &z_data) {
         Z_data_ = z_data;
+        update_z_limits();
         touch();
         return *this;
     }
@@ -926,8 +960,10 @@ namespace matplot {
 
     class surface &surface::fences(bool fences) {
         fences_ = fences;
-        palette_map_at_surface_ = true;
-        depthorder_ = true;
+        if (fences) {
+            palette_map_at_surface_ = true;
+            depthorder_ = true;
+        }
         touch();
         return *this;
     }

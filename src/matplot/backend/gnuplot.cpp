@@ -280,6 +280,7 @@ namespace matplot::backend {
             last_flush_ = std::chrono::high_resolution_clock::now();
         }
         pipe_.flush("\n");
+        bytes_in_pipe_ = 0;
         if constexpr (trace_commands) {
             std::cout << "\n\n\n\n" << std::endl;
         }
@@ -295,16 +296,17 @@ namespace matplot::backend {
             return;
         }
         size_t pipe_capacity = gnuplot_pipe_capacity(pipe_.file());
-        if (command.size() + bytes_in_pipe_ > pipe_capacity) {
+        // the command and its end of line
+        const size_t command_bytes = command.size() + 1;
+        if (command_bytes + bytes_in_pipe_ > pipe_capacity) {
             flush_commands();
-            bytes_in_pipe_ = 0;
         }
         if (!command.empty()) {
             pipe_.write(command);
         }
         // proc_write(&pipe_, "; ");
         pipe_.write("\n");
-        bytes_in_pipe_ += command.size();
+        bytes_in_pipe_ += command_bytes;
         if constexpr (trace_commands) {
             std::cout << command << std::endl;
         }
@@ -316,7 +318,8 @@ namespace matplot::backend {
         }
     }
 
-    /// returns the next word in text after prefix terminated with white space.
+    /** returns the next word in text after prefix terminated with white space.
+    */
     static std::string_view word_after(std::string_view text, std::string_view prefix)
     {
         auto res = text.substr(0,0);

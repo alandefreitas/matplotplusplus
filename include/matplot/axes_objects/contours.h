@@ -636,6 +636,13 @@ namespace matplot {
         */
         void initialize_preprocessed_data();
 
+        /** Read the grid again if a setter replaced X, Y or Z
+
+            While the shapes of X, Y and Z do not match, the previous grid
+            is kept.
+        */
+        void maybe_update_grid();
+
         /** Check that the X, Y and Z grids have matching shapes
 
             Throws std::invalid_argument when Z has fewer than 2 rows or 2
@@ -693,6 +700,11 @@ namespace matplot {
 
         /** Object with the algorithm to generate contour lines */
         QuadContourGenerator contour_generator_;
+
+        /** True if X and Y are the column and row indices of Z */
+        bool automatic_xy_{false};
+        /** True if a setter changed the grid after contour_generator_ */
+        bool grid_changed_{false};
 
         /** Index of a filled contour line */
         using level_index_type = size_t;

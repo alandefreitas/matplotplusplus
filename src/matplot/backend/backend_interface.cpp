@@ -184,7 +184,7 @@ namespace matplot::backend {
             throw std::logic_error(
                 "There is no function to draw_rectangle in this backend yet");
         } else {
-            throw std::logic_error("This backend has no function draw_triangle "
+            throw std::logic_error("This backend has no function draw_rectangle "
                                    "because it is based on gnuplot commands");
         }
     }

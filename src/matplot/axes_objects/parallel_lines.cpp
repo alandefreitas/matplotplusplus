@@ -17,7 +17,15 @@ namespace matplot {
                                    const std::vector<std::vector<double>> &data,
                                    std::string_view line_spec)
         : axes_object(parent), line_spec_(this, line_spec), data_(data) {
-        for (size_t i = 0; i < data.size(); ++i) {
+        maybe_resize_axis();
+    }
+
+    void parallel_lines::maybe_resize_axis() {
+        // one axis per dimension
+        while (axis_.size() > data_.size()) {
+            axis_.pop_back();
+        }
+        while (axis_.size() < data_.size()) {
             axis_.emplace_back(parent_, true);
         }
     }
@@ -184,7 +192,9 @@ namespace matplot {
                        << "  ";
                 }
                 if (color_is_variable) {
-                    ss << line_colors_[i] << "  ";
+                    ss << (i < line_colors_.size() ? line_colors_[i]
+                                                    : line_colors_[0])
+                       << "  ";
                 }
                 // new line
                 ss << "\n";
@@ -276,6 +286,7 @@ namespace matplot {
     class parallel_lines &
     parallel_lines::data(const std::vector<std::vector<double>> &data) {
         data_ = data;
+        maybe_resize_axis();
         touch();
         return *this;
     }
@@ -289,6 +300,7 @@ namespace matplot {
     class parallel_lines &
     parallel_lines::axis(const std::vector<class axis_type> &axis) {
         axis_ = axis;
+        maybe_resize_axis();
         touch();
         return *this;
     }
@@ -316,6 +328,7 @@ namespace matplot {
     class parallel_lines &
     parallel_lines::line_widths(const std::vector<float> &line_widths) {
         line_widths_ = line_widths;
+        touch();
         return *this;
     }
 
@@ -326,6 +339,7 @@ namespace matplot {
     class parallel_lines &
     parallel_lines::line_colors(const std::vector<double> &line_colors) {
         line_colors_ = line_colors;
+        touch();
         return *this;
     }
 

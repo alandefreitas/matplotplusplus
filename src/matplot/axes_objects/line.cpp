@@ -163,6 +163,17 @@ namespace matplot {
         // needs_to_plot_twice;
         const bool x_is_manual = !x_data_.empty();
 
+        // Sizes and colors have one value per data point or, when only some
+        // points have markers, one value per marker. Missing values use the
+        // first one.
+        auto marker_value = [&](const auto &values, size_t i, size_t index) {
+            const size_t k = !markers_are_automatic &&
+                                     values.size() < y_data_.size()
+                                 ? i
+                                 : index;
+            return k < values.size() ? values[k] : values[0];
+        };
+
         std::stringstream ss;
         ss.precision(15);
         for (const auto &style : styles_to_plot()) {
@@ -194,11 +205,14 @@ namespace matplot {
                     size_t index =
                         only_at_marker_indices ? marker_indices_[i] : i;
 
-                    if (x_is_manual && index >= x_data_.size()) {
-                        break;
+                    if (index >= y_data_.size() ||
+                        (x_is_manual && index >= x_data_.size()) ||
+                        (is_3d() && index >= z_data_.size())) {
+                        continue;
                     }
                     double x_value = x_is_manual ? x_data_[index] : index + 1;
-                    if (!std::isfinite(x_value) || !std::isfinite(y_data_[i])) {
+                    if (!std::isfinite(x_value) ||
+                        !std::isfinite(y_data_[index])) {
                         ss << "    \n";
                         continue;
                     }
@@ -212,11 +226,12 @@ namespace matplot {
 
                     if (include_marker_size) {
                         ss << "  "
-                           << marker_sizes_[index] / marker_size_denominator;
+                           << marker_value(marker_sizes_, i, index) /
+                                  marker_size_denominator;
                     }
 
                     if (include_marker_color) {
-                        ss << "  " << marker_colors_[index];
+                        ss << "  " << marker_value(marker_colors_, i, index);
                     }
 
                     ss << "  \n";
@@ -245,7 +260,7 @@ namespace matplot {
         if (!is_polar()) {
             if (x_data_.empty()) {
                 if (!y_data_.empty()) {
-                    return static_cast<double>(y_data_.size() - 1);
+                    return static_cast<double>(y_data_.size());
                 } else {
                     return axes_object::xmax();
                 }
@@ -271,7 +286,7 @@ namespace matplot {
         if (!is_polar()) {
             if (x_data_.empty()) {
                 if (!y_data_.empty()) {
-                    return 0;
+                    return 1;
                 } else {
                     return axes_object::xmin();
                 }

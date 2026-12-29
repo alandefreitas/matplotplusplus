@@ -16,8 +16,16 @@ namespace matplot {
                          const std::vector<double> &groups)
         : axes_object(parent), y_data_(y_data), x_data_(groups) {}
 
+    void box_chart::maybe_complete_groups() {
+        // values without a group go to group 1
+        if (x_data_.size() < y_data_.size()) {
+            x_data_.resize(y_data_.size(), 1.0);
+        }
+    }
+
     std::string box_chart::plot_string() {
         maybe_update_face_color();
+        maybe_complete_groups();
         std::vector<double> unique_groups = unique(x_data_);
         if (unique_groups.empty()) {
             unique_groups.emplace_back(1.);
@@ -32,14 +40,14 @@ namespace matplot {
                 res += " '-' with boxplot fillstyle transparent solid 1.0 "
                        "border rgb '" +
                        to_string(edge_color_) + "' fillcolor '" +
-                       to_string(face_color_) + " linewidth " +
-                       num2str(edge_width_) + "' pointsize " +
+                       to_string(face_color_) + "' linewidth " +
+                       num2str(edge_width_) + " pointsize " +
                        num2str(whisker_size_);
             } else {
                 res += " '-' with boxplot fillstyle solid 0.0 border rgb '" +
                        to_string(edge_color_) + "' fillcolor '" +
-                       to_string(face_color_) + " linewidth " +
-                       num2str(edge_width_) + "' pointsize " +
+                       to_string(face_color_) + "' linewidth " +
+                       num2str(edge_width_) + " pointsize " +
                        num2str(whisker_size_);
             }
             switch (whisker_style_) {
@@ -77,7 +85,7 @@ namespace matplot {
                 // if none or custom, we have to plot the markers as labels
                 // the labels should come before the plot command,
                 // so there is nothing to do here
-                res += "pointtype -1";
+                res += " pointtype -1";
                 break;
             }
         }
@@ -87,13 +95,15 @@ namespace matplot {
     void box_chart::maybe_update_face_color() {
         if (!manual_face_color_) {
             face_color_ = parent_->get_color_and_bump();
-            edge_color_ = face_color_;
+            if (!manual_edge_color_) {
+                edge_color_ = face_color_;
+                edge_color_[0] /= 2.;
+                edge_color_[1] /= 2.;
+                edge_color_[2] /= 2.;
+                edge_color_[3] /= 2.;
+            }
             manual_face_color_ = true;
             face_color_[0] = 0.6f + 0.4f * face_color_[0];
-            edge_color_[0] /= 2.;
-            edge_color_[1] /= 2.;
-            edge_color_[2] /= 2.;
-            edge_color_[3] /= 2.;
         }
     }
 
@@ -114,18 +124,17 @@ namespace matplot {
     std::string box_chart::unset_variables_string() {
         std::string res;
         if (cap_size_ / 3. != 1.) {
-            res += "unset bars\n";
+            // "unset bars" would remove the caps, so go back to the default
+            res += "set bars 1\n";
         }
         if (jitter_outliers_) {
             res += "unset jitter\n";
         }
-        return "";
+        return res;
     }
 
     std::string box_chart::data_string() {
-        if (x_data_.empty()) {
-            x_data_ = std::vector<double>(y_data_.size(), 1.0);
-        }
+        maybe_complete_groups();
         std::vector<double> unique_groups = unique(x_data_);
         std::stringstream ss;
         ss.precision(15);
@@ -188,6 +197,7 @@ namespace matplot {
 
     class box_chart &box_chart::face_color(const color_array &face_color) {
         face_color_ = face_color;
+        manual_face_color_ = true;
         touch();
         return *this;
     }
@@ -204,6 +214,7 @@ namespace matplot {
 
     class box_chart &box_chart::edge_color(const color_array &edge_color) {
         edge_color_ = edge_color;
+        manual_edge_color_ = true;
         touch();
         return *this;
     }

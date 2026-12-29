@@ -274,6 +274,8 @@ namespace matplot {
         void maybe_update_line_spec();
 
       protected:
+        /** Keep one axis per dimension of the data */
+        void maybe_resize_axis();
 
         class line_spec line_spec_;
         std::vector<std::vector<double>> data_{};

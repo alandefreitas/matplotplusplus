@@ -28,7 +28,7 @@ namespace matplot {
             // if not stacked
             if (!stacked_) {
                 // visualization is better with some alpha
-                face_color_[0] *= 0.5;
+                face_color_[0] = 1.f - (1.f - face_color_[0]) * 0.5f;
             }
             fill_user_color_ = true;
         }
@@ -111,18 +111,20 @@ namespace matplot {
             ss << "    e\n";
         }
 
-        // send data for base line
-        for (size_t i = 0; i < y_data_.size(); ++i) {
-            double base_value = base_data_.empty()       ? 0.0
-                                : base_data_.size() == 1 ? base_data_[0]
-                                                         : base_data_[i];
-            if (std::isfinite(base_value) && std::isfinite(x_data_[i])) {
-                ss << "    " << x_data_[i] << " " << base_value << "\n";
-            } else {
-                ss << "    \n";
+        // send data for base line, if plot_string plots it
+        if (plot_base_line_ && line_spec_.has_line()) {
+            for (size_t i = 0; i < y_data_.size(); ++i) {
+                double base_value = base_data_.empty()       ? 0.0
+                                    : base_data_.size() == 1 ? base_data_[0]
+                                                             : base_data_[i];
+                if (std::isfinite(base_value) && std::isfinite(x_data_[i])) {
+                    ss << "    " << x_data_[i] << " " << base_value << "\n";
+                } else {
+                    ss << "    \n";
+                }
             }
+            ss << "    e\n";
         }
-        ss << "    e\n";
 
         // send data for foreground line as usual
         if (!stacked_) {

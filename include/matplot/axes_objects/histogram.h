@@ -868,7 +868,7 @@ namespace matplot {
         size_t num_bins_{0};
 
         // algorithm we use to create the bins
-        binning_algorithm algorithm_;
+        binning_algorithm algorithm_{binning_algorithm::automatic};
 
         // where edges start
         std::vector<double> bin_edges_;
@@ -899,8 +899,8 @@ namespace matplot {
         double bin_width_{0.0};
 
         // bin limits (if NaN, the limit comes from the data)
-        double bin_limits_min_;
-        double bin_limits_max_;
+        double bin_limits_min_{NaN};
+        double bin_limits_max_{NaN};
 
         // normalization algorithm
         enum normalization normalization_ { normalization::count };

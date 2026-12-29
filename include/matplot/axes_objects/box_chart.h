@@ -392,6 +392,8 @@ namespace matplot {
         void maybe_update_face_color();
 
       protected:
+        /** Put the values without a group in group 1 */
+        void maybe_complete_groups();
 
         // sample data
         std::vector<double> y_data_;
@@ -404,6 +406,7 @@ namespace matplot {
         color_array face_color_{{0.4f, 0, 0, 0}};
         bool manual_face_color_{false};
         color_array edge_color_{0, 0, 0, 0};
+        bool manual_edge_color_{false};
         float edge_width_{0.5};
         enum line_spec::marker_style whisker_style_{
             line_spec::marker_style::circle};

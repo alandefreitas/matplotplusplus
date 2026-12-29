@@ -169,7 +169,7 @@ int common_pipe::open(const std::string &cmd, char mode)
     return 0;
 }
 
-/// Closes the pipe opened by popen2 and waits for termination
+/** Closes the pipe opened by popen2 and waits for termination */
 int common_pipe::close(int *exit_code)
 {
     if (!opened())

@@ -278,7 +278,7 @@ namespace matplot {
         void make_sure_data_is_preprocessed();
 
       private:
-        std::array<double, 2> t_range_;
+        std::array<double, 2> t_range_{-5., 5.};
         std::vector<double> t_data_{};
         size_t mesh_density_{30};
         bool automatic_mesh_density_{true};

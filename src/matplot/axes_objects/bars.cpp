@@ -172,7 +172,7 @@ namespace matplot {
         if (!x_.empty()) {
             return *std::min_element(x_.begin(), x_.end());
         } else {
-            return static_cast<double>(ys_[0].size() + 1);
+            return 0.;
         }
     }
 

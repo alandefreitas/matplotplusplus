@@ -320,9 +320,6 @@ namespace matplot {
 
       public /* getters and setters bypassing the line_spec */:
       protected:
-        void maybe_update_circles_color();
-
-      protected:
         std::vector<double> x_{};           // x position
         std::vector<double> y_{};           // y position
         std::vector<double> radius_{};      // 1

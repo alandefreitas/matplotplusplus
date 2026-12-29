@@ -740,9 +740,9 @@ namespace matplot {
         @param rank_input Output iterator that receives the indices
         @param comp Comparison function applied to the values
     */
-    template <class T, class T2 = T, class FN = std::less<T>>
+    template <class T, class T2 = T, class FN = std::less<>>
     void rank_elements(T first, T last, T2 rank_input,
-                       FN comp = std::less<T>()) {
+                       FN comp = FN()) {
         using value_and_rank =
             std::pair<std::remove_reference_t<decltype(*first)> const *,
                       size_t>;
@@ -1052,6 +1052,25 @@ namespace matplot {
         channels when RGBA.
     */
     using image_channels_t = std::vector<image_channel_t>;
+
+    namespace detail {
+        /** Image channel from a matrix of any numeric type
+
+            @tparam T Type of the matrix
+            @param m Matrix with values from 0 to 255
+            @return Matrix with the same shape and one byte per pixel
+        */
+        template <class T> image_channel_t to_image_channel(const T &m) {
+            image_channel_t channel;
+            for (const auto &row : m) {
+                image_row_t &pixels = channel.emplace_back();
+                for (const auto &pixel : row) {
+                    pixels.emplace_back(static_cast<unsigned char>(pixel));
+                }
+            }
+            return channel;
+        }
+    } // namespace detail
 
     /** Read an image file into a list of color channels
 

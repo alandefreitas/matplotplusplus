@@ -7,25 +7,25 @@
 #include <matplot/freestanding/axes_functions.h>
 
 namespace matplot {
-    /// \brief Create a new axes in the current figure
+    /** Create a new axes in the current figure */
     axes_handle axes() {
         figure_handle h = gcf();
         return axes(h, false);
     }
 
-    /// \brief Create new axes in a figure
+    /** Create new axes in a figure */
     axes_handle axes(figure_handle parent, bool replace_if_overlap) {
         axes_handle h = std::make_shared<class axes_type>(parent);
         return axes(h, parent, replace_if_overlap);
     }
 
-    /// \brief Emplace axes in the figure
+    /** Emplace axes in the figure */
     axes_handle axes(axes_handle h, figure_handle parent,
                      bool replace_if_overlap) {
         return parent->add_axes(h, replace_if_overlap, replace_if_overlap);
     }
 
-    /// \brief Set the current axes as current axes in its figure
+    /** Set the current axes as current axes in its figure */
     axes_handle axes(axes_handle h) {
         // set axes' parent figure as current figure
         auto cf = h->parent();
@@ -35,7 +35,7 @@ namespace matplot {
         return h;
     }
 
-    /// \brief Create axes in the position in the current figure
+    /** Create axes in the position in the current figure */
     axes_handle axes(std::array<float, 4> position) {
         auto parent = gcf();
         return parent->add_axes(position);
@@ -86,7 +86,7 @@ namespace matplot {
 
     axes_handle nexttile(size_t index) { return gcf()->nexttile(index); }
 
-    /// \brief Get the current axes
+    /** Get the current axes */
     axes_handle gca() { return gcf()->current_axes(); }
 
     void cla(axes_handle ax) { ax->clear(); }
@@ -103,11 +103,23 @@ namespace matplot {
         return legend(gca(), names);
     }
 
+    legend_handle legend(axes_handle ax,
+                         std::initializer_list<std::string> names) {
+        return legend(ax, std::vector<std::string>(names));
+    }
+
+    legend_handle legend(std::initializer_list<std::string> names) {
+        return legend(gca(), names);
+    }
+
     legend_handle legend(axes_handle ax, bool v) {
         if (ax->legend() != nullptr) {
             ax->legend()->visible(v);
         } else {
             legend(ax, std::vector<std::string>{});
+            if (!v) {
+                ax->legend()->visible(false);
+            }
         }
         return ax->legend();
     }
@@ -483,12 +495,12 @@ namespace matplot {
 
     std::vector<std::vector<double>> colormap() { return colormap(gca()); }
 
-    /// \brief Sets limits on current axes
+    /** Sets limits on current axes */
     void axis(const std::array<double, 4> &limits_x_y) {
         axis(gca(), limits_x_y);
     }
 
-    /// \brief Sets limits on given axes
+    /** Sets limits on given axes */
     void axis(axes_handle ah, const std::array<double, 4> &limits_x_y) {
         ah->x_axis().limits({limits_x_y[0], limits_x_y[1]});
         ah->x_axis().limits_mode_auto(false);
@@ -504,24 +516,24 @@ namespace matplot {
         }
     }
 
-    /// \brief Sets limits on current axes
+    /** Sets limits on current axes */
     void xrange(const std::array<double, 2> &limits_x_y) {
         xrange(gca(), limits_x_y);
     }
 
-    /// \brief Sets limits on given axes
+    /** Sets limits on given axes */
     void xrange(axes_handle ah, const std::array<double, 2> &limits_x) {
         ah->x_axis().limits({limits_x[0], limits_x[1]});
         ah->x_axis().limits_mode_auto(false);
         ah->touch();
     }
 
-    /// \brief Sets limits on current axes
+    /** Sets limits on current axes */
     void yrange(const std::array<double, 2> &limits_x_y) {
         yrange(gca(), limits_x_y);
     }
 
-    /// \brief Sets limits on given axes
+    /** Sets limits on given axes */
     void yrange(axes_handle ah, const std::array<double, 2> &limits_y) {
         ah->y_axis().limits({limits_y[0], limits_y[1]});
         ah->y_axis().limits_mode_auto(false);
@@ -625,7 +637,7 @@ namespace matplot {
                          (static_cast<float>(old_width - new_width)) / 2.f);
         } else if (h > w) {
             double old_height = ax->height();
-            double new_height = h / ax->parent()->height();
+            double new_height = w / ax->parent()->height();
             ax->height(static_cast<float>(new_height));
             ax->y_origin(ax->y_origin() +
                          (static_cast<float>(old_height - new_height)) / 2.f);

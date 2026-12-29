@@ -192,6 +192,7 @@ namespace matplot {
     void legend::horizontal_location(
         legend::horizontal_alignment horizontal_location) {
         horizontal_location_ = horizontal_location;
+        touch();
     }
 
     legend::vertical_alignment legend::vertical_location() const {
@@ -201,6 +202,7 @@ namespace matplot {
     void
     legend::vertical_location(legend::vertical_alignment vertical_location) {
         vertical_location_ = vertical_location;
+        touch();
     }
 
     bool legend::manual_position() const { return manual_position_; }
@@ -230,7 +232,7 @@ namespace matplot {
     void legend::visible(bool visible) {
         if (visible_ != visible) {
             visible_ = visible;
-            if (strings_.empty() && !parent_->children().empty()) {
+            if (visible && strings_.empty() && !parent_->children().empty()) {
                 for (size_t i = 0; i < parent_->children().size(); ++i) {
                     strings_.emplace_back("data" + num2str(i + 1));
                 }
@@ -299,5 +301,8 @@ namespace matplot {
 
     bool legend::opaque() const { return opaque_; }
 
-    void legend::opaque(bool opaque) { opaque_ = opaque; }
+    void legend::opaque(bool opaque) {
+        opaque_ = opaque;
+        touch();
+    }
 } // namespace matplot

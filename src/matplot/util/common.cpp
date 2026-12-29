@@ -390,7 +390,7 @@ namespace matplot {
         return rad;
     }
 
-    double deg2rad(double rho) { return rho * 180. / pi; }
+    double deg2rad(double degrees) { return pi * degrees / 180; }
 
     double round_polar_max(double polar_max) {
         // we need to round the polar max because gnuplot
@@ -581,7 +581,7 @@ namespace matplot {
     }
 
     vector_2d ones(size_t rows, size_t cols) {
-        return vector_2d(rows, vector_1d(cols, 0.));
+        return vector_2d(rows, vector_1d(cols, 1.));
     }
 
     image_channels_t
@@ -680,9 +680,17 @@ namespace matplot {
     }
 
     image_channel_t rgb2gray(const image_channels_t &A) {
-        image_channel_t img(A[0].size(), image_row_t(A[0][0].size()));
-        for (size_t i = 0; i < A.size(); ++i) {
-            for (size_t j = 0; j < A[i].size(); ++j) {
+        if (A.empty()) {
+            return image_channel_t{};
+        }
+        if (A.size() < 3) {
+            // the image is already in grayscale
+            return A[0];
+        }
+        image_channel_t img(A[0].size());
+        for (size_t i = 0; i < img.size(); ++i) {
+            img[i].resize(A[0][i].size());
+            for (size_t j = 0; j < img[i].size(); ++j) {
                 img[i][j] = (A[0][i][j] + A[1][i][j] + A[2][i][j]) / 3;
             }
         }
@@ -823,14 +831,12 @@ namespace matplot {
         // get the max_cloud_size most frequent tokens
         std::vector<std::string> unique_tokens;
         std::vector<size_t> token_count;
-        size_t i = 0;
         for (const auto &[count, token] : frequency_word) {
-            unique_tokens.emplace_back(token);
-            token_count.emplace_back(count);
-            ++i;
-            if (i > max_cloud_size) {
+            if (unique_tokens.size() >= max_cloud_size) {
                 break;
             }
+            unique_tokens.emplace_back(token);
+            token_count.emplace_back(count);
         }
 
         // return tokens and counts
