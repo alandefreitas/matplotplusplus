@@ -18,6 +18,11 @@ theme:
     - content.code.annotate
     - content.code.copy
     - navigation.footer
+    # The title of a section opens its index.md
+    - navigation.indexes
+    - navigation.path
+    # Each page has only its part of the menu, or the gallery makes them all four times larger
+    - navigation.prune
     - navigation.tabs
     - navigation.top
     - search.highlight
@@ -48,7 +53,7 @@ theme:
 
 edit_uri: ""
 
-copyright: Copyright &copy; Alan Freitas
+copyright: Copyright &copy; Alan de Freitas
 
 markdown_extensions:
   - abbr
@@ -248,6 +253,787 @@ nav:
       - Get Involved: user/community/get-involved.md
       - Contributors: user/community/contributors.md
     - References: user/references.md
+  - Gallery:
+    - gallery/index.md
+    - Line Plots:
+      - gallery/line-plots/index.md
+      - Line Plot:
+        - gallery/line-plots/line-plot/index.md
+        - Lines and markers: gallery/line-plots/line-plot/lines-and-markers.md
+        - Set of vectors: gallery/line-plots/line-plot/set-of-vectors.md
+        - Three lines: gallery/line-plots/line-plot/three-lines.md
+        - Line styles: gallery/line-plots/line-plot/line-styles.md
+        - Markers on some points: gallery/line-plots/line-plot/markers-on-some-points.md
+        - Marker size and colors: gallery/line-plots/line-plot/marker-size-and-colors.md
+        - Title and labels: gallery/line-plots/line-plot/title-and-labels.md
+        - Time axis: gallery/line-plots/line-plot/time-axis.md
+        - Two tiles: gallery/line-plots/line-plot/two-tiles.md
+        - Style of each line: gallery/line-plots/line-plot/style-of-each-line.md
+        - Circle: gallery/line-plots/line-plot/circle.md
+        - Only y values: gallery/line-plots/line-plot/only-y-values.md
+      - Line Plot 3D:
+        - gallery/line-plots/line-plot-3d/index.md
+        - Helix: gallery/line-plots/line-plot-3d/helix.md
+        - Two lines: gallery/line-plots/line-plot-3d/two-lines.md
+        - Matrix of lines: gallery/line-plots/line-plot-3d/matrix-of-lines.md
+        - Spinning plot: gallery/line-plots/line-plot-3d/spinning-plot.md
+        - Markers: gallery/line-plots/line-plot-3d/markers.md
+        - Line style: gallery/line-plots/line-plot-3d/line-style.md
+        - Line width: gallery/line-plots/line-plot-3d/line-width.md
+        - Two helices: gallery/line-plots/line-plot-3d/two-helices.md
+        - Durations: gallery/line-plots/line-plot-3d/durations.md
+        - One marker: gallery/line-plots/line-plot-3d/one-marker.md
+      - Stairs:
+        - gallery/line-plots/stairs/index.md
+        - One line: gallery/line-plots/stairs/one-line.md
+        - Two lines: gallery/line-plots/stairs/two-lines.md
+        - With x values: gallery/line-plots/stairs/with-x-values.md
+        - Two lines with x values: gallery/line-plots/stairs/two-lines-with-x-values.md
+        - Different x values: gallery/line-plots/stairs/different-x-values.md
+        - Line style and markers: gallery/line-plots/stairs/line-style-and-markers.md
+        - Marker color: gallery/line-plots/stairs/marker-color.md
+        - Two tiles: gallery/line-plots/stairs/two-tiles.md
+        - Style of each line: gallery/line-plots/stairs/style-of-each-line.md
+        - Compared with a line: gallery/line-plots/stairs/compared-with-a-line.md
+      - Error Bars:
+        - gallery/line-plots/error-bars/index.md
+        - Vertical bars: gallery/line-plots/error-bars/vertical-bars.md
+        - Filled area: gallery/line-plots/error-bars/filled-area.md
+        - Different sizes: gallery/line-plots/error-bars/different-sizes.md
+        - Horizontal bars: gallery/line-plots/error-bars/horizontal-bars.md
+        - Both directions: gallery/line-plots/error-bars/both-directions.md
+        - Only markers: gallery/line-plots/error-bars/only-markers.md
+        - Different sizes on each side: gallery/line-plots/error-bars/different-sizes-on-each-side.md
+        - Marker colors: gallery/line-plots/error-bars/marker-colors.md
+        - Cap size: gallery/line-plots/error-bars/cap-size.md
+        - Markers and line color: gallery/line-plots/error-bars/markers-and-line-color.md
+      - Area:
+        - gallery/line-plots/area/index.md
+        - Stacked areas: gallery/line-plots/area/stacked-areas.md
+        - Base value: gallery/line-plots/area/base-value.md
+        - Colors: gallery/line-plots/area/colors.md
+        - Saved to a file: gallery/line-plots/area/saved-to-a-file.md
+      - Loglog Plot:
+        - gallery/line-plots/loglog-plot/index.md
+        - One line: gallery/line-plots/loglog-plot/one-line.md
+        - Two lines: gallery/line-plots/loglog-plot/two-lines.md
+        - Ticks: gallery/line-plots/loglog-plot/ticks.md
+        - Markers: gallery/line-plots/loglog-plot/markers.md
+        - Legend: gallery/line-plots/loglog-plot/legend.md
+        - Only y values: gallery/line-plots/loglog-plot/only-y-values.md
+        - Matrix of lines: gallery/line-plots/loglog-plot/matrix-of-lines.md
+        - Two tiles: gallery/line-plots/loglog-plot/two-tiles.md
+        - Style of each line: gallery/line-plots/loglog-plot/style-of-each-line.md
+      - Semilogx Plot:
+        - gallery/line-plots/semilogx-plot/index.md
+        - Logarithmic x axis: gallery/line-plots/semilogx-plot/logarithmic-x-axis.md
+      - Semilogy Plot:
+        - gallery/line-plots/semilogy-plot/index.md
+        - Logarithmic y axis: gallery/line-plots/semilogy-plot/logarithmic-y-axis.md
+      - Function Plot:
+        - gallery/line-plots/function-plot/index.md
+        - Two functions: gallery/line-plots/function-plot/two-functions.md
+        - Parametric curve: gallery/line-plots/function-plot/parametric-curve.md
+        - Piecewise function: gallery/line-plots/function-plot/piecewise-function.md
+        - Line styles: gallery/line-plots/function-plot/line-styles.md
+        - Line style and markers: gallery/line-plots/function-plot/line-style-and-markers.md
+        - Ticks in multiples of π: gallery/line-plots/function-plot/ticks-in-multiples-of-pi.md
+      - Function Plot 3D:
+        - gallery/line-plots/function-plot-3d/index.md
+        - Helix: gallery/line-plots/function-plot-3d/helix.md
+        - Range: gallery/line-plots/function-plot-3d/range.md
+        - Line styles: gallery/line-plots/function-plot-3d/line-styles.md
+        - Spinning plot: gallery/line-plots/function-plot-3d/spinning-plot.md
+        - Ticks in multiples of π: gallery/line-plots/function-plot-3d/ticks-in-multiples-of-pi.md
+      - Implicit Function:
+        - gallery/line-plots/implicit-function/index.md
+        - Hyperbola: gallery/line-plots/implicit-function/hyperbola.md
+        - Range: gallery/line-plots/implicit-function/range.md
+        - Two circles: gallery/line-plots/implicit-function/two-circles.md
+        - Line style: gallery/line-plots/implicit-function/line-style.md
+    - Data Distribution:
+      - gallery/data-distribution/index.md
+      - Histogram:
+        - gallery/data-distribution/histogram/index.md
+        - Automatic bins: gallery/data-distribution/histogram/automatic-bins.md
+        - Binning algorithms: gallery/data-distribution/histogram/binning-algorithms.md
+        - Normalization: gallery/data-distribution/histogram/normalization.md
+        - Number of bins: gallery/data-distribution/histogram/number-of-bins.md
+        - Changing the number of bins: gallery/data-distribution/histogram/changing-the-number-of-bins.md
+        - Bin edges: gallery/data-distribution/histogram/bin-edges.md
+        - Categories: gallery/data-distribution/histogram/categories.md
+        - Probability: gallery/data-distribution/histogram/probability.md
+        - Two histograms: gallery/data-distribution/histogram/two-histograms.md
+        - Colors: gallery/data-distribution/histogram/colors.md
+        - Density function: gallery/data-distribution/histogram/density-function.md
+        - Updating the bins: gallery/data-distribution/histogram/updating-the-bins.md
+        - Bootstrap samples: gallery/data-distribution/histogram/bootstrap-samples.md
+      - Boxplot:
+        - gallery/data-distribution/boxplot/index.md
+        - One box: gallery/data-distribution/boxplot/one-box.md
+        - Groups: gallery/data-distribution/boxplot/groups.md
+        - Box styles: gallery/data-distribution/boxplot/box-styles.md
+      - Scatter Plot:
+        - gallery/data-distribution/scatter-plot/index.md
+        - Points: gallery/data-distribution/scatter-plot/points.md
+        - Marker sizes: gallery/data-distribution/scatter-plot/marker-sizes.md
+        - Marker colors: gallery/data-distribution/scatter-plot/marker-colors.md
+        - Filled markers: gallery/data-distribution/scatter-plot/filled-markers.md
+        - Diamond markers: gallery/data-distribution/scatter-plot/diamond-markers.md
+        - Marker face color: gallery/data-distribution/scatter-plot/marker-face-color.md
+        - Two tiles: gallery/data-distribution/scatter-plot/two-tiles.md
+        - Spiral: gallery/data-distribution/scatter-plot/spiral.md
+      - Scatter Plot 3D:
+        - gallery/data-distribution/scatter-plot-3d/index.md
+        - Sphere: gallery/data-distribution/scatter-plot-3d/sphere.md
+        - Marker sizes: gallery/data-distribution/scatter-plot-3d/marker-sizes.md
+        - Marker colors: gallery/data-distribution/scatter-plot-3d/marker-colors.md
+        - Filled markers: gallery/data-distribution/scatter-plot-3d/filled-markers.md
+        - Star markers: gallery/data-distribution/scatter-plot-3d/star-markers.md
+        - View angle: gallery/data-distribution/scatter-plot-3d/view-angle.md
+      - Binned Scatter Plots:
+        - gallery/data-distribution/binned-scatter-plots/index.md
+        - Compared with a scatter plot: gallery/data-distribution/binned-scatter-plots/compared-with-a-scatter-plot.md
+        - Styles: gallery/data-distribution/binned-scatter-plots/styles.md
+        - Binning algorithms: gallery/data-distribution/binned-scatter-plots/binning-algorithms.md
+        - Normalization: gallery/data-distribution/binned-scatter-plots/normalization.md
+        - Number of bins: gallery/data-distribution/binned-scatter-plots/number-of-bins.md
+        - Point colors: gallery/data-distribution/binned-scatter-plots/point-colors.md
+        - Heatmap: gallery/data-distribution/binned-scatter-plots/heatmap.md
+      - Plot Matrix:
+        - gallery/data-distribution/plot-matrix/index.md
+        - Two matrices: gallery/data-distribution/plot-matrix/two-matrices.md
+        - One matrix: gallery/data-distribution/plot-matrix/one-matrix.md
+        - Star markers: gallery/data-distribution/plot-matrix/star-markers.md
+        - Style of one plot: gallery/data-distribution/plot-matrix/style-of-one-plot.md
+      - Parallel Coordinates:
+        - gallery/data-distribution/parallel-coordinates/index.md
+        - Three variables: gallery/data-distribution/parallel-coordinates/three-variables.md
+        - Four variables: gallery/data-distribution/parallel-coordinates/four-variables.md
+        - Line colors: gallery/data-distribution/parallel-coordinates/line-colors.md
+      - Pie Chart:
+        - gallery/data-distribution/pie-chart/index.md
+        - Slices: gallery/data-distribution/pie-chart/slices.md
+        - Exploded slices: gallery/data-distribution/pie-chart/exploded-slices.md
+        - Labels: gallery/data-distribution/pie-chart/labels.md
+        - Partial pie: gallery/data-distribution/pie-chart/partial-pie.md
+        - Two tiles: gallery/data-distribution/pie-chart/two-tiles.md
+        - Exploded slices with labels: gallery/data-distribution/pie-chart/exploded-slices-with-labels.md
+      - Heatmap:
+        - gallery/data-distribution/heatmap/index.md
+        - Matrix: gallery/data-distribution/heatmap/matrix.md
+        - Title and labels: gallery/data-distribution/heatmap/title-and-labels.md
+        - Mean values: gallery/data-distribution/heatmap/mean-values.md
+        - Table of orders: gallery/data-distribution/heatmap/table-of-orders.md
+        - Counts by region: gallery/data-distribution/heatmap/counts-by-region.md
+        - Normalized columns: gallery/data-distribution/heatmap/normalized-columns.md
+        - Normalized rows: gallery/data-distribution/heatmap/normalized-rows.md
+      - Word Cloud:
+        - gallery/data-distribution/word-cloud/index.md
+        - Words of a text: gallery/data-distribution/word-cloud/words-of-a-text.md
+        - Words and counts: gallery/data-distribution/word-cloud/words-and-counts.md
+        - Big words: gallery/data-distribution/word-cloud/big-words.md
+        - Random colors: gallery/data-distribution/word-cloud/random-colors.md
+    - Discrete Data:
+      - gallery/discrete-data/index.md
+      - Bar Plot:
+        - gallery/discrete-data/bar-plot/index.md
+        - Bars: gallery/discrete-data/bar-plot/bars.md
+        - With x values: gallery/discrete-data/bar-plot/with-x-values.md
+        - Bar width: gallery/discrete-data/bar-plot/bar-width.md
+        - Groups: gallery/discrete-data/bar-plot/groups.md
+        - Stacked bars: gallery/discrete-data/bar-plot/stacked-bars.md
+        - Stacked bars with x values: gallery/discrete-data/bar-plot/stacked-bars-with-x-values.md
+        - Categories: gallery/discrete-data/bar-plot/categories.md
+        - Values on the bars: gallery/discrete-data/bar-plot/values-on-the-bars.md
+        - Two tiles: gallery/discrete-data/bar-plot/two-tiles.md
+        - Bar color: gallery/discrete-data/bar-plot/bar-color.md
+        - Edge color: gallery/discrete-data/bar-plot/edge-color.md
+        - One different bar: gallery/discrete-data/bar-plot/one-different-bar.md
+        - Color of one group: gallery/discrete-data/bar-plot/color-of-one-group.md
+      - Pareto Chart:
+        - gallery/discrete-data/pareto-chart/index.md
+        - Values: gallery/discrete-data/pareto-chart/values.md
+        - Labels: gallery/discrete-data/pareto-chart/labels.md
+        - All values: gallery/discrete-data/pareto-chart/all-values.md
+        - Unsorted values: gallery/discrete-data/pareto-chart/unsorted-values.md
+      - Stem Plot:
+        - gallery/discrete-data/stem-plot/index.md
+        - Matrix of stems: gallery/discrete-data/stem-plot/matrix-of-stems.md
+        - With x values: gallery/discrete-data/stem-plot/with-x-values.md
+        - Two series: gallery/discrete-data/stem-plot/two-series.md
+        - Two ranges: gallery/discrete-data/stem-plot/two-ranges.md
+        - Filled markers: gallery/discrete-data/stem-plot/filled-markers.md
+        - Line style and markers: gallery/discrete-data/stem-plot/line-style-and-markers.md
+        - Marker color: gallery/discrete-data/stem-plot/marker-color.md
+        - Two tiles: gallery/discrete-data/stem-plot/two-tiles.md
+        - Without the zero line: gallery/discrete-data/stem-plot/without-the-zero-line.md
+      - Stem Plot 3D:
+        - gallery/discrete-data/stem-plot-3d/index.md
+        - One row: gallery/discrete-data/stem-plot-3d/one-row.md
+        - One column: gallery/discrete-data/stem-plot-3d/one-column.md
+        - Matrix of stems: gallery/discrete-data/stem-plot-3d/matrix-of-stems.md
+        - With x and y values: gallery/discrete-data/stem-plot-3d/with-x-and-y-values.md
+        - Grid of stems: gallery/discrete-data/stem-plot-3d/grid-of-stems.md
+        - Filled markers: gallery/discrete-data/stem-plot-3d/filled-markers.md
+        - Line style and markers: gallery/discrete-data/stem-plot-3d/line-style-and-markers.md
+        - Spiral: gallery/discrete-data/stem-plot-3d/spiral.md
+        - Marker color: gallery/discrete-data/stem-plot-3d/marker-color.md
+        - Two tiles: gallery/discrete-data/stem-plot-3d/two-tiles.md
+        - Colors and view: gallery/discrete-data/stem-plot-3d/colors-and-view.md
+    - Geography:
+      - gallery/geography/index.md
+      - Geoplot:
+        - gallery/geography/geoplot/index.md
+        - Line on a map: gallery/geography/geoplot/line-on-a-map.md
+        - City names: gallery/geography/geoplot/city-names.md
+        - Shortest path: gallery/geography/geoplot/shortest-path.md
+        - Three cities: gallery/geography/geoplot/three-cities.md
+        - Map colors: gallery/geography/geoplot/map-colors.md
+        - Trip across Europe: gallery/geography/geoplot/trip-across-europe.md
+        - Trip across the Americas: gallery/geography/geoplot/trip-across-the-americas.md
+      - Geoscatter Plot:
+        - gallery/geography/geoscatter-plot/index.md
+        - Sizes and colors: gallery/geography/geoscatter-plot/sizes-and-colors.md
+        - Map colors: gallery/geography/geoscatter-plot/map-colors.md
+      - Geobubble:
+        - gallery/geography/geobubble/index.md
+        - Tsunami heights: gallery/geography/geobubble/tsunami-heights.md
+        - Tsunami causes: gallery/geography/geobubble/tsunami-causes.md
+      - Geodensity Plot:
+        - gallery/geography/geodensity-plot/index.md
+        - Density of points: gallery/geography/geodensity-plot/density-of-points.md
+    - Polar Plots:
+      - gallery/polar-plots/index.md
+      - Polar Line Plot:
+        - gallery/polar-plots/polar-line-plot/index.md
+        - Rose: gallery/polar-plots/polar-line-plot/rose.md
+        - Spiral: gallery/polar-plots/polar-line-plot/spiral.md
+        - Two lines: gallery/polar-plots/polar-line-plot/two-lines.md
+        - Only radius values: gallery/polar-plots/polar-line-plot/only-radius-values.md
+        - Radius limits: gallery/polar-plots/polar-line-plot/radius-limits.md
+        - Line style and markers: gallery/polar-plots/polar-line-plot/line-style-and-markers.md
+        - Marker color: gallery/polar-plots/polar-line-plot/marker-color.md
+        - Complex numbers: gallery/polar-plots/polar-line-plot/complex-numbers.md
+      - Polar Scatter Plot:
+        - gallery/polar-plots/polar-scatter-plot/index.md
+        - Points: gallery/polar-plots/polar-scatter-plot/points.md
+        - Filled markers: gallery/polar-plots/polar-scatter-plot/filled-markers.md
+        - Sizes and colors: gallery/polar-plots/polar-scatter-plot/sizes-and-colors.md
+        - Angles in degrees: gallery/polar-plots/polar-scatter-plot/angles-in-degrees.md
+        - Two series: gallery/polar-plots/polar-scatter-plot/two-series.md
+        - Marker style: gallery/polar-plots/polar-scatter-plot/marker-style.md
+      - Polar Histogram:
+        - gallery/polar-plots/polar-histogram/index.md
+        - Six bins: gallery/polar-plots/polar-histogram/six-bins.md
+        - Many samples: gallery/polar-plots/polar-histogram/many-samples.md
+        - Bar color: gallery/polar-plots/polar-histogram/bar-color.md
+        - Only the outline: gallery/polar-plots/polar-histogram/only-the-outline.md
+        - Poisson samples: gallery/polar-plots/polar-histogram/poisson-samples.md
+      - Compass:
+        - gallery/polar-plots/compass/index.md
+        - Arrows: gallery/polar-plots/compass/arrows.md
+        - Compared with vectors: gallery/polar-plots/compass/compared-with-vectors.md
+      - Polar Function:
+        - gallery/polar-plots/polar-function/index.md
+        - Expression as text: gallery/polar-plots/polar-function/expression-as-text.md
+        - C++ function: gallery/polar-plots/polar-function/cpp-function.md
+    - Contour Plots:
+      - gallery/contour-plots/index.md
+      - Contour:
+        - gallery/contour-plots/contour/index.md
+        - Contour lines: gallery/contour-plots/contour/contour-lines.md
+        - Number of levels: gallery/contour-plots/contour/number-of-levels.md
+        - One level: gallery/contour-plots/contour/one-level.md
+        - Dashed lines: gallery/contour-plots/contour/dashed-lines.md
+        - Labels: gallery/contour-plots/contour/labels.md
+        - Line width: gallery/contour-plots/contour/line-width.md
+        - Label font: gallery/contour-plots/contour/label-font.md
+        - Gap in the data: gallery/contour-plots/contour/gap-in-the-data.md
+      - Filled Contour:
+        - gallery/contour-plots/filled-contour/index.md
+        - Filled levels: gallery/contour-plots/filled-contour/filled-levels.md
+        - Number of levels: gallery/contour-plots/filled-contour/number-of-levels.md
+        - Labels: gallery/contour-plots/filled-contour/labels.md
+        - One level: gallery/contour-plots/filled-contour/one-level.md
+        - Dashed lines: gallery/contour-plots/filled-contour/dashed-lines.md
+        - Line width: gallery/contour-plots/filled-contour/line-width.md
+      - Function Contour:
+        - gallery/contour-plots/function-contour/index.md
+        - Contour lines: gallery/contour-plots/function-contour/contour-lines.md
+        - Two functions: gallery/contour-plots/function-contour/two-functions.md
+        - Dashed lines: gallery/contour-plots/function-contour/dashed-lines.md
+        - Overlapping functions: gallery/contour-plots/function-contour/overlapping-functions.md
+        - Chosen levels: gallery/contour-plots/function-contour/chosen-levels.md
+        - Filled levels: gallery/contour-plots/function-contour/filled-levels.md
+        - Number of levels: gallery/contour-plots/function-contour/number-of-levels.md
+        - Three levels: gallery/contour-plots/function-contour/three-levels.md
+        - Rastrigin function: gallery/contour-plots/function-contour/rastrigin-function.md
+        - Ackley function: gallery/contour-plots/function-contour/ackley-function.md
+        - Rosenbrock function: gallery/contour-plots/function-contour/rosenbrock-function.md
+    - Vector Fields:
+      - gallery/vector-fields/index.md
+      - Quiver:
+        - gallery/vector-fields/quiver/index.md
+        - Arrows: gallery/vector-fields/quiver/arrows.md
+        - Longer arrows: gallery/vector-fields/quiver/longer-arrows.md
+        - Original size: gallery/vector-fields/quiver/original-size.md
+        - Gradient over a contour: gallery/vector-fields/quiver/gradient-over-a-contour.md
+        - Rastrigin gradient: gallery/vector-fields/quiver/rastrigin-gradient.md
+        - Colors by magnitude: gallery/vector-fields/quiver/colors-by-magnitude.md
+      - Quiver 3D:
+        - gallery/vector-fields/quiver-3d/index.md
+        - Arrows on a surface: gallery/vector-fields/quiver-3d/arrows-on-a-surface.md
+        - Colors by magnitude: gallery/vector-fields/quiver-3d/colors-by-magnitude.md
+      - Feather:
+        - gallery/vector-fields/feather/index.md
+        - Arrows from a line: gallery/vector-fields/feather/arrows-from-a-line.md
+    - Surfaces:
+      - gallery/surfaces/index.md
+      - Surface:
+        - gallery/surfaces/surface/index.md
+        - Rastrigin function: gallery/surfaces/surface/rastrigin-function.md
+        - Sines and cosines: gallery/surfaces/surface/sines-and-cosines.md
+        - Color values: gallery/surfaces/surface/color-values.md
+        - Transparent surface: gallery/surfaces/surface/transparent-surface.md
+        - Lighting: gallery/surfaces/surface/lighting.md
+        - Lighting without edges: gallery/surfaces/surface/lighting-without-edges.md
+      - Surface with Contour:
+        - gallery/surfaces/surface-with-contour/index.md
+        - Rastrigin function: gallery/surfaces/surface-with-contour/rastrigin-function.md
+        - Sines and cosines: gallery/surfaces/surface-with-contour/sines-and-cosines.md
+        - Color values: gallery/surfaces/surface-with-contour/color-values.md
+        - One color: gallery/surfaces/surface-with-contour/one-color.md
+      - Mesh:
+        - gallery/surfaces/mesh/index.md
+        - Sinc function: gallery/surfaces/mesh/sinc-function.md
+        - Color values: gallery/surfaces/mesh/color-values.md
+        - Transparent mesh: gallery/surfaces/mesh/transparent-mesh.md
+        - See-through mesh: gallery/surfaces/mesh/see-through-mesh.md
+      - Mesh with Contour:
+        - gallery/surfaces/mesh-with-contour/index.md
+        - Peaks: gallery/surfaces/mesh-with-contour/peaks.md
+        - Color values: gallery/surfaces/mesh-with-contour/color-values.md
+        - Line colors: gallery/surfaces/mesh-with-contour/line-colors.md
+      - Mesh with Curtain:
+        - gallery/surfaces/mesh-with-curtain/index.md
+        - Peaks: gallery/surfaces/mesh-with-curtain/peaks.md
+        - Color values: gallery/surfaces/mesh-with-curtain/color-values.md
+        - Line color: gallery/surfaces/mesh-with-curtain/line-color.md
+      - Function Surface:
+        - gallery/surfaces/function-surface/index.md
+        - Sines and cosines: gallery/surfaces/function-surface/sines-and-cosines.md
+        - Two functions: gallery/surfaces/function-surface/two-functions.md
+        - Parametric surface: gallery/surfaces/function-surface/parametric-surface.md
+        - Ticks in multiples of π: gallery/surfaces/function-surface/ticks-in-multiples-of-pi.md
+        - Two styles: gallery/surfaces/function-surface/two-styles.md
+        - Transparent surface: gallery/surfaces/function-surface/transparent-surface.md
+        - With contour lines: gallery/surfaces/function-surface/with-contour-lines.md
+        - Mesh density: gallery/surfaces/function-surface/mesh-density.md
+      - Function Mesh:
+        - gallery/surfaces/function-mesh/index.md
+        - Sines and cosines: gallery/surfaces/function-mesh/sines-and-cosines.md
+        - Parametric mesh: gallery/surfaces/function-mesh/parametric-mesh.md
+        - Two functions: gallery/surfaces/function-mesh/two-functions.md
+        - Line color: gallery/surfaces/function-mesh/line-color.md
+      - Waterfall:
+        - gallery/surfaces/waterfall/index.md
+        - Peaks: gallery/surfaces/waterfall/peaks.md
+        - Color values: gallery/surfaces/waterfall/color-values.md
+        - Line color: gallery/surfaces/waterfall/line-color.md
+      - Fence:
+        - gallery/surfaces/fence/index.md
+        - Peaks: gallery/surfaces/fence/peaks.md
+        - Color of each row: gallery/surfaces/fence/color-of-each-row.md
+        - Line color: gallery/surfaces/fence/line-color.md
+      - Ribbon:
+        - gallery/surfaces/ribbon/index.md
+        - Peaks: gallery/surfaces/ribbon/peaks.md
+        - Color values: gallery/surfaces/ribbon/color-values.md
+        - Line color: gallery/surfaces/ribbon/line-color.md
+        - Rastrigin function: gallery/surfaces/ribbon/rastrigin-function.md
+    - Graphs:
+      - gallery/graphs/index.md
+      - Undirected Graph:
+        - gallery/graphs/undirected-graph/index.md
+        - Many nodes: gallery/graphs/undirected-graph/many-nodes.md
+        - Line style and markers: gallery/graphs/undirected-graph/line-style-and-markers.md
+        - Node positions: gallery/graphs/undirected-graph/node-positions.md
+        - Line width by weight: gallery/graphs/undirected-graph/line-width-by-weight.md
+        - Animated layout: gallery/graphs/undirected-graph/animated-layout.md
+        - Edge labels: gallery/graphs/undirected-graph/edge-labels.md
+      - Directed Graph:
+        - gallery/graphs/directed-graph/index.md
+        - Arrows between nodes: gallery/graphs/directed-graph/arrows-between-nodes.md
+        - Node and edge labels: gallery/graphs/directed-graph/node-and-edge-labels.md
+        - Styles and positions: gallery/graphs/directed-graph/styles-and-positions.md
+    - Images:
+      - gallery/images/index.md
+      - Image Show:
+        - gallery/images/image-show/index.md
+        - Grayscale image: gallery/images/image-show/grayscale-image.md
+        - Color image: gallery/images/image-show/color-image.md
+        - Black and white: gallery/images/image-show/black-and-white.md
+        - From a file name: gallery/images/image-show/from-a-file-name.md
+        - Green colormap: gallery/images/image-show/green-colormap.md
+        - Default colormap: gallery/images/image-show/default-colormap.md
+        - Color vignette: gallery/images/image-show/color-vignette.md
+        - Grayscale vignette: gallery/images/image-show/grayscale-vignette.md
+        - Small image: gallery/images/image-show/small-image.md
+        - Resize methods: gallery/images/image-show/resize-methods.md
+        - Saved with a colormap: gallery/images/image-show/saved-with-a-colormap.md
+      - Image Matrix:
+        - gallery/images/image-matrix/index.md
+        - Matrix as an image: gallery/images/image-matrix/matrix-as-an-image.md
+        - Scaled colors: gallery/images/image-matrix/scaled-colors.md
+        - Position: gallery/images/image-matrix/position.md
+        - RGB channels: gallery/images/image-matrix/rgb-channels.md
+        - Over a line: gallery/images/image-matrix/over-a-line.md
+      - Scaled Image:
+        - gallery/images/scaled-image/index.md
+        - Matrix as an image: gallery/images/scaled-image/matrix-as-an-image.md
+        - Position: gallery/images/scaled-image/position.md
+        - Color limits: gallery/images/scaled-image/color-limits.md
+        - Transparency: gallery/images/scaled-image/transparency.md
+    - Annotations:
+      - gallery/annotations/index.md
+      - Text:
+        - gallery/annotations/text/index.md
+        - One label: gallery/annotations/text/one-label.md
+        - Same text on two points: gallery/annotations/text/same-text-on-two-points.md
+        - Two labels: gallery/annotations/text/two-labels.md
+        - Two lines of text: gallery/annotations/text/two-lines-of-text.md
+        - Several texts: gallery/annotations/text/several-texts.md
+        - Font size and color: gallery/annotations/text/font-size-and-color.md
+        - Size and color of each label: gallery/annotations/text/size-and-color-of-each-label.md
+        - Greek letters and powers: gallery/annotations/text/greek-letters-and-powers.md
+      - Text with Arrow:
+        - gallery/annotations/text-with-arrow/index.md
+        - Text and arrow: gallery/annotations/text-with-arrow/text-and-arrow.md
+        - Colors: gallery/annotations/text-with-arrow/colors.md
+      - Rectangle:
+        - gallery/annotations/rectangle/index.md
+        - Over a plot: gallery/annotations/rectangle/over-a-plot.md
+        - Curvature: gallery/annotations/rectangle/curvature.md
+        - Rectangle and circle: gallery/annotations/rectangle/rectangle-and-circle.md
+        - Fill and border: gallery/annotations/rectangle/fill-and-border.md
+        - With text and arrows: gallery/annotations/rectangle/with-text-and-arrows.md
+      - Filled Polygon:
+        - gallery/annotations/filled-polygon/index.md
+        - Octagon: gallery/annotations/filled-polygon/octagon.md
+      - Ellipse:
+        - gallery/annotations/ellipse/index.md
+        - Around a point: gallery/annotations/ellipse/around-a-point.md
+      - Textbox:
+        - gallery/annotations/textbox/index.md
+        - Text in a box: gallery/annotations/textbox/text-in-a-box.md
+      - Arrow:
+        - gallery/annotations/arrow/index.md
+        - Arrow over a plot: gallery/annotations/arrow/arrow-over-a-plot.md
+        - Color and width: gallery/annotations/arrow/color-and-width.md
+      - Line:
+        - gallery/annotations/line/index.md
+        - Line and arrow: gallery/annotations/line/line-and-arrow.md
+    - Appearance:
+      - gallery/appearance/index.md
+      - Labels:
+        - gallery/appearance/labels/index.md
+        - Title:
+          - gallery/appearance/labels/title/index.md
+          - Title: gallery/appearance/labels/title/title.md
+          - Variable value: gallery/appearance/labels/title/variable-value.md
+          - Color: gallery/appearance/labels/title/color.md
+          - Italic text: gallery/appearance/labels/title/italic-text.md
+          - Greek letters and indices: gallery/appearance/labels/title/greek-letters-and-indices.md
+          - Two lines of text: gallery/appearance/labels/title/two-lines-of-text.md
+          - Plain text: gallery/appearance/labels/title/plain-text.md
+          - One title per tile: gallery/appearance/labels/title/one-title-per-tile.md
+        - Subplot Title:
+          - gallery/appearance/labels/subplot-title/index.md
+          - Title of the grid: gallery/appearance/labels/subplot-title/title-of-the-grid.md
+          - Font size and color: gallery/appearance/labels/subplot-title/font-size-and-color.md
+        - X Label:
+          - gallery/appearance/labels/x-label/index.md
+          - Label: gallery/appearance/labels/x-label/label.md
+          - Two lines of text: gallery/appearance/labels/x-label/two-lines-of-text.md
+          - Math symbols: gallery/appearance/labels/x-label/math-symbols.md
+          - Variable value: gallery/appearance/labels/x-label/variable-value.md
+          - Powers and indices: gallery/appearance/labels/x-label/powers-and-indices.md
+          - Font: gallery/appearance/labels/x-label/font.md
+          - One tile: gallery/appearance/labels/x-label/one-tile.md
+          - Color: gallery/appearance/labels/x-label/color.md
+        - Y Label:
+          - gallery/appearance/labels/y-label/index.md
+          - Label: gallery/appearance/labels/y-label/label.md
+          - Two lines of text: gallery/appearance/labels/y-label/two-lines-of-text.md
+          - Math symbols: gallery/appearance/labels/y-label/math-symbols.md
+          - Variable value: gallery/appearance/labels/y-label/variable-value.md
+          - Powers: gallery/appearance/labels/y-label/powers.md
+          - Font: gallery/appearance/labels/y-label/font.md
+          - One tile: gallery/appearance/labels/y-label/one-tile.md
+          - Color: gallery/appearance/labels/y-label/color.md
+        - Z Label:
+          - gallery/appearance/labels/z-label/index.md
+          - Label: gallery/appearance/labels/z-label/label.md
+          - One tile: gallery/appearance/labels/z-label/one-tile.md
+          - Color: gallery/appearance/labels/z-label/color.md
+        - Legend:
+          - gallery/appearance/labels/legend/index.md
+          - Name of each line: gallery/appearance/labels/legend/name-of-each-line.md
+          - One tile: gallery/appearance/labels/legend/one-tile.md
+          - Names from the lines: gallery/appearance/labels/legend/names-from-the-lines.md
+          - Position and rows: gallery/appearance/labels/legend/position-and-rows.md
+          - Some of the lines: gallery/appearance/labels/legend/some-of-the-lines.md
+          - Title: gallery/appearance/labels/legend/title.md
+          - Without a border: gallery/appearance/labels/legend/without-a-border.md
+          - Font and columns: gallery/appearance/labels/legend/font-and-columns.md
+          - Adding a name later: gallery/appearance/labels/legend/adding-a-name-later.md
+      - Axis:
+        - gallery/appearance/axis/index.md
+        - X Limits:
+          - gallery/appearance/axis/x-limits/index.md
+          - Range: gallery/appearance/axis/x-limits/range.md
+          - Open range: gallery/appearance/axis/x-limits/open-range.md
+          - One tile: gallery/appearance/axis/x-limits/one-tile.md
+          - Fixed limits: gallery/appearance/axis/x-limits/fixed-limits.md
+          - Back to automatic: gallery/appearance/axis/x-limits/back-to-automatic.md
+          - Reading the limits: gallery/appearance/axis/x-limits/reading-the-limits.md
+        - Y Limits:
+          - gallery/appearance/axis/y-limits/index.md
+          - Range: gallery/appearance/axis/y-limits/range.md
+          - Open range: gallery/appearance/axis/y-limits/open-range.md
+          - One tile: gallery/appearance/axis/y-limits/one-tile.md
+          - Fixed limits: gallery/appearance/axis/y-limits/fixed-limits.md
+          - Back to automatic: gallery/appearance/axis/y-limits/back-to-automatic.md
+          - Reading the limits: gallery/appearance/axis/y-limits/reading-the-limits.md
+        - Z Limits:
+          - gallery/appearance/axis/z-limits/index.md
+          - Range: gallery/appearance/axis/z-limits/range.md
+          - Open range: gallery/appearance/axis/z-limits/open-range.md
+          - One tile: gallery/appearance/axis/z-limits/one-tile.md
+          - Fixed limits: gallery/appearance/axis/z-limits/fixed-limits.md
+          - Back to automatic: gallery/appearance/axis/z-limits/back-to-automatic.md
+          - Reading the limits: gallery/appearance/axis/z-limits/reading-the-limits.md
+        - Adjust Axis:
+          - gallery/appearance/axis/adjust-axis/index.md
+          - Range of both axes: gallery/appearance/axis/adjust-axis/range-of-both-axes.md
+          - Open range: gallery/appearance/axis/adjust-axis/open-range.md
+          - Two tiles: gallery/appearance/axis/adjust-axis/two-tiles.md
+          - Hidden axes: gallery/appearance/axis/adjust-axis/hidden-axes.md
+          - Tight limits: gallery/appearance/axis/adjust-axis/tight-limits.md
+          - Reversed y axis: gallery/appearance/axis/adjust-axis/reversed-y-axis.md
+          - Fixed limits: gallery/appearance/axis/adjust-axis/fixed-limits.md
+          - Back to automatic: gallery/appearance/axis/adjust-axis/back-to-automatic.md
+        - Box:
+          - gallery/appearance/axis/box/index.md
+          - Without the box: gallery/appearance/axis/box/without-the-box.md
+          - Full box: gallery/appearance/axis/box/full-box.md
+          - One tile: gallery/appearance/axis/box/one-tile.md
+      - Grid:
+        - gallery/appearance/grid/index.md
+        - Grid:
+          - gallery/appearance/grid/grid/index.md
+          - Grid lines: gallery/appearance/grid/grid/grid-lines.md
+          - Without the grid: gallery/appearance/grid/grid/without-the-grid.md
+          - Minor grid: gallery/appearance/grid/grid/minor-grid.md
+          - One tile: gallery/appearance/grid/grid/one-tile.md
+        - X Ticks:
+          - gallery/appearance/grid/x-ticks/index.md
+          - Tick labels: gallery/appearance/grid/x-ticks/tick-labels.md
+          - Uneven ticks: gallery/appearance/grid/x-ticks/uneven-ticks.md
+          - Regular ticks: gallery/appearance/grid/x-ticks/regular-ticks.md
+          - Multiples of π: gallery/appearance/grid/x-ticks/multiples-of-pi.md
+          - Finer ticks: gallery/appearance/grid/x-ticks/finer-ticks.md
+          - Back to automatic: gallery/appearance/grid/x-ticks/back-to-automatic.md
+          - One tile: gallery/appearance/grid/x-ticks/one-tile.md
+          - No ticks: gallery/appearance/grid/x-ticks/no-ticks.md
+        - Y Ticks:
+          - gallery/appearance/grid/y-ticks/index.md
+          - Tick labels: gallery/appearance/grid/y-ticks/tick-labels.md
+          - Uneven ticks: gallery/appearance/grid/y-ticks/uneven-ticks.md
+          - Regular ticks: gallery/appearance/grid/y-ticks/regular-ticks.md
+          - Words as labels: gallery/appearance/grid/y-ticks/words-as-labels.md
+          - Finer ticks: gallery/appearance/grid/y-ticks/finer-ticks.md
+          - Back to automatic: gallery/appearance/grid/y-ticks/back-to-automatic.md
+          - One tile: gallery/appearance/grid/y-ticks/one-tile.md
+          - No ticks: gallery/appearance/grid/y-ticks/no-ticks.md
+        - Z Ticks:
+          - gallery/appearance/grid/z-ticks/index.md
+          - Tick labels: gallery/appearance/grid/z-ticks/tick-labels.md
+          - Uneven ticks: gallery/appearance/grid/z-ticks/uneven-ticks.md
+          - Regular ticks: gallery/appearance/grid/z-ticks/regular-ticks.md
+          - Back to automatic: gallery/appearance/grid/z-ticks/back-to-automatic.md
+          - One tile: gallery/appearance/grid/z-ticks/one-tile.md
+          - No ticks: gallery/appearance/grid/z-ticks/no-ticks.md
+        - X Tick Labels:
+          - gallery/appearance/grid/x-tick-labels/index.md
+          - One tile: gallery/appearance/grid/x-tick-labels/one-tile.md
+          - Letters: gallery/appearance/grid/x-tick-labels/letters.md
+          - Back to automatic: gallery/appearance/grid/x-tick-labels/back-to-automatic.md
+          - No labels: gallery/appearance/grid/x-tick-labels/no-labels.md
+        - Y Tick Labels:
+          - gallery/appearance/grid/y-tick-labels/index.md
+          - One tile: gallery/appearance/grid/y-tick-labels/one-tile.md
+          - Letters: gallery/appearance/grid/y-tick-labels/letters.md
+          - Back to automatic: gallery/appearance/grid/y-tick-labels/back-to-automatic.md
+          - No labels: gallery/appearance/grid/y-tick-labels/no-labels.md
+        - X Tick Format:
+          - gallery/appearance/grid/x-tick-format/index.md
+          - Dollars: gallery/appearance/grid/x-tick-format/dollars.md
+          - Whole dollars: gallery/appearance/grid/x-tick-format/whole-dollars.md
+          - Units: gallery/appearance/grid/x-tick-format/units.md
+          - Two decimals: gallery/appearance/grid/x-tick-format/two-decimals.md
+          - One tile: gallery/appearance/grid/x-tick-format/one-tile.md
+        - Y Tick Format:
+          - gallery/appearance/grid/y-tick-format/index.md
+          - Dollars: gallery/appearance/grid/y-tick-format/dollars.md
+          - Whole dollars: gallery/appearance/grid/y-tick-format/whole-dollars.md
+          - Units: gallery/appearance/grid/y-tick-format/units.md
+          - Two decimals: gallery/appearance/grid/y-tick-format/two-decimals.md
+          - One tile: gallery/appearance/grid/y-tick-format/one-tile.md
+        - Z Tick Format:
+          - gallery/appearance/grid/z-tick-format/index.md
+          - Dollars: gallery/appearance/grid/z-tick-format/dollars.md
+          - Whole dollars: gallery/appearance/grid/z-tick-format/whole-dollars.md
+          - Units: gallery/appearance/grid/z-tick-format/units.md
+          - Two decimals: gallery/appearance/grid/z-tick-format/two-decimals.md
+          - One tile: gallery/appearance/grid/z-tick-format/one-tile.md
+        - X Tick Angle:
+          - gallery/appearance/grid/x-tick-angle/index.md
+          - Rotated labels: gallery/appearance/grid/x-tick-angle/rotated-labels.md
+          - One tile: gallery/appearance/grid/x-tick-angle/one-tile.md
+          - Reading the angle: gallery/appearance/grid/x-tick-angle/reading-the-angle.md
+        - Y Tick Angle:
+          - gallery/appearance/grid/y-tick-angle/index.md
+          - Rotated labels: gallery/appearance/grid/y-tick-angle/rotated-labels.md
+          - One tile: gallery/appearance/grid/y-tick-angle/one-tile.md
+          - Reading the angle: gallery/appearance/grid/y-tick-angle/reading-the-angle.md
+      - Multiplot:
+        - gallery/appearance/multiplot/index.md
+        - Hold:
+          - gallery/appearance/multiplot/hold/index.md
+          - Two lines: gallery/appearance/multiplot/hold/two-lines.md
+          - Turned off: gallery/appearance/multiplot/hold/turned-off.md
+          - One tile: gallery/appearance/multiplot/hold/one-tile.md
+          - Two tiles: gallery/appearance/multiplot/hold/two-tiles.md
+        - YY-axis:
+          - gallery/appearance/multiplot/yy-axis/index.md
+          - Two y axes: gallery/appearance/multiplot/yy-axis/two-y-axes.md
+          - Scatter plot: gallery/appearance/multiplot/yy-axis/scatter-plot.md
+          - Two lines on each side: gallery/appearance/multiplot/yy-axis/two-lines-on-each-side.md
+          - Axis colors: gallery/appearance/multiplot/yy-axis/axis-colors.md
+          - Bars and points: gallery/appearance/multiplot/yy-axis/bars-and-points.md
+          - One tile: gallery/appearance/multiplot/yy-axis/one-tile.md
+          - Different ranges: gallery/appearance/multiplot/yy-axis/different-ranges.md
+        - Color Order:
+          - gallery/appearance/multiplot/color-order/index.md
+          - Line colors: gallery/appearance/multiplot/color-order/line-colors.md
+          - Rainbow: gallery/appearance/multiplot/color-order/rainbow.md
+          - Bar colors: gallery/appearance/multiplot/color-order/bar-colors.md
+          - Both y axes: gallery/appearance/multiplot/color-order/both-y-axes.md
+          - Colors of each side: gallery/appearance/multiplot/color-order/colors-of-each-side.md
+          - Color names: gallery/appearance/multiplot/color-order/color-names.md
+          - Color of one line: gallery/appearance/multiplot/color-order/color-of-one-line.md
+        - Subplots:
+          - gallery/appearance/multiplot/subplots/index.md
+          - Two plots: gallery/appearance/multiplot/subplots/two-plots.md
+          - Four plots: gallery/appearance/multiplot/subplots/four-plots.md
+          - Different sizes: gallery/appearance/multiplot/subplots/different-sizes.md
+          - Replaced plot: gallery/appearance/multiplot/subplots/replaced-plot.md
+          - Custom positions: gallery/appearance/multiplot/subplots/custom-positions.md
+          - Font size and line width: gallery/appearance/multiplot/subplots/font-size-and-line-width.md
+          - Style of one plot: gallery/appearance/multiplot/subplots/style-of-one-plot.md
+          - Existing plot: gallery/appearance/multiplot/subplots/existing-plot.md
+          - Copies of plots: gallery/appearance/multiplot/subplots/copies-of-plots.md
+          - Removed plot: gallery/appearance/multiplot/subplots/removed-plot.md
+          - Lines and bars: gallery/appearance/multiplot/subplots/lines-and-bars.md
+          - Polar plots: gallery/appearance/multiplot/subplots/polar-plots.md
+          - Matrix of lines: gallery/appearance/multiplot/subplots/matrix-of-lines.md
+        - Tiled Layout:
+          - gallery/appearance/multiplot/tiled-layout/index.md
+          - Two tiles: gallery/appearance/multiplot/tiled-layout/two-tiles.md
+          - Four types of plot: gallery/appearance/multiplot/tiled-layout/four-types-of-plot.md
+          - Lines together: gallery/appearance/multiplot/tiled-layout/lines-together.md
+          - Automatic grid: gallery/appearance/multiplot/tiled-layout/automatic-grid.md
+          - Shared title: gallery/appearance/multiplot/tiled-layout/shared-title.md
+          - Stems and bars: gallery/appearance/multiplot/tiled-layout/stems-and-bars.md
+          - Map and polar plot: gallery/appearance/multiplot/tiled-layout/map-and-polar-plot.md
+          - Colormap of one tile: gallery/appearance/multiplot/tiled-layout/colormap-of-one-tile.md
+      - Colormaps:
+        - gallery/appearance/colormaps/index.md
+        - Colormap:
+          - gallery/appearance/colormaps/colormap/index.md
+          - Winter: gallery/appearance/colormaps/colormap/winter.md
+          - Summer: gallery/appearance/colormaps/colormap/summer.md
+          - Back to the default: gallery/appearance/colormaps/colormap/back-to-the-default.md
+          - One per tile: gallery/appearance/colormaps/colormap/one-per-tile.md
+          - Five colors: gallery/appearance/colormaps/colormap/five-colors.md
+          - Custom colors: gallery/appearance/colormaps/colormap/custom-colors.md
+          - Reading the colors: gallery/appearance/colormaps/colormap/reading-the-colors.md
+          - Contour plots: gallery/appearance/colormaps/colormap/contour-plots.md
+          - Color limits: gallery/appearance/colormaps/colormap/color-limits.md
+        - Color Bar:
+          - gallery/appearance/colormaps/color-bar/index.md
+          - Beside the plot: gallery/appearance/colormaps/color-bar/beside-the-plot.md
+          - Below the plot: gallery/appearance/colormaps/color-bar/below-the-plot.md
+          - Reversed: gallery/appearance/colormaps/color-bar/reversed.md
+          - One per tile: gallery/appearance/colormaps/color-bar/one-per-tile.md
+          - Tick labels: gallery/appearance/colormaps/color-bar/tick-labels.md
+          - Label: gallery/appearance/colormaps/color-bar/label.md
+          - Turned off: gallery/appearance/colormaps/color-bar/turned-off.md
+        - RGB Plot:
+          - gallery/appearance/colormaps/rgb-plot/index.md
+          - Channels of a colormap: gallery/appearance/colormaps/rgb-plot/channels-of-a-colormap.md
+          - Custom colormap: gallery/appearance/colormaps/rgb-plot/custom-colormap.md
+      - Camera:
+        - gallery/appearance/camera/index.md
+        - View:
+          - gallery/appearance/camera/view/index.md
+          - From the side: gallery/appearance/camera/view/from-the-side.md
+          - From above: gallery/appearance/camera/view/from-above.md
+          - From a point: gallery/appearance/camera/view/from-a-point.md
+          - One tile: gallery/appearance/camera/view/one-tile.md
+          - Rotated: gallery/appearance/camera/view/rotated.md
+          - Rotated tile: gallery/appearance/camera/view/rotated-tile.md
+        - Lighting:
+          - gallery/appearance/camera/lighting/index.md
+          - Lighting: gallery/appearance/camera/lighting/lighting.md
+          - Weak primary light: gallery/appearance/camera/lighting/weak-primary-light.md
+          - Strong primary light: gallery/appearance/camera/lighting/strong-primary-light.md
+          - Weak specular light: gallery/appearance/camera/lighting/weak-specular-light.md
+          - Strong specular light: gallery/appearance/camera/lighting/strong-specular-light.md
+          - Light combinations: gallery/appearance/camera/lighting/light-combinations.md
+      - Figure Object:
+        - gallery/appearance/figure-object/index.md
+        - Current axes: gallery/appearance/figure-object/current-axes.md
+        - Name, size and title: gallery/appearance/figure-object/name-size-and-title.md
+        - Two figures: gallery/appearance/figure-object/two-figures.md
+      - Line Specs:
+        - gallery/appearance/line-specs/index.md
+        - Lines, markers and colors: gallery/appearance/line-specs/lines-markers-and-colors.md
+      - Axes Object:
+        - gallery/appearance/axes-object/index.md
+        - Current axes: gallery/appearance/axes-object/current-axes.md
+        - Plot inside a plot: gallery/appearance/axes-object/plot-inside-a-plot.md
+        - Overlapping axes: gallery/appearance/axes-object/overlapping-axes.md
+        - Empty axes: gallery/appearance/axes-object/empty-axes.md
+      - Clear Axes:
+        - gallery/appearance/clear-axes/index.md
+        - Replaced lines: gallery/appearance/clear-axes/replaced-lines.md
+        - One tile: gallery/appearance/clear-axes/one-tile.md
+        - Empty plot: gallery/appearance/clear-axes/empty-plot.md
+    - Exporting:
+      - gallery/exporting/index.md
+      - Saving:
+        - gallery/exporting/saving/index.md
+        - File types: gallery/exporting/saving/file-types.md
+        - Named formats: gallery/exporting/saving/named-formats.md
+        - All formats: gallery/exporting/saving/all-formats.md
+        - Contour plot: gallery/exporting/saving/contour-plot.md
+        - Line plot: gallery/exporting/saving/line-plot.md
+        - Annotation: gallery/exporting/saving/annotation.md
+        - Tiles: gallery/exporting/saving/tiles.md
+        - Surface: gallery/exporting/saving/surface.md
   - Contributor Guide:
     - Contributing Guidelines: contributor/contributing-guidelines.md
     - Codebase Layout: contributor/codebase-layout.md
@@ -259,7 +1045,6 @@ nav:
 
 # Pages that are left out of the menu on purpose
 not_in_nav: |
-  /user/COMPLETE_GALLERY.md
   /user/white-paper.md
 
 plugins:
@@ -267,7 +1052,7 @@ plugins:
   # The old address of each page that moved, and its page now
   - redirects:
       redirect_maps:
-        COMPLETE_GALLERY.md: user/COMPLETE_GALLERY.md
+        COMPLETE_GALLERY.md: gallery/index.md
         annotations/arrow.md: user/annotations/arrow.md
         annotations/ellipse.md: user/annotations/ellipse.md
         annotations/filled-polygon.md: user/annotations/filled-polygon.md

@@ -13,7 +13,7 @@ The C++ graphics library for data visualization
 <div class="home-buttons" markdown>
 
 [Get started](user/integration/cmake/embed-with-automatic-download.md){ .md-button .md-button--primary }
-[Gallery](user/COMPLETE_GALLERY.md){ .md-button }
+[Gallery](gallery/index.md){ .md-button }
 
 </div>
 
@@ -87,7 +87,7 @@ The C++ graphics library for data visualization
 
 - :material-chart-line: **Dozens of plot types**
 
-    Lines, histograms, maps, contours, surfaces, graphs and more. See them all in the [gallery](user/COMPLETE_GALLERY.md).
+    Lines, histograms, maps, contours, surfaces, graphs and more. See them all in the [gallery](gallery/index.md).
 
 - :material-code-braces: **Familiar syntax**
 
@@ -115,7 +115,7 @@ The C++ graphics library for data visualization
 
 - :material-image-search: **Looking for a plot?**
 
-    Find it by its picture in the [gallery](user/COMPLETE_GALLERY.md) and copy the code.
+    Find it by its picture in the [gallery](gallery/index.md) and copy the code.
 
 - :material-palette: **Have a plot, but want it to look better?**
 
@@ -153,4 +153,4 @@ The C++ graphics library for data visualization
 
 </div>
 
-[See the complete gallery](user/COMPLETE_GALLERY.md){ .md-button }
+[See the complete gallery](gallery/index.md){ .md-button }

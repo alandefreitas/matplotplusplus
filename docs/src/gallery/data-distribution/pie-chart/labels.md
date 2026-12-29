@@ -1,0 +1,7 @@
+# Labels
+
+![Labels](../../../user/examples/data_distribution/pie/pie_3.svg)
+
+```cpp title="examples/data_distribution/pie/pie_3.cpp"
+--8<-- "examples/data_distribution/pie/pie_3.cpp"
+```

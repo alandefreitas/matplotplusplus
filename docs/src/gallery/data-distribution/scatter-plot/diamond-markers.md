@@ -1,0 +1,7 @@
+# Diamond markers
+
+![Diamond markers](../../../user/examples/data_distribution/scatter/scatter_5.svg)
+
+```cpp title="examples/data_distribution/scatter/scatter_5.cpp"
+--8<-- "examples/data_distribution/scatter/scatter_5.cpp"
+```

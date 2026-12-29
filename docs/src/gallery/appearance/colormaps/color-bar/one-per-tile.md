@@ -1,0 +1,7 @@
+# One per tile
+
+![One per tile](../../../../user/examples/appearance/colormaps/colorbar/colorbar_4.png)
+
+```cpp title="examples/appearance/colormaps/colorbar/colorbar_4.cpp"
+--8<-- "examples/appearance/colormaps/colorbar/colorbar_4.cpp"
+```

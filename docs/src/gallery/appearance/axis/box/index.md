@@ -1,0 +1,11 @@
+# Box
+
+<div class="gallery" markdown>
+
+- [![](../../../../user/examples/appearance/axis/box/box_1.png){ loading=lazy } Without the box](without-the-box.md)
+- [![](../../../../user/examples/appearance/axis/box/box_2.png){ loading=lazy } Full box](full-box.md)
+- [![](../../../../user/examples/appearance/axis/box/box_3.svg){ loading=lazy } One tile](one-tile.md)
+
+</div>
+
+[How to use it in your code](../../../../user/appearance/axis/box.md)

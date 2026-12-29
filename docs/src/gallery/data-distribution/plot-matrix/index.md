@@ -1,0 +1,12 @@
+# Plot Matrix
+
+<div class="gallery" markdown>
+
+- [![](../../../user/examples/data_distribution/plotmatrix/plotmatrix_1.svg){ loading=lazy } Two matrices](two-matrices.md)
+- [![](../../../user/examples/data_distribution/plotmatrix/plotmatrix_2.png){ loading=lazy } One matrix](one-matrix.md)
+- [![](../../../user/examples/data_distribution/plotmatrix/plotmatrix_3.png){ loading=lazy } Star markers](star-markers.md)
+- [![](../../../user/examples/data_distribution/plotmatrix/plotmatrix_4.svg){ loading=lazy } Style of one plot](style-of-one-plot.md)
+
+</div>
+
+[How to use it in your code](../../../user/plot-types/data-distribution/plot-matrix.md)

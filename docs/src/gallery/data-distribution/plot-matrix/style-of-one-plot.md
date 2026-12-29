@@ -1,0 +1,7 @@
+# Style of one plot
+
+![Style of one plot](../../../user/examples/data_distribution/plotmatrix/plotmatrix_4.svg)
+
+```cpp title="examples/data_distribution/plotmatrix/plotmatrix_4.cpp"
+--8<-- "examples/data_distribution/plotmatrix/plotmatrix_4.cpp"
+```

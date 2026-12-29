@@ -247,3 +247,47 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+/* The picture of a plot page */
+.md-typeset p > img[src*="examples/"] {
+  display: block;
+  margin-inline: auto;
+}
+
+/* Pictures of the gallery */
+.md-typeset .gallery > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 1.2rem 0.8rem;
+  margin: 0;
+  list-style: none;
+}
+.md-typeset .gallery > ul > li {
+  margin: 0;
+}
+.md-typeset .gallery a {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* The color is enough to show these links, because they are not inside a sentence */
+.md-typeset .gallery a,
+.md-typeset h2 > a:not(.headerlink) {
+  text-decoration: none;
+}
+.md-typeset .gallery a:is(:hover, :focus-visible),
+.md-typeset h2 > a:not(.headerlink):is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.md-typeset .gallery a:is(:hover, :focus-visible) img {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 2px;
+}
+.md-typeset .gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.4rem;
+  object-fit: contain;
+}

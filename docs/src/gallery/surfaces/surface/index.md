@@ -1,0 +1,14 @@
+# Surface
+
+<div class="gallery" markdown>
+
+- [![](../../../user/examples/surfaces/surf/surf_1.png){ loading=lazy } Rastrigin function](rastrigin-function.md)
+- [![](../../../user/examples/surfaces/surf/surf_2.svg){ loading=lazy } Sines and cosines](sines-and-cosines.md)
+- [![](../../../user/examples/surfaces/surf/surf_3.svg){ loading=lazy } Color values](color-values.md)
+- [![](../../../user/examples/surfaces/surf/surf_4.svg){ loading=lazy } Transparent surface](transparent-surface.md)
+- [![](../../../user/examples/surfaces/surf/surf_5.svg){ loading=lazy } Lighting](lighting.md)
+- [![](../../../user/examples/surfaces/surf/surf_6.svg){ loading=lazy } Lighting without edges](lighting-without-edges.md)
+
+</div>
+
+[How to use it in your code](../../../user/plot-types/surfaces/surface.md)

@@ -1,0 +1,7 @@
+# Spiral
+
+![Spiral](../../../user/examples/data_distribution/scatter/scatter_8.svg)
+
+```cpp title="examples/data_distribution/scatter/scatter_8.cpp"
+--8<-- "examples/data_distribution/scatter/scatter_8.cpp"
+```

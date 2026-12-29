@@ -1,0 +1,7 @@
+# Partial pie
+
+![Partial pie](../../../user/examples/data_distribution/pie/pie_4.svg)
+
+```cpp title="examples/data_distribution/pie/pie_4.cpp"
+--8<-- "examples/data_distribution/pie/pie_4.cpp"
+```
