@@ -1,5 +1,7 @@
 # Color Bar
 
+The `colorbar` function shows which value each color stands for. The bar can be moved, reversed, labeled, given custom ticks or turned off.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/colormaps/colorbar/colorbar_1.png){ loading=lazy } Beside the plot](beside-the-plot.md)

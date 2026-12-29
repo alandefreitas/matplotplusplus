@@ -1,5 +1,7 @@
 # Contour
 
+The `contour` function draws the level lines of values over a grid. You can choose the levels, style the lines, add labels and leave gaps for missing data.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/contour_plots/contour/contour_1.svg){ loading=lazy } Contour lines](contour-lines.md)

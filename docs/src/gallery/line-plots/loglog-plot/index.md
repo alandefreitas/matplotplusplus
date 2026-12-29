@@ -1,5 +1,7 @@
 # Loglog Plot
 
+The `loglog` function plots lines with logarithmic x and y axes. You can draw many lines, set ticks, markers and legends, style each line and use tiles.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/loglog/loglog_1.svg){ loading=lazy } One line](one-line.md)

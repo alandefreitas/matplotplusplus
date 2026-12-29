@@ -1,5 +1,7 @@
 # Labels
 
+Name what a plot shows, with titles for plots and grids of plots, labels for each axis and a legend for the lines.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/appearance/labels/title/title_1.svg){ loading=lazy } Title](title/index.md)

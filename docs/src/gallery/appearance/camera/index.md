@@ -1,5 +1,7 @@
 # Camera
 
+Choose the point of view of a 3D plot, and light its surfaces.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/appearance/camera/view/view_1.png){ loading=lazy } View](view/index.md)

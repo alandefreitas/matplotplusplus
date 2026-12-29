@@ -1,5 +1,7 @@
 # Surface with Contour
 
+The `surfc` function draws a surface with contour lines on the plane below it. The examples go from sampled functions to separate color values and custom colors.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/surfc/surfc_1.png){ loading=lazy } Rastrigin function](rastrigin-function.md)

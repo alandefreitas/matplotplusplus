@@ -1,5 +1,7 @@
 # Title
 
+The `title` function writes a heading above the axes. The examples cover computed values, colors, italics, symbols, line breaks and one title per tile.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/labels/title/title_1.svg){ loading=lazy } Title](title.md)

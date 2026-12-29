@@ -1,5 +1,7 @@
 # Geoplot
 
+The `geoplot` function draws lines on a world map from latitudes and longitudes. The examples add city names, set map limits and colors, and animate the search for a short tour.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/geography/geoplot/geoplot_1.png){ loading=lazy } Line on a map](line-on-a-map.md)

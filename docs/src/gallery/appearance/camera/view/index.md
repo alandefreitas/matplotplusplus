@@ -1,5 +1,7 @@
 # View
 
+The `view` and `rotate` functions set the camera of a 3D plot, by angles, by a point or from straight above, on the current plot or a chosen tile.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/camera/view/view_1.png){ loading=lazy } From the side](from-the-side.md)

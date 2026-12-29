@@ -1,5 +1,7 @@
 # Line Plots
 
+Lines show how values change. Draw them in 2D or 3D, from data or straight from a function, as steps or filled areas, with error bars or logarithmic axes.
+
 <div class="gallery" markdown>
 
 - [![](../../user/examples/line_plot/plot/plot_1.svg){ loading=lazy } Line Plot](line-plot/index.md)

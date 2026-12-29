@@ -1,5 +1,7 @@
 # Saving
 
+The `save` function writes a figure to a file. The format comes from the extension or from a format name, and works for lines, surfaces, annotations and tiled layouts.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/exporting/save/save_1.png){ loading=lazy } File types](file-types.md)

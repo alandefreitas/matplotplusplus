@@ -1,5 +1,7 @@
 # Text
 
+The `text` function writes labels at points of a plot. The examples cover several labels at once, line breaks, fonts, colors, Greek letters and powers.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/annotations/text/text_1.svg){ loading=lazy } One label](one-label.md)

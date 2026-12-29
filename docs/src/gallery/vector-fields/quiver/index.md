@@ -1,5 +1,7 @@
 # Quiver
 
+The `quiver` function draws a field of arrows at points in the plane. Arrows can be scaled, colored by a value and drawn over contour lines.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/vector_fields/quiver/quiver_1.svg){ loading=lazy } Arrows](arrows.md)

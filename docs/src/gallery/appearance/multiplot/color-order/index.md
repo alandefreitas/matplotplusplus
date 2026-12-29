@@ -1,5 +1,7 @@
 # Color Order
 
+The `colororder` function sets the colors that new plots take in turn. It accepts RGB values or color names and applies to lines, bars, scatters and both y axes.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/multiplot/colororder/colororder_1.svg){ loading=lazy } Line colors](line-colors.md)

@@ -1,5 +1,7 @@
 # Vector Fields
 
+These plots draw vectors as arrows, on a plane, in 3D or along a line. The arrows can be scaled, and colored by a value.
+
 <div class="gallery" markdown>
 
 - [![](../../user/examples/vector_fields/quiver/quiver_1.svg){ loading=lazy } Quiver](quiver/index.md)

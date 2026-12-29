@@ -1,5 +1,7 @@
 # Waterfall
 
+The `waterfall` function draws a surface as a series of separate row profiles. The examples add separate color values and a fixed line color.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/waterfall/waterfall_1.png){ loading=lazy } Peaks](peaks.md)

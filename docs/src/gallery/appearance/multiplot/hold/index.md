@@ -1,5 +1,7 @@
 # Hold
 
+The `hold` function keeps the current plots when new ones are added. It can be turned on and off, and applied to one tile or to several tiles at once.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/multiplot/hold/hold_1.svg){ loading=lazy } Two lines](two-lines.md)

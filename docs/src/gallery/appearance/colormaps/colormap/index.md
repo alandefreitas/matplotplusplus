@@ -1,5 +1,7 @@
 # Colormap
 
+The `colormap` function chooses the colors that represent values. Use a built-in or custom map, per figure or per tile, read it back, and set its range with `caxis`.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/colormaps/colormap/colormap_1.png){ loading=lazy } Winter](winter.md)

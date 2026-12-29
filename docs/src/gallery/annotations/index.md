@@ -1,5 +1,7 @@
 # Annotations
 
+Annotations point out parts of a plot. Add text, arrows, lines, boxes and other shapes at any position of the axes.
+
 <div class="gallery" markdown>
 
 - [![](../../user/examples/annotations/text/text_1.svg){ loading=lazy } Text](text/index.md)

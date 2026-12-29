@@ -1,5 +1,7 @@
 # Stairs
 
+The `stairs` function draws values as steps. These examples use one or many lines, custom x values, line styles, markers, tiles and different step shapes.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/stairs/stairs_1.svg){ loading=lazy } One line](one-line.md)
@@ -11,7 +13,7 @@
 - [![](../../../user/examples/line_plot/stairs/stairs_7.svg){ loading=lazy } Marker color](marker-color.md)
 - [![](../../../user/examples/line_plot/stairs/stairs_8.svg){ loading=lazy } Two tiles](two-tiles.md)
 - [![](../../../user/examples/line_plot/stairs/stairs_9.svg){ loading=lazy } Style of each line](style-of-each-line.md)
-- [![](../../../user/examples/line_plot/stairs/stairs_10.svg){ loading=lazy } Compared with a line](compared-with-a-line.md)
+- [![](../../../user/examples/line_plot/stairs/stairs_10.svg){ loading=lazy } Step styles](step-styles.md)
 
 </div>
 

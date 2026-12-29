@@ -1,5 +1,7 @@
 # Axes Object
 
+An axes object is the area where plots are drawn. Get the current one with `gca`, or create several with `axes`, placed freely, even over one another.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/appearance/axes/axes_1.svg){ loading=lazy } Current axes](current-axes.md)

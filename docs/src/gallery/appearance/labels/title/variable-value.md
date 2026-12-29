@@ -1,5 +1,7 @@
 # Variable value
 
+A title is an ordinary string, so it can include computed values. The `num2str` function turns a number into text to join with the rest.
+
 ![Variable value](../../../../user/examples/appearance/labels/title/title_2.svg)
 
 ```cpp title="examples/gallery/appearance/labels/title/title_2.cpp"

@@ -1,5 +1,7 @@
 # Multiplot
 
+Show several plots together, on the same axes, with a second y axis, or side by side in subplots and tiles. You can also set the order of their colors.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/appearance/multiplot/hold/hold_1.svg){ loading=lazy } Hold](hold/index.md)

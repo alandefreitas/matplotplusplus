@@ -1,5 +1,7 @@
 # Rectangle
 
+The `rectangle` function adds boxes, rounded shapes and circles to the axes. The examples cover curvature, fill, border and use with other annotations.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/annotations/rectangle/rectangle_1.svg){ loading=lazy } Over a plot](over-a-plot.md)

@@ -1,5 +1,7 @@
 # Line Plot 3D
 
+The `plot3` function draws lines in 3D from x, y and z values. You can draw several curves, style lines and markers, label the axes, use tiles and rotate the view.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/plot3/plot3_1.svg){ loading=lazy } Helix](helix.md)

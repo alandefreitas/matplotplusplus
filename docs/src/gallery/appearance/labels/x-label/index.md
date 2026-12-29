@@ -1,5 +1,7 @@
 # X Label
 
+The `xlabel` function names the x axis. The examples cover line breaks, math symbols, values from variables, font and color settings, and labels in tiled layouts.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/labels/xlabel/xlabel_1.svg){ loading=lazy } Label](label.md)

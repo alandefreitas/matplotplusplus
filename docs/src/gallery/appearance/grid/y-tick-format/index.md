@@ -1,5 +1,7 @@
 # Y Tick Format
 
+The `ytickformat` function sets the number format of the y ticks. The examples use a currency preset, unit suffixes, fixed decimals and a single tile.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/ytickformat/ytickformat_1.svg){ loading=lazy } Dollars](dollars.md)

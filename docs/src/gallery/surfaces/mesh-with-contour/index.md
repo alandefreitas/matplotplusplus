@@ -1,5 +1,7 @@
 # Mesh with Contour
 
+The `meshc` function draws a wireframe surface with contour lines below it. The color of the data, the mesh lines and the contour lines can each be set.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/meshc/meshc_1.png){ loading=lazy } Peaks](peaks.md)

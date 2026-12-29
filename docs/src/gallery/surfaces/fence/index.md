@@ -1,5 +1,7 @@
 # Fence
 
+The `fence` function draws each row of a surface as a standing panel. The examples cover one color value per row, a fixed line color and transparency.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/fence/fence_1.png){ loading=lazy } Peaks](peaks.md)

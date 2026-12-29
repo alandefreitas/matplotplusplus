@@ -1,5 +1,7 @@
 # Arrow
 
+The `arrow` function draws an arrow between two points of a plot. Its color and line width can be changed.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/annotations/arrow/arrow_1.svg){ loading=lazy } Arrow over a plot](arrow-over-a-plot.md)

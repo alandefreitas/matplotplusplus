@@ -1,5 +1,7 @@
 # Function Plot
 
+The `fplot` function plots functions without sampled data. It takes text or lambdas, ranges and line styles, and also draws parametric and piecewise curves.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/fplot/fplot_1.svg){ loading=lazy } Two functions](two-functions.md)

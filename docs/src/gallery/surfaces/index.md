@@ -1,5 +1,7 @@
 # Surfaces
 
+These plots draw values over a grid as a 3D shape. Choose a solid surface, a wireframe, strips or panels, and add contours, lighting or transparency.
+
 <div class="gallery" markdown>
 
 - [![](../../user/examples/surfaces/surf/surf_1.png){ loading=lazy } Surface](surface/index.md)

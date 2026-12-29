@@ -1,5 +1,7 @@
 # Polar Scatter Plot
 
+The `polarscatter` function draws markers at angles and radius values. Markers can vary in size, color, shape and fill, and several series can share the axes.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/polar_plots/polarscatter/polarscatter_1.svg){ loading=lazy } Points](points.md)

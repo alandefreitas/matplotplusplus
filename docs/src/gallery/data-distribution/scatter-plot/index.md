@@ -1,5 +1,7 @@
 # Scatter Plot
 
+The `scatter` function draws a marker at each point. Its examples set marker sizes, colors, shapes and fills, and place scatter plots in tiles.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/scatter/scatter_1.svg){ loading=lazy } Points](points.md)

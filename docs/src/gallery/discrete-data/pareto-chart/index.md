@@ -1,5 +1,7 @@
 # Pareto Chart
 
+The `pareto` function sorts values into bars and adds a line with their cumulative percentage. You can name the bars and set how much of the total they cover.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/discrete_data/pareto/pareto_1.svg){ loading=lazy } Values](values.md)

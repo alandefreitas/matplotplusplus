@@ -1,5 +1,7 @@
 # Function Surface
 
+The `fsurf` function draws surfaces straight from functions, with no grid to build. The examples cover domains, parametric surfaces, styles, contours and mesh density.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/fsurf/fsurf_1.png){ loading=lazy } Sines and cosines](sines-and-cosines.md)

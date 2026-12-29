@@ -1,5 +1,7 @@
 # X Ticks
 
+The `xticks` function chooses where the marks of the x axis go. The examples set regular or uneven positions, name them, remove them and restore the defaults.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/xticks/xticks_1.svg){ loading=lazy } Tick labels](tick-labels.md)

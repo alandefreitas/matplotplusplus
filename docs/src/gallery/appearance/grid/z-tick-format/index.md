@@ -1,5 +1,7 @@
 # Z Tick Format
 
+The `ztickformat` function sets how numbers appear on the z axis of 3D plots, from dollar amounts to units and fixed decimals, also for one tile.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/ztickformat/ztickformat_1.svg){ loading=lazy } Dollars](dollars.md)

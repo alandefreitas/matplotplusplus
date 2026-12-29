@@ -1,5 +1,7 @@
 # Error Bars
 
+The `errorbar` function draws a line with the uncertainty of each point. Bars can be vertical, horizontal, both or uneven, with custom caps, markers and filled areas.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/errorbar/errorbar_1.svg){ loading=lazy } Vertical bars](vertical-bars.md)

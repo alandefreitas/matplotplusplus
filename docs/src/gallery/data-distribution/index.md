@@ -1,5 +1,7 @@
 # Data Distribution
 
+These plots show how data is spread and how variables relate, with histograms, box plots, scatter plots, pie charts, heatmaps and word clouds.
+
 <div class="gallery" markdown>
 
 - [![](../../user/examples/data_distribution/histogram/histogram_1.png){ loading=lazy } Histogram](histogram/index.md)

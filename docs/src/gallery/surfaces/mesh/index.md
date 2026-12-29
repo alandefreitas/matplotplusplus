@@ -1,5 +1,7 @@
 # Mesh
 
+The `mesh` function draws a surface as a wireframe over a grid of points. The examples add separate color values, transparent faces and visible hidden lines.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/mesh/mesh_1.png){ loading=lazy } Sinc function](sinc-function.md)

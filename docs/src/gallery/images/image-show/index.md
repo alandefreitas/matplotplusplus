@@ -1,5 +1,7 @@
 # Image Show
 
+The `imshow` function displays images, read with `imread` or named by file. The examples cover colormaps, pixel edits, vignettes, resizing and saving.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/images/imshow/imshow_1.png){ loading=lazy } Grayscale image](grayscale-image.md)

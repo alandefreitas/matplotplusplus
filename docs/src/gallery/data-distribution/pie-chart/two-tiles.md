@@ -1,5 +1,7 @@
 # Two tiles
 
+`pie` accepts an axes handle. Use `tiledlayout` and `nexttile` to put two pie charts in one figure, each with its own `title`.
+
 ![Two tiles](../../../user/examples/data_distribution/pie/pie_5.svg)
 
 ```cpp title="examples/gallery/data_distribution/pie/pie_5.cpp"

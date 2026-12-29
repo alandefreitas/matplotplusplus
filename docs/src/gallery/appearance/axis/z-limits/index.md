@@ -1,5 +1,7 @@
 # Z Limits
 
+The `zlim` function controls the range of the z axis in 3D plots. The examples set, open, freeze, restore and read the limits, also for one tile.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/axis/zlim/zlim_1.png){ loading=lazy } Range](range.md)

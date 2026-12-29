@@ -1,5 +1,7 @@
 # Filled Contour
 
+The `contourf` function colors the regions between contour levels. The levels can be picked or counted, and the lines between them labeled and styled.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/contour_plots/contourf/contourf_1.svg){ loading=lazy } Filled levels](filled-levels.md)

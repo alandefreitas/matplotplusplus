@@ -1,5 +1,7 @@
 # Area
 
+The `area` function fills the space under lines. The series can be stacked or overlaid, start at a base value, use custom colors and be saved to a file.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/area/area_1.svg){ loading=lazy } Stacked areas](stacked-areas.md)

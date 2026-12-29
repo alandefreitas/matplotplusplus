@@ -1,5 +1,7 @@
 # Lighting
 
+Surfaces can be shaded with `lighting(true)`. The `primary` and `specular` settings control the strength of the light, alone or combined.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/camera/lighting/lighting_1.png){ loading=lazy } Lighting](lighting.md)

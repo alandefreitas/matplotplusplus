@@ -1,5 +1,7 @@
 # Parallel Coordinates
 
+The `parallelplot` function compares several variables by drawing each observation as a line across parallel axes, with custom tick labels and line colors.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/parallelplot/parallelplot_1.svg){ loading=lazy } Three variables](three-variables.md)

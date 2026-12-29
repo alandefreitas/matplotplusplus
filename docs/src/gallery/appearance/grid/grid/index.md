@@ -1,5 +1,7 @@
 # Grid
 
+The `grid` function shows or hides the grid lines that help read values. You can also add a minor grid or choose a single tile.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/grid/grid_1.svg){ loading=lazy } Grid lines](grid-lines.md)

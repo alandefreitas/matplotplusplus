@@ -1,5 +1,7 @@
 # Ribbon
 
+The `ribbon` function draws the data of a surface as separate 3D strips. The examples cover color values, ribbon width, line color and transparency.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/ribbon/ribbon_1.png){ loading=lazy } Peaks](peaks.md)

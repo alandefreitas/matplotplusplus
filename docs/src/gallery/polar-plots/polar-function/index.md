@@ -1,5 +1,7 @@
 # Polar Function
 
+The `ezpolar` function plots a function of the angle in polar coordinates, given as a text expression or as a C++ function.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/polar_plots/ezpolar/ezpolar_1.svg){ loading=lazy } Expression as text](expression-as-text.md)

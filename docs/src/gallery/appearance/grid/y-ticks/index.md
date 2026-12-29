@@ -1,5 +1,7 @@
 # Y Ticks
 
+The `yticks` function places the marks of the y axis. Choose even or uneven positions, give them text labels, remove them or go back to the defaults.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/yticks/yticks_1.svg){ loading=lazy } Tick labels](tick-labels.md)

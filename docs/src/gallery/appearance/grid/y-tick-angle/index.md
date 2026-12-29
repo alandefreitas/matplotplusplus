@@ -1,5 +1,7 @@
 # Y Tick Angle
 
+The `ytickangle` function rotates the tick labels of the y axis. It works on the current axes or on a chosen tile, and it can also return the current angle.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/ytickangle/ytickangle_1.svg){ loading=lazy } Rotated labels](rotated-labels.md)

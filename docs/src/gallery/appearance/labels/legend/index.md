@@ -1,8 +1,10 @@
 # Legend
 
+The `legend` function explains which line is which. The examples cover names, position, rows and columns, title, border, text style and tiled layouts.
+
 <div class="gallery" markdown>
 
-- [![](../../../../user/examples/appearance/labels/legend/legend_1.svg){ loading=lazy } Name of each line](name-of-each-line.md)
+- [![](../../../../user/examples/appearance/labels/legend/legend_1.svg){ loading=lazy } Hidden legend](hidden-legend.md)
 - [![](../../../../user/examples/appearance/labels/legend/legend_2.svg){ loading=lazy } One tile](one-tile.md)
 - [![](../../../../user/examples/appearance/labels/legend/legend_3.svg){ loading=lazy } Names from the lines](names-from-the-lines.md)
 - [![](../../../../user/examples/appearance/labels/legend/legend_4.svg){ loading=lazy } Position and rows](position-and-rows.md)

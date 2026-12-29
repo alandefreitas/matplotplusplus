@@ -1,5 +1,7 @@
 # Appearance
 
+Change how a plot looks: its labels, axes, grid, colors and camera. You can also put several plots on the same axes or in the same figure.
+
 <div class="gallery" markdown>
 
 - [![](../../user/examples/appearance/figure/figure_1.svg){ loading=lazy } Figure Object](figure-object/index.md)

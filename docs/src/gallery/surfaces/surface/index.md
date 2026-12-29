@@ -1,5 +1,7 @@
 # Surface
 
+The `surf` function draws a 3D surface from values over a grid. The examples change the color data, transparency, edges and lighting.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/surfaces/surf/surf_1.png){ loading=lazy } Rastrigin function](rastrigin-function.md)

@@ -1,5 +1,7 @@
 # Scaled Image
 
+The `imagesc` function draws a matrix with colors scaled to its values. The examples set its position, its color limits and its transparency.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/images/imagesc/imagesc_1.png){ loading=lazy } Matrix as an image](matrix-as-an-image.md)

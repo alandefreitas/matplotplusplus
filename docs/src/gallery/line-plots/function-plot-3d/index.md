@@ -1,5 +1,7 @@
 # Function Plot 3D
 
+The `fplot3` function draws 3D curves from three functions of `t`. You can set the range and line styles, rotate the view and write your own tick labels.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/fplot3/fplot3_1.svg){ loading=lazy } Helix](helix.md)

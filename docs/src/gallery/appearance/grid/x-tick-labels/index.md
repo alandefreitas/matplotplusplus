@@ -1,5 +1,7 @@
 # X Tick Labels
 
+The `xticklabels` function sets the text shown at the x ticks. Use your own words or letters, hide the labels or return to the default numbers.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/xticklabels/xticklabels_1.svg){ loading=lazy } One tile](one-tile.md)

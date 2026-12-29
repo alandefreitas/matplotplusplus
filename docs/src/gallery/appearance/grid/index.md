@@ -1,5 +1,7 @@
 # Grid
 
+Set the grid lines and the ticks of each axis: where the ticks go, what their labels say, how the numbers are written and at what angle.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/appearance/grid/grid/grid_1.svg){ loading=lazy } Grid](grid/index.md)

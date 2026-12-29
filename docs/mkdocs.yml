@@ -294,7 +294,7 @@ nav:
         - Marker color: gallery/line-plots/stairs/marker-color.md
         - Two tiles: gallery/line-plots/stairs/two-tiles.md
         - Style of each line: gallery/line-plots/stairs/style-of-each-line.md
-        - Compared with a line: gallery/line-plots/stairs/compared-with-a-line.md
+        - Step styles: gallery/line-plots/stairs/step-styles.md
       - Error Bars:
         - gallery/line-plots/error-bars/index.md
         - Vertical bars: gallery/line-plots/error-bars/vertical-bars.md
@@ -391,7 +391,7 @@ nav:
         - Marker colors: gallery/data-distribution/scatter-plot-3d/marker-colors.md
         - Filled markers: gallery/data-distribution/scatter-plot-3d/filled-markers.md
         - Star markers: gallery/data-distribution/scatter-plot-3d/star-markers.md
-        - View angle: gallery/data-distribution/scatter-plot-3d/view-angle.md
+        - Marker face color: gallery/data-distribution/scatter-plot-3d/marker-face-color.md
         - Without axes: gallery/data-distribution/scatter-plot-3d/without-axes.md
       - Binned Scatter Plots:
         - gallery/data-distribution/binned-scatter-plots/index.md
@@ -531,7 +531,7 @@ nav:
         - Many samples: gallery/polar-plots/polar-histogram/many-samples.md
         - Bar color: gallery/polar-plots/polar-histogram/bar-color.md
         - Only the outline: gallery/polar-plots/polar-histogram/only-the-outline.md
-        - Poisson samples: gallery/polar-plots/polar-histogram/poisson-samples.md
+        - Pareto samples: gallery/polar-plots/polar-histogram/pareto-samples.md
       - Compass:
         - gallery/polar-plots/compass/index.md
         - Arrows: gallery/polar-plots/compass/arrows.md
@@ -782,7 +782,7 @@ nav:
           - Color: gallery/appearance/labels/z-label/color.md
         - Legend:
           - gallery/appearance/labels/legend/index.md
-          - Name of each line: gallery/appearance/labels/legend/name-of-each-line.md
+          - Hidden legend: gallery/appearance/labels/legend/hidden-legend.md
           - One tile: gallery/appearance/labels/legend/one-tile.md
           - Names from the lines: gallery/appearance/labels/legend/names-from-the-lines.md
           - Position and rows: gallery/appearance/labels/legend/position-and-rows.md

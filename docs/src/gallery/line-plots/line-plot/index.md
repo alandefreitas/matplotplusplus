@@ -1,5 +1,7 @@
 # Line Plot
 
+The `plot` function draws lines from ranges of values. You can set styles, markers, colors and widths, label the axes, and draw many lines or tiles in one figure.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/line_plot/plot/plot_1.svg){ loading=lazy } Lines and markers](lines-and-markers.md)

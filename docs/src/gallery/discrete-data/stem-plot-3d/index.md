@@ -1,5 +1,7 @@
 # Stem Plot 3D
 
+The `stem3` function draws stems that rise from the x-y plane in 3D. These examples cover rows, grids and curves of stems, their styles and the view angle.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/discrete_data/stem3/stem3_1.svg){ loading=lazy } One row](one-row.md)

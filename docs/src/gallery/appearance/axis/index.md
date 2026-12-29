@@ -1,5 +1,7 @@
 # Axis
 
+Choose what part of the data the axes show. Set the limits of each axis or of all of them, and show or hide the box around the plot.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/appearance/axis/xlim/xlim_1.svg){ loading=lazy } X Limits](x-limits/index.md)

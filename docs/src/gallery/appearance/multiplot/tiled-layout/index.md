@@ -1,5 +1,7 @@
 # Tiled Layout
 
+The `tiledlayout` and `nexttile` functions arrange plots in a grid that can be fixed or automatic. Tiles can mix kinds of plot, share a title and be styled alone.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/multiplot/tiledlayout/tiledlayout_1.svg){ loading=lazy } Two tiles](two-tiles.md)

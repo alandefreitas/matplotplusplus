@@ -1,5 +1,7 @@
 # Y Limits
 
+The `ylim` function controls the range of the y axis. You can set one or both ends, keep them as data is added, go back to automatic or read them.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/axis/ylim/ylim_1.svg){ loading=lazy } Range](range.md)

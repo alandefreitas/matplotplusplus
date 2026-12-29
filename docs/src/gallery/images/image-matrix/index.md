@@ -1,5 +1,7 @@
 # Image Matrix
 
+The `image` function draws a matrix as a grid of colored cells, or three matrices as an RGB picture. It can scale colors, set the position and overlay plots.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/images/image/image_1.png){ loading=lazy } Matrix as an image](matrix-as-an-image.md)

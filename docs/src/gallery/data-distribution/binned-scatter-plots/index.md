@@ -1,5 +1,7 @@
 # Binned Scatter Plots
 
+The `binscatter` function groups many points into bins so dense data stays readable. Its examples cover plot styles, bin counts, binning rules and normalization.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/binscatter/binscatter_1.png){ loading=lazy } Compared with a scatter plot](compared-with-a-scatter-plot.md)

@@ -1,5 +1,7 @@
 # Z Label
 
+The `zlabel` function names the z axis of 3D plots. The examples add a label, pick the tile that receives it and change its color.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/labels/zlabel/zlabel_1.png){ loading=lazy } Label](label.md)

@@ -1,5 +1,7 @@
 # Histogram
 
+The `hist` function shows how data is distributed. You can choose bins, normalization and colors, count categories, compare samples and overlay a density curve.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/histogram/histogram_1.png){ loading=lazy } Automatic bins](automatic-bins.md)

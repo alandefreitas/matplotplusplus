@@ -1,5 +1,7 @@
 # X Limits
 
+The `xlim` function controls the range of the x axis. The examples set, open, freeze, restore and read the limits, also for a single tile.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/axis/xlim/xlim_1.svg){ loading=lazy } Range](range.md)

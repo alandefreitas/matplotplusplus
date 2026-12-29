@@ -1,5 +1,7 @@
 # Function Contour
 
+The `fcontour` function draws contours straight from a function of x and y. The examples set ranges, levels, line styles and fill, and plot common test functions.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/contour_plots/fcontour/fcontour_1.svg){ loading=lazy } Contour lines](contour-lines.md)

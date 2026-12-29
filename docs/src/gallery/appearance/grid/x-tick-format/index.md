@@ -1,5 +1,7 @@
 # X Tick Format
 
+The `xtickformat` function controls how x tick values are written, as dollars, with units or with fixed decimals. It can also read the current format.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/xtickformat/xtickformat_1.svg){ loading=lazy } Dollars](dollars.md)

@@ -1,5 +1,7 @@
 # Bar Plot
 
+The `bar` function draws values as bars. These examples cover x positions, widths, grouped and stacked bars, category labels, values on the bars and colors.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/discrete_data/bar/bar_1.png){ loading=lazy } Bars](bars.md)

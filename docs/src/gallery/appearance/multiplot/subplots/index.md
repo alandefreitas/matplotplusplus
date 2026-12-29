@@ -1,5 +1,7 @@
 # Subplots
 
+The `subplot` function places several axes in one figure, in a grid or at custom positions. Plots can span cells, be replaced, moved or copied, and be styled one by one.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/multiplot/subplot/subplot_1.svg){ loading=lazy } Two plots](two-plots.md)

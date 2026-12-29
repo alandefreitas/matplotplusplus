@@ -1,5 +1,7 @@
 # Boxplot
 
+The `boxplot` function summarizes how values are spread. These examples go from a single box to one box per group, and compare filled and outline box styles.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/boxplot/boxplot_1.svg){ loading=lazy } One box](one-box.md)

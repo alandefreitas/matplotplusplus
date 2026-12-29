@@ -1,5 +1,7 @@
 # Heatmap
 
+The `heatmap` function shows a matrix as a grid of colored cells with their values. These examples add titles and labels, and normalize colors by column or row.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/heatmap/heatmap_1.png){ loading=lazy } Matrix](matrix.md)

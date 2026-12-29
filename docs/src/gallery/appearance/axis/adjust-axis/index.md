@@ -1,5 +1,7 @@
 # Adjust Axis
 
+The `axis` function adjusts several axes at once. It sets ranges, gives tiles the same limits, hides or reverses the axes and switches limit modes.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/axis/axis/axis_1.svg){ loading=lazy } Range of both axes](range-of-both-axes.md)

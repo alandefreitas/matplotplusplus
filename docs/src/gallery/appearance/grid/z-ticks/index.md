@@ -1,5 +1,7 @@
 # Z Ticks
 
+The `zticks` function places the marks of the z axis in 3D plots. The examples cover labels, spacing, one tile, no ticks and the automatic default.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/zticks/zticks_1.png){ loading=lazy } Tick labels](tick-labels.md)

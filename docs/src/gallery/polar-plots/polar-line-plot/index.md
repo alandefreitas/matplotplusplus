@@ -1,5 +1,7 @@
 # Polar Line Plot
 
+The `polarplot` function draws lines from angles and radius values. The examples cover line styles, markers, radius limits, several lines and complex numbers.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/polar_plots/polarplot/polarplot_1.svg){ loading=lazy } Rose](rose.md)

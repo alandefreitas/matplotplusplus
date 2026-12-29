@@ -1,5 +1,7 @@
 # Pie Chart
 
+The `pie` function shows the parts of a whole as slices. These examples add labels, pull slices out, leave part of the pie empty and place pies in tiles.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/pie/pie_1.svg){ loading=lazy } Slices](slices.md)

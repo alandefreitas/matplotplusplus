@@ -1,5 +1,7 @@
 # Y Label
 
+The `ylabel` function names the y axis. Its examples go from plain and two-line text to math notation, values from variables, fonts, colors and tiled layouts.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/labels/ylabel/ylabel_1.svg){ loading=lazy } Label](label.md)

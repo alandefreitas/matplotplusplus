@@ -1,5 +1,7 @@
 # YY-axis
 
+A second y axis lets data with different ranges share one plot. Send a plot to it with `use_y2(true)`, then set its limits, label and color apart from the left axis.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/multiplot/yyaxis/yyaxis_1.svg){ loading=lazy } Two y axes](two-y-axes.md)

@@ -1,5 +1,7 @@
 # Undirected Graph
 
+The `graph` function draws nodes and edges from a list of pairs. The examples cover styles, node positions, line widths, animated layouts and edge labels.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/graphs/graph/graph_1.svg){ loading=lazy } Many nodes](many-nodes.md)

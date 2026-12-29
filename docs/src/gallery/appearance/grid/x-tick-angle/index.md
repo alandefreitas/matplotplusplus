@@ -1,5 +1,7 @@
 # X Tick Angle
 
+The `xtickangle` function rotates the tick labels of the x axis. It works on the current axes or on a chosen tile, and it can also return the current angle.
+
 <div class="gallery" markdown>
 
 - [![](../../../../user/examples/appearance/grid/xtickangle/xtickangle_1.svg){ loading=lazy } Rotated labels](rotated-labels.md)

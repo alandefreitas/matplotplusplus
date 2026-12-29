@@ -1,5 +1,7 @@
 # Plot Matrix
 
+The `plotmatrix` function creates a grid of scatter plots to compare many variables at once. You can set the marker style of the whole grid or of one plot.
+
 <div class="gallery" markdown>
 
 - [![](../../../user/examples/data_distribution/plotmatrix/plotmatrix_1.svg){ loading=lazy } Two matrices](two-matrices.md)

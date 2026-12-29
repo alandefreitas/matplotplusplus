@@ -1,5 +1,7 @@
 # Contour Plots
 
+Contours connect points of equal value on a plane. Draw them as lines or filled levels, from a grid of values or straight from a function.
+
 <div class="gallery" markdown>
 
 - [![](../../user/examples/contour_plots/contour/contour_1.svg){ loading=lazy } Contour](contour/index.md)
