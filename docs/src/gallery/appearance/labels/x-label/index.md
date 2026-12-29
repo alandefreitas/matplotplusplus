@@ -15,4 +15,4 @@ The `xlabel` function names the x axis. The examples cover line breaks, math sym
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/labels/x-label.md)
+[How to use it in your code](../../../../user/appearance/titles-and-labels.md#functions)

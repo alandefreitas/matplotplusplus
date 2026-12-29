@@ -14,4 +14,4 @@ The `colororder` function sets the colors that new plots take in turn. It accept
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/multiplot/color-order.md)
+[How to use it in your code](../../../../user/appearance/colors.md#functions)

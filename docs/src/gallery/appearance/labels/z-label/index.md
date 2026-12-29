@@ -10,4 +10,4 @@ The `zlabel` function names the z axis of 3D plots. The examples add a label, pi
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/labels/z-label.md)
+[How to use it in your code](../../../../user/appearance/titles-and-labels.md#functions)

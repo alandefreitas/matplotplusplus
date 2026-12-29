@@ -15,4 +15,4 @@ The `xticks` function chooses where the marks of the x axis go. The examples set
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/x-ticks.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#ticks)

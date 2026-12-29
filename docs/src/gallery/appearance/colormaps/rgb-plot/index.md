@@ -9,4 +9,4 @@ The `rgbplot` function draws the red, green and blue channels of a colormap as l
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/colormaps/rgb-plot.md)
+[How to use it in your code](../../../../user/appearance/colors.md#functions)

@@ -16,4 +16,4 @@ The `colormap` function chooses the colors that represent values. Use a built-in
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/colormaps/colormap.md)
+[How to use it in your code](../../../../user/appearance/colormaps.md#functions)

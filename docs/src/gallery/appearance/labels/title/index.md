@@ -15,4 +15,4 @@ The `title` function writes a heading above the axes. The examples cover compute
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/labels/title.md)
+[How to use it in your code](../../../../user/appearance/titles-and-labels.md#functions)

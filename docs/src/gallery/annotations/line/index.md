@@ -8,4 +8,4 @@ The `line` function draws a straight segment between two points, which combines 
 
 </div>
 
-[How to use it in your code](../../../user/annotations/line.md)
+[How to use it in your code](../../../user/annotations/arrows-and-lines.md#functions)

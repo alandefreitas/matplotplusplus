@@ -9,4 +9,4 @@ The `sgtitle` function writes one title above a whole grid of subplots, apart fr
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/labels/subplot-title.md)
+[How to use it in your code](../../../../user/axes-and-subplots/subplots.md#functions)

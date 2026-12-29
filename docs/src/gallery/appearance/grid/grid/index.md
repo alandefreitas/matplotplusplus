@@ -11,4 +11,4 @@ The `grid` function shows or hides the grid lines that help read values. You can
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/grid-background.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#grid)

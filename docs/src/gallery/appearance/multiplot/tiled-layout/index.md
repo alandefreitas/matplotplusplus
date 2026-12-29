@@ -15,4 +15,4 @@ The `tiledlayout` and `nexttile` functions arrange plots in a grid that can be f
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/multiplot/tiled-layout.md)
+[How to use it in your code](../../../../user/axes-and-subplots/subplots.md#functions)

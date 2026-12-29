@@ -15,4 +15,4 @@ The `text` function writes labels at points of a plot. The examples cover severa
 
 </div>
 
-[How to use it in your code](../../../user/annotations/text.md)
+[How to use it in your code](../../../user/annotations/text.md#functions)

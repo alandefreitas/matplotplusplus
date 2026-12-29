@@ -10,4 +10,4 @@ The `figure` function returns a handle to a figure. It gives access to its axes,
 
 </div>
 
-[How to use it in your code](../../../user/appearance/figure-object.md)
+[How to use it in your code](../../../user/figures/figure-window.md#functions)

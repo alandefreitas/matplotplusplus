@@ -15,4 +15,4 @@ The `axis` function adjusts several axes at once. It sets ranges, gives tiles th
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/axis/adjust-axis.md)
+[How to use it in your code](../../../../user/axes-and-subplots/limits.md#functions)

@@ -10,4 +10,4 @@ The `cla` function removes the plots from an axes. It clears the current axes or
 
 </div>
 
-[How to use it in your code](../../../user/appearance/clear-axes.md)
+[How to use it in your code](../../../user/axes-and-subplots/axes.md#functions)

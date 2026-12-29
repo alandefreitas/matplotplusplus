@@ -15,4 +15,4 @@ The `yticks` function places the marks of the y axis. Choose even or uneven posi
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/y-ticks.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#ticks)

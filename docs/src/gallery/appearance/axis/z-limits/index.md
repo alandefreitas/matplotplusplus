@@ -13,4 +13,4 @@ The `zlim` function controls the range of the z axis in 3D plots. The examples s
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/axis/z-limits.md)
+[How to use it in your code](../../../../user/axes-and-subplots/limits.md#functions)

@@ -12,4 +12,4 @@ The `ytickformat` function sets the number format of the y ticks. The examples u
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/y-tick-format.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#tick-format)

@@ -13,4 +13,4 @@ The `view` and `rotate` functions set the camera of a 3D plot, by angles, by a p
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/camera/view.md)
+[How to use it in your code](../../../../user/appearance/view-and-lighting.md#functions)

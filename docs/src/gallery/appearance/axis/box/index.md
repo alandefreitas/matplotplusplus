@@ -10,4 +10,4 @@ The `box` function turns the outline around the axes on and off. The examples re
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/axis/box.md)
+[How to use it in your code](../../../../user/axes-and-subplots/axes.md#functions)

@@ -11,4 +11,4 @@ The `yticklabels` function writes your own text at the y ticks, such as letters 
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/y-tick-labels.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#tick-labels)

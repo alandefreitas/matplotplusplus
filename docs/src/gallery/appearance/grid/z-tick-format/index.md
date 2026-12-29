@@ -12,4 +12,4 @@ The `ztickformat` function sets how numbers appear on the z axis of 3D plots, fr
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/z-tick-format.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#tick-format)

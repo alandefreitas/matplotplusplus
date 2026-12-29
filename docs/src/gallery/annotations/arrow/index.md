@@ -9,4 +9,4 @@ The `arrow` function draws an arrow between two points of a plot. Its color and 
 
 </div>
 
-[How to use it in your code](../../../user/annotations/arrow.md)
+[How to use it in your code](../../../user/annotations/arrows-and-lines.md#functions)

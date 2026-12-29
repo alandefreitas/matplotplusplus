@@ -11,4 +11,4 @@ The `hold` function keeps the current plots when new ones are added. It can be t
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/multiplot/hold.md)
+[How to use it in your code](../../../../user/axes-and-subplots/several-plots.md#functions)

@@ -10,4 +10,4 @@ The `xtickangle` function rotates the tick labels of the x axis. It works on the
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/x-tick-angle.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#tick-angle)

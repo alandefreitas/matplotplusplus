@@ -20,4 +20,4 @@ The `subplot` function places several axes in one figure, in a grid or at custom
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/multiplot/subplots.md)
+[How to use it in your code](../../../../user/axes-and-subplots/subplots.md#functions)

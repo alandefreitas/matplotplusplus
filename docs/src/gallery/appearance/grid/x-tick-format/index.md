@@ -12,4 +12,4 @@ The `xtickformat` function controls how x tick values are written, as dollars, w
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/grid/x-tick-format.md)
+[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#tick-format)

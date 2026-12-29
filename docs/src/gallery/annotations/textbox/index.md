@@ -8,4 +8,4 @@ The `textbox` function writes text inside a box placed on the axes, with a posit
 
 </div>
 
-[How to use it in your code](../../../user/annotations/textbox.md)
+[How to use it in your code](../../../user/annotations/text.md#functions)

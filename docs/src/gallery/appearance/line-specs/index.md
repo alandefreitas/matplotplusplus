@@ -8,4 +8,4 @@ A line spec is a short string that sets the style, marker and color of a line, s
 
 </div>
 
-[How to use it in your code](../../../user/appearance/line-specs.md)
+[How to use it in your code](../../../user/appearance/lines-and-markers.md#functions)

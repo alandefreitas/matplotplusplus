@@ -15,4 +15,4 @@ The `ylabel` function names the y axis. Its examples go from plain and two-line 
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/labels/y-label.md)
+[How to use it in your code](../../../../user/appearance/titles-and-labels.md#functions)

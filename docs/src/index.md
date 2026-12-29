@@ -119,7 +119,7 @@ The C++ graphics library for data visualization
 
 - :material-palette: **Have a plot, but want it to look better?**
 
-    Change [titles](user/appearance/labels/title.md), [colors](user/appearance/colormaps/colormap.md) and [axes](user/appearance/axes-object.md), or [save it](user/figures/save-a-figure.md) for a paper.
+    Change [titles](user/appearance/titles-and-labels.md), [colors](user/appearance/colors.md) and [axes](user/axes-and-subplots/axes.md), or [save it](user/figures/save-a-figure.md) for a paper.
 
 - :material-source-pull: **Want to help?**
 

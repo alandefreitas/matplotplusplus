@@ -16,4 +16,4 @@ The `legend` function explains which line is which. The examples cover names, po
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/labels/legend.md)
+[How to use it in your code](../../../../user/appearance/legend.md#functions)

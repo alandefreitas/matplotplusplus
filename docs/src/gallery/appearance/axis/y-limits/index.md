@@ -13,4 +13,4 @@ The `ylim` function controls the range of the y axis. You can set one or both en
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/axis/y-limits.md)
+[How to use it in your code](../../../../user/axes-and-subplots/limits.md#functions)

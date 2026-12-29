@@ -11,4 +11,4 @@ An axes object is the area where plots are drawn. Get the current one with `gca`
 
 </div>
 
-[How to use it in your code](../../../user/appearance/axes-object.md)
+[How to use it in your code](../../../user/axes-and-subplots/axes.md#functions)
