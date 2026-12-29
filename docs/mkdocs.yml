@@ -245,6 +245,7 @@ nav:
     - Codebase Layout: contributor/codebase-layout.md
     - Markdown Links: contributor/markdown-links.md
     - Menu: contributor/menu.md
+    - Website: contributor/website.md
     - Ideas and Roadmap: contributor/ideas-and-roadmap.md
 
 # Pages that are left out of the menu on purpose
