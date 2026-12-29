@@ -179,22 +179,7 @@ jobs:
           # There are cases where the environment cannot store all examples, and we need to disable them.
           # The image libraries of Strawberry Perl on Windows runners are 64-bit, so x86 ignores them.
           extra-args: -D MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS=ON ${{ format('-D MATPLOTPP_BUILD_EXAMPLES={0}', (!matrix.asan && !matrix.ubsan && !matrix.x86 && 'ON') || 'OFF' ) }} ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }}
-          package: ${{ matrix.is-main }}
-          package-artifact: false
-          package-dir: packages
           trace-commands: true
-
-      # One package per operating system: CPack names the files after the OS only
-      - name: Archive packages
-        if: ${{ matrix.is-main && contains(fromJSON('["gcc", "msvc", "apple-clang"]'), matrix.compiler) && github.event_name == 'push' && (github.ref_name == 'master' || startsWith(github.ref, 'refs/tags/')) }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: release-packages-${{ matrix.compiler }}-${{ runner.os }}
-          path: |
-            build/packages
-            !build/packages/_CPack_Packages
-          if-no-files-found: error
-          retention-days: 1
 
       - name: CMake Integration
         uses: alandefreitas/cpp-actions/cmake-workflow@v1.9.7
@@ -217,6 +202,29 @@ jobs:
           install: false
           extra-args: -D Matplot++_ROOT="${{ env.MATPLOT_PREFIX }}" ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }}
           export-compile-commands: ${{ matrix.time-trace }}
+          trace-commands: true
+
+      # The documentation does not offer FetchContent, but it has to keep
+      # working. It builds the library again, so only two entries do it
+      - name: CMake FetchContent
+        uses: alandefreitas/cpp-actions/cmake-workflow@v1.9.7
+        if: ${{ matrix.is-main && contains(fromJSON('["gcc", "msvc"]'), matrix.compiler) }}
+        with:
+          source-dir: tests/fetch_content
+          ref-source-dir: ./tests/fetch_content
+          cmake-version: ${{ (matrix.cxxstd == '23' && '>=3.20') || '>=3.15' }}
+          generator: ${{ matrix.generator }}
+          generator-toolset: ${{ matrix.generator-toolset }}
+          build-type: ${{ matrix.build-type }}
+          run-tests: false
+          cxxstd: ${{ matrix.cxxstd }}
+          cc: ${{ steps.setup-cpp.outputs.cc || matrix.cc }}
+          ccflags: ${{ matrix.ccflags }}
+          cxx: ${{ steps.setup-cpp.outputs.cxx || matrix.cxx }}
+          cxxflags: ${{ matrix.cxxflags }}
+          ldflags: ${{ matrix.ldflags }}
+          shared: ${{ matrix.shared || matrix.coverage }}
+          install: false
           trace-commands: true
 
       - name: FlameGraph
@@ -326,7 +334,7 @@ jobs:
       run:
         shell: bash
 
-    name: Create Release Packages
+    name: Create Release
     timeout-minutes: 120
     runs-on: ubuntu-22.04
     permissions:
@@ -338,16 +346,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Download all artifacts
-        uses: actions/download-artifact@v8
-        with:
-          path: artifacts
-          pattern: release-packages-*
-
-      - name: List artifacts
-        run: ls -R
-        working-directory: artifacts
-
       - name: Create changelog
         uses: alandefreitas/cpp-actions/create-changelog@v1.9.7
         with:
@@ -357,12 +355,10 @@ jobs:
           link-commits: ${{ ! (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) }}
           limit: 150
 
-      - name: Create GitHub Package Release
+      - name: Create GitHub Release
         if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') }}
         uses: softprops/action-gh-release@v3
         with:
-          files: artifacts/release-packages-*/*
-          fail_on_unmatched_files: true
           name: ${{ github.ref_name || github.ref }}
           tag_name: ${{ github.ref_name || github.ref }}${{ ((!startsWith(github.ref, 'refs/tags/')) && '-release') || '' }}
           body_path: CHANGELOG.md

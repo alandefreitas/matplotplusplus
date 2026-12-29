@@ -894,23 +894,7 @@ nav:
         - Surface: gallery/exporting/saving/surface.md
   - User Guide:
     - Getting Started:
-      - Installation:
-        - Package Managers:
-          - Vcpkg: user/integration/package-managers/vcpkg.md
-          - Homebrew: user/integration/package-managers/homebrew.md
-          - Arch Linux: user/integration/package-managers/arch-linux.md
-        - CMake:
-          - Embed as Subdirectory: user/integration/cmake/embed-as-subdirectory.md
-          - Install as a Package via CMake: user/integration/cmake/install-as-a-package-via-cmake.md
-          - Embed with Automatic Download: user/integration/cmake/embed-with-automatic-download.md
-          - Embed with CPM.cmake: user/integration/cmake/embed-with-cpmcmake.md
-          - Find as External Package: user/integration/cmake/find-as-external-package.md
-          - Supporting Both: user/integration/cmake/supporting-both.md
-        - Install:
-          - Binary Packages: user/integration/install/binary-packages.md
-          - Build from Source:
-            - Dependencies: user/integration/install/build-from-source/dependencies.md
-            - Build and Install: user/integration/install/build-from-source/build-and-install.md
+      - Installation: user/getting-started/installation.md
     - Figures:
       - Choose Functions or Objects: user/figures/functions-or-objects.md
       - Control When a Figure Is Drawn: user/figures/when-a-figure-is-drawn.md
@@ -1070,18 +1054,18 @@ plugins:
         contributor/website.md: contributor/documentation/website.md
         exporting/saving-manually.md: user/exporting/saving-manually.md
         exporting/saving-programatically.md: user/figures/save-a-figure.md
-        integration/cmake/embed-as-subdirectory.md: user/integration/cmake/embed-as-subdirectory.md
-        integration/cmake/embed-with-automatic-download.md: user/integration/cmake/embed-with-automatic-download.md
-        integration/cmake/embed-with-cpmcmake.md: user/integration/cmake/embed-with-cpmcmake.md
-        integration/cmake/find-as-external-package.md: user/integration/cmake/find-as-external-package.md
-        integration/cmake/install-as-a-package-via-cmake.md: user/integration/cmake/install-as-a-package-via-cmake.md
-        integration/cmake/supporting-both.md: user/integration/cmake/supporting-both.md
-        integration/install/binary-packages.md: user/integration/install/binary-packages.md
-        integration/install/build-from-source/build-and-install.md: user/integration/install/build-from-source/build-and-install.md
-        integration/install/build-from-source/dependencies.md: user/integration/install/build-from-source/dependencies.md
-        integration/package-managers/arch-linux.md: user/integration/package-managers/arch-linux.md
-        integration/package-managers/homebrew.md: user/integration/package-managers/homebrew.md
-        integration/package-managers/vcpkg.md: user/integration/package-managers/vcpkg.md
+        integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md
+        integration/cmake/embed-with-automatic-download.md: user/getting-started/installation.md
+        integration/cmake/embed-with-cpmcmake.md: user/getting-started/installation.md
+        integration/cmake/find-as-external-package.md: user/getting-started/installation.md
+        integration/cmake/install-as-a-package-via-cmake.md: user/getting-started/installation.md
+        integration/cmake/supporting-both.md: user/getting-started/installation.md
+        integration/install/binary-packages.md: user/getting-started/installation.md
+        integration/install/build-from-source/build-and-install.md: user/getting-started/installation.md
+        integration/install/build-from-source/dependencies.md: user/getting-started/installation.md
+        integration/package-managers/arch-linux.md: user/getting-started/installation.md
+        integration/package-managers/homebrew.md: user/getting-started/installation.md
+        integration/package-managers/vcpkg.md: user/getting-started/installation.md
         plot-types/contour-plots/contour.md: gallery/contour-plots/contour/index.md
         plot-types/contour-plots/filled-contour.md: gallery/contour-plots/filled-contour/index.md
         plot-types/contour-plots/function-contour.md: gallery/contour-plots/function-contour/index.md
@@ -1137,6 +1121,25 @@ plugins:
         plot-types/vector-fields/feather.md: gallery/vector-fields/feather/index.md
         plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
         plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
+        references.md: user/references.md
+        user/coding-styles/backends.md: user/backends.md
+        user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
+        user/coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
+        user/coding-styles/ranges.md: user/data-and-plots/pass-data.md
+        user/coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
+        user/exporting/saving-programatically.md: user/figures/save-a-figure.md
+        user/integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md
+        user/integration/cmake/embed-with-automatic-download.md: user/getting-started/installation.md
+        user/integration/cmake/embed-with-cpmcmake.md: user/getting-started/installation.md
+        user/integration/cmake/find-as-external-package.md: user/getting-started/installation.md
+        user/integration/cmake/install-as-a-package-via-cmake.md: user/getting-started/installation.md
+        user/integration/cmake/supporting-both.md: user/getting-started/installation.md
+        user/integration/install/binary-packages.md: user/getting-started/installation.md
+        user/integration/install/build-from-source/build-and-install.md: user/getting-started/installation.md
+        user/integration/install/build-from-source/dependencies.md: user/getting-started/installation.md
+        user/integration/package-managers/arch-linux.md: user/getting-started/installation.md
+        user/integration/package-managers/homebrew.md: user/getting-started/installation.md
+        user/integration/package-managers/vcpkg.md: user/getting-started/installation.md
         user/plot-types/contour-plots/contour.md: gallery/contour-plots/contour/index.md
         user/plot-types/contour-plots/filled-contour.md: gallery/contour-plots/filled-contour/index.md
         user/plot-types/contour-plots/function-contour.md: gallery/contour-plots/function-contour/index.md
@@ -1147,13 +1150,13 @@ plugins:
         user/plot-types/data-distribution/parallel-coordinates.md: gallery/data-distribution/parallel-coordinates/index.md
         user/plot-types/data-distribution/pie-chart.md: gallery/data-distribution/pie-chart/index.md
         user/plot-types/data-distribution/plot-matrix.md: gallery/data-distribution/plot-matrix/index.md
-        user/plot-types/data-distribution/scatter-plot.md: gallery/data-distribution/scatter-plot/index.md
         user/plot-types/data-distribution/scatter-plot-3d.md: gallery/data-distribution/scatter-plot-3d/index.md
+        user/plot-types/data-distribution/scatter-plot.md: gallery/data-distribution/scatter-plot/index.md
         user/plot-types/data-distribution/word-cloud.md: gallery/data-distribution/word-cloud/index.md
         user/plot-types/discrete-data/bar-plot.md: gallery/discrete-data/bar-plot/index.md
         user/plot-types/discrete-data/pareto-chart.md: gallery/discrete-data/pareto-chart/index.md
-        user/plot-types/discrete-data/stem-plot.md: gallery/discrete-data/stem-plot/index.md
         user/plot-types/discrete-data/stem-plot-3d.md: gallery/discrete-data/stem-plot-3d/index.md
+        user/plot-types/discrete-data/stem-plot.md: gallery/discrete-data/stem-plot/index.md
         user/plot-types/geography/geobubble.md: gallery/geography/geobubble/index.md
         user/plot-types/geography/geodensity-plot.md: gallery/geography/geodensity-plot/index.md
         user/plot-types/geography/geoplot.md: gallery/geography/geoplot/index.md
@@ -1165,11 +1168,11 @@ plugins:
         user/plot-types/images/scaled-image.md: gallery/images/scaled-image/index.md
         user/plot-types/line-plots/area.md: gallery/line-plots/area/index.md
         user/plot-types/line-plots/error-bars.md: gallery/line-plots/error-bars/index.md
-        user/plot-types/line-plots/function-plot.md: gallery/line-plots/function-plot/index.md
         user/plot-types/line-plots/function-plot-3d.md: gallery/line-plots/function-plot-3d/index.md
+        user/plot-types/line-plots/function-plot.md: gallery/line-plots/function-plot/index.md
         user/plot-types/line-plots/implicit-function.md: gallery/line-plots/implicit-function/index.md
-        user/plot-types/line-plots/line-plot.md: gallery/line-plots/line-plot/index.md
         user/plot-types/line-plots/line-plot-3d.md: gallery/line-plots/line-plot-3d/index.md
+        user/plot-types/line-plots/line-plot.md: gallery/line-plots/line-plot/index.md
         user/plot-types/line-plots/loglog-plot.md: gallery/line-plots/loglog-plot/index.md
         user/plot-types/line-plots/semilogx-plot.md: gallery/line-plots/semilogx-plot/index.md
         user/plot-types/line-plots/semilogy-plot.md: gallery/line-plots/semilogy-plot/index.md
@@ -1182,21 +1185,14 @@ plugins:
         user/plot-types/surfaces/fence.md: gallery/surfaces/fence/index.md
         user/plot-types/surfaces/function-mesh.md: gallery/surfaces/function-mesh/index.md
         user/plot-types/surfaces/function-surface.md: gallery/surfaces/function-surface/index.md
-        user/plot-types/surfaces/mesh.md: gallery/surfaces/mesh/index.md
         user/plot-types/surfaces/mesh-with-contour.md: gallery/surfaces/mesh-with-contour/index.md
         user/plot-types/surfaces/mesh-with-curtain.md: gallery/surfaces/mesh-with-curtain/index.md
+        user/plot-types/surfaces/mesh.md: gallery/surfaces/mesh/index.md
         user/plot-types/surfaces/ribbon.md: gallery/surfaces/ribbon/index.md
-        user/plot-types/surfaces/surface.md: gallery/surfaces/surface/index.md
         user/plot-types/surfaces/surface-with-contour.md: gallery/surfaces/surface-with-contour/index.md
+        user/plot-types/surfaces/surface.md: gallery/surfaces/surface/index.md
         user/plot-types/surfaces/waterfall.md: gallery/surfaces/waterfall/index.md
         user/plot-types/vector-fields/feather.md: gallery/vector-fields/feather/index.md
-        user/plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
         user/plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
-        references.md: user/references.md
-        user/coding-styles/backends.md: user/backends.md
-        user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
-        user/coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
-        user/coding-styles/ranges.md: user/data-and-plots/pass-data.md
-        user/coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
-        user/exporting/saving-programatically.md: user/figures/save-a-figure.md
+        user/plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
         white-paper.md: user/white-paper.md
