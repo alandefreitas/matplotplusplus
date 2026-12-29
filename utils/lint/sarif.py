@@ -35,6 +35,7 @@ CONTRIBUTOR_URL = "https://alandefreitas.github.io/matplotplusplus/contributor"
 RULE_PAGES = {
     "layout": "codebase-layout",
     "markdown-links": "markdown-links",
+    "menu": "menu",
 }
 LEVELS = ("error", "warning", "note", "none")
 
