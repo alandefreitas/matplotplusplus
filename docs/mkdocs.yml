@@ -11,6 +11,8 @@ site_dir: site
 theme:
   name: material
   custom_dir: overrides
+  logo: img/logo.svg
+  favicon: img/logo.svg
   features:
     - navigation.footer
     - navigation.tabs
@@ -31,7 +33,6 @@ theme:
         name: Switch to system preference
   icon:
     repo: fontawesome/brands/git-alt
-    logo: fontawesome/solid/code
 
 edit_uri: ""
 
