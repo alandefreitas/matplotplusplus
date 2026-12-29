@@ -6,54 +6,54 @@ quiver(x, y, u, v);
 
 ===! "Plot"
 
-    [![example_quiver_1](../../examples/vector_fields/quiver/quiver_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_1.cpp)
+    [![example_quiver_1](../../examples/vector_fields/quiver/quiver_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/vector_fields/quiver/quiver_1.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/vector_fields/quiver/quiver_1.cpp"
+    --8<-- "examples/gallery/vector_fields/quiver/quiver_1.cpp"
     ```
 
 **More Examples:**
 
 ===! "Plot"
 
-    [![example_quiver_2](../../examples/vector_fields/quiver/quiver_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_2.cpp)
+    [![example_quiver_2](../../examples/vector_fields/quiver/quiver_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/vector_fields/quiver/quiver_2.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/vector_fields/quiver/quiver_2.cpp"
+    --8<-- "examples/gallery/vector_fields/quiver/quiver_2.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_quiver_3](../../examples/vector_fields/quiver/quiver_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_3.cpp)
+    [![example_quiver_3](../../examples/vector_fields/quiver/quiver_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/vector_fields/quiver/quiver_3.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/vector_fields/quiver/quiver_3.cpp"
+    --8<-- "examples/gallery/vector_fields/quiver/quiver_3.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_quiver_4](../../examples/vector_fields/quiver/quiver_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_4.cpp)
+    [![example_quiver_4](../../examples/vector_fields/quiver/quiver_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/vector_fields/quiver/quiver_4.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/vector_fields/quiver/quiver_4.cpp"
+    --8<-- "examples/gallery/vector_fields/quiver/quiver_4.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_quiver_6](../../examples/vector_fields/quiver/quiver_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_6.cpp)
+    [![example_quiver_6](../../examples/vector_fields/quiver/quiver_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/vector_fields/quiver/quiver_6.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/vector_fields/quiver/quiver_6.cpp"
+    --8<-- "examples/gallery/vector_fields/quiver/quiver_6.cpp"
     ```
 
 All these subcategories depend on the `vectors` object type. In a two-dimensional plot, for each value of $x$ and $y$ with the position of a vector, it also requires the value of $u$ and $v$ indicating its direction and magnitude. In a three-dimensional plot, the direction and magnitude are defined by $u$, $v$, and $w$.

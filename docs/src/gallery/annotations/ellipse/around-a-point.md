@@ -2,6 +2,6 @@
 
 ![Around a point](../../../user/examples/annotations/ellipse/ellipse_1.svg)
 
-```cpp title="examples/annotations/ellipse/ellipse_1.cpp"
---8<-- "examples/annotations/ellipse/ellipse_1.cpp"
+```cpp title="examples/gallery/annotations/ellipse/ellipse_1.cpp"
+--8<-- "examples/gallery/annotations/ellipse/ellipse_1.cpp"
 ```

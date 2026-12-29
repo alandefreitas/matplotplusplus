@@ -8,6 +8,7 @@
 - [![](../../../user/examples/data_distribution/scatter3/scatter3_4.svg){ loading=lazy } Filled markers](filled-markers.md)
 - [![](../../../user/examples/data_distribution/scatter3/scatter3_5.svg){ loading=lazy } Star markers](star-markers.md)
 - [![](../../../user/examples/data_distribution/scatter3/scatter3_6.png){ loading=lazy } View angle](view-angle.md)
+- [![](../../../user/examples/data_distribution/scatter3/scatter3_7.svg){ loading=lazy } Without axes](without-axes.md)
 
 </div>
 

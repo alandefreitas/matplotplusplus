@@ -15,6 +15,7 @@
 - [![](../../../user/examples/data_distribution/histogram/histogram_11.svg){ loading=lazy } Density function](density-function.md)
 - [![](../../../user/examples/data_distribution/histogram/histogram_12.svg){ loading=lazy } Updating the bins](updating-the-bins.md)
 - [![](../../../user/examples/data_distribution/histogram/histogram_14.png){ loading=lazy } Bootstrap samples](bootstrap-samples.md)
+- [![](../../../user/examples/data_distribution/histogram/histogram_15.svg){ loading=lazy } Plot inside a plot](plot-inside-a-plot.md)
 
 </div>
 

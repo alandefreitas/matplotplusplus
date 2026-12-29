@@ -2,6 +2,6 @@
 
 ![Colors of each side](../../../../user/examples/appearance/multiplot/colororder/colororder_5.svg)
 
-```cpp title="examples/appearance/multiplot/colororder/colororder_5.cpp"
---8<-- "examples/appearance/multiplot/colororder/colororder_5.cpp"
+```cpp title="examples/gallery/appearance/multiplot/colororder/colororder_5.cpp"
+--8<-- "examples/gallery/appearance/multiplot/colororder/colororder_5.cpp"
 ```

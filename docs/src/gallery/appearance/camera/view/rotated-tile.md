@@ -2,6 +2,6 @@
 
 ![Rotated tile](../../../../user/examples/appearance/camera/view/view_6.png)
 
-```cpp title="examples/appearance/camera/view/view_6.cpp"
---8<-- "examples/appearance/camera/view/view_6.cpp"
+```cpp title="examples/gallery/appearance/camera/view/view_6.cpp"
+--8<-- "examples/gallery/appearance/camera/view/view_6.cpp"
 ```

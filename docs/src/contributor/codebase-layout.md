@@ -12,7 +12,7 @@ The top level of the repository holds these directories:
 | `include/` | The public headers |
 | `external/` | The dependencies we bundle |
 | `tests/` | The tests |
-| `examples/` | The examples, by plot category |
+| `examples/` | The examples: `gallery/` by plot category, and other topics, such as `backends/` |
 | `docs/` | The documentation |
 | `tools/` | Files for users, such as the CMake modules we install |
 | `utils/` | Files for contributors, never installed |

@@ -2,6 +2,6 @@
 
 ![Plot inside a plot](../../../user/examples/appearance/axes/axes_2.png)
 
-```cpp title="examples/appearance/axes/axes_2.cpp"
---8<-- "examples/appearance/axes/axes_2.cpp"
+```cpp title="examples/gallery/appearance/axes/axes_2.cpp"
+--8<-- "examples/gallery/appearance/axes/axes_2.cpp"
 ```

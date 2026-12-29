@@ -2,6 +2,6 @@
 
 ![Density of points](../../../user/examples/geography/geodensityplot/geodensityplot_1.png)
 
-```cpp title="examples/geography/geodensityplot/geodensityplot_1.cpp"
---8<-- "examples/geography/geodensityplot/geodensityplot_1.cpp"
+```cpp title="examples/gallery/geography/geodensityplot/geodensityplot_1.cpp"
+--8<-- "examples/gallery/geography/geodensityplot/geodensityplot_1.cpp"
 ```

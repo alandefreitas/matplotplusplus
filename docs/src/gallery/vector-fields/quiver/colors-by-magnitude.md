@@ -2,6 +2,6 @@
 
 ![Colors by magnitude](../../../user/examples/vector_fields/quiver/quiver_6.svg)
 
-```cpp title="examples/vector_fields/quiver/quiver_6.cpp"
---8<-- "examples/vector_fields/quiver/quiver_6.cpp"
+```cpp title="examples/gallery/vector_fields/quiver/quiver_6.cpp"
+--8<-- "examples/gallery/vector_fields/quiver/quiver_6.cpp"
 ```

@@ -14,84 +14,84 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-    [![example_save_1](../examples/exporting/save/save_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_1.cpp)
+    [![example_save_1](../examples/exporting/save/save_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_1.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_1.cpp"
+    --8<-- "examples/gallery/exporting/save/save_1.cpp"
     ```
 
 **More Examples:**
 
 ===! "Plot"
 
-    [![example_save_2](../examples/exporting/save/save_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_2.cpp)
+    [![example_save_2](../examples/exporting/save/save_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_2.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_2.cpp"
+    --8<-- "examples/gallery/exporting/save/save_2.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_save_3](../examples/exporting/save/save_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_3.cpp)
+    [![example_save_3](../examples/exporting/save/save_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_3.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_3.cpp"
+    --8<-- "examples/gallery/exporting/save/save_3.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_save_4](../examples/exporting/save/save_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_4.cpp)
+    [![example_save_4](../examples/exporting/save/save_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_4.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_4.cpp"
+    --8<-- "examples/gallery/exporting/save/save_4.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_save_5](../examples/exporting/save/save_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_5.cpp)
+    [![example_save_5](../examples/exporting/save/save_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_5.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_5.cpp"
+    --8<-- "examples/gallery/exporting/save/save_5.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_save_6](../examples/exporting/save/save_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_6.cpp)
+    [![example_save_6](../examples/exporting/save/save_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_6.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_6.cpp"
+    --8<-- "examples/gallery/exporting/save/save_6.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_save_7](../examples/exporting/save/save_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_7.cpp)
+    [![example_save_7](../examples/exporting/save/save_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_7.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_7.cpp"
+    --8<-- "examples/gallery/exporting/save/save_7.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_save_8](../examples/exporting/save/save_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_8.cpp)
+    [![example_save_8](../examples/exporting/save/save_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/exporting/save/save_8.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/exporting/save/save_8.cpp"
+    --8<-- "examples/gallery/exporting/save/save_8.cpp"
     ```
 
 The first option (`save(filename)`) infers the appropriate file format from the filename extension. In both cases (`save(filename)` and `save(filename,fileformat)`), this function temporarily changes the backend to a non-interactive backend appropriate to draw the figure. A different backend is used for each format and, depending on the format, the final image does not necessarily match what is on the interactive plot window. The reason is that some file formats purposefully do not include the same features.

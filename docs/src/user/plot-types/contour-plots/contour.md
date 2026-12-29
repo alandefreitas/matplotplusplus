@@ -6,84 +6,84 @@ contour(X, Y, Z);
 
 ===! "Plot"
 
-    [![example_contour_1](../../examples/contour_plots/contour/contour_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_1.cpp)
+    [![example_contour_1](../../examples/contour_plots/contour/contour_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_1.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_1.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_1.cpp"
     ```
 
 **More Examples:**
 
 ===! "Plot"
 
-    [![example_contour_2](../../examples/contour_plots/contour/contour_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_2.cpp)
+    [![example_contour_2](../../examples/contour_plots/contour/contour_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_2.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_2.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_2.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_contour_3](../../examples/contour_plots/contour/contour_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_3.cpp)
+    [![example_contour_3](../../examples/contour_plots/contour/contour_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_3.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_3.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_3.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_contour_4](../../examples/contour_plots/contour/contour_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_4.cpp)
+    [![example_contour_4](../../examples/contour_plots/contour/contour_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_4.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_4.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_4.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_contour_5](../../examples/contour_plots/contour/contour_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_5.cpp)
+    [![example_contour_5](../../examples/contour_plots/contour/contour_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_5.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_5.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_5.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_contour_6](../../examples/contour_plots/contour/contour_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_6.cpp)
+    [![example_contour_6](../../examples/contour_plots/contour/contour_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_6.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_6.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_6.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_contour_7](../../examples/contour_plots/contour/contour_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_7.cpp)
+    [![example_contour_7](../../examples/contour_plots/contour/contour_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_7.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_7.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_7.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_contour_8](../../examples/contour_plots/contour/contour_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/contour_plots/contour/contour_8.cpp)
+    [![example_contour_8](../../examples/contour_plots/contour/contour_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/contour_plots/contour/contour_8.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/contour_plots/contour/contour_8.cpp"
+    --8<-- "examples/gallery/contour_plots/contour/contour_8.cpp"
     ```
 
 All these subcategories depend on the `contours` type. They also depend on lazy evaluation for generating the contour lines. When the function `draw` is called in the `contours` class, it preprocesses all contour lines for a three-dimensional function.

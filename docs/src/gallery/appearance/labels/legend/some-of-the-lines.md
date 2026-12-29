@@ -2,6 +2,6 @@
 
 ![Some of the lines](../../../../user/examples/appearance/labels/legend/legend_5.svg)
 
-```cpp title="examples/appearance/labels/legend/legend_5.cpp"
---8<-- "examples/appearance/labels/legend/legend_5.cpp"
+```cpp title="examples/gallery/appearance/labels/legend/legend_5.cpp"
+--8<-- "examples/gallery/appearance/labels/legend/legend_5.cpp"
 ```

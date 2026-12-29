@@ -24,7 +24,7 @@ The C++ graphics library for data visualization
     <div class="grid home-example" markdown>
 
     ```cpp
-    --8<-- "examples/contour_plots/contourf/contourf_1.cpp"
+    --8<-- "examples/gallery/contour_plots/contourf/contourf_1.cpp"
     ```
 
     ![Filled contour plot](user/examples/contour_plots/contourf/contourf_1.svg)
@@ -36,7 +36,7 @@ The C++ graphics library for data visualization
     <div class="grid home-example" markdown>
 
     ```cpp
-    --8<-- "examples/line_plot/plot/plot_4.cpp"
+    --8<-- "examples/gallery/line_plot/plot/plot_4.cpp"
     ```
 
     ![Line plot](user/examples/line_plot/plot/plot_4.svg)
@@ -48,7 +48,7 @@ The C++ graphics library for data visualization
     <div class="grid home-example" markdown>
 
     ```cpp
-    --8<-- "examples/surfaces/surf/surf_1.cpp"
+    --8<-- "examples/gallery/surfaces/surf/surf_1.cpp"
     ```
 
     ![Surface plot](user/examples/surfaces/surf/surf_1.png)
@@ -60,7 +60,7 @@ The C++ graphics library for data visualization
     <div class="grid home-example" markdown>
 
     ```cpp
-    --8<-- "examples/geography/geoscatter/geoscatter_1.cpp"
+    --8<-- "examples/gallery/geography/geoscatter/geoscatter_1.cpp"
     ```
 
     ![Points on a world map](user/examples/geography/geoscatter/geoscatter_1.png)
@@ -72,7 +72,7 @@ The C++ graphics library for data visualization
     <div class="grid home-example" markdown>
 
     ```cpp
-    --8<-- "examples/graphs/digraph/digraph_1.cpp"
+    --8<-- "examples/gallery/graphs/digraph/digraph_1.cpp"
     ```
 
     ![Directed graph](user/examples/graphs/digraph/digraph_1.svg)

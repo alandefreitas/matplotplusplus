@@ -2,6 +2,6 @@
 
 ![No labels](../../../../user/examples/appearance/grid/yticklabels/yticklabels_4.svg)
 
-```cpp title="examples/appearance/grid/yticklabels/yticklabels_4.cpp"
---8<-- "examples/appearance/grid/yticklabels/yticklabels_4.cpp"
+```cpp title="examples/gallery/appearance/grid/yticklabels/yticklabels_4.cpp"
+--8<-- "examples/gallery/appearance/grid/yticklabels/yticklabels_4.cpp"
 ```

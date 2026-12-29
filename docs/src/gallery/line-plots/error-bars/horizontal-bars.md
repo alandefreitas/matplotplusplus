@@ -2,6 +2,6 @@
 
 ![Horizontal bars](../../../user/examples/line_plot/errorbar/errorbar_4.svg)
 
-```cpp title="examples/line_plot/errorbar/errorbar_4.cpp"
---8<-- "examples/line_plot/errorbar/errorbar_4.cpp"
+```cpp title="examples/gallery/line_plot/errorbar/errorbar_4.cpp"
+--8<-- "examples/gallery/line_plot/errorbar/errorbar_4.cpp"
 ```

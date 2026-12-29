@@ -2,6 +2,6 @@
 
 ![Over a line](../../../user/examples/images/image/image_5.png)
 
-```cpp title="examples/images/image/image_5.cpp"
---8<-- "examples/images/image/image_5.cpp"
+```cpp title="examples/gallery/images/image/image_5.cpp"
+--8<-- "examples/gallery/images/image/image_5.cpp"
 ```

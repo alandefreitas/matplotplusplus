@@ -2,6 +2,6 @@
 
 ![Sines and cosines](../../../user/examples/surfaces/fmesh/fmesh_1.png)
 
-```cpp title="examples/surfaces/fmesh/fmesh_1.cpp"
---8<-- "examples/surfaces/fmesh/fmesh_1.cpp"
+```cpp title="examples/gallery/surfaces/fmesh/fmesh_1.cpp"
+--8<-- "examples/gallery/surfaces/fmesh/fmesh_1.cpp"
 ```

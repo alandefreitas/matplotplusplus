@@ -1,0 +1,1 @@
+add_matplot_example(example_histcounts histcounts.cpp)

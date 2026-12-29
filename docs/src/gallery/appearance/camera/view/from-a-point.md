@@ -2,6 +2,6 @@
 
 ![From a point](../../../../user/examples/appearance/camera/view/view_3.svg)
 
-```cpp title="examples/appearance/camera/view/view_3.cpp"
---8<-- "examples/appearance/camera/view/view_3.cpp"
+```cpp title="examples/gallery/appearance/camera/view/view_3.cpp"
+--8<-- "examples/gallery/appearance/camera/view/view_3.cpp"
 ```

@@ -2,6 +2,6 @@
 
 ![Two tiles](../../../user/examples/line_plot/loglog/loglog_8.svg)
 
-```cpp title="examples/line_plot/loglog/loglog_8.cpp"
---8<-- "examples/line_plot/loglog/loglog_8.cpp"
+```cpp title="examples/gallery/line_plot/loglog/loglog_8.cpp"
+--8<-- "examples/gallery/line_plot/loglog/loglog_8.cpp"
 ```

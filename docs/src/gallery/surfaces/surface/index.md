@@ -8,6 +8,7 @@
 - [![](../../../user/examples/surfaces/surf/surf_4.svg){ loading=lazy } Transparent surface](transparent-surface.md)
 - [![](../../../user/examples/surfaces/surf/surf_5.svg){ loading=lazy } Lighting](lighting.md)
 - [![](../../../user/examples/surfaces/surf/surf_6.svg){ loading=lazy } Lighting without edges](lighting-without-edges.md)
+- [![](../../../user/examples/surfaces/surf/surf_7.svg){ loading=lazy } Flat surface](flat-surface.md)
 
 </div>
 

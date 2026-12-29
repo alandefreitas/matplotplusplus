@@ -2,6 +2,6 @@
 
 ![Color](../../../../user/examples/appearance/labels/ylabel/ylabel_8.svg)
 
-```cpp title="examples/appearance/labels/ylabel/ylabel_8.cpp"
---8<-- "examples/appearance/labels/ylabel/ylabel_8.cpp"
+```cpp title="examples/gallery/appearance/labels/ylabel/ylabel_8.cpp"
+--8<-- "examples/gallery/appearance/labels/ylabel/ylabel_8.cpp"
 ```

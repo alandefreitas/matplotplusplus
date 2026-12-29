@@ -2,6 +2,6 @@
 
 ![Matrix as an image](../../../user/examples/images/imagesc/imagesc_1.png)
 
-```cpp title="examples/images/imagesc/imagesc_1.cpp"
---8<-- "examples/images/imagesc/imagesc_1.cpp"
+```cpp title="examples/gallery/images/imagesc/imagesc_1.cpp"
+--8<-- "examples/gallery/images/imagesc/imagesc_1.cpp"
 ```

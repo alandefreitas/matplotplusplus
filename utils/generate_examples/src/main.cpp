@@ -166,9 +166,9 @@ int main() {
     }
 
     // Directories where we have the source files for examples
-    fs::path source_examples_path = root_path / "examples";
+    fs::path source_examples_path = root_path / "examples" / "gallery";
     if (!fs::exists(source_examples_path)) {
-        cerr << "Root directory has no examples directory" << endl;
+        cerr << "Root directory has no examples/gallery directory" << endl;
         return 1;
     }
 
@@ -285,7 +285,7 @@ int main() {
 
             // Calculate figure destinations
             // Destination directory in documentation
-            fs::path figure_destination_dir = documentation_path / p.lexically_proximate(root_path);
+            fs::path figure_destination_dir = documentation_path / "examples" / p.lexically_proximate(source_examples_path);
             figure_destination_dir = figure_destination_dir.parent_path();
             figure_destination_dir /= p.filename().stem();
 

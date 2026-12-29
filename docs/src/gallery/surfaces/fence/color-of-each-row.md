@@ -2,6 +2,6 @@
 
 ![Color of each row](../../../user/examples/surfaces/fence/fence_2.png)
 
-```cpp title="examples/surfaces/fence/fence_2.cpp"
---8<-- "examples/surfaces/fence/fence_2.cpp"
+```cpp title="examples/gallery/surfaces/fence/fence_2.cpp"
+--8<-- "examples/gallery/surfaces/fence/fence_2.cpp"
 ```

@@ -2,6 +2,6 @@
 
 ![Two labels](../../../user/examples/annotations/text/text_3.svg)
 
-```cpp title="examples/annotations/text/text_3.cpp"
---8<-- "examples/annotations/text/text_3.cpp"
+```cpp title="examples/gallery/annotations/text/text_3.cpp"
+--8<-- "examples/gallery/annotations/text/text_3.cpp"
 ```

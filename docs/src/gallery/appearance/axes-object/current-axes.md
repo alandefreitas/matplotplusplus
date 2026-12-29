@@ -2,6 +2,6 @@
 
 ![Current axes](../../../user/examples/appearance/axes/axes_1.svg)
 
-```cpp title="examples/appearance/axes/axes_1.cpp"
---8<-- "examples/appearance/axes/axes_1.cpp"
+```cpp title="examples/gallery/appearance/axes/axes_1.cpp"
+--8<-- "examples/gallery/appearance/axes/axes_1.cpp"
 ```

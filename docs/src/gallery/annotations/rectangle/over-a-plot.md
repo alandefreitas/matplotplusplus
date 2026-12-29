@@ -2,6 +2,6 @@
 
 ![Over a plot](../../../user/examples/annotations/rectangle/rectangle_1.svg)
 
-```cpp title="examples/annotations/rectangle/rectangle_1.cpp"
---8<-- "examples/annotations/rectangle/rectangle_1.cpp"
+```cpp title="examples/gallery/annotations/rectangle/rectangle_1.cpp"
+--8<-- "examples/gallery/annotations/rectangle/rectangle_1.cpp"
 ```

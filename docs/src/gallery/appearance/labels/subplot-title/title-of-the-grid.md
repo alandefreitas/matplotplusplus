@@ -2,6 +2,6 @@
 
 ![Title of the grid](../../../../user/examples/appearance/labels/sgtitle/sgtitle_1.png)
 
-```cpp title="examples/appearance/labels/sgtitle/sgtitle_1.cpp"
---8<-- "examples/appearance/labels/sgtitle/sgtitle_1.cpp"
+```cpp title="examples/gallery/appearance/labels/sgtitle/sgtitle_1.cpp"
+--8<-- "examples/gallery/appearance/labels/sgtitle/sgtitle_1.cpp"
 ```

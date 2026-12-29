@@ -2,6 +2,6 @@
 
 ![Two decimals](../../../../user/examples/appearance/grid/xtickformat/xtickformat_4.svg)
 
-```cpp title="examples/appearance/grid/xtickformat/xtickformat_4.cpp"
---8<-- "examples/appearance/grid/xtickformat/xtickformat_4.cpp"
+```cpp title="examples/gallery/appearance/grid/xtickformat/xtickformat_4.cpp"
+--8<-- "examples/gallery/appearance/grid/xtickformat/xtickformat_4.cpp"
 ```

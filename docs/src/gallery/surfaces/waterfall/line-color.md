@@ -2,6 +2,6 @@
 
 ![Line color](../../../user/examples/surfaces/waterfall/waterfall_3.svg)
 
-```cpp title="examples/surfaces/waterfall/waterfall_3.cpp"
---8<-- "examples/surfaces/waterfall/waterfall_3.cpp"
+```cpp title="examples/gallery/surfaces/waterfall/waterfall_3.cpp"
+--8<-- "examples/gallery/surfaces/waterfall/waterfall_3.cpp"
 ```

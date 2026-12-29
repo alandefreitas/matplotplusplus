@@ -2,6 +2,6 @@
 
 ![Channels of a colormap](../../../../user/examples/appearance/colormaps/rgbplot/rgbplot_1.svg)
 
-```cpp title="examples/appearance/colormaps/rgbplot/rgbplot_1.cpp"
---8<-- "examples/appearance/colormaps/rgbplot/rgbplot_1.cpp"
+```cpp title="examples/gallery/appearance/colormaps/rgbplot/rgbplot_1.cpp"
+--8<-- "examples/gallery/appearance/colormaps/rgbplot/rgbplot_1.cpp"
 ```

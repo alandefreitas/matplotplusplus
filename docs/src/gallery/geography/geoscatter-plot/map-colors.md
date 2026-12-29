@@ -2,6 +2,6 @@
 
 ![Map colors](../../../user/examples/geography/geoscatter/geoscatter_2.png)
 
-```cpp title="examples/geography/geoscatter/geoscatter_2.cpp"
---8<-- "examples/geography/geoscatter/geoscatter_2.cpp"
+```cpp title="examples/gallery/geography/geoscatter/geoscatter_2.cpp"
+--8<-- "examples/gallery/geography/geoscatter/geoscatter_2.cpp"
 ```

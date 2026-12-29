@@ -8,82 +8,82 @@ text(x0, y0, str);
 
 ===! "Plot"
 
-    [![example_text_1](../examples/annotations/text/text_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_1.cpp)
+    [![example_text_1](../examples/annotations/text/text_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_1.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_1.cpp"
+    --8<-- "examples/gallery/annotations/text/text_1.cpp"
     ```
 
 **More Examples:**
 
 ===! "Plot"
 
-    [![example_text_2](../examples/annotations/text/text_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_2.cpp)
+    [![example_text_2](../examples/annotations/text/text_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_2.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_2.cpp"
+    --8<-- "examples/gallery/annotations/text/text_2.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_text_3](../examples/annotations/text/text_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_3.cpp)
+    [![example_text_3](../examples/annotations/text/text_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_3.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_3.cpp"
+    --8<-- "examples/gallery/annotations/text/text_3.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_text_4](../examples/annotations/text/text_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_4.cpp)
+    [![example_text_4](../examples/annotations/text/text_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_4.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_4.cpp"
+    --8<-- "examples/gallery/annotations/text/text_4.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_text_5](../examples/annotations/text/text_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_5.cpp)
+    [![example_text_5](../examples/annotations/text/text_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_5.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_5.cpp"
+    --8<-- "examples/gallery/annotations/text/text_5.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_text_6](../examples/annotations/text/text_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_6.cpp)
+    [![example_text_6](../examples/annotations/text/text_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_6.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_6.cpp"
+    --8<-- "examples/gallery/annotations/text/text_6.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_text_7](../examples/annotations/text/text_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_7.cpp)
+    [![example_text_7](../examples/annotations/text/text_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_7.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_7.cpp"
+    --8<-- "examples/gallery/annotations/text/text_7.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_text_8](../examples/annotations/text/text_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/text/text_8.cpp)
+    [![example_text_8](../examples/annotations/text/text_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/annotations/text/text_8.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/annotations/text/text_8.cpp"
+    --8<-- "examples/gallery/annotations/text/text_8.cpp"
     ```

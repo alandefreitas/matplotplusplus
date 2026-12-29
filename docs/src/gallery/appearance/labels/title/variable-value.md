@@ -2,6 +2,6 @@
 
 ![Variable value](../../../../user/examples/appearance/labels/title/title_2.svg)
 
-```cpp title="examples/appearance/labels/title/title_2.cpp"
---8<-- "examples/appearance/labels/title/title_2.cpp"
+```cpp title="examples/gallery/appearance/labels/title/title_2.cpp"
+--8<-- "examples/gallery/appearance/labels/title/title_2.cpp"
 ```

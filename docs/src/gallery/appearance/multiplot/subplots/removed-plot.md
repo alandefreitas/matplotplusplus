@@ -2,6 +2,6 @@
 
 ![Removed plot](../../../../user/examples/appearance/multiplot/subplot/subplot_10.png)
 
-```cpp title="examples/appearance/multiplot/subplot/subplot_10.cpp"
---8<-- "examples/appearance/multiplot/subplot/subplot_10.cpp"
+```cpp title="examples/gallery/appearance/multiplot/subplot/subplot_10.cpp"
+--8<-- "examples/gallery/appearance/multiplot/subplot/subplot_10.cpp"
 ```

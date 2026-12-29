@@ -2,6 +2,6 @@
 
 ![Line style and markers](../../../user/examples/line_plot/stairs/stairs_6.svg)
 
-```cpp title="examples/line_plot/stairs/stairs_6.cpp"
---8<-- "examples/line_plot/stairs/stairs_6.cpp"
+```cpp title="examples/gallery/line_plot/stairs/stairs_6.cpp"
+--8<-- "examples/gallery/line_plot/stairs/stairs_6.cpp"
 ```

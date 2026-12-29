@@ -2,6 +2,6 @@
 
 ![Arrow over a plot](../../../user/examples/annotations/arrow/arrow_1.svg)
 
-```cpp title="examples/annotations/arrow/arrow_1.cpp"
---8<-- "examples/annotations/arrow/arrow_1.cpp"
+```cpp title="examples/gallery/annotations/arrow/arrow_1.cpp"
+--8<-- "examples/gallery/annotations/arrow/arrow_1.cpp"
 ```

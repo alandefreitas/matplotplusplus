@@ -2,6 +2,6 @@
 
 ![Style of each line](../../../user/examples/line_plot/plot/plot_10.svg)
 
-```cpp title="examples/line_plot/plot/plot_10.cpp"
---8<-- "examples/line_plot/plot/plot_10.cpp"
+```cpp title="examples/gallery/line_plot/plot/plot_10.cpp"
+--8<-- "examples/gallery/line_plot/plot/plot_10.cpp"
 ```

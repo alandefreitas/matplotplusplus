@@ -2,6 +2,6 @@
 
 ![Filled levels](../../../user/examples/contour_plots/fcontour/fcontour_6.png)
 
-```cpp title="examples/contour_plots/fcontour/fcontour_6.cpp"
---8<-- "examples/contour_plots/fcontour/fcontour_6.cpp"
+```cpp title="examples/gallery/contour_plots/fcontour/fcontour_6.cpp"
+--8<-- "examples/gallery/contour_plots/fcontour/fcontour_6.cpp"
 ```

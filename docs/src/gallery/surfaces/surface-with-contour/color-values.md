@@ -2,6 +2,6 @@
 
 ![Color values](../../../user/examples/surfaces/surfc/surfc_3.png)
 
-```cpp title="examples/surfaces/surfc/surfc_3.cpp"
---8<-- "examples/surfaces/surfc/surfc_3.cpp"
+```cpp title="examples/gallery/surfaces/surfc/surfc_3.cpp"
+--8<-- "examples/gallery/surfaces/surfc/surfc_3.cpp"
 ```

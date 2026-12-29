@@ -2,6 +2,6 @@
 
 ![Range of both axes](../../../../user/examples/appearance/axis/axis/axis_1.svg)
 
-```cpp title="examples/appearance/axis/axis/axis_1.cpp"
---8<-- "examples/appearance/axis/axis/axis_1.cpp"
+```cpp title="examples/gallery/appearance/axis/axis/axis_1.cpp"
+--8<-- "examples/gallery/appearance/axis/axis/axis_1.cpp"
 ```

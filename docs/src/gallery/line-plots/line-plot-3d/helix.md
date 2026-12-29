@@ -2,6 +2,6 @@
 
 ![Helix](../../../user/examples/line_plot/plot3/plot3_1.svg)
 
-```cpp title="examples/line_plot/plot3/plot3_1.cpp"
---8<-- "examples/line_plot/plot3/plot3_1.cpp"
+```cpp title="examples/gallery/line_plot/plot3/plot3_1.cpp"
+--8<-- "examples/gallery/line_plot/plot3/plot3_1.cpp"
 ```

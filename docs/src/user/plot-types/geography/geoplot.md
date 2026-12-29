@@ -6,74 +6,74 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-    [![example_geoplot_1](../../examples/geography/geoplot/geoplot_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_1.cpp)
+    [![example_geoplot_1](../../examples/geography/geoplot/geoplot_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/geography/geoplot/geoplot_1.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/geography/geoplot/geoplot_1.cpp"
+    --8<-- "examples/gallery/geography/geoplot/geoplot_1.cpp"
     ```
 
 **More Examples:**
 
 ===! "Plot"
 
-    [![example_geoplot_2](../../examples/geography/geoplot/geoplot_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_2.cpp)
+    [![example_geoplot_2](../../examples/geography/geoplot/geoplot_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/geography/geoplot/geoplot_2.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/geography/geoplot/geoplot_2.cpp"
+    --8<-- "examples/gallery/geography/geoplot/geoplot_2.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_geoplot_3](../../examples/geography/geoplot/geoplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_3.cpp)
+    [![example_geoplot_3](../../examples/geography/geoplot/geoplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/geography/geoplot/geoplot_3.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/geography/geoplot/geoplot_3.cpp"
+    --8<-- "examples/gallery/geography/geoplot/geoplot_3.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_geoplot_4](../../examples/geography/geoplot/geoplot_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_4.cpp)
+    [![example_geoplot_4](../../examples/geography/geoplot/geoplot_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/geography/geoplot/geoplot_4.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/geography/geoplot/geoplot_4.cpp"
+    --8<-- "examples/gallery/geography/geoplot/geoplot_4.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_geoplot_5](../../examples/geography/geoplot/geoplot_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_5.cpp)
+    [![example_geoplot_5](../../examples/geography/geoplot/geoplot_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/geography/geoplot/geoplot_5.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/geography/geoplot/geoplot_5.cpp"
+    --8<-- "examples/gallery/geography/geoplot/geoplot_5.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_geoplot_6](../../examples/geography/geoplot/geoplot_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_6.cpp)
+    [![example_geoplot_6](../../examples/geography/geoplot/geoplot_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/geography/geoplot/geoplot_6.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/geography/geoplot/geoplot_6.cpp"
+    --8<-- "examples/gallery/geography/geoplot/geoplot_6.cpp"
     ```
 
 ===! "Plot"
 
-    [![example_geoplot_7](../../examples/geography/geoplot/geoplot_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_7.cpp)
+    [![example_geoplot_7](../../examples/geography/geoplot/geoplot_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/geography/geoplot/geoplot_7.cpp)
 
 === "C++"
 
     ```cpp
-    --8<-- "examples/geography/geoplot/geoplot_7.cpp"
+    --8<-- "examples/gallery/geography/geoplot/geoplot_7.cpp"
     ```
 
 For the first geography plot, **Matplot++** calls `geoplot()`, which creates a filled polygon with the world map. This first plot receives the tag `"map"` so that subsequent geography plots recognize there is no need to recreate this world map.

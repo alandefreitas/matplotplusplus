@@ -2,6 +2,6 @@
 
 ![Empty plot](../../../user/examples/appearance/cla/cla_3.svg)
 
-```cpp title="examples/appearance/cla/cla_3.cpp"
---8<-- "examples/appearance/cla/cla_3.cpp"
+```cpp title="examples/gallery/appearance/cla/cla_3.cpp"
+--8<-- "examples/gallery/appearance/cla/cla_3.cpp"
 ```

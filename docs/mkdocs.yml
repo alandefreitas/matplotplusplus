@@ -368,6 +368,7 @@ nav:
         - Density function: gallery/data-distribution/histogram/density-function.md
         - Updating the bins: gallery/data-distribution/histogram/updating-the-bins.md
         - Bootstrap samples: gallery/data-distribution/histogram/bootstrap-samples.md
+        - Plot inside a plot: gallery/data-distribution/histogram/plot-inside-a-plot.md
       - Boxplot:
         - gallery/data-distribution/boxplot/index.md
         - One box: gallery/data-distribution/boxplot/one-box.md
@@ -391,6 +392,7 @@ nav:
         - Filled markers: gallery/data-distribution/scatter-plot-3d/filled-markers.md
         - Star markers: gallery/data-distribution/scatter-plot-3d/star-markers.md
         - View angle: gallery/data-distribution/scatter-plot-3d/view-angle.md
+        - Without axes: gallery/data-distribution/scatter-plot-3d/without-axes.md
       - Binned Scatter Plots:
         - gallery/data-distribution/binned-scatter-plots/index.md
         - Compared with a scatter plot: gallery/data-distribution/binned-scatter-plots/compared-with-a-scatter-plot.md
@@ -598,6 +600,7 @@ nav:
         - Transparent surface: gallery/surfaces/surface/transparent-surface.md
         - Lighting: gallery/surfaces/surface/lighting.md
         - Lighting without edges: gallery/surfaces/surface/lighting-without-edges.md
+        - Flat surface: gallery/surfaces/surface/flat-surface.md
       - Surface with Contour:
         - gallery/surfaces/surface-with-contour/index.md
         - Rastrigin function: gallery/surfaces/surface-with-contour/rastrigin-function.md

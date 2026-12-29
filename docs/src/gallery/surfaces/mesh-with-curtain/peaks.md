@@ -2,6 +2,6 @@
 
 ![Peaks](../../../user/examples/surfaces/meshz/meshz_1.png)
 
-```cpp title="examples/surfaces/meshz/meshz_1.cpp"
---8<-- "examples/surfaces/meshz/meshz_1.cpp"
+```cpp title="examples/gallery/surfaces/meshz/meshz_1.cpp"
+--8<-- "examples/gallery/surfaces/meshz/meshz_1.cpp"
 ```

@@ -2,6 +2,6 @@
 
 ![Radius limits](../../../user/examples/polar_plots/polarplot/polarplot_5.svg)
 
-```cpp title="examples/polar_plots/polarplot/polarplot_5.cpp"
---8<-- "examples/polar_plots/polarplot/polarplot_5.cpp"
+```cpp title="examples/gallery/polar_plots/polarplot/polarplot_5.cpp"
+--8<-- "examples/gallery/polar_plots/polarplot/polarplot_5.cpp"
 ```

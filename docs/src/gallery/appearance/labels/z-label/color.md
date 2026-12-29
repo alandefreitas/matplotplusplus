@@ -2,6 +2,6 @@
 
 ![Color](../../../../user/examples/appearance/labels/zlabel/zlabel_3.png)
 
-```cpp title="examples/appearance/labels/zlabel/zlabel_3.cpp"
---8<-- "examples/appearance/labels/zlabel/zlabel_3.cpp"
+```cpp title="examples/gallery/appearance/labels/zlabel/zlabel_3.cpp"
+--8<-- "examples/gallery/appearance/labels/zlabel/zlabel_3.cpp"
 ```
