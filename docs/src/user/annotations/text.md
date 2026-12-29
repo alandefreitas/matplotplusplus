@@ -1,6 +1,6 @@
 # Text
 
-The annotations category is meant to create individual objects on the plot rather than representations of data sets. An important difference between the annotations category and other categories is that, by default, the annotations do not replace the plot that already exists in the `axes` object, even if the user does not call the `hold` function.
+The annotations category is meant to create individual objects on the plot rather than representations of data sets. An important difference between the annotations category and other categories is that, by default, the annotations do not replace the plot that already exists in the [`axes`][matplot::axes_type] object, even if the user does not call the `hold` function.
 
 ```cpp
 text(x0, y0, str);

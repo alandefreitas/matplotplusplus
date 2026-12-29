@@ -7,7 +7,7 @@ set<int> y = {6,3,8,2,5};
 plot(y);
 ```
 
-Any object that has the functions `begin` and `end` are considered iterable ranges. Most `axes object` subclasses use `vector<double>` or `vector<vector<double>>` to store their data. For convenience, the `common.h` header file includes the aliases `vector_1d` and `vector_2d` to these data types.
+Any object that has the functions [`begin`][std::begin] and [`end`][std::end] are considered iterable ranges. Most `axes object` subclasses use `vector<double>` or `vector<vector<double>>` to store their data. For convenience, the `common.h` header file includes the aliases `vector_1d` and `vector_2d` to these data types.
 
 These conversions also work on ranges of ranges:
 

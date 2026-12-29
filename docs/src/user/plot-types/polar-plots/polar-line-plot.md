@@ -86,7 +86,7 @@ polarplot(theta, rho);
     --8<-- "examples/gallery/polar_plots/polarplot/polarplot_8.cpp"
     ```
 
-By emplacing a polar plot in the `axes`, the `axes` move to a polar mode, where we use the $r$ and $t$ axis instead of the $x$ and $y$ axis.
+By emplacing a polar plot in the [`axes`][matplot::axes_type], the `axes` move to a polar mode, where we use the $r$ and $t$ axis instead of the $x$ and $y$ axis.
 
 From the backend point of view, these axes are an abstraction to the user. The data points in the $r$ and $t$ axis are drawn by converting the positions from the polar coordinates $r$ and $t$ to the Cartesian coordinates $x$ and $y$ with the relationships $x=r\cos{t}$ and $y=r\sin{t}$.
 

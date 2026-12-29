@@ -66,4 +66,4 @@ fplot(fx);
     --8<-- "examples/gallery/line_plot/fplot/fplot_6.cpp"
     ```
 
-Instead of storing data points, the objects `function line` and `string function` store a function as a lambda function or as a string with an expression. These objects use lazy evaluation to generate absolute data points. The data is generated only when the `draw` function is called.
+Instead of storing data points, the objects [`function line`][matplot::function_line] and [`string function`][matplot::string_function] store a function as a lambda function or as a string with an expression. These objects use lazy evaluation to generate absolute data points. The data is generated only when the `draw` function is called.

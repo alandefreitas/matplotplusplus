@@ -86,7 +86,7 @@ markdown_extensions:
   - toc:
       permalink: true
   - meta
-  # Links to the API reference, such as [`plot`][matplot::plot], from docs/extensions/reference_links.py
+  # Links from names such as `plot` and `std::vector` to their documentation, from docs/extensions/reference_links.py
   - reference_links
 
 extra_css:

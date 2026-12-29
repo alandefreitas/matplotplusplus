@@ -22,7 +22,7 @@ These two examples would generate the same plot:
 
 * Freestanding functions:
     - We call functions to create plots on the current axes
-    - The global current `axes` object is the current `axes` object in the current figure in the global figure registry
+    - The global current [`axes`][matplot::axes_type] object is the current `axes` object in the current figure in the global figure registry
     - For instance, one can use `plot(y);` to create a line plot on the current axes (or create a new `axes` object if needed).
     - Also, one can use `plot(ax,y);` to create a line plot on the `axes` object `ax`.
     - This is less verbose for small projects and quick tests.

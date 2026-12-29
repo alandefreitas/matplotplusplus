@@ -53,17 +53,21 @@ Names that users do not need are listed in `docs/mrdocs.yml`. A name in `impleme
 
 ### Links to the reference
 
-To link a page to the reference, use the complete C++ name:
+A name in backticks becomes a link when it is in our reference or in [cppreference](https://en.cppreference.com). Links to cppreference open in a new tab.
 
-```markdown
-The function [`plot`][matplot::plot] returns a [`line_handle`][matplot::line_handle].
-```
+| You write | It links to |
+| --------- | ----------- |
+| `` `plot` `` or `` `plot(x, y)` `` | `plot(x, y)`, with all its overloads |
+| `` `line` object `` or `` `line` class `` | `line` object, the type and not the function |
+| `` `histogram::normalization` `` | `histogram::normalization`, a member of a class |
+| `` `std::vector` `` or `` `vector<double>` `` | `vector<double>` in cppreference |
+| `` `<vector>` `` | `<vector>`, the header, in cppreference |
+| `` [the line][matplot::line_handle] `` | [the line][matplot::line_handle], with your own text |
+| `` `plot`{ .no-link } `` | `plot`{ .no-link }, no link |
 
-The function [`plot`][matplot::plot] returns a [`line_handle`][matplot::line_handle].
+A member needs the name of its class, because many classes have a `line_width`. Names of the standard library need the `std::` or template arguments. A name in backticks that is not in the lists stays as code. In a link with your own text, an unknown name stops the build, for example after a function is renamed.
 
-A member has its class in the name, such as `matplot::axes_type::plot`. For an overloaded function, the link opens the page with all the overloads. The build fails when a name is not in the reference, for example after a function is renamed.
-
-The links come from `docs/extensions/reference_links.py`, which reads the list of names that MrDocs writes to `docs/src/reference/reference.tag.xml`.
+The links come from `docs/extensions/reference_links.py`. The names of our reference are in `docs/src/reference/reference.tag.xml`, which MrDocs writes, and those of cppreference are in `docs/tagfiles`.
 
 ## Gallery
 

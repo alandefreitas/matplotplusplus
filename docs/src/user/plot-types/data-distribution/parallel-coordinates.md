@@ -36,4 +36,4 @@ parallelplot(X);
     --8<-- "examples/gallery/data_distribution/parallelplot/parallelplot_3.cpp"
     ```
 
-The function `parallelplot` creates a plot with Parallel Coordinates. In this type of plot, a `parallel lines` object stores an arbitrary set of `axis` objects to represent multi-dimensional data.
+The function `parallelplot` creates a plot with Parallel Coordinates. In this type of plot, a [`parallel lines`][matplot::parallel_lines] object stores an arbitrary set of [`axis`][matplot::axis_type] objects to represent multi-dimensional data.

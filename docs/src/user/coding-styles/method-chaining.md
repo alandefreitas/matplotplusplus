@@ -24,4 +24,4 @@ To support a more compact syntax, the library allows method chaining on plot obj
       .marker_face_color({.5,.5,.5});
     ```
 
-The first code snippet works because `plot` returns a `line_handle` to the object in the `axes`. We can use this line handle to modify the line plot. Whenever we modify a property, the setter function calls `touch`, which will `draw` the figure again if it is in reactive mode. The second option works because setters return a reference to `*this` rather than void.
+The first code snippet works because `plot` returns a `line_handle` to the object in the [`axes`][matplot::axes_type]. We can use this line handle to modify the line plot. Whenever we modify a property, the setter function calls [`touch`][matplot::axes_object::touch], which will [`draw`][matplot::figure_type::draw] the figure again if it is in reactive mode. The second option works because setters return a reference to `*this` rather than void.

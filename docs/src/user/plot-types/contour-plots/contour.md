@@ -86,7 +86,7 @@ contour(X, Y, Z);
     --8<-- "examples/gallery/contour_plots/contour/contour_8.cpp"
     ```
 
-All these subcategories depend on the `contours` type. They also depend on lazy evaluation for generating the contour lines. When the function `draw` is called in the `contours` class, it preprocesses all contour lines for a three-dimensional function.
+All these subcategories depend on the `contours` type. They also depend on lazy evaluation for generating the contour lines. When the function [`draw`][matplot::figure_type::draw] is called in the `contours` class, it preprocesses all contour lines for a three-dimensional function.
 
 Although it is relatively simple to show a heatmap with the values for the $z$-axis, calculating contour lines relative to the $yz$-axis is more complex than it might seem at first. We provide the function `contourc` for calculating contour lines. This function uses an adaptation of the algorithm adopted by Matplotlib.
 

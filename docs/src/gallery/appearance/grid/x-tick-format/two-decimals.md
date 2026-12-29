@@ -1,6 +1,6 @@
 # Two decimals
 
-Format codes in the style of `printf` set the precision. `"%.2f"` writes each x tick with two decimal places.
+Format codes in the style of [`printf`][std::printf] set the precision. `"%.2f"` writes each x tick with two decimal places.
 
 ![Two decimals](../../../../user/examples/appearance/grid/xtickformat/xtickformat_4.svg)
 
