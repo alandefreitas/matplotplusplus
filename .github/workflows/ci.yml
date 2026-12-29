@@ -268,18 +268,8 @@ jobs:
           trace-commands: true
 
   docs:
-    needs: build
-    if: ${{ github.event_name == 'push' && (github.ref_name == 'master' || startsWith(github.ref, 'refs/tags/')) }}
-    defaults:
-      run:
-        shell: bash
-
-    name: Publish docs
-    # timeout-minutes: 120
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: write
-
+    name: Documentation
+    runs-on: ubuntu-latest
     steps:
       - name: Clone matplot++
         uses: actions/checkout@v7
@@ -289,14 +279,42 @@ jobs:
         with:
           python-version: 3.x
 
-      - name: Install Mkdocs Material
-        run: pip install mkdocs-material
+      - name: Install MkDocs
+        run: pip install mkdocs-material mkdocs-awesome-pages-plugin
 
-      - name: Install Awesome Pages Plugin # https://github.com/lukasgeiter/mkdocs-awesome-pages-plugin
-        run: pip install mkdocs-awesome-pages-plugin
+      - name: Build website
+        run: mkdocs build --strict --config-file docs/mkdocs.yml
 
-      - name: Deploy mkdocs to gh-pages branch
-        run: mkdocs gh-deploy --force --config-file docs/mkdocs.yml
+      - name: Upload website
+        uses: actions/upload-artifact@v7
+        with:
+          name: website
+          path: build/site
+          if-no-files-found: error
+          retention-days: 30
+
+  publish-docs:
+    needs: [build, docs]
+    if: ${{ github.event_name == 'push' && (github.ref_name == 'master' || startsWith(github.ref, 'refs/tags/')) }}
+    name: Publish docs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Clone matplot++
+        uses: actions/checkout@v7
+
+      - name: Download website
+        uses: actions/download-artifact@v8
+        with:
+          name: website
+          path: build/site
+
+      - name: Deploy website to gh-pages branch
+        run: |
+          pip install ghp-import
+          ghp-import --no-jekyll --push --force --message "Deployed ${GITHUB_SHA::7}" build/site
 
   releases:
     needs: build

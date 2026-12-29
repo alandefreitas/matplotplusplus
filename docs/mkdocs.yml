@@ -23,10 +23,6 @@ plugins:
   - search
   - awesome-pages
 
-google_analytics:
-  - UA-109858331-2
-  - auto
-
 copyright: Copyright &copy; Alan Freitas
 
 markdown_extensions:
