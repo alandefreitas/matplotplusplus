@@ -37,6 +37,8 @@
 
 #include <matplot/freestanding/histcounts.h>
 
+#include "legend_entries.h"
+
 namespace matplot {
 
     void axes_type::draw() { parent_->draw(); }
@@ -44,6 +46,16 @@ namespace matplot {
     void axes_type::touch() { parent_->touch(); }
 
     void axes_type::emplace_object(axes_object_handle obj) {
+        if (legend_ && !detail::is_text_annotation(obj)) {
+            // Check before replacing children. Only a shorter list needs a
+            // count to distinguish omitted titles from text annotations.
+            const auto n = legend_->size() >= children_.size()
+                               ? children_.size()
+                               : detail::legend_title_count(children_);
+            if (legend_->size() >= n) {
+                legend_->strings().emplace_back("data " + num2str(n + 1));
+            }
+        }
         if (next_plot_replace_) {
             children_.clear();
             colororder_index_ = 0;
@@ -694,6 +706,13 @@ namespace matplot {
         }
     }
 
+    namespace {
+        bool has_legend_entry(const axes_object_handle &child, bool has_title) {
+            return !child->display_name().empty() ||
+                   (has_title && !detail::is_text_annotation(child));
+        }
+    } // namespace
+
     void axes_type::run_legend_command() {
         //  set key {on|off} {default}
         //  {{inside | outside} | {lmargin | rmargin | tmargin | bmargin}
@@ -719,17 +738,18 @@ namespace matplot {
         if (legend_ == nullptr || !legend_->visible() || !ok) {
             run_command("set key off");
         } else {
-            bool legends_to_plot = !legend_->empty();
-            if (!legends_to_plot) {
-                for (const auto &child : children_) {
-                    if (!child->display_name().empty()) {
-                        legends_to_plot = true;
-                        break;
+            size_t n_strings = 0;
+            size_t titles_left = legend_->size();
+            for (const auto &child : children_) {
+                if (has_legend_entry(child, titles_left != 0)) {
+                    ++n_strings;
+                    if (child->display_name().empty()) {
+                        --titles_left;
                     }
                 }
             }
 
-            if (!legends_to_plot) {
+            if (n_strings == 0) {
                 run_command("set key off");
             } else {
                 std::string cmd = "set key on";
@@ -805,14 +825,6 @@ namespace matplot {
                     cmd += " nobox";
                 }
                 if (legend_->num_columns() != 0) {
-                    // a child uses its own name or else the next string
-                    size_t n_names = 0;
-                    for (const auto &child : children_) {
-                        n_names += !child->display_name().empty();
-                    }
-                    const size_t n_strings =
-                        n_names + std::min(legend_->size(),
-                                           children_.size() - n_names);
                     cmd += " maxrows " +
                            num2str(ceil(static_cast<double>(n_strings) /
                                         legend_->num_columns()));
@@ -951,14 +963,10 @@ namespace matplot {
             if (ok) {
                 auto legend_it = legend_->begin();
                 auto legend_end = legend_->end();
-                for (auto child_it = children_.begin();
-                     child_it != children_.end(); ++child_it) {
-                    const bool no_legend = legend_it == legend_end &&
-                                           (*child_it)->display_name().empty();
-                    if (no_legend) {
+                for (const auto &child : children_) {
+                    if (!has_legend_entry(child, legend_it != legend_end)) {
                         continue;
                     }
-                    const auto &child = *child_it;
                     if (!first) {
                         plot_command += ", ";
                     } else {
@@ -1650,6 +1658,15 @@ namespace matplot {
 
     void axes_type::children(
         const std::vector<std::shared_ptr<axes_object>> &children) {
+        // Keep custom subsets and use spare titles before adding new ones.
+        if (legend_ &&
+            legend_->size() >= detail::legend_title_count(children_)) {
+            const auto n = detail::legend_title_count(children);
+            while (legend_->size() < n) {
+                legend_->strings().emplace_back("data " +
+                                                num2str(legend_->size() + 1));
+            }
+        }
         children_ = children;
         touch();
     }
@@ -5337,7 +5354,7 @@ namespace matplot {
         bool p2 = this->next_plot_replace();
 
         this->next_plot_replace(false);
-        labels_handle l = std::make_shared<class labels>(this, x, y, texts);
+        auto l = std::make_shared<detail::annotation_label>(this, x, y, texts);
         l->alignment(labels::alignment::left);
         this->emplace_object(l);
 
@@ -5409,6 +5426,18 @@ namespace matplot {
         return std::make_pair(t, q);
     }
 
+    namespace {
+        template <class Line>
+        line_handle rectangle_outline(axes_type *ax, double x, double y,
+                                      double w, double h) {
+            const std::vector<double> xs = {x, x + w, x + w, x, x};
+            const std::vector<double> ys = {y, y, y + h, y + h, y};
+            auto outline = std::make_shared<Line>(ax, xs, ys, "-k");
+            ax->emplace_object(outline);
+            return outline;
+        }
+    } // namespace
+
     /** Annotate plot with rectangle */
     line_handle axes_type::rectangle(double x, double y, double w, double h,
                                      double curvature) {
@@ -5418,9 +5447,7 @@ namespace matplot {
 
         line_handle l = nullptr;
         if (curvature == 0.) {
-            std::vector<double> x_ = {x, x + w, x + w, x, x};
-            std::vector<double> y_ = {y, y, y + h, y + h, y};
-            l = plot(x_, y_, "-k");
+            l = rectangle_outline<class line>(this, x, y, w, h);
         } else {
             // Radius of the round section of the rectangle
             double radius = min(w, h) * 0.5 * curvature;
@@ -5472,7 +5499,7 @@ namespace matplot {
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
-        auto r = rectangle(x, y, w, h);
+        auto r = rectangle_outline<detail::annotation_frame>(this, x, y, w, h);
         auto t = text(x + w / 2, y + h / 2, str);
         t->alignment(labels::alignment::center);
 
