@@ -14,17 +14,19 @@ To see your changes while you write, use `--serve` and open <http://localhost:80
 .venv/bin/python docs/build.py --serve
 ```
 
-The first step takes most of the time. With `--keep-reference`, the command uses the reference of the last run, so use it when you did not change a header.
+The first step takes most of the time. With `--keep-reference`, the command uses the reference of the last run, so use it when you did not change a header. The Literature and Glossary pages are made when the command starts, so start it again after you add an entry.
 
 | Part | Source | Made by |
 | ---- | ------ | ------- |
 | Guides and gallery | The pages in `docs/src` | You |
 | API reference | The comments in `include/` | [MrDocs](https://www.mrdocs.com), with the settings in `docs/mrdocs.yml` |
-| HTML | Both, with the settings in `docs/mkdocs.yml` | [Zensical](https://zensical.org) |
+| Literature and Glossary | `docs/literature.bib` and `docs/glossary.yml` | `docs/build.py` |
+| Release Notes | The releases on GitHub | `docs/build.py` |
+| HTML | All of them, with the settings in `docs/mkdocs.yml` | [Zensical](https://zensical.org) |
 
 MrDocs needs CMake and a C++ compiler. The command downloads the release we use to `build/mrdocs`. If you have that release, set `MRDOCS` to the path of the program and nothing is downloaded.
 
-Git ignores `docs/src/reference` and `docs/site`. Do not edit the pages there, because the next run replaces them.
+Git ignores `docs/site` and the generated pages of `docs/src/reference`. Do not edit them, because the next run replaces them.
 
 ## API reference
 

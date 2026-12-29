@@ -17,6 +17,7 @@ and the exit status is 1 when any guard failed and 0 otherwise.
 3. `menu`: `check_menu.py`.
 4. `gallery`: `check_gallery.py`.
 5. `code-in-the-pages`: `check_snippets.py`.
+6. `literature`: `check_literature.py`.
 
 To add a guard, append a `Guard` to `GUARDS`. There are two kinds:
 
@@ -103,6 +104,8 @@ GUARDS = [
           inputs=("examples/gallery/*.cpp", "docs/src/gallery/*.md")),
     Guard("code-in-the-pages", [[HERE / "check_snippets.py"]],
           incremental=True, writes_sarif=True),
+    Guard("literature", [[HERE / "check_literature.py"]], writes_sarif=True,
+          inputs=("docs/literature.bib", "docs/extensions/bibliography.py", "docs/src/*.md")),
 ]
 
 

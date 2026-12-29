@@ -84,7 +84,14 @@ __pycache__/
 htmlcov/
 
 # Website pages that MrDocs writes
-/docs/src/reference/
+/docs/src/reference/index.md
+/docs/src/reference/matplot.md
+/docs/src/reference/matplot/
+/docs/src/reference/reference.tag.xml
+# Website pages that docs/build.py writes
+/docs/src/reference/literature.md
+/docs/src/reference/glossary.md
+/docs/src/reference/release-notes.md
 
 # Node
 /node_modules

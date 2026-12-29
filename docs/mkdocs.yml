@@ -17,6 +17,8 @@ theme:
   features:
     - content.code.annotate
     - content.code.copy
+    # Titles of links, such as citations and glossary terms, as tooltips of the theme
+    - content.tooltips
     - navigation.footer
     # The title of a section opens its index.md
     - navigation.indexes
@@ -91,6 +93,14 @@ markdown_extensions:
   - meta
   # Links from names such as `plot` and `std::vector` to their documentation, from docs/extensions/reference_links.py
   - reference_links
+  # `[@key]` citations and `[term][glossary]` links, from docs/extensions
+  - literature
+  - glossary
+
+# The preview renders the pages again when these change
+watch:
+  - literature.bib
+  - glossary.yml
 
 extra_css:
   - stylesheets/extra.css
@@ -964,7 +974,6 @@ nav:
       - Get Involved: user/community/get-involved.md
       - Contributors: user/community/contributors.md
     - Motivation and Details: user/coding-styles/motivation-and-details.md
-    - References: user/references.md
   - Contributor Guide:
     - Getting Started:
       - Contribution Types: contributor/getting-started/contribution-types.md
@@ -974,11 +983,15 @@ nav:
       - Code in the Pages: contributor/project-invariants/code-in-the-pages.md
       - Markdown Links: contributor/project-invariants/markdown-links.md
       - Menu: contributor/project-invariants/menu.md
+      - Citations and Terms: contributor/project-invariants/citations-and-terms.md
     - Documentation:
       - Website: contributor/documentation/website.md
       - Brand: contributor/documentation/brand.md
   - Reference:
     - API: reference/index.md
+    - Literature: reference/literature.md
+    - Glossary: reference/glossary.md
+    - Release Notes: reference/release-notes.md
 
 # Pages that are left out of the menu on purpose
 not_in_nav: |
@@ -1121,7 +1134,7 @@ plugins:
         plot-types/vector-fields/feather.md: gallery/vector-fields/feather/index.md
         plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
         plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
-        references.md: user/references.md
+        references.md: reference/literature.md
         user/coding-styles/backends.md: user/backends.md
         user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
         user/coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
@@ -1195,4 +1208,5 @@ plugins:
         user/plot-types/vector-fields/feather.md: gallery/vector-fields/feather/index.md
         user/plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
         user/plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
+        user/references.md: reference/literature.md
         white-paper.md: user/white-paper.md

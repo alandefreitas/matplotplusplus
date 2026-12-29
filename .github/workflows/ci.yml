@@ -294,6 +294,9 @@ jobs:
         run: python3 -I utils/lint/check_reference.py
 
       - name: Build website
+        env:
+          # To download the releases for the page Release Notes
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 docs/build.py
 
       - name: Upload website

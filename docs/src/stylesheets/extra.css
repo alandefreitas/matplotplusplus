@@ -291,3 +291,19 @@
   margin-bottom: 0.4rem;
   object-fit: contain;
 }
+
+/* The notes of a release are the HTML of GitHub. Long words, code and tables stay inside the page. */
+.md-typeset .release {
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .release pre,
+.md-typeset .release markdown-accessiblity-table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.md-typeset .release table {
+  overflow-wrap: normal;
+}

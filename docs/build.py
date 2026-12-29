@@ -24,11 +24,15 @@ import sys
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent
-sys.path.insert(0, str(DOCS / "mrdocs"))
+sys.path[:0] = [str(DOCS), str(DOCS / "mrdocs"), str(DOCS / "extensions")]
 
 import mrdocs
+import release_notes
 
-REFERENCE = DOCS / "src" / "reference"
+SOURCE = DOCS / "src"
+REFERENCE = SOURCE / "reference"
+# What MrDocs writes there. Other pages of the folder stay.
+GENERATED = ["index.md", "matplot.md", "matplot", "reference.tag.xml"]
 
 
 def main():
@@ -45,10 +49,21 @@ def main():
     if not (args.keep_reference and (REFERENCE / "index.md").exists()):
         print("== API reference", flush=True)
         program = mrdocs.find()
-        if REFERENCE.exists():
-            # Pages of names that are no longer in the headers
-            shutil.rmtree(REFERENCE)
+        # Pages of names that are no longer in the headers
+        for path in [REFERENCE / name for name in GENERATED]:
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink(missing_ok=True)
         subprocess.run([program, "--config=%s" % mrdocs.CONFIG, "--log-level=warn"], check=True)
+
+    print("== Literature, glossary and release notes", flush=True)
+    # They need Zensical, which was checked above
+    import glossary
+    import literature
+    REFERENCE.mkdir(exist_ok=True)
+    for module in (literature, glossary, release_notes):
+        module.write_page(SOURCE)
 
     print("== Website", flush=True)
     # Where docs/mkdocs.yml finds our Markdown extensions

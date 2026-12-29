@@ -26,7 +26,7 @@ The `error bar` object includes extra lines to represent error around data point
 
 ### Function Plot
 
-Instead of storing data points, the objects [`function line`][matplot::function_line] and [`string function`][matplot::string_function] store a function as a lambda function or as a string with an expression. These objects use lazy evaluation to generate absolute data points. The data is generated only when the `draw` function is called.
+Instead of storing data points, the objects [`function line`][matplot::function_line] and [`string function`][matplot::string_function] store a function as a lambda function or as a string with an expression. These objects use [lazy evaluation][glossary] to generate absolute data points. The data is generated only when the `draw` function is called.
 
 ## Data Distribution
 

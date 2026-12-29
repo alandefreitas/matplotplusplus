@@ -37,6 +37,7 @@ RULE_PAGES = {
     "layout": "codebase-layout",
     "markdown-links": "project-invariants/markdown-links",
     "menu": "project-invariants/menu",
+    "literature": "project-invariants/citations-and-terms",
 }
 LEVELS = ("error", "warning", "note", "none")
 

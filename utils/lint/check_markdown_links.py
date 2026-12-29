@@ -49,6 +49,10 @@ LINK_DIRS = ()
 # where the documentation is built.
 SNIPPET_DIRS = ("",)
 
+# Pages that docs/build.py writes, which git ignores
+GENERATED = {"docs/src/reference/" + name for name in
+             ("index.md", "literature.md", "glossary.md", "release-notes.md")}
+
 FENCE = re.compile(r"^[\s>]*(`{3,}|~{3,})(.*)$")
 CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -73,22 +77,31 @@ def repository_paths(repo):
     return files, paths
 
 
-def targets(text):
-    """Yield `(line, target, is_snippet)` for each link and included file of a page."""
-    text = COMMENT.sub(lambda match: "\n" * match.group(0).count("\n"), text)
+def code_lines(lines):
+    """Yield `(line, is_code)` for each line, where the fences of a code block are code."""
     fence = None
-    for number, line in enumerate(changed_lines.split_lines(text), 1):
-        snippet = SNIPPET.match(line)
-        if snippet:
-            yield number, snippet.group(1), True
-            continue
+    for line in lines:
         mark = FENCE.match(line)
         if fence:
             if mark and mark.group(1).startswith(fence) and not mark.group(2).strip():
                 fence = None
-            continue
-        if mark and not (mark.group(1)[0] == "`" and "`" in mark.group(2)):
+            yield line, True
+        elif mark and not (mark.group(1)[0] == "`" and "`" in mark.group(2)):
             fence = mark.group(1)
+            yield line, True
+        else:
+            yield line, False
+
+
+def targets(text):
+    """Yield `(line, target, is_snippet)` for each link and included file of a page."""
+    text = COMMENT.sub(lambda match: "\n" * match.group(0).count("\n"), text)
+    for number, (line, code) in enumerate(code_lines(changed_lines.split_lines(text)), 1):
+        snippet = SNIPPET.match(line)
+        if snippet:
+            yield number, snippet.group(1), True
+            continue
+        if code:
             continue
         line = CODE_SPAN.sub("", line)
         for pattern in LINKS:
@@ -143,6 +156,7 @@ def main(argv=None):
         return 1
 
     files, paths = repository_paths(args.repo)
+    paths |= GENERATED
     candidates = files if change is None else change.files()
     pages = sorted(path for path in candidates if path.lower().endswith(".md"))
     log = sarif.Log("check_markdown_links", [RULE])

@@ -1,0 +1,44 @@
+#
+# Distributed under the MIT License. See the LICENSE file.
+# SPDX-License-Identifier: MIT
+#
+# Copyright (c) 2026 Alan de Freitas (alandefreitas@gmail.com)
+#
+# The terms of the page Glossary, which docs/build.py writes. A page links to a
+# term with `[quiet mode][glossary]`. Definitions are plain text, taken from the
+# pages that explain the term.
+
+- term: axes
+  also: [axes object]
+  definition: The axes object is the object responsible for maintaining the plots.
+
+- term: backend
+  definition: The figure object stores a shared pointer to a backend_interface that is responsible for ultimately drawing the plots.
+
+- term: figure
+  definition: The central object in Matplot++ is a figure, which describes a window or image on which we can plot one or more axes objects.
+
+- term: figure registry
+  also: [global figure registry]
+  definition: All new figures go to a global figure registry of figure handles.
+
+- term: handle
+  definition: A shared pointer to an object. The user can use this handle to update the object's properties.
+
+- term: lazy evaluation
+  definition: The data is generated only when the draw function is called.
+
+- term: legend
+  definition: A legend object is responsible for storing a list of labels we can associate to each axes object, and the appearance of the box where we present these labels.
+
+- term: quiet mode
+  also: [non-reactive mode]
+  definition: Figures in quiet mode are updated by calling the functions draw() or show(). Unless these functions are called, nothing changes in the figure.
+
+- term: quiver plot
+  also: [velocity plot]
+  definition: A quiver plot (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.
+
+- term: reactive mode
+  also: [interactive mode]
+  definition: Figures in reactive mode are updated whenever any of their child objects change.
