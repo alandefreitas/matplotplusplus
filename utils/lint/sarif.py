@@ -12,7 +12,7 @@ Each guard collects its findings in a `Log` and writes it with `--sarif FILE`.
 A file holds one run of one tool, and the run has the id `<tool>/` in its
 `automationDetails`, so that code scanning keeps the runs of the guards apart
 when it gets them in one upload. The rule ids are anchors of the pages under
-docs/contribute, and the `helpUri` of a rule is the page with its anchor.
+docs/src/contributor, and the `helpUri` of a rule is the page with its anchor.
 
 The shell guard that has no Python of its own calls this script instead. It
 reads one finding per line from standard input, as tab-separated fields
@@ -29,9 +29,9 @@ from pathlib import Path
 
 SCHEMA = "https://json.schemastore.org/sarif-2.1.0.json"
 VERSION = "2.1.0"
-CONTRIBUTE_URL = "https://alandefreitas.github.io/matplotplusplus/contribute"
+CONTRIBUTOR_URL = "https://alandefreitas.github.io/matplotplusplus/contributor"
 
-# The page under docs/contribute that holds the anchor of each rule id.
+# The page under docs/src/contributor that holds the anchor of each rule id.
 RULE_PAGES = {
     "layout": "codebase-layout",
     "markdown-links": "markdown-links",
@@ -43,8 +43,8 @@ def help_uri(rule_id):
     """Return the URL of the rule that `rule_id` names."""
     page = RULE_PAGES.get(rule_id)
     if page is None:
-        return "%s/#%s" % (CONTRIBUTE_URL, rule_id)
-    return "%s/%s/#%s" % (CONTRIBUTE_URL, page, rule_id)
+        return "%s/#%s" % (CONTRIBUTOR_URL, rule_id)
+    return "%s/%s/#%s" % (CONTRIBUTOR_URL, page, rule_id)
 
 
 class Log:

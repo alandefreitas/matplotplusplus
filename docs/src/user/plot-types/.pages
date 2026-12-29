@@ -1,0 +1,11 @@
+nav:
+  - Line Plots: line-plots
+  - Data Distribution: data-distribution
+  - Discrete Data: discrete-data
+  - Geography: geography
+  - Polar Plots: polar-plots
+  - Contour Plots: contour-plots
+  - Vector Fields: vector-fields
+  - Surfaces: surfaces
+  - Graphs: graphs
+  - Images: images

@@ -1,0 +1,4 @@
+nav:
+  - Colormap: colormap.md
+  - Color Bar: color-bar.md
+  - RGB Plot: rgb-plot.md

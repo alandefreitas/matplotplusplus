@@ -5,10 +5,8 @@ repo_name: alandefreitas/matplotplusplus
 
 site_description: "Matplot++: A C++ Graphics Library for Data Visualization"
 
-# The pages are in the directory of this file
-docs_dir: .
+docs_dir: src
 site_dir: ../build/site
-exclude_docs: mkdocs.yml
 
 theme:
   name: material

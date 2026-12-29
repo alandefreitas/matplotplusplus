@@ -1,0 +1,3 @@
+nav:
+  - Dependencies: dependencies.md
+  - Build and Install: build-and-install.md

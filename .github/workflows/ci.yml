@@ -284,24 +284,6 @@ jobs:
       - name: Clone matplot++
         uses: actions/checkout@v7
 
-      - name: Download mdsplit
-        uses: carlosperate/download-file-action@v2
-        id: download-mdsplit
-        with:
-          file-url: 'https://github.com/alandefreitas/mdsplit/releases/download/v0.1.1/Executable.Linux.zip'
-          file-name: 'mdsplit.zip'
-          location: '.'
-
-      - name: Unzip mdsplit
-        run: |
-          unzip mdsplit.zip
-          rm -f mdsplit.zip
-          sudo chmod +x mdsplit
-          ls
-
-      - name: Generate Documentation Source
-        run: ./mdsplit -r alandefreitas/matplotplusplus
-
       - name: Setup Python
         uses: actions/setup-python@v7
         with:

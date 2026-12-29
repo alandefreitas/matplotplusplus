@@ -1,0 +1,7 @@
+nav:
+  - Embed as Subdirectory: embed-as-subdirectory.md
+  - Install as a Package via CMake: install-as-a-package-via-cmake.md
+  - Embed with Automatic Download: embed-with-automatic-download.md
+  - Embed with CPM.cmake: embed-with-cpmcmake.md
+  - Find as External Package: find-as-external-package.md
+  - Supporting Both: supporting-both.md

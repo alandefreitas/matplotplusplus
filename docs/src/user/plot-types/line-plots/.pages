@@ -1,0 +1,12 @@
+nav:
+  - Line Plot: line-plot.md
+  - Line Plot 3D: line-plot-3d.md
+  - Stairs: stairs.md
+  - Error Bars: error-bars.md
+  - Area: area.md
+  - Loglog Plot: loglog-plot.md
+  - Semilogx Plot: semilogx-plot.md
+  - Semilogy Plot: semilogy-plot.md
+  - Function Plot: function-plot.md
+  - Function Plot 3D: function-plot-3d.md
+  - Implicit function: implicit-function.md

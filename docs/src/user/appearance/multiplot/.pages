@@ -1,0 +1,6 @@
+nav:
+  - Hold: hold.md
+  - YY-axis: yy-axis.md
+  - Color Order: color-order.md
+  - Subplots: subplots.md
+  - Tiled Layout: tiled-layout.md

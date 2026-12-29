@@ -1,0 +1,4 @@
+nav:
+  - Vcpkg: vcpkg.md
+  - Homebrew: homebrew.md
+  - Arch Linux: arch-linux.md

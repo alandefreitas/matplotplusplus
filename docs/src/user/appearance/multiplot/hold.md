@@ -1,0 +1,47 @@
+# Hold
+
+```cpp
+hold(on);
+```
+
+===! "Plot"
+
+[![example_hold_1](../../examples/appearance/multiplot/hold/hold_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_1.cpp)
+
+=== "C++"
+
+    ```cpp
+    --8<-- "examples/appearance/multiplot/hold/hold_1.cpp"
+    ```
+
+**More Examples:**
+
+===! "Plot"
+
+[![example_hold_2](../../examples/appearance/multiplot/hold/hold_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_2.cpp)
+
+=== "C++"
+
+    ```cpp
+    --8<-- "examples/appearance/multiplot/hold/hold_2.cpp"
+    ```
+
+===! "Plot"
+
+[![example_hold_3](../../examples/appearance/multiplot/hold/hold_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_3.cpp)
+
+=== "C++"
+
+    ```cpp
+    --8<-- "examples/appearance/multiplot/hold/hold_3.cpp"
+    ```
+
+===! "Plot"
+
+[![example_hold_4](../../examples/appearance/multiplot/hold/hold_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_4.cpp)
+
+=== "C++"
+
+    ```cpp
+    --8<-- "examples/appearance/multiplot/hold/hold_4.cpp"
+    ```

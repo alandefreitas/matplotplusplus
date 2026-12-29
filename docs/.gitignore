@@ -1,4 +1,2 @@
-_site
-.jekyll-metadata
-Gemfile.lock
-!integration/build-from-source
+# The root .gitignore ignores build*/
+!build-from-source/

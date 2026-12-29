@@ -1,0 +1,4 @@
+nav:
+  - Package Managers: package-managers
+  - CMake: cmake
+  - Install: install

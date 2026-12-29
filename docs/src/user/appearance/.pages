@@ -1,0 +1,11 @@
+nav:
+  - Labels: labels
+  - Axis: axis
+  - Grid: grid
+  - Multiplot: multiplot
+  - Colormaps: colormaps
+  - Camera: camera
+  - Figure Object: figure-object.md
+  - Line Specs: line-specs.md
+  - Axes Object: axes-object.md
+  - Clear Axes: clear-axes.md

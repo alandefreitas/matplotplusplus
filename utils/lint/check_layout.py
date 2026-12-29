@@ -12,7 +12,7 @@
 files and `TOLERATED` the tracked entries the project tolerates. A trailing
 slash marks a directory. The lists are the source of truth.
 
-The page docs/contribute/codebase-layout.md shows the same three lists as
+The page docs/src/contributor/codebase-layout.md shows the same three lists as
 Markdown tables. Each table comes right after a comment with its name:
 `<!-- layout-allow-list -->`, `<!-- layout-allow-files -->` or
 `<!-- layout-tolerated -->`. The first cell of a row names the entry between
@@ -66,7 +66,7 @@ import changed_lines
 import sarif
 
 RULE = "layout"
-PAGE = "docs/contribute/codebase-layout.md"
+PAGE = "docs/src/contributor/codebase-layout.md"
 SELF = "utils/lint/check_layout.py"
 EXTRA_README_DIRS = ("include/matplot", "src/matplot")
 
