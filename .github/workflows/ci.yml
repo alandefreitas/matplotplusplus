@@ -280,10 +280,13 @@ jobs:
           python-version: 3.x
 
       - name: Install Zensical
-        run: pip install zensical~=0.1.8
+        run: pip install -r docs/requirements.txt
+
+      - name: Check the comments of the public headers
+        run: python3 -I utils/lint/check_reference.py
 
       - name: Build website
-        run: zensical build --strict --config-file docs/mkdocs.yml
+        run: python3 docs/build.py
 
       - name: Upload website
         uses: actions/upload-artifact@v7

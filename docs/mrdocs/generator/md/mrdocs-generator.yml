@@ -1,0 +1,21 @@
+# Pages of the API reference, in Markdown for the website. The parts that Markdown
+# cannot write, such as links inside a signature, are the HTML of the parent.
+extends: html
+# HTML entities mean the same in Markdown text and in an HTML block
+escape:
+  '&': '&amp;'
+  '<': '&lt;'
+  '>': '&gt;'
+  '"': '&quot;'
+  '\': '&#92;'
+  '`': '&#96;'
+  '*': '&#42;'
+  '_': '&#95;'
+  '[': '&#91;'
+  ']': '&#93;'
+  '{': '&#123;'
+  '}': '&#125;'
+  '|': '&#124;'
+  '~': '&#126;'
+  '^': '&#94;'
+  '$': '&#36;'

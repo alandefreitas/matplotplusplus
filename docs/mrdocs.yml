@@ -1,0 +1,92 @@
+source-root: ..
+input:
+  - ../include
+file-patterns:
+  - '*.h'
+include-symbols:
+  - 'matplot::**'
+# Private names. They have no page, and a signature shows them as "implementation-defined"
+implementation-defined:
+  - 'matplot::detail'
+  # Protected data, such as bars::bar_width_
+  - 'matplot::**::*_'
+  # Helpers of common.h
+  - 'matplot::begin'
+  - 'matplot::calcticks'
+  - 'matplot::end'
+  - 'matplot::escape'
+  - 'matplot::forward_or_copy'
+  - 'matplot::get_element_from_offset'
+  - 'matplot::iequals'
+  - 'matplot::is_false'
+  - 'matplot::is_true'
+  - 'matplot::iterator'
+  - 'matplot::ltrim'
+  - 'matplot::pair_hash'
+  - 'matplot::reorder_parameter_pack_in_tuple'
+  - 'matplot::round_polar_max'
+  - 'matplot::rtrim'
+  - 'matplot::run_and_get_output'
+  - 'matplot::size'
+  - 'matplot::ticks_results'
+  - 'matplot::vector_2d_view'
+  - 'matplot::wait'
+  # Algorithm of the contour lines, in contourc.h
+  - 'matplot::Contour'
+  - 'matplot::ContourLine'
+  - 'matplot::Edge'
+  - 'matplot::ParentCache'
+  - 'matplot::QuadContourGenerator'
+  - 'matplot::QuadEdge'
+  - 'matplot::XY'
+  - 'matplot::contour_line'
+  - 'matplot::contour_line_type'
+  - 'matplot::contourc'
+  - 'matplot::find_closest_point_on_path'
+  - 'matplot::operator<<'
+  # Type traits and the concepts that no public function uses
+  - 'matplot::first_type_if_pair**'
+  - 'matplot::second_type_if_pair**'
+  - 'matplot::has_iterable_value_type*'
+  - 'matplot::has_value_type*'
+  - 'matplot::is_{initializer_list,iterable,pair,string,vector}**'
+  - 'matplot::iterable_traits'
+  - 'matplot::type_concept'
+  - 'matplot::Const'
+  - 'matplot::FigureHandle'
+  - 'matplot::InitializerList'
+  - 'matplot::Integral'
+  - 'matplot::Iterable'
+  - 'matplot::IterablePairs'
+  - 'matplot::NotConst'
+  - 'matplot::NotInitializerList'
+  - 'matplot::NotPair'
+  - 'matplot::NotString'
+  - 'matplot::NotStringConvertible'
+  - 'matplot::NotVector'
+  - 'matplot::Pair'
+  - 'matplot::RValue'
+  - 'matplot::String'
+  - 'matplot::Trivial'
+  - 'matplot::TriviallyCopyable'
+  - 'matplot::TypeConcept'
+  - 'matplot::Vector'
+# Types of parameters. Their page says what they accept, without the implementation
+see-below:
+  - 'matplot::Arithmetic'
+  - 'matplot::IterableIterables'
+  - 'matplot::IterableValues'
+  - 'matplot::NotAxesHandle'
+  - 'matplot::NotFigureHandle'
+  - 'matplot::Pointer'
+# Our Markdown templates and our rules for the comments
+addons-supplemental:
+  - mrdocs
+# Members of a base class are listed, with links to the page of the base class
+inherit-base-members: reference
+# The Markdown templates are in mrdocs/generator/md, and the website reads the pages
+generator: md
+multipage: true
+output: src/reference
+# The tests include matplot.h, so every public header is read
+cmake: '-D MATPLOTPP_BUILD_EXAMPLES=OFF -D MATPLOTPP_BUILD_TESTS=ON'

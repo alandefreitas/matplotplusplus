@@ -1,0 +1,6 @@
+{{! A Markdown heading, so the website lists it in "On this page". The empty line before it ends any HTML. }}
+
+
+{{repeat "#" (or level 3)}} {{> @partial-block }}{{#if id}} { #{{{id}}} }{{/if}}
+
+

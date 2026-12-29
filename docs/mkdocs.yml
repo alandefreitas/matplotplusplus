@@ -86,12 +86,15 @@ markdown_extensions:
   - toc:
       permalink: true
   - meta
+  # Links to the API reference, such as [`plot`][matplot::plot], from docs/extensions/reference_links.py
+  - reference_links
 
 extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
   - javascripts/title.js
+  - javascripts/reference.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra:
@@ -1045,6 +1048,7 @@ nav:
     - Brand: contributor/brand.md
     - Website: contributor/website.md
     - Ideas and Roadmap: contributor/ideas-and-roadmap.md
+  - API Reference: reference/index.md
 
 # Pages that are left out of the menu on purpose
 not_in_nav: |
