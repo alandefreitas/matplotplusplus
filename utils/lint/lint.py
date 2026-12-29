@@ -15,6 +15,7 @@ and the exit status is 1 when any guard failed and 0 otherwise.
 1. `layout`: `check_layout.py`.
 2. `markdown-links`: `check_markdown_links.py`.
 3. `menu`: `check_menu.py`.
+4. `gallery`: `check_gallery.py`.
 
 To add a guard, append a `Guard` to `GUARDS`. There are two kinds:
 
@@ -97,6 +98,8 @@ GUARDS = [
           incremental=True, writes_sarif=True),
     Guard("menu", [[HERE / "check_menu.py"]], writes_sarif=True,
           inputs=("docs/mkdocs.yml", "docs/src/*.md")),
+    Guard("gallery", [[HERE / "check_gallery.py"]], writes_sarif=True,
+          inputs=("examples/gallery/*.cpp", "docs/src/gallery/*.md")),
 ]
 
 
