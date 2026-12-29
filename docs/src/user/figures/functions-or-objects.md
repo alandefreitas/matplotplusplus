@@ -6,6 +6,7 @@ These two examples would generate the same plot:
 
 === "Free-standing functions"
 
+    <!-- not tested: my_function is not defined -->
     ```cpp
     auto ax = gca();
     plot(ax, x, y)->color("red").line_width(2);
@@ -14,11 +15,14 @@ These two examples would generate the same plot:
 
 === "Object-oriented interface"
 
+    <!-- not tested: my_function is not defined -->
     ```cpp
     auto ax = gca();
     ax->plot(x, y)->color("red").line_width(2);
     my_function(ax);
     ```
+
+Note that, because the example needs the `axes` object for the function `my_function`, we also need to get a reference to the `axes` object with the free-standing functions. In that case, the free-standing functions are not less verbose than the object-oriented interface.
 
 * Freestanding functions:
     - We call functions to create plots on the current axes
@@ -35,8 +39,8 @@ These two examples would generate the same plot:
     - This is less verbose and provides better control in large projects where we need to pass these objects around
     - The user manages axes handles containing plots.
 
-All free-standing functions are templated functions that use meta-programming to call the main function on the current `axes` object. If the first parameter is not an `axes_handle`, it will get an `axes_handle` from the figure registry with `gca` (Section [Work with Axes](../axes-and-subplots/axes.md)) and forward all parameters to the function in this `axes` object. If the first parameter is an `axes_handle`, the template function will forward all parameters, but the first one, to this `axes` object. This use of templates for the free-standing functions keeps both coding styles maintainable by the developers.
+??? design "Design rationale: two coding styles"
 
-Note that, because the example needs the `axes` object for the function `my_function`, we also need to get a reference to the `axes` object with the free-standing functions. In that case, the free-standing functions are not less verbose than the object-oriented interface.
+    --8<-- "docs/src/reference/design-rationale/functions-and-objects.md:users"
 
-To adhere to free-standing functions, we could create two versions of `my_function`: one that receives an `axes_handle`, and a second version that would get an `axes_handle` from the figure registry and call the first version. If `my_function` is going to be exposed to other users as a library, this could be a convenience to these users. However, notice that this is only moving the verbosity from the main function to `my_function`. In fact, this is how the free-standing functions in **Matplot++** work.
+    [The full design rationale](../../reference/design-rationale/functions-and-objects.md)

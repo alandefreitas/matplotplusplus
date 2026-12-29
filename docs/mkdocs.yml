@@ -950,11 +950,18 @@ nav:
       - Markdown Links: contributor/project-invariants/markdown-links.md
       - Menu: contributor/project-invariants/menu.md
       - Citations and Terms: contributor/project-invariants/citations-and-terms.md
+      - Design Rationale: contributor/project-invariants/design-rationale.md
     - Documentation:
       - Website: contributor/documentation/website.md
       - Brand: contributor/documentation/brand.md
   - Reference:
-    - API: reference/index.md
+    # A section, or the theme takes this index.md as the page of Reference and hides it
+    - API:
+      - reference/index.md
+    - Design Rationale:
+      - reference/design-rationale/index.md
+      - Functions and Objects: reference/design-rationale/functions-and-objects.md
+      - Reactive Figures: reference/design-rationale/reactive-figures.md
     - Literature: reference/literature.md
     - Glossary: reference/glossary.md
     - Release Notes: reference/release-notes.md

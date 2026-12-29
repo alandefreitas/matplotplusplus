@@ -33,7 +33,8 @@ from check_markdown_links import CODE_SPAN
 
 RULE = "code-in-the-pages"
 
-PAGES = ("docs/src/user/", "docs/src/contributor/")
+# The guides, and the pages whose sections they include
+PAGES = ("docs/src/user/", "docs/src/contributor/", "docs/src/reference/design-rationale/")
 LANGUAGES = ("cpp", "c++", "cxx")
 
 # A fence can be in a list, a tab, an admonition or a quote

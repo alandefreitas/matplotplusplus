@@ -38,6 +38,8 @@ RULE_PAGES = {
     "markdown-links": "project-invariants/markdown-links",
     "menu": "project-invariants/menu",
     "literature": "project-invariants/citations-and-terms",
+    "rationale": "project-invariants/design-rationale",
+    "gallery": "documentation/website",
 }
 LEVELS = ("error", "warning", "note", "none")
 
