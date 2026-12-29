@@ -1,8 +1,6 @@
 #include <cmath>
 #include <matplot/matplot.h>
 
-std::vector<std::pair<size_t, size_t>> get_edges();
-
 int main() {
     using namespace matplot;
     std::vector<std::pair<size_t, size_t>> edges = {

@@ -1,5 +1,4 @@
 #include <matplot/matplot.h>
-#include <thread>
 
 int main() {
     using namespace matplot;
