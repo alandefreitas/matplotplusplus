@@ -158,6 +158,135 @@ void check_axis_square() {
           std::to_string(width) + " x " + std::to_string(height));
 }
 
+struct command_log : matplot::backend::backend_interface {
+    std::string commands;
+
+    void run_command(const std::string &text) override {
+        commands += text + "\n";
+    }
+};
+
+void check_annotation_legends() {
+    auto f = matplot::figure_no_backend(true);
+    auto log = std::make_shared<command_log>();
+    f->backend(log);
+    auto ax = f->current_axes();
+    ax->hold(true);
+    const std::vector<double> x = {1, 2};
+    auto lines = ax->plot(x, x, "r", x, x, "b");
+    auto key = matplot::legend({lines[0], lines[1]}, {"first", "second"});
+    key->num_columns(2);
+    auto box = ax->textbox(1., 1., 1., 1., "boxed");
+    auto text = ax->text(1., 2., "note");
+
+    const auto &cmd = log->commands;
+    ax->run_commands();
+    check(key->strings() == std::vector<std::string>{"data1", "data2"},
+          "annotations do not append default titles", cmd);
+    check(count(cmd, "keyentry") == 2 && count(cmd, "title \"first\"") == 1 &&
+              count(cmd, "title \"second\"") == 1 &&
+              count(cmd, "maxrows 1") == 1,
+          "only the named lines in the legend", cmd);
+    check(count(cmd, "with labels") == 2 && count(cmd, "<< EOD") == 5,
+          "draw both annotations and the frame", cmd);
+
+    log->commands.clear();
+    text->tag("note");
+    box.first->tag("caption");
+    box.second->tag("border");
+    auto line = ax->plot(x, x);
+    line->tag("annotation");
+    ax->run_commands();
+    check(key->size() == 3 && count(cmd, "keyentry") == 3 &&
+              count(cmd, "title \"data1\"") == 1 &&
+              count(cmd, "keyentry with boxes") == 0,
+          "custom tags do not change legend entries", cmd);
+
+    log->commands.clear();
+    text->display_name("label");
+    box.second->display_name("frame");
+    ax->run_commands();
+    check(count(cmd, "keyentry") == 5 && count(cmd, "title \"label\"") == 1 &&
+              count(cmd, "title \"frame\"") == 1 &&
+              count(cmd, "title \"data") == 1,
+          "explicit annotation names and a new line", cmd);
+
+    log->commands.clear();
+    ax->clear();
+    ax->text(1., 1., "before");
+    key = matplot::legend();
+    ax->run_commands();
+    check(key->empty() && count(cmd, "keyentry") == 0 &&
+              count(cmd, "set key off") == 1,
+          "no legend for text alone", cmd);
+
+    log->commands.clear();
+    ax->plot(x, x, "r", x, x, "b");
+    matplot::legend({"red", "blue"});
+    ax->run_commands();
+    check(count(cmd, "keyentry") == 2 && count(cmd, "title \"red\"") == 1 &&
+              count(cmd, "title \"blue\"") == 1 &&
+              count(cmd, "keyentry with boxes") == 0,
+          "annotations do not consume line titles", cmd);
+
+    // the room for a legend out of the axes does not count the text
+    key->location(matplot::legend::general_alignment::topright);
+    key->inside(false);
+    const auto margin = [&] {
+        log->commands.clear();
+        ax->run_commands();
+        const std::string before = "set rmargin at screen ";
+        const auto at = cmd.find(before);
+        return cmd.substr(at, cmd.find('\n', at) - at);
+    };
+    const auto only_lines = margin();
+    ax->text(1., 1., "a text that is much longer than the names of the lines");
+    check(count(only_lines, "rmargin") == 1 && margin() == only_lines,
+          "margin of an outside legend", only_lines);
+    key->inside(true);
+
+    log->commands.clear();
+    ax->plot(x, x);
+    ax->run_commands();
+    check(key->size() == 3 && (*key)[2] == "data 3" &&
+              count(cmd, "title \"data 3\"") == 1,
+          "a third line gets the next default title", cmd);
+
+    key->visible(false);
+    key->strings({});
+    key->visible(true);
+    check(key->strings() == std::vector<std::string>{"data1", "data2", "data3"},
+          "showing the legend again skips annotations", cmd);
+
+    const auto original = ax->children();
+    auto more = original;
+    more.push_back(std::make_shared<class matplot::line>(ax, x, x));
+    check(key->size() == 3, "an unplotted line gets no title", cmd);
+    ax->children(more);
+    check(key->size() == 4 && (*key)[3] == "data 4",
+          "batch insertion counts only lines", cmd);
+    for (const auto &names : {std::vector<std::string>{"one"},
+                              std::vector<std::string>{"a", "b", "c", "d"}}) {
+        ax->children(original);
+        key->strings(names);
+        ax->children(more);
+        check(key->strings() == names, "keep custom title lists", cmd);
+    }
+
+    log->commands.clear();
+    ax->clear();
+    auto a = ax->plot(x, x);
+    auto b = ax->plot(x, x);
+    key = matplot::legend(ax, {"A", "B"});
+    ax->children({a});
+    auto c = std::make_shared<class matplot::line>(ax, x, x);
+    ax->children({a, b, c});
+    ax->run_commands();
+    check(key->strings() == std::vector<std::string>{"A", "B", "data 3"} &&
+              count(cmd, "title \"data 3\"") == 1,
+          "reuse existing titles before adding new ones", cmd);
+}
+
 int main() {
     check_contourf_data();
     check_contourf_colors();
@@ -204,5 +333,6 @@ int main() {
     check(count(command, ",") == 0 && count(command, "'-'") == 1, "no errors",
           command);
 
+    check_annotation_legends();
     return failures;
 }

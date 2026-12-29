@@ -7,18 +7,7 @@
 #include <matplot/util/common.h>
 
 namespace matplot {
-    axes_object::axes_object(class axes_type *parent) : parent_(parent) {
-        const bool axes_have_legend = parent_->legend() != nullptr;
-        if (axes_have_legend) {
-            const bool all_objects_have_legend =
-                parent_->legend()->strings().size() >=
-                parent_->children().size();
-            if (all_objects_have_legend) {
-                parent_->legend()->strings().emplace_back(
-                    "data " + num2str(parent_->children().size() + 1));
-            }
-        }
-    }
+    axes_object::axes_object(class axes_type *parent) : parent_(parent) {}
 
     axes_object::axes_object(axes_handle parent) : axes_object(parent.get()) {}
 

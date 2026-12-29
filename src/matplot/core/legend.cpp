@@ -6,7 +6,22 @@
 #include <matplot/core/legend.h>
 #include <matplot/util/common.h>
 
+#include "legend_entries.h"
+
 namespace matplot {
+    namespace {
+        std::vector<std::string>
+        default_legend_titles(const axes_type *parent) {
+            std::vector<std::string> titles;
+            const auto n = detail::legend_title_count(parent->children());
+            titles.reserve(n);
+            for (size_t i = 0; i < n; ++i) {
+                titles.emplace_back("data" + num2str(i + 1));
+            }
+            return titles;
+        }
+    } // namespace
+
     legend::legend(class axes_type *parent) : legend(parent, {}) {}
 
     legend::legend(class axes_type *parent,
@@ -15,13 +30,8 @@ namespace matplot {
 
     legend::legend(class axes_type *parent,
                    const std::vector<std::string> &names)
-        : strings_(names), parent_(parent) {
-        if (names.empty() && !parent_->children().empty()) {
-            for (size_t i = 0; i < parent_->children().size(); ++i) {
-                strings_.emplace_back("data" + num2str(i + 1));
-            }
-        }
-    }
+        : strings_(names.empty() ? default_legend_titles(parent) : names),
+          parent_(parent) {}
 
     void legend::touch() { parent_->touch(); }
 
@@ -233,10 +243,8 @@ namespace matplot {
     void legend::visible(bool visible) {
         if (visible_ != visible) {
             visible_ = visible;
-            if (visible && strings_.empty() && !parent_->children().empty()) {
-                for (size_t i = 0; i < parent_->children().size(); ++i) {
-                    strings_.emplace_back("data" + num2str(i + 1));
-                }
+            if (visible && strings_.empty()) {
+                strings_ = default_legend_titles(parent_);
             }
         }
         touch();
