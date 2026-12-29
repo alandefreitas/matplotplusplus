@@ -1,3 +1,20 @@
+/* Links and buttons use the blue of the icon, which is brighter in the dark mode */
+:root {
+  --md-primary-fg-color: #0072bd;
+  --md-primary-fg-color--light: #3d9fe6;
+  --md-primary-fg-color--dark: #00598f;
+}
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #0072bd;
+  --md-accent-fg-color: #00598f;
+  --md-accent-fg-color--transparent: #0072bd1a;
+}
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #3d9fe6;
+  --md-accent-fg-color: #7cc0f2;
+  --md-accent-fg-color--transparent: #3d9fe61a;
+}
+
 /* The plots are transparent and their text is dark, so they need a light background */
 [data-md-color-scheme="slate"] .md-typeset img[src*="examples/"],
 [data-md-color-scheme="slate"] .md-typeset img[src*="img/"] {
