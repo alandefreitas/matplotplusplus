@@ -7,7 +7,7 @@
 >
 
 <title>Gnuplot</title>
-<desc>Produced by GNUPLOT 5.4 patchlevel 0 </desc>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
 
 <g id="gnuplot_canvas">
 
@@ -46,12 +46,12 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M289.8,202.7  '/></g>
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M289.79,202.66  '/></g>
 <g fill="none" color="black" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(289.8,221.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" > 0</tspan></text>
+	<g transform="translate(289.79,220.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
@@ -59,30 +59,30 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M324.0,202.7 L323.9,201.2 L323.8,199.7 L323.7,198.2 L323.5,196.8 L323.2,195.3 L322.8,193.8 L322.4,192.4
-		L321.9,191.0 L321.4,189.6 L320.8,188.2 L320.1,186.9 L319.4,185.6 L318.6,184.3 L317.8,183.1 L316.9,181.9
-		L316.0,180.7 L315.0,179.6 L313.9,178.5 L312.9,177.5 L311.7,176.5 L310.6,175.6 L309.4,174.7 L308.1,173.8
-		L306.9,173.1 L305.6,172.3 L304.2,171.7 L302.8,171.1 L301.5,170.5 L300.0,170.1 L298.6,169.6 L297.2,169.3
-		L295.7,169.0 L294.2,168.8 L292.7,168.6 L291.2,168.5 L289.8,168.5 L288.3,168.5 L286.8,168.6 L285.3,168.8
-		L283.8,169.0 L282.3,169.3 L280.9,169.6 L279.5,170.1 L278.0,170.5 L276.7,171.1 L275.3,171.7 L273.9,172.3
-		L272.6,173.1 L271.4,173.8 L270.1,174.7 L268.9,175.6 L267.8,176.5 L266.6,177.5 L265.6,178.5 L264.5,179.6
-		L263.5,180.7 L262.6,181.9 L261.7,183.1 L260.9,184.3 L260.1,185.6 L259.4,186.9 L258.7,188.2 L258.1,189.6
-		L257.6,191.0 L257.1,192.4 L256.7,193.8 L256.3,195.3 L256.0,196.8 L255.8,198.2 L255.7,199.7 L255.6,201.2
-		L255.5,202.7 L255.6,204.2 L255.7,205.7 L255.8,207.2 L256.0,208.6 L256.3,210.1 L256.7,211.6 L257.1,213.0
-		L257.6,214.4 L258.1,215.8 L258.7,217.2 L259.4,218.5 L260.1,219.8 L260.9,221.1 L261.7,222.3 L262.6,223.5
-		L263.5,224.7 L264.5,225.8 L265.6,226.9 L266.6,227.9 L267.8,228.9 L268.9,229.8 L270.1,230.7 L271.4,231.6
-		L272.6,232.3 L273.9,233.1 L275.3,233.7 L276.7,234.3 L278.0,234.9 L279.5,235.3 L280.9,235.8 L282.3,236.1
-		L283.8,236.4 L285.3,236.6 L286.8,236.8 L288.3,236.9 L289.8,236.9 L291.2,236.9 L292.7,236.8 L294.2,236.6
-		L295.7,236.4 L297.2,236.1 L298.6,235.8 L300.0,235.3 L301.5,234.9 L302.8,234.3 L304.2,233.7 L305.6,233.1
-		L306.9,232.3 L308.1,231.6 L309.4,230.7 L310.6,229.8 L311.7,228.9 L312.9,227.9 L313.9,226.9 L315.0,225.8
-		L316.0,224.7 L316.9,223.5 L317.8,222.3 L318.6,221.1 L319.4,219.8 L320.1,218.5 L320.8,217.2 L321.4,215.8
-		L321.9,214.4 L322.4,213.0 L322.8,211.6 L323.2,210.1 L323.5,208.6 L323.7,207.2 L323.8,205.7 L323.9,204.2
-		L324.0,202.7  '/></g>
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M324.02,202.66 L323.99,201.17 L323.89,199.68 L323.73,198.19 L323.50,196.72 L323.21,195.25 L322.85,193.80 L322.44,192.37
+		L321.96,190.95 L321.41,189.56 L320.81,188.19 L320.15,186.85 L319.43,185.54 L318.66,184.27 L317.83,183.03 L316.95,181.82
+		L316.01,180.66 L315.03,179.53 L313.99,178.46 L312.92,177.42 L311.79,176.44 L310.63,175.50 L309.42,174.62 L308.18,173.79
+		L306.90,173.02 L305.60,172.30 L304.26,171.64 L302.89,171.04 L301.50,170.49 L300.08,170.01 L298.65,169.60 L297.20,169.24
+		L295.73,168.95 L294.26,168.72 L292.77,168.56 L291.28,168.46 L289.79,168.43 L288.30,168.46 L286.81,168.56 L285.32,168.72
+		L283.85,168.95 L282.38,169.24 L280.93,169.60 L279.50,170.01 L278.08,170.49 L276.69,171.04 L275.32,171.64 L273.98,172.30
+		L272.68,173.02 L271.40,173.79 L270.16,174.62 L268.95,175.50 L267.79,176.44 L266.66,177.42 L265.59,178.46 L264.55,179.53
+		L263.57,180.66 L262.63,181.82 L261.75,183.03 L260.92,184.27 L260.15,185.54 L259.43,186.85 L258.77,188.19 L258.17,189.56
+		L257.62,190.95 L257.14,192.37 L256.73,193.80 L256.37,195.25 L256.08,196.72 L255.85,198.19 L255.69,199.68 L255.59,201.17
+		L255.56,202.66 L255.59,204.15 L255.69,205.64 L255.85,207.13 L256.08,208.60 L256.37,210.07 L256.73,211.52 L257.14,212.95
+		L257.62,214.37 L258.17,215.76 L258.77,217.13 L259.43,218.47 L260.15,219.77 L260.92,221.05 L261.75,222.29 L262.63,223.50
+		L263.57,224.66 L264.55,225.79 L265.59,226.86 L266.66,227.90 L267.79,228.88 L268.95,229.82 L270.16,230.70 L271.40,231.53
+		L272.68,232.30 L273.98,233.02 L275.32,233.68 L276.69,234.28 L278.08,234.83 L279.50,235.31 L280.93,235.72 L282.38,236.08
+		L283.85,236.37 L285.32,236.60 L286.81,236.76 L288.30,236.86 L289.79,236.89 L291.28,236.86 L292.77,236.76 L294.26,236.60
+		L295.73,236.37 L297.20,236.08 L298.65,235.72 L300.08,235.31 L301.50,234.83 L302.89,234.28 L304.26,233.68 L305.60,233.02
+		L306.90,232.30 L308.18,231.53 L309.42,230.70 L310.63,229.82 L311.79,228.88 L312.92,227.90 L313.99,226.86 L315.03,225.79
+		L316.01,224.66 L316.95,223.50 L317.83,222.29 L318.66,221.05 L319.43,219.77 L320.15,218.47 L320.81,217.13 L321.41,215.76
+		L321.96,214.37 L322.44,212.95 L322.85,211.52 L323.21,210.07 L323.50,208.60 L323.73,207.13 L323.89,205.64 L323.99,204.15
+		L324.02,202.66  '/></g>
 <g fill="none" color="black" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(324.0,221.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" > 0.2</tspan></text>
+	<g transform="translate(324.02,220.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0.2</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
@@ -90,30 +90,30 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M358.2,202.7 L358.1,199.7 L357.9,196.7 L357.6,193.8 L357.2,190.8 L356.6,187.9 L355.9,185.0 L355.0,182.1
-		L354.1,179.3 L353.0,176.5 L351.8,173.8 L350.5,171.1 L349.0,168.5 L347.5,165.9 L345.8,163.4 L344.1,161.0
-		L342.2,158.7 L340.2,156.5 L338.1,154.3 L336.0,152.2 L333.7,150.3 L331.4,148.4 L329.0,146.6 L326.5,145.0
-		L324.0,143.4 L321.4,142.0 L318.7,140.7 L315.9,139.5 L313.2,138.4 L310.3,137.4 L307.5,136.6 L304.6,135.9
-		L301.6,135.3 L298.7,134.8 L295.7,134.5 L292.7,134.3 L289.8,134.3 L286.8,134.3 L283.8,134.5 L280.8,134.8
-		L277.9,135.3 L274.9,135.9 L272.0,136.6 L269.2,137.4 L266.3,138.4 L263.6,139.5 L260.8,140.7 L258.1,142.0
-		L255.5,143.4 L253.0,145.0 L250.5,146.6 L248.1,148.4 L245.8,150.3 L243.5,152.2 L241.4,154.3 L239.3,156.5
-		L237.3,158.7 L235.4,161.0 L233.7,163.4 L232.0,165.9 L230.5,168.5 L229.0,171.1 L227.7,173.8 L226.5,176.5
-		L225.4,179.3 L224.5,182.1 L223.6,185.0 L222.9,187.9 L222.3,190.8 L221.9,193.8 L221.6,196.7 L221.4,199.7
-		L221.3,202.7 L221.4,205.7 L221.6,208.7 L221.9,211.6 L222.3,214.6 L222.9,217.5 L223.6,220.4 L224.5,223.3
-		L225.4,226.1 L226.5,228.9 L227.7,231.6 L229.0,234.3 L230.5,236.9 L232.0,239.5 L233.7,242.0 L235.4,244.4
-		L237.3,246.7 L239.3,248.9 L241.4,251.1 L243.5,253.2 L245.8,255.1 L248.1,257.0 L250.5,258.8 L253.0,260.4
-		L255.5,262.0 L258.1,263.4 L260.8,264.7 L263.6,265.9 L266.3,267.0 L269.2,268.0 L272.0,268.8 L274.9,269.5
-		L277.9,270.1 L280.8,270.6 L283.8,270.9 L286.8,271.1 L289.8,271.1 L292.7,271.1 L295.7,270.9 L298.7,270.6
-		L301.6,270.1 L304.6,269.5 L307.5,268.8 L310.3,268.0 L313.2,267.0 L315.9,265.9 L318.7,264.7 L321.4,263.4
-		L324.0,262.0 L326.5,260.4 L329.0,258.8 L331.4,257.0 L333.7,255.1 L336.0,253.2 L338.1,251.1 L340.2,248.9
-		L342.2,246.7 L344.1,244.4 L345.8,242.0 L347.5,239.5 L349.0,236.9 L350.5,234.3 L351.8,231.6 L353.0,228.9
-		L354.1,226.1 L355.0,223.3 L355.9,220.4 L356.6,217.5 L357.2,214.6 L357.6,211.6 L357.9,208.7 L358.1,205.7
-		L358.2,202.7  '/></g>
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M358.25,202.66 L358.18,199.67 L357.99,196.69 L357.66,193.72 L357.21,190.77 L356.63,187.84 L355.92,184.94 L355.08,182.07
+		L354.12,179.25 L353.04,176.46 L351.84,173.73 L350.51,171.05 L349.08,168.43 L347.53,165.88 L345.87,163.39 L344.10,160.98
+		L342.23,158.65 L340.26,156.41 L338.20,154.25 L336.04,152.19 L333.80,150.22 L331.47,148.35 L329.06,146.58 L326.57,144.92
+		L324.02,143.37 L321.40,141.94 L318.72,140.61 L315.99,139.41 L313.20,138.33 L310.38,137.37 L307.51,136.53 L304.61,135.82
+		L301.68,135.24 L298.73,134.79 L295.76,134.46 L292.78,134.27 L289.79,134.20 L286.80,134.27 L283.82,134.46 L280.85,134.79
+		L277.90,135.24 L274.97,135.82 L272.07,136.53 L269.20,137.37 L266.38,138.33 L263.59,139.41 L260.86,140.61 L258.18,141.94
+		L255.56,143.37 L253.01,144.92 L250.52,146.58 L248.11,148.35 L245.78,150.22 L243.54,152.19 L241.38,154.25 L239.32,156.41
+		L237.35,158.65 L235.48,160.98 L233.71,163.39 L232.05,165.88 L230.50,168.43 L229.07,171.05 L227.74,173.73 L226.54,176.46
+		L225.46,179.25 L224.50,182.07 L223.66,184.94 L222.95,187.84 L222.37,190.77 L221.92,193.72 L221.59,196.69 L221.40,199.67
+		L221.33,202.66 L221.40,205.65 L221.59,208.63 L221.92,211.60 L222.37,214.55 L222.95,217.48 L223.66,220.38 L224.50,223.25
+		L225.46,226.07 L226.54,228.86 L227.74,231.59 L229.07,234.27 L230.50,236.89 L232.05,239.44 L233.71,241.93 L235.48,244.34
+		L237.35,246.67 L239.32,248.91 L241.38,251.07 L243.54,253.13 L245.78,255.10 L248.11,256.97 L250.52,258.74 L253.01,260.40
+		L255.56,261.95 L258.18,263.38 L260.86,264.71 L263.59,265.91 L266.38,266.99 L269.20,267.95 L272.07,268.79 L274.97,269.50
+		L277.90,270.08 L280.85,270.53 L283.82,270.86 L286.80,271.05 L289.79,271.12 L292.78,271.05 L295.76,270.86 L298.73,270.53
+		L301.68,270.08 L304.61,269.50 L307.51,268.79 L310.38,267.95 L313.20,266.99 L315.99,265.91 L318.72,264.71 L321.40,263.38
+		L324.02,261.95 L326.57,260.40 L329.06,258.74 L331.47,256.97 L333.80,255.10 L336.04,253.13 L338.20,251.07 L340.26,248.91
+		L342.23,246.67 L344.10,244.34 L345.87,241.93 L347.53,239.44 L349.08,236.89 L350.51,234.27 L351.84,231.59 L353.04,228.86
+		L354.12,226.07 L355.08,223.25 L355.92,220.38 L356.63,217.48 L357.21,214.55 L357.66,211.60 L357.99,208.63 L358.18,205.65
+		L358.25,202.66  '/></g>
 <g fill="none" color="black" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(358.2,221.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" > 0.4</tspan></text>
+	<g transform="translate(358.25,220.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0.4</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
@@ -121,30 +121,30 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M392.4,202.7 L392.3,198.2 L392.0,193.8 L391.5,189.3 L390.9,184.9 L390.0,180.5 L388.9,176.1 L387.7,171.8
-		L386.2,167.6 L384.6,163.4 L382.8,159.3 L380.8,155.3 L378.7,151.4 L376.3,147.5 L373.8,143.8 L371.2,140.2
-		L368.4,136.7 L365.4,133.3 L362.3,130.1 L359.1,127.0 L355.7,124.1 L352.2,121.3 L348.6,118.6 L344.9,116.1
-		L341.1,113.8 L337.2,111.6 L333.1,109.7 L329.0,107.9 L324.9,106.2 L320.6,104.8 L316.3,103.5 L312.0,102.5
-		L307.6,101.6 L303.2,100.9 L298.7,100.4 L294.2,100.1 L289.8,100.0 L285.3,100.1 L280.8,100.4 L276.3,100.9
-		L271.9,101.6 L267.5,102.5 L263.2,103.5 L258.9,104.8 L254.6,106.2 L250.5,107.9 L246.4,109.7 L242.3,111.6
-		L238.4,113.8 L234.6,116.1 L230.9,118.6 L227.3,121.3 L223.8,124.1 L220.4,127.0 L217.2,130.1 L214.1,133.3
-		L211.1,136.7 L208.3,140.2 L205.7,143.8 L203.2,147.5 L200.8,151.4 L198.7,155.3 L196.7,159.3 L194.9,163.4
-		L193.3,167.6 L191.8,171.8 L190.6,176.1 L189.5,180.5 L188.6,184.9 L188.0,189.3 L187.5,193.8 L187.2,198.2
-		L187.1,202.7 L187.2,207.2 L187.5,211.6 L188.0,216.1 L188.6,220.5 L189.5,224.9 L190.6,229.3 L191.8,233.6
-		L193.3,237.8 L194.9,242.0 L196.7,246.1 L198.7,250.1 L200.8,254.0 L203.2,257.9 L205.7,261.6 L208.3,265.2
-		L211.1,268.7 L214.1,272.1 L217.2,275.3 L220.4,278.4 L223.8,281.3 L227.3,284.1 L230.9,286.8 L234.6,289.3
-		L238.4,291.6 L242.3,293.8 L246.4,295.7 L250.5,297.5 L254.6,299.2 L258.9,300.6 L263.2,301.9 L267.5,302.9
-		L271.9,303.8 L276.3,304.5 L280.8,305.0 L285.3,305.3 L289.8,305.4 L294.2,305.3 L298.7,305.0 L303.2,304.5
-		L307.6,303.8 L312.0,302.9 L316.3,301.9 L320.6,300.6 L324.9,299.2 L329.0,297.5 L333.1,295.7 L337.2,293.8
-		L341.1,291.6 L344.9,289.3 L348.6,286.8 L352.2,284.1 L355.7,281.3 L359.1,278.4 L362.3,275.3 L365.4,272.1
-		L368.4,268.7 L371.2,265.2 L373.8,261.6 L376.3,257.9 L378.7,254.0 L380.8,250.1 L382.8,246.1 L384.6,242.0
-		L386.2,237.8 L387.7,233.6 L388.9,229.3 L390.0,224.9 L390.9,220.5 L391.5,216.1 L392.0,211.6 L392.3,207.2
-		L392.4,202.7  '/></g>
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M392.48,202.66 L392.38,198.18 L392.09,193.71 L391.60,189.26 L390.92,184.83 L390.05,180.43 L388.98,176.08 L387.73,171.78
+		L386.29,167.54 L384.66,163.36 L382.86,159.26 L380.88,155.24 L378.72,151.31 L376.40,147.48 L373.91,143.76 L371.26,140.15
+		L368.46,136.65 L365.50,133.28 L362.40,130.05 L359.17,126.95 L355.80,123.99 L352.30,121.19 L348.69,118.54 L344.97,116.05
+		L341.13,113.73 L337.21,111.57 L333.19,109.59 L329.09,107.79 L324.91,106.16 L320.67,104.72 L316.37,103.47 L312.02,102.40
+		L307.62,101.53 L303.19,100.85 L298.74,100.36 L294.27,100.07 L289.79,99.97 L285.31,100.07 L280.84,100.36 L276.39,100.85
+		L271.96,101.53 L267.56,102.40 L263.21,103.47 L258.91,104.72 L254.67,106.16 L250.49,107.79 L246.39,109.59 L242.37,111.57
+		L238.45,113.73 L234.61,116.05 L230.89,118.54 L227.28,121.19 L223.78,123.99 L220.41,126.95 L217.18,130.05 L214.08,133.28
+		L211.12,136.65 L208.32,140.15 L205.67,143.76 L203.18,147.48 L200.86,151.31 L198.70,155.24 L196.72,159.26 L194.92,163.36
+		L193.29,167.54 L191.85,171.78 L190.60,176.08 L189.53,180.43 L188.66,184.83 L187.98,189.26 L187.49,193.71 L187.20,198.18
+		L187.10,202.66 L187.20,207.14 L187.49,211.61 L187.98,216.06 L188.66,220.49 L189.53,224.89 L190.60,229.24 L191.85,233.54
+		L193.29,237.78 L194.92,241.96 L196.72,246.06 L198.70,250.08 L200.86,254.00 L203.18,257.84 L205.67,261.56 L208.32,265.17
+		L211.12,268.67 L214.08,272.04 L217.18,275.27 L220.41,278.37 L223.78,281.33 L227.28,284.13 L230.89,286.78 L234.61,289.27
+		L238.45,291.59 L242.37,293.75 L246.39,295.73 L250.49,297.53 L254.67,299.16 L258.91,300.60 L263.21,301.85 L267.56,302.92
+		L271.96,303.79 L276.39,304.47 L280.84,304.96 L285.31,305.25 L289.79,305.35 L294.27,305.25 L298.74,304.96 L303.19,304.47
+		L307.62,303.79 L312.02,302.92 L316.37,301.85 L320.67,300.60 L324.91,299.16 L329.09,297.53 L333.19,295.73 L337.21,293.75
+		L341.13,291.59 L344.97,289.27 L348.69,286.78 L352.30,284.13 L355.80,281.33 L359.17,278.37 L362.40,275.27 L365.50,272.04
+		L368.46,268.67 L371.26,265.17 L373.91,261.56 L376.40,257.84 L378.72,254.01 L380.88,250.08 L382.86,246.06 L384.66,241.96
+		L386.29,237.78 L387.73,233.54 L388.98,229.24 L390.05,224.89 L390.92,220.49 L391.60,216.06 L392.09,211.61 L392.38,207.14
+		L392.48,202.66  '/></g>
 <g fill="none" color="black" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(392.4,221.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" > 0.6</tspan></text>
+	<g transform="translate(392.48,220.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0.6</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
@@ -152,30 +152,30 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M426.6,202.7 L426.5,196.7 L426.1,190.8 L425.5,184.8 L424.6,178.9 L423.4,173.1 L422.0,167.3 L420.3,161.5
-		L418.4,155.9 L416.2,150.3 L413.8,144.9 L411.2,139.5 L408.3,134.3 L405.2,129.2 L401.9,124.2 L398.4,119.4
-		L394.6,114.7 L390.7,110.2 L386.5,105.9 L382.2,101.8 L377.7,97.8 L373.1,94.1 L368.3,90.6 L363.3,87.3
-		L358.2,84.2 L353.0,81.3 L347.6,78.6 L342.1,76.2 L336.6,74.1 L330.9,72.2 L325.2,70.5 L319.4,69.1
-		L313.5,67.9 L307.6,67.0 L301.7,66.3 L295.7,66.0 L289.8,65.8 L283.8,66.0 L277.8,66.3 L271.9,67.0
-		L266.0,67.9 L260.1,69.1 L254.3,70.5 L248.6,72.2 L242.9,74.1 L237.4,76.2 L231.9,78.6 L226.5,81.3
-		L221.3,84.2 L216.2,87.3 L211.2,90.6 L206.4,94.1 L201.8,97.8 L197.3,101.8 L193.0,105.9 L188.8,110.2
-		L184.9,114.7 L181.1,119.4 L177.6,124.2 L174.3,129.2 L171.2,134.3 L168.3,139.5 L165.7,144.9 L163.3,150.3
-		L161.1,155.9 L159.2,161.5 L157.5,167.3 L156.1,173.1 L154.9,178.9 L154.0,184.8 L153.4,190.8 L153.0,196.7
-		L152.9,202.7 L153.0,208.7 L153.4,214.6 L154.0,220.6 L154.9,226.5 L156.1,232.3 L157.5,238.1 L159.2,243.9
-		L161.1,249.5 L163.3,255.1 L165.7,260.5 L168.3,265.9 L171.2,271.1 L174.3,276.2 L177.6,281.2 L181.1,286.0
-		L184.9,290.7 L188.8,295.2 L193.0,299.5 L197.3,303.6 L201.8,307.6 L206.4,311.3 L211.2,314.8 L216.2,318.1
-		L221.3,321.2 L226.5,324.1 L231.9,326.8 L237.4,329.2 L242.9,331.3 L248.6,333.2 L254.3,334.9 L260.1,336.3
-		L266.0,337.5 L271.9,338.4 L277.8,339.1 L283.8,339.4 L289.7,339.6 L295.7,339.4 L301.7,339.1 L307.6,338.4
-		L313.5,337.5 L319.4,336.3 L325.2,334.9 L330.9,333.2 L336.6,331.3 L342.1,329.2 L347.6,326.8 L353.0,324.1
-		L358.2,321.2 L363.3,318.1 L368.3,314.8 L373.1,311.3 L377.7,307.6 L382.2,303.6 L386.5,299.5 L390.7,295.2
-		L394.6,290.7 L398.4,286.0 L401.9,281.2 L405.2,276.2 L408.3,271.1 L411.2,265.9 L413.8,260.5 L416.2,255.1
-		L418.4,249.5 L420.3,243.9 L422.0,238.1 L423.4,232.3 L424.6,226.5 L425.5,220.6 L426.1,214.6 L426.5,208.7
-		L426.6,202.7  '/></g>
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M426.71,202.66 L426.58,196.69 L426.19,190.73 L425.54,184.79 L424.63,178.88 L423.46,173.03 L422.04,167.22 L420.37,161.49
+		L418.45,155.83 L416.29,150.26 L413.88,144.80 L411.24,139.44 L408.37,134.20 L405.27,129.09 L401.95,124.13 L398.42,119.31
+		L394.68,114.65 L390.74,110.16 L386.61,105.84 L382.29,101.71 L377.80,97.77 L373.14,94.03 L368.32,90.50 L363.36,87.18
+		L358.25,84.08 L353.01,81.21 L347.65,78.57 L342.19,76.16 L336.62,74.00 L330.96,72.08 L325.23,70.41 L319.42,68.99
+		L313.57,67.82 L307.66,66.91 L301.72,66.26 L295.76,65.87 L289.79,65.74 L283.82,65.87 L277.86,66.26 L271.92,66.91
+		L266.01,67.82 L260.16,68.99 L254.35,70.41 L248.62,72.08 L242.96,74.00 L237.39,76.16 L231.93,78.57 L226.57,81.21
+		L221.33,84.08 L216.22,87.18 L211.26,90.50 L206.44,94.03 L201.78,97.77 L197.29,101.71 L192.97,105.84 L188.84,110.16
+		L184.90,114.65 L181.16,119.31 L177.63,124.13 L174.31,129.09 L171.21,134.20 L168.34,139.44 L165.70,144.80 L163.29,150.26
+		L161.13,155.83 L159.21,161.49 L157.54,167.22 L156.12,173.03 L154.95,178.88 L154.04,184.79 L153.39,190.73 L153.00,196.69
+		L152.87,202.66 L153.00,208.63 L153.39,214.59 L154.04,220.53 L154.95,226.44 L156.12,232.29 L157.54,238.10 L159.21,243.83
+		L161.13,249.49 L163.29,255.06 L165.70,260.52 L168.34,265.88 L171.21,271.12 L174.31,276.23 L177.63,281.19 L181.16,286.01
+		L184.90,290.67 L188.84,295.16 L192.97,299.48 L197.29,303.61 L201.78,307.55 L206.44,311.29 L211.26,314.82 L216.22,318.14
+		L221.33,321.24 L226.57,324.11 L231.93,326.75 L237.39,329.16 L242.96,331.32 L248.62,333.24 L254.35,334.91 L260.16,336.33
+		L266.01,337.50 L271.92,338.41 L277.86,339.06 L283.82,339.45 L289.79,339.58 L295.76,339.45 L301.72,339.06 L307.66,338.41
+		L313.57,337.50 L319.42,336.33 L325.23,334.91 L330.96,333.24 L336.62,331.32 L342.19,329.16 L347.65,326.75 L353.01,324.11
+		L358.25,321.24 L363.36,318.14 L368.32,314.82 L373.14,311.29 L377.80,307.55 L382.29,303.61 L386.61,299.48 L390.74,295.16
+		L394.68,290.67 L398.42,286.01 L401.95,281.19 L405.27,276.23 L408.37,271.12 L411.24,265.88 L413.88,260.52 L416.29,255.06
+		L418.45,249.49 L420.37,243.83 L422.04,238.10 L423.46,232.29 L424.63,226.44 L425.54,220.53 L426.19,214.59 L426.58,208.63
+		L426.71,202.66  '/></g>
 <g fill="none" color="black" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(426.6,221.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" > 0.8</tspan></text>
+	<g transform="translate(426.71,220.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0.8</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
@@ -183,30 +183,30 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M460.9,202.7 L460.7,195.2 L460.2,187.8 L459.4,180.4 L458.3,173.0 L456.8,165.7 L455.0,158.4 L452.9,151.2
-		L450.5,144.2 L447.8,137.2 L444.8,130.4 L441.5,123.7 L437.9,117.1 L434.1,110.8 L429.9,104.6 L425.5,98.5
-		L420.8,92.7 L415.9,87.1 L410.7,81.7 L405.4,76.6 L399.7,71.6 L393.9,67.0 L387.9,62.5 L381.7,58.4
-		L375.3,54.5 L368.8,50.9 L362.1,47.6 L355.2,44.6 L348.3,41.9 L341.2,39.5 L334.0,37.4 L326.8,35.7
-		L319.5,34.2 L312.1,33.1 L304.7,32.3 L297.2,31.8 L289.8,31.6 L282.3,31.8 L274.8,32.3 L267.4,33.1
-		L260.0,34.2 L252.7,35.7 L245.5,37.4 L238.3,39.5 L231.2,41.9 L224.3,44.6 L217.4,47.6 L210.7,50.9
-		L204.2,54.5 L197.8,58.4 L191.6,62.5 L185.6,67.0 L179.8,71.6 L174.1,76.6 L168.8,81.7 L163.6,87.1
-		L158.7,92.7 L154.0,98.5 L149.6,104.6 L145.4,110.8 L141.6,117.1 L138.0,123.7 L134.7,130.4 L131.7,137.2
-		L129.0,144.2 L126.6,151.2 L124.5,158.4 L122.7,165.7 L121.2,173.0 L120.1,180.4 L119.3,187.8 L118.8,195.2
-		L118.6,202.7 L118.8,210.2 L119.3,217.6 L120.1,225.0 L121.2,232.4 L122.7,239.7 L124.5,247.0 L126.6,254.2
-		L129.0,261.2 L131.7,268.2 L134.7,275.0 L138.0,281.7 L141.6,288.3 L145.4,294.6 L149.6,300.8 L154.0,306.9
-		L158.7,312.7 L163.6,318.3 L168.8,323.7 L174.1,328.8 L179.8,333.8 L185.6,338.4 L191.6,342.9 L197.8,347.0
-		L204.2,350.9 L210.7,354.5 L217.4,357.8 L224.3,360.8 L231.2,363.5 L238.3,365.9 L245.5,368.0 L252.7,369.7
-		L260.0,371.2 L267.4,372.3 L274.8,373.1 L282.3,373.6 L289.7,373.8 L297.2,373.6 L304.7,373.1 L312.1,372.3
-		L319.5,371.2 L326.8,369.7 L334.0,368.0 L341.2,365.9 L348.3,363.5 L355.2,360.8 L362.1,357.8 L368.8,354.5
-		L375.3,350.9 L381.7,347.0 L387.9,342.9 L393.9,338.4 L399.7,333.8 L405.4,328.8 L410.7,323.7 L415.9,318.3
-		L420.8,312.7 L425.5,306.9 L429.9,300.8 L434.1,294.6 L437.9,288.3 L441.5,281.7 L444.8,275.0 L447.8,268.2
-		L450.5,261.2 L452.9,254.2 L455.0,247.0 L456.8,239.7 L458.3,232.4 L459.4,225.0 L460.2,217.6 L460.7,210.2
-		L460.9,202.7  '/></g>
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M460.94,202.66 L460.78,195.19 L460.29,187.74 L459.48,180.32 L458.34,172.94 L456.88,165.62 L455.11,158.36 L453.02,151.19
+		L450.62,144.12 L447.91,137.16 L444.90,130.33 L441.60,123.63 L438.01,117.08 L434.14,110.70 L429.99,104.49 L425.57,98.47
+		L420.90,92.65 L415.97,87.03 L410.81,81.64 L405.42,76.47 L399.80,71.55 L393.98,66.88 L387.96,62.46 L381.75,58.31
+		L375.36,54.44 L368.82,50.85 L362.12,47.55 L355.29,44.54 L348.33,41.83 L341.26,39.43 L334.09,37.34 L326.83,35.57
+		L319.51,34.11 L312.13,32.97 L304.71,32.16 L297.26,31.67 L289.79,31.51 L282.32,31.67 L274.87,32.16 L267.45,32.97
+		L260.07,34.11 L252.75,35.57 L245.49,37.34 L238.32,39.43 L231.25,41.83 L224.29,44.54 L217.46,47.55 L210.76,50.85
+		L204.22,54.44 L197.83,58.31 L191.62,62.46 L185.60,66.88 L179.78,71.55 L174.16,76.47 L168.77,81.64 L163.61,87.03
+		L158.68,92.65 L154.01,98.47 L149.59,104.49 L145.44,110.70 L141.57,117.08 L137.98,123.63 L134.68,130.33 L131.67,137.16
+		L128.96,144.12 L126.56,151.19 L124.47,158.36 L122.70,165.62 L121.24,172.94 L120.10,180.32 L119.29,187.74 L118.80,195.19
+		L118.64,202.66 L118.80,210.13 L119.29,217.58 L120.10,225.00 L121.24,232.38 L122.70,239.70 L124.47,246.96 L126.56,254.13
+		L128.96,261.20 L131.67,268.16 L134.68,274.99 L137.98,281.69 L141.57,288.24 L145.44,294.62 L149.59,300.83 L154.01,306.85
+		L158.68,312.67 L163.61,318.29 L168.77,323.68 L174.16,328.85 L179.78,333.77 L185.60,338.44 L191.62,342.86 L197.83,347.01
+		L204.22,350.88 L210.76,354.47 L217.46,357.77 L224.29,360.78 L231.25,363.49 L238.32,365.89 L245.49,367.98 L252.75,369.75
+		L260.07,371.21 L267.45,372.35 L274.87,373.16 L282.32,373.65 L289.79,373.81 L297.26,373.65 L304.71,373.16 L312.13,372.35
+		L319.51,371.21 L326.83,369.75 L334.09,367.98 L341.26,365.89 L348.33,363.49 L355.29,360.78 L362.12,357.77 L368.82,354.47
+		L375.36,350.88 L381.75,347.01 L387.96,342.86 L393.98,338.44 L399.80,333.77 L405.42,328.85 L410.81,323.68 L415.97,318.29
+		L420.90,312.67 L425.57,306.85 L429.99,300.83 L434.14,294.62 L438.01,288.24 L441.60,281.69 L444.90,274.99 L447.91,268.16
+		L450.62,261.20 L453.02,254.13 L455.11,246.96 L456.88,239.70 L458.34,232.38 L459.48,225.00 L460.29,217.58 L460.78,210.13
+		L460.94,202.66  '/></g>
 <g fill="none" color="black" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(460.9,221.0)" stroke="none" fill="black" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
-		<text><tspan font-family="Helvetica" > 1</tspan></text>
+	<g transform="translate(460.94,220.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
@@ -214,69 +214,69 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M289.8,202.7 L460.9,202.7 M289.8,202.7 L437.9,117.1 M289.8,202.7 L375.3,54.5 M289.8,202.7 L289.8,31.6
-		M289.8,202.7 L204.2,54.5 M289.8,202.7 L141.6,117.1 M289.8,202.7 L118.6,202.7 M289.8,202.7 L141.6,288.2
-		M289.8,202.7 L204.2,350.9 M289.8,202.7 L289.7,373.8 M289.8,202.7 L375.3,350.9 M289.8,202.7 L437.9,288.2
-		M289.8,202.7 L460.9,202.7  '/></g>
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M289.79,202.66 L460.94,202.66 M289.79,202.66 L438.01,117.08 M289.79,202.66 L375.36,54.44 M289.79,202.66 L289.79,31.51
+		M289.79,202.66 L204.22,54.44 M289.79,202.66 L141.57,117.08 M289.79,202.66 L118.64,202.66 M289.79,202.66 L141.57,288.23
+		M289.79,202.66 L204.22,350.88 M289.79,202.66 L289.79,373.81 M289.79,202.66 L375.36,350.88 M289.79,202.66 L438.01,288.23
+		M289.79,202.66 L460.94,202.66  '/></g>
 <g fill="none" color="black" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(478.1,206.0)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<g transform="translate(478.06,205.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >0º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M437.9,117.1  '/>	<g transform="translate(452.7,111.8)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M438.01,117.08  '/>	<g transform="translate(452.83,111.77)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >30º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M375.3,54.5  '/>	<g transform="translate(383.9,43.0)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M375.36,54.44  '/>	<g transform="translate(383.90,42.87)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >60º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M289.8,31.6  '/>	<g transform="translate(289.8,17.7)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M289.79,31.51  '/>	<g transform="translate(289.79,17.64)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >90º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M204.2,54.5  '/>	<g transform="translate(195.6,43.0)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M204.22,54.44  '/>	<g transform="translate(195.68,42.87)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >120º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M141.6,117.1  '/>	<g transform="translate(126.8,111.8)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M141.57,117.08  '/>	<g transform="translate(126.75,111.77)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >150º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M118.6,202.7  '/>	<g transform="translate(101.4,206.0)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M118.64,202.66  '/>	<g transform="translate(101.52,205.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >180º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M141.6,288.3  '/>	<g transform="translate(126.8,300.2)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M141.57,288.24  '/>	<g transform="translate(126.75,300.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >210º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M204.2,350.9  '/>	<g transform="translate(195.6,369.0)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M204.22,350.88  '/>	<g transform="translate(195.68,368.95)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >240º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M289.7,373.8  '/>	<g transform="translate(289.7,394.3)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M289.79,373.81  '/>	<g transform="translate(289.79,394.18)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >270º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M375.3,350.9  '/>	<g transform="translate(383.9,369.0)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M375.36,350.88  '/>	<g transform="translate(383.90,368.95)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >300º</tspan></text>
 	</g>
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='black'  d='M437.9,288.3  '/>	<g transform="translate(452.7,300.2)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+	<path stroke='black'  d='M438.01,288.24  '/>	<g transform="translate(452.83,300.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica" >330º</tspan></text>
 	</g>
 </g>
@@ -286,26 +286,26 @@
 </g>
 	<g id="gnuplot_plot_1a" ><title>'-'</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt6' transform='translate(364.1,202.7) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(438.9,151.5) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(310.7,186.4) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(345.9,116.8) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(297.3,172.7) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(286.3,160.5) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(239.8,88.9) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(210.5,116.6) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(232.5,171.7) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(284.2,201.8) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(275.4,205.1) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(251.7,223.3) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(185.1,316.4) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(224.6,351.2) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(286.4,243.1) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(305.1,263.2) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(371.7,328.1) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(318.6,225.2) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(414.2,245.4) scale(-0.00)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt6' transform='translate(374.0,202.7) scale(-0.00)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(442.59,202.66) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(381.84,171.06) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(320.77,178.55) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(377.49,68.42) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(304.20,145.77) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(283.26,123.91) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(250.74,113.64) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(256.37,166.36) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(221.10,165.48) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(184.50,185.09) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(160.30,224.27) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(267.90,214.51) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(240.13,256.61) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(287.91,206.95) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(284.78,263.14) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(319.84,321.31) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(372.81,329.73) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(384.41,276.31) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(340.51,220.07) scale(6.25)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt6' transform='translate(361.64,202.66) scale(6.25)' color='rgb(  0, 113, 188)'/>
 </g>
 	</g>
 <g fill="none" color="white" stroke="rgb(  0, 113, 188)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
