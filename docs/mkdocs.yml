@@ -14,8 +14,13 @@ theme:
   logo: img/logo.svg
   favicon: img/logo.svg
   features:
+    - content.code.annotate
+    - content.code.copy
     - navigation.footer
     - navigation.tabs
+    - navigation.top
+    - search.highlight
+    - toc.follow
   palette:
     - media: "(prefers-color-scheme)"
       toggle:
@@ -39,19 +44,35 @@ edit_uri: ""
 copyright: Copyright &copy; Alan Freitas
 
 markdown_extensions:
+  - abbr
   - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
   - pymdownx.details
   - pymdownx.highlight:
       use_pygments: true
       linenums: true
       linenums_style: pymdownx.inline
   - pymdownx.inlinehilite
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.snippets
   - pymdownx.arithmatex:
       generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - toc:
+      permalink: true
   - meta
 
 extra_css:
