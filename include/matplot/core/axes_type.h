@@ -2015,8 +2015,9 @@ namespace matplot {
             @return Handles to the lines created by every plot call
         */
         template <class... Args>
-        auto plot(const std::vector<double> &x, const std::vector<double> &y,
-                  std::string_view line_spec, Args &&...args) {
+        std::vector<line_handle>
+        plot(const std::vector<double> &x, const std::vector<double> &y,
+             std::string_view line_spec, Args &&...args) {
             std::vector<line_handle> result;
             std::vector<line_handle> result_a =
                 vectorize(this->plot(x, y, line_spec));
@@ -2043,8 +2044,9 @@ namespace matplot {
             @return Handles to the lines created by every plot call
         */
         template <class... Args>
-        auto plot(const std::vector<double> &x, const std::vector<double> &y,
-                  const std::vector<double> &x2, Args &&...args) {
+        std::vector<line_handle>
+        plot(const std::vector<double> &x, const std::vector<double> &y,
+             const std::vector<double> &x2, Args &&...args) {
             std::vector<line_handle> result;
             std::vector<line_handle> result_a = vectorize(this->plot(x, y));
             bool p = this->next_plot_replace();
@@ -2069,8 +2071,9 @@ namespace matplot {
             @return Handles to the lines created by every plot call
         */
         template <class... Args>
-        auto plot(const std::vector<double> &y, std::string_view line_spec,
-                  Args &&...args) {
+        std::vector<line_handle>
+        plot(const std::vector<double> &y, std::string_view line_spec,
+             Args &&...args) {
             std::vector<line_handle> result;
             std::vector<line_handle> result_a =
                 vectorize(this->plot(y, line_spec));
@@ -2174,9 +2177,10 @@ namespace matplot {
             @return Handles to the lines created by every plot3 call
         */
         template <class... Args>
-        auto plot3(const std::vector<double> &x, const std::vector<double> &y,
-                   const std::vector<double> &z, std::string_view line_spec,
-                   Args &&...args) {
+        std::vector<line_handle>
+        plot3(const std::vector<double> &x, const std::vector<double> &y,
+              const std::vector<double> &z, std::string_view line_spec,
+              Args &&...args) {
             std::vector<line_handle> result;
             std::vector<line_handle> result_a =
                 vectorize(this->plot3(x, y, z, line_spec));
@@ -2204,9 +2208,10 @@ namespace matplot {
             @return Handles to the lines created by every plot3 call
         */
         template <class... Args>
-        auto plot3(const std::vector<double> &x, const std::vector<double> &y,
-                   const std::vector<double> &z, const std::vector<double> &x2,
-                   Args &&...args) {
+        std::vector<line_handle>
+        plot3(const std::vector<double> &x, const std::vector<double> &y,
+              const std::vector<double> &z, const std::vector<double> &x2,
+              Args &&...args) {
             std::vector<line_handle> result;
             std::vector<line_handle> result_a = vectorize(this->plot3(x, y, z));
             bool p = this->next_plot_replace();
@@ -2292,8 +2297,9 @@ namespace matplot {
             @return Handles to the stairs plots from every call
         */
         template <class... Args>
-        auto stairs(const std::vector<double> &x, const std::vector<double> &y,
-                    std::string_view line_spec, Args &&...args) {
+        std::vector<stair_handle>
+        stairs(const std::vector<double> &x, const std::vector<double> &y,
+               std::string_view line_spec, Args &&...args) {
             std::vector<stair_handle> result;
             std::vector<stair_handle> result_a =
                 vectorize(this->stairs(x, y, line_spec));
@@ -2320,8 +2326,9 @@ namespace matplot {
             @return Handles to the stairs plots from every call
         */
         template <class... Args>
-        auto stairs(const std::vector<double> &x, const std::vector<double> &y,
-                    const std::vector<double> &x2, Args &&...args) {
+        std::vector<stair_handle>
+        stairs(const std::vector<double> &x, const std::vector<double> &y,
+               const std::vector<double> &x2, Args &&...args) {
             std::vector<stair_handle> result;
             std::vector<stair_handle> result_a = vectorize(this->stairs(x, y));
             bool p = this->next_plot_replace();
@@ -2346,8 +2353,9 @@ namespace matplot {
             @return Handles to the stairs plots from every call
         */
         template <class... Args>
-        auto stairs(const std::vector<double> &y, std::string_view line_spec,
-                    Args &&...args) {
+        std::vector<stair_handle>
+        stairs(const std::vector<double> &y, std::string_view line_spec,
+               Args &&...args) {
             std::vector<stair_handle> result;
             std::vector<stair_handle> result_a =
                 vectorize(this->stairs(y, line_spec));

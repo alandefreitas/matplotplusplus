@@ -91,6 +91,5 @@ output: src/reference
 # The same standard library in every system, so the reference is the same too
 use-system-stdlib: false
 # The tests include matplot.h, so every public header is read
-# CMake leaves out the C++ standard when it is the default of the compiler, and the
-# reference would be read as the latest one
-cmake: '-D MATPLOTPP_BUILD_EXAMPLES=OFF -D MATPLOTPP_BUILD_TESTS=ON -D CMAKE_CXX_FLAGS=-std=c++17'
+# The latest standard in every system. CMake would add C++17 only in some of them
+cmake: '-D MATPLOTPP_BUILD_EXAMPLES=OFF -D MATPLOTPP_BUILD_TESTS=ON -D CMAKE_CXX_FLAGS=-std=c++26'
