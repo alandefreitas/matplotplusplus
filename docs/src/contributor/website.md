@@ -51,6 +51,8 @@ An overloaded function has one page for all its overloads. Its summary comes fro
 
 Names that users do not need are listed in `docs/mrdocs.yml`. A name in `implementation-defined`, such as `matplot::detail`, has no page, and signatures show it as `/* implementation-defined */`. A name in `see-below`, such as `matplot::NotAxesHandle`, keeps its page and its comment, without the implementation.
 
+The address of a page depends only on the headers, so links from other websites keep working. For example, `reference/matplot/plot/` has all the overloads of the function, and `reference/matplot/plot-1/` has the first one in the header. The criteria are in `docs/mrdocs/extensions/pretty-anchors.js`, and the build stops if two pages still have the same address.
+
 ### Links to the reference
 
 A name in backticks becomes a link when it is in our reference or in [cppreference](https://en.cppreference.com). Links to cppreference open in a new tab.
