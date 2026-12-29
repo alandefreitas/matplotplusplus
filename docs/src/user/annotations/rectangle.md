@@ -56,4 +56,4 @@ rectangle(x, y, w, h);
     --8<-- "examples/annotations/rectangle/rectangle_5.cpp"
     ```
 
-The rectangle object can have a border curvature from <img src="https://render.githubusercontent.com/render/math?math=0"> to <img src="https://render.githubusercontent.com/render/math?math=1">. We can also annotate with text, arrows, polygons, and lines.
+The rectangle object can have a border curvature from $0$ to $1$. We can also annotate with text, arrows, polygons, and lines.
