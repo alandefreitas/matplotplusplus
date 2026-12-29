@@ -11,13 +11,11 @@ int main() {
     auto h = hist(x);
     title(num2str(h->num_bins()) + " bins");
 
-    for (size_t i = 0; i < 5; ++i) {
-        std::this_thread::sleep_for(std::chrono::seconds(3));
+    for (size_t n_bins : {40, 20, 10, 5}) {
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        h->num_bins(n_bins);
         title(num2str(h->num_bins()) + " bins");
     }
-
-    h->num_bins(5);
-    title(num2str(h->num_bins()) + " bins");
 
     show();
     return 0;

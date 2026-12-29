@@ -10,11 +10,11 @@ int main() {
 
     tiledlayout(2, 1);
     auto ax1 = nexttile();
-    pie(ax1, y2010);
+    pie(ax1, y2010, labels);
     title("2010");
 
     auto ax2 = nexttile();
-    pie(ax2, y2011);
+    pie(ax2, y2011, labels);
     title("2011");
 
     show();

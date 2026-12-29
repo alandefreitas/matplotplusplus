@@ -19,7 +19,7 @@ int main() {
     std::generate(z.begin(), z.end(), [&]() { return d2(g); });
 
     auto p = plot3(x, y, z, "o");
-    p->parent()->x_axis().tick_label_format("s");
+    p->parent()->z_axis().tick_label_format("%g s");
     xlabel("X");
     ylabel("Y");
     zlabel("Duration");

@@ -138,7 +138,7 @@ void eurotrip_solver::draw() {
         clear_overlapping_labels(lon_, lat_, names_, 1, 1);
     ax_->text(lon_c, lat_c, names_c);
 
-    ax_->title("Tour distance " + num2str(min_dist_));
+    ax_->title("Tour distance " + num2str(min_dist_, "%g"));
 
     ax_->draw();
 }

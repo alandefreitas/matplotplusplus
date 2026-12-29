@@ -1,6 +1,6 @@
 # Updating the bins
 
-A histogram can be changed after it is drawn. Calling `num_bins(5)` regroups the data into a few wide bins.
+A histogram can be changed after it is drawn. Each call to `num_bins` in the loop regroups the same data, from 40 narrow bins down to 5 wide ones.
 
 ![Updating the bins](../../../user/examples/data_distribution/histogram/histogram_12.svg)
 

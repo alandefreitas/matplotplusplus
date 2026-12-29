@@ -132,7 +132,7 @@ void americas_trip_solver::draw() {
     sorted_lon.emplace_back(lon_[best_tour_[0]]);
     lh_->x_data(sorted_lon);
     lh_->y_data(sorted_lat);
-    ax_->title("Tour distance " + num2str(min_dist_));
+    ax_->title("Tour distance " + num2str(min_dist_, "%g"));
     ax_->draw();
 }
 

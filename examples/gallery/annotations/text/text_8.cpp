@@ -8,7 +8,7 @@ int main() {
     plot(y);
 
     text(3, 90, "λ_{12}^{3/2}/π - πΔ^{2/3}");
-    text(4, 60, "lambda12^{3/2}/pi - pi delta^{2/3}");
+    text(4, 60, "Σ_{i=1}^{n} α_{i}^{2} ≤ β");
 
     show();
     return 0;

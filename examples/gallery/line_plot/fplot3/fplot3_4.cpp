@@ -13,8 +13,8 @@ int main() {
     };
     auto zt = [](double t) { return t; };
     auto fp = fplot3(xt, yt, zt)->t_range({-10, 10}).color("r");
-    xlabel("e^{-|z|/10} sin(2|z|)");
-    ylabel("e^{-|z|/10} cos(2|z|)");
+    xlabel("e^{-|z|/10} sin(5|z|)");
+    ylabel("e^{-|z|/10} cos(5|z|)");
     zlabel("z");
     grid(true);
 

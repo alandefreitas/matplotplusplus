@@ -6,7 +6,7 @@ int main() {
     plot(x);
     double f = 70.;
     double c = (f - 32) / 1.8;
-    title("Temperature is " + num2str(c) + " C");
+    title("Temperature is " + num2str(c, "%g") + " C");
 
     show();
     return 0;

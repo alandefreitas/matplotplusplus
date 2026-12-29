@@ -7,7 +7,7 @@ int main() {
 
     std::vector<std::vector<double>> X = {randn(200, 0, 1), randn(200, 0, 1),
                                           randn(200, 0, 1)};
-    plotmatrix(X);
+    plotmatrix(X, "of", true);
 
     show();
     return 0;

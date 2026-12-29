@@ -8,7 +8,7 @@ int main() {
     std::vector<std::vector<double>> X = {randn(100, 0, 1), randn(100, 0, 1),
                                           randn(100, 0, 1)};
 
-    auto [S, H, axs] = plotmatrix(X);
+    auto [S, H, axs] = plotmatrix(X, "of", true);
     (void) H;
     S[2][0]->color("g");
     S[2][0]->marker("*");

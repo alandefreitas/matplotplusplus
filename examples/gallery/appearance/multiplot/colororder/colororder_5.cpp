@@ -14,7 +14,7 @@ int main() {
     auto p2 = plot(vector_2d{{4, 2}, {3, 1}}, "k-");
     p2[0]->use_y2(true);
     p2[1]->use_y2(true).line_style("--");
-    ax->y_axis().color("k");
+    ax->y2_axis().color("k");
 
     show();
     return 0;

@@ -17,7 +17,7 @@ int main() {
     p2[2]->line_width(2);
 
     auto c = ax->colororder();
-    c[0] = {0., 0.5, 0., 1.};
+    c[0] = {0., 0., 0.5, 0.};
     p2[0]->color(c[0]);
 
     show();
