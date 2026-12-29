@@ -6,6 +6,12 @@
   filter: brightness(0.8);
 }
 
+/* The header shows every logo unless this rule is more specific than the one of the theme */
+[data-md-color-scheme="default"] .md-logo img[src$="#only-dark"],
+[data-md-color-scheme="slate"] .md-logo img[src$="#only-light"] {
+  display: none;
+}
+
 /* Home page */
 .md-typeset .home-intro h1 {
   margin: 0;

@@ -12,7 +12,7 @@ theme:
   name: material
   custom_dir: overrides
   logo: img/logo.svg
-  favicon: img/logo.svg
+  favicon: img/favicon.svg
   features:
     - content.code.annotate
     - content.code.copy
