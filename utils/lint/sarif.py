@@ -34,6 +34,7 @@ CONTRIBUTE_URL = "https://alandefreitas.github.io/matplotplusplus/contribute"
 # The page under docs/contribute that holds the anchor of each rule id.
 RULE_PAGES = {
     "layout": "codebase-layout",
+    "markdown-links": "markdown-links",
 }
 LEVELS = ("error", "warning", "note", "none")
 

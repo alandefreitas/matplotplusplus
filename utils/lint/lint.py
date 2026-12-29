@@ -13,6 +13,7 @@ process. A failing guard does not stop the run, so one run reports everything,
 and the exit status is 1 when any guard failed and 0 otherwise.
 
 1. `layout`: `check_layout.py`.
+2. `markdown-links`: `check_markdown_links.py`.
 
 To add a guard, append a `Guard` to `GUARDS`. There are two kinds:
 
@@ -91,6 +92,8 @@ class Guard(NamedTuple):
 
 GUARDS = [
     Guard("layout", [[HERE / "check_layout.py"]], incremental=True, writes_sarif=True),
+    Guard("markdown-links", [[HERE / "check_markdown_links.py"]],
+          incremental=True, writes_sarif=True),
 ]
 
 
