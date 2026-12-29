@@ -181,7 +181,7 @@ The `figure` object is the object the ultimately connects to a backend. This mig
 
 An `axes object` is an abstract class that can hold a collection of primitives representing plots. These are the objects that ultimately embody the plot categories. We list these categories in Section [Plot Categories](#plot-categories). Lastly, a `legend` object is responsible for storing a list of labels we can associate to each `axes object`, and the appearance of the box where we present these labels.
 
-For convenience, the library interface has a syntax similar to Matplotlib and Matlab. This is helpful to accommodate users transitioning from these environments. Like Matplotlib, we support two coding styles, based on object-oriented programming and free-standing functions. We address these coding styles in Section [Coding Styles](#ccoding-styles). Our interface also employs templates to enable the functions to operate on a range of data types and data structures. We further use method chaining to allow for a more compact syntax.
+For convenience, the library interface has a syntax similar to Matplotlib and Matlab. This is helpful to accommodate users transitioning from these environments. Like Matplotlib, we support two coding styles, based on object-oriented programming and free-standing functions. We address these coding styles in Section [Coding Styles](#coding-styles). Our interface also employs templates to enable the functions to operate on a range of data types and data structures. We further use method chaining to allow for a more compact syntax.
 
 In Section [Examples](#examples) we examine the interface, provide some more high-level usage examples, illustrate the data formats for images, enumerate some limitations of our current implementation, and contrast our library with similar solutions. We supply numerous emblematic samples for all plot categories in this paper. Besides these instances, the library repository further includes a gallery with hundreds of examples that cover all plot categories and subcategories.
 
@@ -352,7 +352,7 @@ pareto(y);
 
 By default, a Pareto Chart includes up to 10 items or as many items as needed to represent 95\% of the cumulative distribution.
 
-If the reader needs Pareto *fronts* rather than Pareto *charts*, we refer to Scatter Plots for two-dimensional fronts, Plot matrices for three-dimensional fronts, or Parallel Coordinates for many-objective fronts. These plot subcategories are described in Section [Data Distribution](#ddata-distribution). If the user also needs a tool to calculate these fronts efficiently, we refer to the [Pareto Front Library](https://github.com/alandefreitas/pareto-front).
+If the reader needs Pareto *fronts* rather than Pareto *charts*, we refer to Scatter Plots for two-dimensional fronts, Plot matrices for three-dimensional fronts, or Parallel Coordinates for many-objective fronts. These plot subcategories are described in Section [Data Distribution](#data-distribution). If the user also needs a tool to calculate these fronts efficiently, we refer to the [Pareto Front Library](https://github.com/alandefreitas/pareto-front).
 
 ## Geography
 
@@ -443,7 +443,7 @@ hold(on);
 quiver(x,y,dx,dy);
 ```
 
-The following Figure [quiver](#quiver) presents the results, where the quiver vectors help us identify the directions in which the function is decreasing in the contour plot.
+The following Figure presents the results, where the quiver vectors help us identify the directions in which the function is decreasing in the contour plot.
 
 ![Quiver Plot](examples/vector_fields/quiver/quiver_5.svg)
 
@@ -906,7 +906,7 @@ The function is only responsible for creating a different line with the current 
 
 ![Route for a trip around the Americas](examples/geography/geoplot/geoplot_7.png)
 
-With the examples from Section [Plot Categories](#plot-categories), the example from Section [minimal_application](#minimal_application) and this Section should demonstrate how **Matplot++** can work at various levels of complexity and abstraction. Section [minimal_application](#minimal_application) exemplified **Matplot++** as a solution for users who want to create simple plots for experiments, while this Section exemplifies a more complex application that requires more efficient interactive plots. Although more complicated, the library architecture also allows tighter integration with GUIs with the development of backends that are specific to the domain of a GUI library.
+With the examples from Section [Plot Categories](#plot-categories), the example from Section [A Minimal Application](#a-minimal-application) and this Section should demonstrate how **Matplot++** can work at various levels of complexity and abstraction. Section [A Minimal Application](#a-minimal-application) exemplified **Matplot++** as a solution for users who want to create simple plots for experiments, while this Section exemplifies a more complex application that requires more efficient interactive plots. Although more complicated, the library architecture also allows tighter integration with GUIs with the development of backends that are specific to the domain of a GUI library.
 
 ## Exporting Figures
 

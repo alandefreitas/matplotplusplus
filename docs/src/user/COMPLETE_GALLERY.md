@@ -1079,12 +1079,20 @@ nav_exclude: false
 
 [![example_quiver_5](examples/vector_fields/quiver/quiver_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_5.cpp)
 
+<a name="quiver_6"></a>`examples/vector_fields/quiver/quiver_6.cpp`: 
+
+[![example_quiver_6](examples/vector_fields/quiver/quiver_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_6.cpp)
+
 
 ### Quiver 3D
 
 <a name="quiver3_1"></a>`examples/vector_fields/quiver3/quiver3_1.cpp`: 
 
 [![example_quiver3_1](examples/vector_fields/quiver3/quiver3_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver3/quiver3_1.cpp)
+
+<a name="quiver3_2"></a>`examples/vector_fields/quiver3/quiver3_2.cpp`: 
+
+[![example_quiver3_2](examples/vector_fields/quiver3/quiver3_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver3/quiver3_2.cpp)
 
 
 ### Feather
