@@ -5,3 +5,79 @@
   border-radius: 0.2rem;
   filter: brightness(0.8);
 }
+
+/* Home page */
+.md-typeset .home-intro h1 {
+  margin: 0;
+  font-size: 2.6rem;
+}
+.md-typeset .home-intro h1 + p {
+  margin: 0.3rem 0 1.2rem;
+  font-size: 1.05rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .home-intro .headerlink {
+  display: none;
+}
+
+/* An example: the code and its plot side by side */
+.md-typeset .home-example {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.md-typeset .home-example > * {
+  min-width: 0;
+  margin: 0;
+}
+.md-typeset .home-example img {
+  display: block;
+  max-height: 21rem;
+  margin: 0 auto;
+}
+.md-typeset .home-example .linenos {
+  display: none;
+}
+@media screen and (min-width: 60em) {
+  .md-typeset .home-example {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    min-height: 22rem;
+  }
+}
+
+/* Two cards per row */
+.md-typeset .home-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+/* Pictures of the plot types */
+.md-typeset .home-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.md-typeset .home-plots p {
+  margin: 0;
+}
+.md-typeset .home-plots a {
+  display: block;
+  padding: 0.5rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  color: inherit;
+  text-align: center;
+}
+.md-typeset .home-plots a:is(:hover, :focus-visible) {
+  border-color: var(--md-accent-fg-color);
+}
+.md-typeset .home-plots img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+@media screen and (min-width: 45em) {
+  .md-typeset .home-plots {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
