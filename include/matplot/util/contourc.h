@@ -553,44 +553,47 @@ namespace matplot {
         ParentCache _parent_cache; // On W quad sides.
     };
 
-    /// Segments are considered as including their end-points; i.e if the
-    //            closest point on the path is a node in *xys* with index *i*,
-    //            this
-    //        returns ``(i-1, i)``.  For the special case where *xys* is a
-    //        single
-    //            point, this returns ``(0, 0)``.
-    /// \param xys  Coordinates of vertices
-    /// \param p    Coordinates of point
-    /// \return     Minimum square distance of *p* to *xys*.
-    /// \return     Projection of *p* onto *xys*.
-    /// \return     Consecutive indices of vertices of segment in *xys* where
-    /// *proj* is.
+    /** Closest point on a path to the point (px, py)
+
+        Segments include their end points. If the closest point is the node
+        with index i, the segment is (i-1, i). In the special case of a path
+        with a single point, the segment is (0, 0).
+
+        @param xs X coordinates of the path
+        @param ys Y coordinates of the path
+        @param px X coordinate of the point
+        @param py Y coordinate of the point
+        @return Minimum square distance from the point to the path, projection
+        of the point on the path, and indices of the ends of the segment with
+        the projection
+    */
     MATPLOT_EXPORTS
     std::tuple<double, std::pair<double, double>, std::pair<size_t, size_t>>
     find_closest_point_on_path(const std::vector<double> &xs,
                                const std::vector<double> &ys, double px,
                                double py);
 
-    /// \brief Compute contour lines
-    ///
-    /// This will use a square tracing algorithm to find the contour points
-    /// of a contour line. We look for level transitions on every
-    /// grid quadrant and determine the specific point with an interpolation
-    /// that considers how far the the points in the quadrant are for the
-    /// contour level.
-    ///
-    /// We compute these lines outside gnuplot because creating contour lines
-    /// in 2d plots (with the "plot" command) in gnuplot involves so many
-    /// work-arounds that it is just not worth it.
-    ///
-    /// \see
-    /// https://en.wikipedia.org/wiki/Boundary_tracing#Square_tracing_algorithm
-    /// \see
-    /// http://www.batesville.k12.in.us/physics/CalcNet/grapher/how_it_works.htm
-    /// \see http://dx.doi.org/10.1093/comjnl/33.5.402
-    /// \see http://dx.doi.org/10.1016/0097-8493%2891%2990002-Y
-    /// \see http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=576861
-    /// \see https://github.com/matplotlib/matplotlib/blob/master/src/_contour.h
+    /** Compute contour lines
+
+        This will use a square tracing algorithm to find the contour points
+        of a contour line. We look for level transitions on every
+        grid quadrant and determine the specific point with an interpolation
+        that considers how far the the points in the quadrant are for the
+        contour level.
+
+        We compute these lines outside gnuplot because creating contour lines
+        in 2d plots (with the "plot" command) in gnuplot involves so many
+        work-arounds that it is just not worth it.
+
+        @see
+        https://en.wikipedia.org/wiki/Boundary_tracing#Square_tracing_algorithm
+        @see
+        http://www.batesville.k12.in.us/physics/CalcNet/grapher/how_it_works.htm
+        @see http://dx.doi.org/10.1093/comjnl/33.5.402
+        @see http://dx.doi.org/10.1016/0097-8493%2891%2990002-Y
+        @see http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=576861
+        @see https://github.com/matplotlib/matplotlib/blob/master/src/_contour.h
+    */
     using contour_line_type = std::pair<vector_1d, vector_1d>;
 
     MATPLOT_EXPORTS

@@ -14,20 +14,22 @@
 #define GL_SILENCE_DEPRECATION
 #endif
 
-/// Because OpenGL is only really a standard/specification it is up to
-/// the driver manufacturer to implement the specification to a driver
-/// that the specific graphics card supports. Since there are many
-/// different versions of OpenGL drivers, the location of most of its
-/// functions is not known at compile-time and needs to be queried at
-/// run-time. GLAD is an open source library that manages all that
-/// cumbersome work we talked about.
-/// \see https://learnopengl.com/Getting-started/Creating-a-window
+/** Because OpenGL is only really a standard/specification it is up to
+    the driver manufacturer to implement the specification to a driver
+    that the specific graphics card supports. Since there are many
+    different versions of OpenGL drivers, the location of most of its
+    functions is not known at compile-time and needs to be queried at
+    run-time. GLAD is an open source library that manages all that
+    cumbersome work we talked about.
+    @see https://learnopengl.com/Getting-started/Creating-a-window
+*/
 #include <glad/glad.h>
 
-/// GLFW gives us the bare necessities required for rendering goodies
-/// to the screen. It allows us to create an OpenGL context, define
-/// window parameters, and handle user input
-/// \see https://learnopengl.com/Getting-started/Creating-a-window
+/** GLFW gives us the bare necessities required for rendering goodies
+    to the screen. It allows us to create an OpenGL context, define
+    window parameters, and handle user input
+    @see https://learnopengl.com/Getting-started/Creating-a-window
+*/
 #include <GLFW/glfw3.h>
 
 #include <matplot/backend/backend_interface.h>
@@ -89,14 +91,16 @@ namespace matplot::backend {
         static constexpr unsigned int default_screen_width = 560;
         static constexpr unsigned int default_screen_height = 420;
 
-        /// \brief glfw: whenever the window size changed (by OS or user resize)
-        /// this callback function executes
+        /** glfw: whenever the window size changed (by OS or user resize)
+            this callback function executes
+        */
         static void framebuffer_size_callback(GLFWwindow *window, int width,
                                               int height);
 
-        /// \brief Process all input
-        /// Query GLFW whether relevant keys are pressed/released
-        /// this frame and react accordingly
+        /** Process all input
+            Query GLFW whether relevant keys are pressed/released
+            this frame and react accordingly
+        */
         static void process_input(GLFWwindow *window);
 
         void create_shaders();

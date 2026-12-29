@@ -12,207 +12,377 @@
 
 namespace matplot {
     class figure_type;
+    /** Programs that draw the figures, such as gnuplot (not a stable API)
+
+        @warning Nothing in this namespace is a stable API. Its classes and
+        functions can change or disappear in any release. They are documented
+        only for reference.
+
+        Code that only makes plots does not need this namespace. It is for
+        people who want to read or write a backend.
+    */
     namespace backend {
-        /// Inherit from this class to create a new backend
-        /// - Interactive backends show the plots on a window
-        /// - Non-interactive backends save the plots to a file
-        /// - The only backend for which we currently provide a
-        /// concrete implementation is gnuplot pipes. A gnuplot
-        /// pipe can be an interactive or non-interactive depending
-        /// on the terminal.
-        /// - Unfortunately, backends based on gnuplot terminals
-        /// need to be treated differently because they consume
-        /// commands rather vertices. It might be technically
-        /// possible to come up with a workaround to make gnuplot
-        /// plot each vertex but this is definitely not worth it.
-        /// - The interface for backends that expect lists of
-        /// vertices to draw are somewhat inspired in ImGui backends
-        /// and Matplotlib backends. You can see some examples at:
-        /// https://github.com/matplotlib/matplotlib/blob/master/src/_backend_agg.h
-        /// https://github.com/ocornut/imgui/tree/master/examples
-        /// - If implementing such an interface, the functions
-        /// for gnuplot pipes should just be ignored.
-        /// - These are placeholders with no concrete implementation.
-        /// We still need to define the functions that generate vertices
-        /// in the classes that inherit from axes_object, and these
-        /// functions in the interface are likely to change as we
-        /// need. A good place to start is probably the line object,
-        /// which is fundamental for most plots.
+        /** Base class for backends that draw figures to a window or a file
+
+            Inherit from this class to create a new backend. Interactive
+            backends show plots in a window and non-interactive backends
+            save plots to a file. The only backend with a concrete
+            implementation is gnuplot pipes, which can be interactive or
+            non-interactive depending on the terminal.
+
+            Backends based on gnuplot terminals consume commands rather
+            than vertices, so they need a different treatment. Backends
+            that consume vertices, such as OpenGL or Agg, follow an
+            interface inspired by ImGui and Matplotlib backends:
+            https://github.com/matplotlib/matplotlib/blob/master/src/_backend_agg.h
+            https://github.com/ocornut/imgui/tree/master/examples
+
+            In a backend that consumes vertices, the functions for gnuplot
+            pipes are ignored. In a backend based on gnuplot commands, the
+            functions that receive vertices are ignored.
+
+            The functions that receive vertices are placeholders with no
+            concrete implementation yet. They are likely to change as the
+            classes that inherit from axes_object start to generate
+            vertices. The line object is a good place to start, since it
+            is fundamental for most plots.
+        */
         class MATPLOT_EXPORTS backend_interface {
-            /// Virtual functions you can override to create any backend
           public:
             virtual ~backend_interface() noexcept = default;
-            /// \brief True if backend is in interactive mode
-            /// One backends might support both interactive and
-            /// non-interactive mode.
-            /// For instance, the gnuplot backend can support
-            /// both modes by changing its terminal.
-            /// It is also possible to export the OpenGL state
-            /// as an image with the glReadPixels function.
-            /// You can combine glReadPixels with CImg
-            /// to export the image in a variety of formats.
-            /// To export vector graphics from OpenGL,
-            /// libraries such as http://www.geuz.org/gl2ps/
-            /// can be used.
+            /** True if the backend shows plots in interactive mode
+
+                Some backends might support both interactive and
+                non-interactive mode. For instance, the gnuplot backend can
+                support both modes by changing its terminal. An OpenGL backend
+                can export its state as an image with glReadPixels and CImg,
+                and libraries such as http://www.geuz.org/gl2ps/ can export
+                vector graphics from OpenGL.
+
+                @return True if the backend is interactive, false if it
+                writes the plot to an output file
+            */
             virtual bool is_interactive();
 
-            /// \brief If non-interactive, get the file where we should output
-            /// our data
+            /** Output file of a non-interactive backend
+
+                @return Path of the file where the backend writes the plot,
+                or an empty string in the default implementation
+            */
             virtual const std::string &output();
 
-            /// \brief If non-interactive, get the format in which we should
-            /// output our data
+            /** Output format of a non-interactive backend
+
+                @return Name of the output format, such as the gnuplot
+                terminal name, or an empty string in the default
+                implementation
+            */
             virtual const std::string &output_format();
 
-            /// \brief If non-interactive, set the file where we should output
-            /// our data This function can use the file extension to
-            /// automatically set the output format
+            /** Set the output file from its extension
+
+                The backend can use the file extension to set the output
+                format automatically. The default implementation throws
+                std::logic_error.
+
+                @param filename Path of the output file
+                @return True if the backend accepted the file and its
+                format, false otherwise
+            */
             virtual bool output(const std::string &filename);
 
-            /// \brief If non-interactive, set the file and the file format for
-            /// outputting data
+            /** Set the output file and its format
+
+                The default implementation throws std::logic_error.
+
+                @param filename Path of the output file
+                @param file_format Format of the output file
+                @return True if the backend accepted the file and its
+                format, false otherwise
+            */
             virtual bool output(const std::string &filename,
                                 const std::string &file_format);
 
-            /// Get the current width
-            /// The user might have changed the image width manually.
-            /// Matplot++ needs to be aware of that.
+            /** Current width of the image
+
+                The user might change the width manually, so Matplot++ asks
+                the backend for its current width.
+
+                @return Width in pixels, 560 in the default implementation
+            */
             virtual unsigned int width();
 
-            /// \brief Get height
+            /** Current height of the image
+
+                @return Height in pixels, 420 in the default implementation
+            */
             virtual unsigned int height();
 
-            /// \brief Set width
-            /// For when the user programmatically sets the width
+            /** Set the width of the image
+
+                The default implementation throws std::logic_error.
+
+                @param new_width New width in pixels
+            */
             virtual void width(unsigned int new_width);
 
-            /// \brief Set height
+            /** Set the height of the image
+
+                The default implementation throws std::logic_error.
+
+                @param new_height New height in pixels
+            */
             virtual void height(unsigned int new_height);
 
-            /// \brief Get the current position_x (for interactive backends)
-            /// The user might have changed the image position_x manually.
-            /// Matplot++ needs to be aware of that.
+            /** Horizontal position of the window for interactive backends
+
+                The user might move the window manually, so Matplot++ asks
+                the backend for its current position.
+
+                @return Position in pixels along the x axis, 680 in the
+                default implementation
+            */
             virtual unsigned int position_x();
 
-            /// \brief Get position_y (for interactive backends)
+            /** Vertical position of the window for interactive backends
+
+                @return Position in pixels along the y axis, 558 in the
+                default implementation
+            */
             virtual unsigned int position_y();
 
-            /// \brief Set position_x (for interactive backends)
-            /// For when the user programmatically sets the position_x
+            /** Set the horizontal position of the window
+
+                The default implementation does nothing.
+
+                @param new_position_x New position in pixels along the x
+                axis
+            */
             virtual void position_x(unsigned int new_position_x);
 
-            /// \brief Set position_y (for interactive backends)
+            /** Set the vertical position of the window
+
+                The default implementation does nothing.
+
+                @param new_position_y New position in pixels along the y
+                axis
+            */
             virtual void position_y(unsigned int new_position_y);
 
-            /// \brief Set window title
+            /** Set the window title
+
+                The default implementation does nothing.
+
+                @param title New window title
+            */
             virtual void window_title(const std::string& title);
 
-            /// \brief Get window title
+            /** Current window title
+
+                @return Window title, or an empty string in the default
+                implementation
+            */
             virtual std::string window_title();
 
-            /// \brief Tell the backend we are about to draw a new image
-            /// The backend might reject starting this new image
-            /// For instance, the user already closed the window
-            /// and there's no point in feeding commands to the backend
+            /** Start a new image in the backend
+
+                The backend might reject starting a new image. For instance,
+                the user might have closed the window, and there is no point
+                in feeding commands to the backend.
+
+                @return True if the backend accepted the new frame, false
+                if drawing should stop
+            */
             virtual bool new_frame();
 
-            /// \brief Tell the backend this new image is over
-            /// The backend is free to plot whatever it's been
-            /// buffering
-            /// \return True if everything is ok
+            /** Tell the backend this new image is over
+                The backend is free to plot whatever it's been
+                buffering
+                @return True if everything is ok
+            */
             virtual bool render_data();
 
-            /// \brief Tell the backend to wait for user interaction
-            /// Until then, the backend should block execution if possible
-            /// Figures use this in the show function
-            virtual void show(matplot::figure_type *);
+            /** Show the figure and wait for user interaction
 
-            /// \brief True if the user requested to close the window
-            /// This function allows the backend to send a signal
-            /// indicating the user has asked to close the window
+                The backend should block execution until the user is done,
+                if possible. The default implementation draws the figure and
+                calls wait().
+
+                @param f Figure to show
+            */
+            virtual void show(matplot::figure_type *f);
+
+            /** True if the user requested to close the window
+
+                The backend sends a signal indicating the user asked to
+                close the window.
+
+                @return True if the user asked to close the window, false
+                otherwise; the default implementation returns false
+            */
             virtual bool should_close();
 
-            /// \brief True if the backend supports fonts
-            /// We can avoid some commands if it doesn't
+            /** True if the backend supports fonts
+
+                Matplot++ can skip font commands when the backend does not
+                support fonts.
+
+                @return True if the backend supports fonts, false otherwise;
+                the default implementation returns false
+            */
             virtual bool supports_fonts();
 
-            /// Public functions you need to override to create a new
-            /// backend based on vertices, such as OpenGL, Agg, etc...
-            /// These functions are likely to change as we come up
-            /// with concrete implementations based on vertices.
-            /// \see
-            /// https://github.com/matplotlib/matplotlib/blob/master/src/_backend_agg.h
-            /// \see https://github.com/ocornut/imgui/tree/master/examples
+            /** Public functions you need to override to create a new
+                backend based on vertices, such as OpenGL, Agg, etc...
+                These functions are likely to change as we come up
+                with concrete implementations based on vertices.
+                @see
+                https://github.com/matplotlib/matplotlib/blob/master/src/_backend_agg.h
+                @see https://github.com/ocornut/imgui/tree/master/examples
+            */
           public:
-            /// \brief Draws background on the image
+            /** Draw the background of the image
+
+                The default implementation does nothing.
+
+                @param color Background color as {alpha, red, green, blue},
+                each from 0 to 1, where alpha 0 is opaque
+            */
             virtual void draw_background(const std::array<float, 4> &color);
 
-            /// \brief Draws rectangle on the image
+            /** Draw a rectangle on the image
+
+                The default implementation throws std::logic_error.
+
+                @param x1 X coordinate of one corner
+                @param x2 X coordinate of the opposite corner
+                @param y1 Y coordinate of one corner
+                @param y2 Y coordinate of the opposite corner
+                @param color Rectangle color as {alpha, red, green, blue},
+                each from 0 to 1, where alpha 0 is opaque
+            */
             virtual void draw_rectangle(const double x1, const double x2,
                                         const double y1, const double y2,
                                         const std::array<float, 4> &color);
 
-            /// \brief Draw a path on the image
-            /// Many backends will require the path to be floats
-            /// but Matplot++ words with doubles, so it's up to
-            /// the backend to implement this conversion however
-            /// it seems more efficient
+            /** Draw a path on the image
+
+                Many backends require the path as floats, but Matplot++ works
+                with doubles, so each backend converts the coordinates in the
+                way it finds more efficient. The default implementation throws
+                std::logic_error.
+
+                @param x X coordinates of the path vertices
+                @param y Y coordinates of the path vertices
+                @param color Path color as {alpha, red, green, blue}, each
+                from 0 to 1, where alpha 0 is opaque
+            */
             virtual void draw_path(const std::vector<double> &x,
                                    const std::vector<double> &y,
                                    const std::array<float, 4> &color);
 
-            /// \brief Draw markers on the image
+            /** Draw markers on the image
+
+                The default implementation throws std::logic_error.
+
+                @param x X coordinates of the markers
+                @param y Y coordinates of the markers
+                @param z Z coordinates of the markers, empty for 2D plots
+            */
             virtual void draw_markers(const std::vector<double> &x,
                                       const std::vector<double> &y,
                                       const std::vector<double> &z = {});
 
-            /// \brief Draw text on the image
+            /** Draw text on the image
+
+                The default implementation throws std::logic_error.
+
+                @param x X coordinates of the text positions
+                @param y Y coordinates of the text positions
+                @param z Z coordinates of the text positions, empty for 2D
+                plots
+            */
             virtual void draw_text(const std::vector<double> &x,
                                    const std::vector<double> &y,
                                    const std::vector<double> &z = {});
 
-            /// \brief Draw image matrix on the image
+            /** Draw an image matrix on the image
+
+                The default implementation throws std::logic_error.
+
+                @param x X coordinates of the image points
+                @param y Y coordinates of the image points
+                @param z Z coordinates of the image points, empty for 2D
+                images
+            */
             virtual void
             draw_image(const std::vector<std::vector<double>> &x,
                        const std::vector<std::vector<double>> &y,
                        const std::vector<std::vector<double>> &z = {});
 
-            /// \brief Draw rectangle on the image
+            /** Draw a triangle on the image
+
+                The default implementation throws std::logic_error.
+
+                @param x X coordinates of the triangle vertices
+                @param y Y coordinates of the triangle vertices
+                @param z Z coordinates of the triangle vertices, empty for
+                2D points
+            */
             virtual void draw_triangle(const std::vector<double> &x,
                                        const std::vector<double> &y,
                                        const std::vector<double> &z = {});
 
-            /// We can certainly include more functions here, such as
-            /// draw_mesh, draw_rectangle, etc...
-            /// However, these functions should have a default implementation
-            /// that would recur to more primitive functions.
-            /// For instance, draw_rectangle should have a default
-            /// implementation to draw a rectangle based on two calls to
-            /// draw_triangle (for filled rectangles) or an implementation based
-            /// on draw_path (for unfilled rectangles). Otherwise, it would be
-            /// very expensive to start a new backend. These function should be
-            /// complementary functions that would be used to improve
-            /// performance on existing backends.
+            /** We can certainly include more functions here, such as
+                draw_mesh, draw_rectangle, etc...
+                However, these functions should have a default implementation
+                that would recur to more primitive functions.
+                For instance, draw_rectangle should have a default
+                implementation to draw a rectangle based on two calls to
+                draw_triangle (for filled rectangles) or an implementation based
+                on draw_path (for unfilled rectangles). Otherwise, it would be
+                very expensive to start a new backend. These function should be
+                complementary functions that would be used to improve
+                performance on existing backends.
+            */
 
-            /// Public functions you need to override only if your backend
-            /// is based on gnuplot
-            /// If not, just leave it as it is and the default implementations
-            /// should do just fine.
+            /** Public functions you need to override only if your backend
+                is based on gnuplot
+                If not, just leave it as it is and the default implementations
+                should do just fine.
+            */
           public:
-            /// \brief If true, this backend does not work by consuming vertices
-            /// Most functions above will be ignored.
-            /// The figure object will send gnuplot commands to this backend
-            /// instead of vertices.
-            /// The default implementation returns false.
+            /** True if the backend consumes gnuplot commands
+
+                Most functions that receive vertices are ignored. The figure
+                object sends gnuplot commands to this backend instead of
+                vertices.
+
+                @return True if the backend works with gnuplot commands,
+                false if it consumes vertices; the default implementation
+                returns false
+            */
             virtual bool consumes_gnuplot_commands();
 
-            /// \brief Send line and newline to gnu plot pipe and flush
-            /// We can buffer the lines until the end of data is sent
+            /** Send a line to the gnuplot pipe and flush it
+
+                The line ends with a newline. The backend can buffer the
+                lines until the end of the data is sent. The default
+                implementation throws std::logic_error.
+
+                @param text Line to send to gnuplot
+            */
             virtual void run_command(const std::string &text);
 
-            /// \brief Include a comment in the gnuplot code
-            /// This is useful when tracing the gnuplot commands
-            /// and when generating a gnuplot file.
+            /** Add a comment to the gnuplot code
+
+                Comments help trace the gnuplot commands and generate a
+                readable gnuplot file. The gnuplot backend writes comments
+                only when they are enabled. The default implementation throws
+                std::logic_error.
+
+                @param text Comment text, without the leading #
+            */
             virtual void include_comment(const std::string &text);
         }; // class backend_interface
     } // namespace backend

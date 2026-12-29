@@ -36,6 +36,10 @@ namespace matplot {
         T, !std::is_const<typename std::remove_reference<T>::type>::value>;
 
     // TypeConcept where C is true only if T is Arithmetic
+    /** Any number type, such as `int` or `double`
+
+        @tparam T Type of the argument
+    */
     template <typename T>
     using Arithmetic = TypeConcept<
         T, std::is_arithmetic<typename std::remove_reference<T>::type>::value>;
@@ -45,7 +49,10 @@ namespace matplot {
     using Integral = TypeConcept<
         T, std::is_integral<typename std::remove_reference<T>::type>::value>;
 
-    // TypeConcept where C is true only if T is Pointer
+    /** Any pointer, such as `line *`
+
+        @tparam T Type of the argument
+    */
     template <typename T>
     using Pointer = TypeConcept<
         T, std::is_pointer<typename std::remove_reference<T>::type>::value>;
@@ -82,6 +89,13 @@ namespace matplot {
         T, std::is_same_v<std::decay_t<T>, std::shared_ptr<class figure_type>>>;
 
     // TypeConcept where C is true only if T is NotFigureHandle
+    /** Any type except a figure handle
+
+        The function has another overload where the first argument is the
+        figure.
+
+        @tparam T Type of the argument
+    */
     template <typename T>
     using NotFigureHandle =
         TypeConcept<T, !std::is_same_v<std::decay_t<T>,
@@ -91,7 +105,10 @@ namespace matplot {
     template <typename T>
     using Iterable = TypeConcept<T, is_iterable_v<std::decay_t<T>>>;
 
-    // TypeConcept where C is true only if T is IterableValues
+    /** Any list of values, such as `std::vector<double>` or `std::set<int>`
+
+        @tparam T Type of the list
+    */
     template <typename T>
     using IterableValues = TypeConcept<T, is_iterable_value_v<std::decay_t<T>>>;
 
@@ -99,12 +116,22 @@ namespace matplot {
     template <typename T>
     using IterablePairs = TypeConcept<T, is_iterable_pair_v<std::decay_t<T>>>;
 
-    // TypeConcept where C is true only if T is IterableIterables
+    /** Any list of lists, such as `std::vector<std::vector<double>>`
+
+        @tparam T Type of the list
+    */
     template <typename T>
     using IterableIterables =
         TypeConcept<T, is_iterable_iterable_v<std::decay_t<T>>>;
 
-    // TypeConcept where C is true only if T is IterableValues
+    /** Any type except an axes handle
+
+        The function has another overload where the first argument is the
+        axes. For example, `plot(y)` uses the current axes and `plot(ax, y)`
+        uses `ax`.
+
+        @tparam T Type of the argument
+    */
     template <typename T>
     using NotAxesHandle =
         TypeConcept<T, !std::is_same_v<std::decay_t<T>, axes_handle>>;

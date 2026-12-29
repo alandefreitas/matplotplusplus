@@ -13,7 +13,7 @@
 
 #include <windows.h> // HANDLE
 
-/// State of a child process pipe
+/** State of a child process pipe */
 class proc_pipe 
 {
 protected:
@@ -27,7 +27,7 @@ protected:
 
 #include <unistd.h> // pid_t
 
-/// State of a child process pipe
+/** State of a child process pipe */
 class proc_pipe
 {
 protected:
@@ -40,7 +40,7 @@ protected:
 #error "proc_pipe is not implemented for this platform"
 #endif // platform specific code
 
-/// Common operations for a child process pipe
+/** Common operations for a child process pipe */
 class common_pipe : public proc_pipe 
 {
 public:
@@ -67,7 +67,7 @@ protected:
     int open(const std::string &command, char mode);
 };
 
-/// Pipe to read from process output
+/** Pipe to read from process output */
 class ipipe : public common_pipe 
 {
 public:
@@ -76,7 +76,7 @@ public:
     int read(std::string &data);
 };
 
-/// Pipe to write into process input
+/** Pipe to write into process input */
 class opipe : public common_pipe 
 {
 public:
@@ -86,10 +86,12 @@ public:
     int flush(std::string_view data = {});
 };
 
-/// Runs the shell command, writes data to its input and waits for completion, returns errno if failed
+/** Runs the shell command, writes data to its input and waits for completion, returns errno if failed
+*/
 int shell_write(const std::string &command, std::string_view data = {});
 
-/// Runs the shell command, reads data from its output and waits for completion, returns errno if failed
+/** Runs the shell command, reads data from its output and waits for completion, returns errno if failed
+*/
 int shell_read(const std::string &command, std::string& data);
 
 #endif // MATPLOTPLUSPLUS_POPEN_H

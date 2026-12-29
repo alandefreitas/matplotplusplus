@@ -13,78 +13,374 @@
 #include <tuple>
 
 namespace matplot::backend {
+    /** Backend that draws figures with gnuplot commands sent through a pipe
+
+        On construction, the backend picks a terminal from the GNUTERM
+        environment variable, or wxt on Windows, qt, or the default
+        terminal type of gnuplot, and opens a pipe to a gnuplot process.
+        It is interactive while no output file is set. Setting an output
+        file with output() writes the plot to that file with the gnuplot
+        terminal that matches the file format.
+
+        The backend consumes gnuplot commands instead of vertices, so the
+        functions that receive vertices are inherited from
+        backend_interface.
+    */
     class MATPLOT_EXPORTS gnuplot : public backend_interface {
       public:
         gnuplot();
         virtual ~gnuplot();
+        /** True if the backend shows plots in an interactive window
+
+            @return True while no output file is set, false when the plot
+            is written to a file
+        */
         bool is_interactive() override;
+        /** Path of the output file
+
+            @return Path of the output file, or an empty string when the
+            backend is interactive
+        */
         const std::string &output() override;
+        /** Gnuplot terminal that defines the output format
+
+            @return Name of the gnuplot terminal, such as qt or pngcairo
+        */
         const std::string &output_format() override;
+        /** Set the output file from its extension
+
+            An empty filename makes the backend interactive and sets the
+            terminal to the default terminal type. Otherwise, the
+            function finds the first terminal in extension_terminal() with
+            the same extension as the file. When there is no terminal for
+            the extension, it prints a warning to std::cerr and sets the
+            format to dumb.
+
+            @param filename Path of the output file
+            @return True if filename is empty or its extension has a
+            terminal, false otherwise
+        */
         bool output(const std::string &filename) override;
+        /** Set the output file and its gnuplot terminal
+
+            An empty filename makes the backend interactive and uses
+            file_format as the terminal. Otherwise, the format must
+            appear in extension_terminal(). It creates the parent
+            directory of the file when the directory does not exist and
+            returns false when it cannot be created. When the filename has
+            no extension, it appends the extension of the format.
+
+            @param filename Path of the output file
+            @param file_format Name of the gnuplot terminal, such as
+            pngcairo
+            @return True if the format exists or the filename is empty,
+            false otherwise
+        */
         bool output(const std::string &filename,
                     const std::string &file_format) override;
+        /** Current width of the plot window
+
+            @return Width in pixels, 560 by default
+        */
         unsigned int width() override;
+        /** Current height of the plot window
+
+            @return Height in pixels, 420 by default
+        */
         unsigned int height() override;
+        /** Current horizontal position of the plot window
+
+            @return Position in pixels along the x axis, 680 by default
+        */
         unsigned int position_x() override;
+        /** Current vertical position of the plot window
+
+            @return Position in pixels along the y axis, 558 by default
+        */
         unsigned int position_y() override;
+        /** Set the horizontal position of the plot window
+
+            Sends the new position to gnuplot when the terminal has a
+            position option, and the window size when the terminal has a
+            size option.
+
+            @param new_position_x New position in pixels along the x axis
+        */
         void position_x(unsigned int new_position_x) override;
+        /** Set the vertical position of the plot window
+
+            Sends the new position to gnuplot when the terminal has a
+            position option, and the window size when the terminal has a
+            size option.
+
+            @param new_position_y New position in pixels along the y axis
+        */
         void position_y(unsigned int new_position_y) override;
+        /** Set the width of the plot window
+
+            Sends the window position when the terminal has a position
+            option, and the new size to gnuplot when the terminal has a
+            size option. For the dumb terminal, it sends the width and
+            height to set terminal dumb.
+
+            @param new_width New width in pixels
+        */
         void width(unsigned int new_width) override;
+        /** Set the height of the plot window
+
+            Sends the window position when the terminal has a position
+            option, and the new size to gnuplot when the terminal has a
+            size option. For the dumb terminal, it sends the width and
+            height to set terminal dumb.
+
+            @param new_height New height in pixels
+        */
         void height(unsigned int new_height) override;
+        /** Start a new frame
+
+            @return Always true, because the backend accepts any new frame
+        */
         bool new_frame() override;
+        /** Draw the buffered commands
+
+            Flushes the commands to the gnuplot process.
+
+            @return The result of flush_commands(), which is always true
+        */
         bool render_data() override;
+        /** True if the current terminal supports fonts
+
+            @return True if the terminal accepts a font option, false
+            otherwise
+        */
         bool supports_fonts() override;
 
       public:
+        /** True because the backend works with gnuplot commands
+
+            @return Always true
+        */
         bool consumes_gnuplot_commands() override;
+        /** Send a line to the gnuplot process
+
+            Writes the command and a newline to the pipe. If the pipe is
+            not open, the function returns without writing anything. When
+            the buffered commands would exceed the pipe capacity, it
+            flushes them first. When trace_commands is true, it prints the
+            command to std::cout.
+
+            @param command Line to send to gnuplot, without the newline
+        */
         void run_command(const std::string &command) override;
+        /** Add a comment to the gnuplot commands
+
+            Writes a line that starts with # only when comments are
+            enabled, which is the default when trace_commands is true.
+
+            @param comment Comment text, without the leading #
+        */
         void include_comment(const std::string &comment) override;
 
       public /* gnuplot pipe functions */:
-        /// We "render the data" by flushing the commands
+        /** Send the buffered commands to gnuplot
+
+            Flushes the pipe to the gnuplot process. When
+            dont_let_it_close_too_fast is true, it also records the time
+            of the flush. When trace_commands is true, it prints blank
+            lines to std::cout.
+
+            @return Always true
+        */
         bool flush_commands();
 
-        /// Identify the default terminal type in the system
+        /** Default terminal type of the gnuplot installation
+
+            Runs gnuplot to read its default terminal type and caches the
+            result after the first call. It returns qt when gnuplot does
+            not report a terminal type.
+
+            @return Name of the default gnuplot terminal, such as qt
+        */
         static std::string default_terminal_type();
-        static bool terminal_is_available(std::string_view);
+        /** True if gnuplot can use a terminal
+
+            Runs gnuplot with the command set terminal <term> and checks
+            whether gnuplot reports an error.
+
+            @param term Name of the gnuplot terminal
+            @return True if gnuplot accepts the terminal, false otherwise
+        */
+        static bool terminal_is_available(std::string_view term);
+
+        /** Version of the gnuplot installation
+
+            Runs gnuplot --version, parses the major, minor and patch
+            level, and caches the result after the first call. When the
+            version cannot be read, it returns {5, 2, 6}.
+
+            @return Major, minor and patch level of the gnuplot version
+        */
         static std::tuple<int, int, int> gnuplot_version();
+
+        /** True if gnuplot can include legends for the plotted objects
+
+            Matplot++ uses the keyentry option in the plot command to add
+            legend entries, and this needs gnuplot 5.2.6 or later.
+
+            @return True if gnuplot_version() is at least {5, 2, 6}
+        */
         static bool gnuplot_includes_legends();
+
+        /** True if gnuplot supports the wall option
+
+            The wall option sets the background color of the axes in 3D
+            plots.
+
+            @return True if gnuplot_version() is at least {5, 5, 0}
+        */
         static bool gnuplot_has_wall_option();
+
+        /** True if gnuplot supports the keyentry option
+
+            The keyentry option in the plot command adds a legend entry
+            without drawing data.
+
+            @return True if gnuplot_version() is at least {5, 2, 6}
+        */
         static bool gnuplot_supports_keyentry();
+
+        /** True if a gnuplot terminal accepts a title option
+
+            Uses a fixed list of terminals: qt, aqua, caca, canvas,
+            windows, wxt and x11.
+
+            @param t Name of the gnuplot terminal
+            @return True if the terminal accepts a title option, false
+            otherwise
+        */
         static bool terminal_has_title_option(const std::string &t);
+
+        /** True if a gnuplot terminal accepts a width and height option
+
+            Uses a fixed list of terminals such as qt, pngcairo and svg.
+            Terminals where size crops or scales the plot are not in the
+            list.
+
+            @param t Name of the gnuplot terminal
+            @return True if the terminal accepts a size option with a
+            width and height, false otherwise
+        */
         static bool terminal_has_size_option(const std::string &t);
+
+        /** True if a gnuplot terminal accepts a position option
+
+            Only qt, windows and wxt are in the list.
+
+            @param t Name of the gnuplot terminal
+            @return True if the terminal accepts a position option, false
+            otherwise
+        */
         static bool terminal_has_position_option(const std::string &t);
+
+        /** True if a gnuplot terminal accepts the enhanced option
+
+            Uses a fixed list of terminals that accept the enhanced
+            option, which the backend adds to the set terminal command.
+
+            @param t Name of the gnuplot terminal
+            @return True if the terminal accepts the enhanced option,
+            false otherwise
+        */
         static bool terminal_has_enhanced_option(const std::string &t);
+
+        /** True if a gnuplot terminal accepts the color option
+
+            Uses a fixed list of terminals that accept the color option,
+            which the backend adds to the set terminal command.
+
+            @param t Name of the gnuplot terminal
+            @return True if the terminal accepts the color option, false
+            otherwise
+        */
         static bool terminal_has_color_option(const std::string &t);
+
+        /** True if a gnuplot terminal can receive a font option
+
+            Uses a blacklist of terminals that have no font option or
+            should use only the default fonts, such as dumb, png and
+            pdfcairo. Terminals not in the list receive the font option.
+
+            @param t Name of the gnuplot terminal
+            @return True if the terminal can receive a font option, false
+            otherwise
+        */
         static bool terminal_has_font_option(const std::string &t);
 
       public: /* gnuplot pipe constexprs */
-        // True if the windows persist after closing the program
-        // False by default because this is VERY annoying in
-        // some repetitive tasks involving lots of plots
-        // You can change the default here or run the command
-        // set terminal "name" persist
+        /** True if gnuplot windows persist after the program closes
+
+            When true, the backend starts gnuplot with the --persist
+            option. Change the constant and rebuild to use it, or run the
+            gnuplot command set terminal "name" persist. False by default.
+        */
         static constexpr bool windows_should_persist_by_default = false;
 
-        // True if we should wait at least 5 seconds after the last
-        // flush to close gnuplot
+        /** True if the backend waits before closing gnuplot
+
+            When true, flush_commands() records the time of the last
+            flush, and the destructor waits until 5 seconds have passed
+            since then before it closes the gnuplot process. False by
+            default.
+        */
         static constexpr bool dont_let_it_close_too_fast = false;
 
-        // True if we allow to use the mouse interactively in the window
-        // Most of the time, this is just annoying when we scroll without
-        // meaning to It is very very hard to use the mouse properly
-        // http://www.gnuplot.info/files/gpReadMouseTest.c
+        /** True if the user can use the mouse in the gnuplot window
+
+            The backend declares this setting but does not read it. It has
+            no effect on the plot yet.
+        */
         static constexpr bool allow_using_mouse = true;
 
 #if defined(MATPLOT_TRACE_GNUPLOT_COMMANDS) &&                                         \
     !defined(MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES)
+        /** True if gnuplot commands are printed to standard output
+
+            When true, run_command() prints each command to std::cout,
+            flush_commands() prints blank lines between frames, and
+            include_comment() writes comments. It is true when the project
+            is built with the MATPLOT_TRACE_GNUPLOT_COMMANDS option and
+            not for documentation images.
+        */
         static constexpr bool trace_commands = true;
 #else
+        /** True if gnuplot commands are printed to standard output
+
+            When true, run_command() prints each command to std::cout,
+            flush_commands() prints blank lines between frames, and
+            include_comment() writes comments. It is true when the project
+            is built with the MATPLOT_TRACE_GNUPLOT_COMMANDS option and
+            not for documentation images.
+        */
         static constexpr bool trace_commands = false;
 #endif
 
+        /** Buffer size assumed for the gnuplot pipe when not known
+
+            The backend flushes the pipe when the buffered commands would
+            exceed the pipe capacity. When the C library does not report
+            the size of the pipe buffer, it uses this value, which equals
+            BUFSIZ.
+        */
         static constexpr size_t pipe_capacity_worst_case = BUFSIZ;
-        /// File formats for figures and properties of terminals
+        /** Map of file extensions to gnuplot terminal names
+
+            Each pair has a file extension such as .png or .pdf and a
+            gnuplot terminal such as pngcairo or pdf. Some extensions
+            appear more than once with different terminals, and the first
+            match in the array is used.
+
+            @return Array of 33 pairs of file extension and terminal name
+        */
         static constexpr std::array<
             std::pair<std::string_view, std::string_view>, 33>
         extension_terminal() {
