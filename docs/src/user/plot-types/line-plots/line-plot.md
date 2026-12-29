@@ -27,7 +27,7 @@ plot(x,y)->line_width(2).color("red");
 ```
 
 !!! tip
-    These examples use free-standing functions to create plots. You can also use a object-oriented style for plots. We discuss these coding styles in the Section [*Coding Styles*](../../coding-styles/member-vs-free-standing-functions.md).
+    These examples use free-standing functions to create plots. You can also use a object-oriented style for plots. We discuss these coding styles in the Section [Choose Functions or Objects](../../figures/functions-or-objects.md).
 
 **More Examples:**
 

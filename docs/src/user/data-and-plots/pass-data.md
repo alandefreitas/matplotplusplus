@@ -1,4 +1,4 @@
-# Ranges
+# Pass Data to Plot Functions
 
 The plotting functions work on any range of elements convertible to `double`. For instance, we can create a line plot from a set of elements by
 

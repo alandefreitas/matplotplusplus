@@ -11,8 +11,8 @@ How Matplot++ looks and sounds, on the website and everywhere else.
 
 A line plot that draws the letter M, with a plus on each peak: M++.
 
-![Icon](../img/logo.svg#only-light){ width="96" }
-![Icon](../img/logo-dark.svg#only-dark){ width="96" }
+![Icon](../../img/logo.svg#only-light){ width="96" }
+![Icon](../../img/logo-dark.svg#only-dark){ width="96" }
 
 | File in `docs/src/img` | Use |
 |---|---|

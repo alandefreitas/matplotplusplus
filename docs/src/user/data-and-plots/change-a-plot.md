@@ -1,4 +1,4 @@
-# Method Chaining
+# Change a Plot After Creating It
 
 To support a more compact syntax, the library allows method chaining on plot objects. For instance, we can create a simple line plot and modify its appearance by
 

@@ -15,4 +15,4 @@ The `save` function writes a figure to a file. The format comes from the extensi
 
 </div>
 
-[How to use it in your code](../../../user/exporting/saving-programatically.md)
+[How to use it in your code](../../../user/figures/save-a-figure.md)

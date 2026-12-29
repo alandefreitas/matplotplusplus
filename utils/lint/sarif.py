@@ -34,8 +34,8 @@ CONTRIBUTOR_URL = "https://alandefreitas.github.io/matplotplusplus/contributor"
 # The page under docs/src/contributor that holds the anchor of each rule id.
 RULE_PAGES = {
     "layout": "codebase-layout",
-    "markdown-links": "markdown-links",
-    "menu": "menu",
+    "markdown-links": "project-invariants/markdown-links",
+    "menu": "project-invariants/menu",
 }
 LEVELS = ("error", "warning", "note", "none")
 

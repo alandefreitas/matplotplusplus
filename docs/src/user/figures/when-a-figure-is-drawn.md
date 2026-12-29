@@ -1,4 +1,4 @@
-# Reactive vs. Quiet Figures
+# Control When a Figure Is Drawn
 
 There are also two modes for figures: reactive (or interactive) mode and quiet mode.
 

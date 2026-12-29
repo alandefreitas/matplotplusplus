@@ -1,4 +1,4 @@
-# Saving (Programatically)
+# Save a Figure
 
 You can programmatically save the figure in a number of formats with the `save` function:
 

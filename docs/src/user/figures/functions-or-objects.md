@@ -1,4 +1,4 @@
-# Member vs. Free-standing Functions
+# Choose Functions or Objects
 
 Like in Matplotlib, we support two coding styles: Free-standing functions and an Object-oriented interface.
 
