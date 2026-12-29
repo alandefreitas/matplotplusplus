@@ -14,4 +14,4 @@ The `heatmap` function shows a matrix as a grid of colored cells with their valu
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/data-distribution/heatmap.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)

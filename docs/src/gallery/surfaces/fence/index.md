@@ -10,4 +10,4 @@ The `fence` function draws each row of a surface as a standing panel. The exampl
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/surfaces/fence.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)

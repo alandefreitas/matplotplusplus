@@ -11,4 +11,4 @@ The `fmesh` function draws wireframe surfaces straight from functions. The examp
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/surfaces/function-mesh.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)

@@ -10,4 +10,4 @@ The `meshc` function draws a wireframe surface with contour lines below it. The 
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/surfaces/mesh-with-contour.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)

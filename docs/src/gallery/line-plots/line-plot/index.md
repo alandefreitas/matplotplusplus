@@ -19,4 +19,4 @@ The `plot` function draws lines from ranges of values. You can set styles, marke
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/line-plots/line-plot.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)

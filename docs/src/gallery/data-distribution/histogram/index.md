@@ -21,4 +21,4 @@ The `hist` function shows how data is distributed. You can choose bins, normaliz
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/data-distribution/histogram.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)

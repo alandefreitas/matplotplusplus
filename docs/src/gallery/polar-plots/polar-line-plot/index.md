@@ -15,4 +15,4 @@ The `polarplot` function draws lines from angles and radius values. The examples
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/polar-plots/polar-line-plot.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#polar-plots)

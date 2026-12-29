@@ -14,4 +14,4 @@ The `scatter3` function draws markers in 3D space. These examples set marker siz
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/data-distribution/scatter-plot-3d.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#3d-plots)

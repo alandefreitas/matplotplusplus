@@ -947,71 +947,8 @@ nav:
       - Pass Data to Plot Functions: user/data-and-plots/pass-data.md
       - Change a Plot After Creating It: user/data-and-plots/change-a-plot.md
       - Common Utilities: user/coding-styles/common-utilities.md
-      - Line Plots:
-        - Line Plot: user/plot-types/line-plots/line-plot.md
-        - Line Plot 3D: user/plot-types/line-plots/line-plot-3d.md
-        - Stairs: user/plot-types/line-plots/stairs.md
-        - Error Bars: user/plot-types/line-plots/error-bars.md
-        - Area: user/plot-types/line-plots/area.md
-        - Loglog Plot: user/plot-types/line-plots/loglog-plot.md
-        - Semilogx Plot: user/plot-types/line-plots/semilogx-plot.md
-        - Semilogy Plot: user/plot-types/line-plots/semilogy-plot.md
-        - Function Plot: user/plot-types/line-plots/function-plot.md
-        - Function Plot 3D: user/plot-types/line-plots/function-plot-3d.md
-        - Implicit function: user/plot-types/line-plots/implicit-function.md
-      - Data Distribution:
-        - Histogram: user/plot-types/data-distribution/histogram.md
-        - Boxplot: user/plot-types/data-distribution/boxplot.md
-        - Scatter Plot: user/plot-types/data-distribution/scatter-plot.md
-        - Scatter Plot 3D: user/plot-types/data-distribution/scatter-plot-3d.md
-        - Binned Scatter Plots: user/plot-types/data-distribution/binned-scatter-plots.md
-        - Plot Matrix: user/plot-types/data-distribution/plot-matrix.md
-        - Parallel Coordinates: user/plot-types/data-distribution/parallel-coordinates.md
-        - Pie Chart: user/plot-types/data-distribution/pie-chart.md
-        - Heatmap: user/plot-types/data-distribution/heatmap.md
-        - Word Cloud: user/plot-types/data-distribution/word-cloud.md
-      - Discrete Data:
-        - Bar Plot: user/plot-types/discrete-data/bar-plot.md
-        - Pareto Chart: user/plot-types/discrete-data/pareto-chart.md
-        - Stem Plot: user/plot-types/discrete-data/stem-plot.md
-        - Stem Plot 3D: user/plot-types/discrete-data/stem-plot-3d.md
-      - Geography:
-        - Geoplot: user/plot-types/geography/geoplot.md
-        - Geoscatter Plot: user/plot-types/geography/geoscatter-plot.md
-        - Geobubble: user/plot-types/geography/geobubble.md
-        - Geodensity Plot: user/plot-types/geography/geodensity-plot.md
-      - Polar Plots:
-        - Polar Line Plot: user/plot-types/polar-plots/polar-line-plot.md
-        - Polar Scatter Plot: user/plot-types/polar-plots/polar-scatter-plot.md
-        - Polar Histogram: user/plot-types/polar-plots/polar-histogram.md
-        - Compass: user/plot-types/polar-plots/compass.md
-        - Polar Function: user/plot-types/polar-plots/polar-function.md
-      - Contour Plots:
-        - Contour: user/plot-types/contour-plots/contour.md
-        - Filled Contour: user/plot-types/contour-plots/filled-contour.md
-        - Function Contour: user/plot-types/contour-plots/function-contour.md
-      - Vector Fields:
-        - Quiver: user/plot-types/vector-fields/quiver.md
-        - Quiver 3D: user/plot-types/vector-fields/quiver-3d.md
-        - Feather: user/plot-types/vector-fields/feather.md
-      - Surfaces:
-        - Surface: user/plot-types/surfaces/surface.md
-        - Surface with Contour: user/plot-types/surfaces/surface-with-contour.md
-        - Mesh: user/plot-types/surfaces/mesh.md
-        - Mesh with Contour: user/plot-types/surfaces/mesh-with-contour.md
-        - Mesh with Curtain: user/plot-types/surfaces/mesh-with-curtain.md
-        - Function Surface: user/plot-types/surfaces/function-surface.md
-        - Function Mesh: user/plot-types/surfaces/function-mesh.md
-        - Waterfall: user/plot-types/surfaces/waterfall.md
-        - Fence: user/plot-types/surfaces/fence.md
-        - Ribbon: user/plot-types/surfaces/ribbon.md
-      - Graphs:
-        - Undirected Graph: user/plot-types/graphs/undirected-graph.md
-        - Directed Graph: user/plot-types/graphs/directed-graph.md
-      - Images:
-        - Image Show: user/plot-types/images/image-show.md
-        - Image Matrix: user/plot-types/images/image-matrix.md
-        - Scaled Image: user/plot-types/images/scaled-image.md
+      - Pick a Plot for Your Data: user/data-and-plots/pick-a-plot.md
+      - Polar and 3D Coordinates: user/data-and-plots/polar-and-3d.md
     - Appearance:
       - Line Specs: user/appearance/line-specs.md
       - Color Order: user/appearance/multiplot/color-order.md
@@ -1145,61 +1082,116 @@ plugins:
         integration/package-managers/arch-linux.md: user/integration/package-managers/arch-linux.md
         integration/package-managers/homebrew.md: user/integration/package-managers/homebrew.md
         integration/package-managers/vcpkg.md: user/integration/package-managers/vcpkg.md
-        plot-types/contour-plots/contour.md: user/plot-types/contour-plots/contour.md
-        plot-types/contour-plots/filled-contour.md: user/plot-types/contour-plots/filled-contour.md
-        plot-types/contour-plots/function-contour.md: user/plot-types/contour-plots/function-contour.md
-        plot-types/data-distribution/binned-scatter-plots.md: user/plot-types/data-distribution/binned-scatter-plots.md
-        plot-types/data-distribution/boxplot.md: user/plot-types/data-distribution/boxplot.md
-        plot-types/data-distribution/heatmap.md: user/plot-types/data-distribution/heatmap.md
-        plot-types/data-distribution/histogram.md: user/plot-types/data-distribution/histogram.md
-        plot-types/data-distribution/parallel-coordinates.md: user/plot-types/data-distribution/parallel-coordinates.md
-        plot-types/data-distribution/pie-chart.md: user/plot-types/data-distribution/pie-chart.md
-        plot-types/data-distribution/plot-matrix.md: user/plot-types/data-distribution/plot-matrix.md
-        plot-types/data-distribution/scatter-plot-3d.md: user/plot-types/data-distribution/scatter-plot-3d.md
-        plot-types/data-distribution/scatter-plot.md: user/plot-types/data-distribution/scatter-plot.md
-        plot-types/data-distribution/word-cloud.md: user/plot-types/data-distribution/word-cloud.md
-        plot-types/discrete-data/bar-plot.md: user/plot-types/discrete-data/bar-plot.md
-        plot-types/discrete-data/pareto-chart.md: user/plot-types/discrete-data/pareto-chart.md
-        plot-types/discrete-data/stem-plot-3d.md: user/plot-types/discrete-data/stem-plot-3d.md
-        plot-types/discrete-data/stem-plot.md: user/plot-types/discrete-data/stem-plot.md
-        plot-types/geography/geobubble.md: user/plot-types/geography/geobubble.md
-        plot-types/geography/geodensity-plot.md: user/plot-types/geography/geodensity-plot.md
-        plot-types/geography/geoplot.md: user/plot-types/geography/geoplot.md
-        plot-types/geography/geoscatter-plot.md: user/plot-types/geography/geoscatter-plot.md
-        plot-types/graphs/directed-graph.md: user/plot-types/graphs/directed-graph.md
-        plot-types/graphs/undirected-graph.md: user/plot-types/graphs/undirected-graph.md
-        plot-types/images/image-matrix.md: user/plot-types/images/image-matrix.md
-        plot-types/images/image-show.md: user/plot-types/images/image-show.md
-        plot-types/images/scaled-image.md: user/plot-types/images/scaled-image.md
-        plot-types/line-plots/area.md: user/plot-types/line-plots/area.md
-        plot-types/line-plots/error-bars.md: user/plot-types/line-plots/error-bars.md
-        plot-types/line-plots/function-plot-3d.md: user/plot-types/line-plots/function-plot-3d.md
-        plot-types/line-plots/function-plot.md: user/plot-types/line-plots/function-plot.md
-        plot-types/line-plots/implicit-function.md: user/plot-types/line-plots/implicit-function.md
-        plot-types/line-plots/line-plot-3d.md: user/plot-types/line-plots/line-plot-3d.md
-        plot-types/line-plots/line-plot.md: user/plot-types/line-plots/line-plot.md
-        plot-types/line-plots/loglog-plot.md: user/plot-types/line-plots/loglog-plot.md
-        plot-types/line-plots/semilogx-plot.md: user/plot-types/line-plots/semilogx-plot.md
-        plot-types/line-plots/semilogy-plot.md: user/plot-types/line-plots/semilogy-plot.md
-        plot-types/line-plots/stairs.md: user/plot-types/line-plots/stairs.md
-        plot-types/polar-plots/compass.md: user/plot-types/polar-plots/compass.md
-        plot-types/polar-plots/polar-function.md: user/plot-types/polar-plots/polar-function.md
-        plot-types/polar-plots/polar-histogram.md: user/plot-types/polar-plots/polar-histogram.md
-        plot-types/polar-plots/polar-line-plot.md: user/plot-types/polar-plots/polar-line-plot.md
-        plot-types/polar-plots/polar-scatter-plot.md: user/plot-types/polar-plots/polar-scatter-plot.md
-        plot-types/surfaces/fence.md: user/plot-types/surfaces/fence.md
-        plot-types/surfaces/function-mesh.md: user/plot-types/surfaces/function-mesh.md
-        plot-types/surfaces/function-surface.md: user/plot-types/surfaces/function-surface.md
-        plot-types/surfaces/mesh-with-contour.md: user/plot-types/surfaces/mesh-with-contour.md
-        plot-types/surfaces/mesh-with-curtain.md: user/plot-types/surfaces/mesh-with-curtain.md
-        plot-types/surfaces/mesh.md: user/plot-types/surfaces/mesh.md
-        plot-types/surfaces/ribbon.md: user/plot-types/surfaces/ribbon.md
-        plot-types/surfaces/surface-with-contour.md: user/plot-types/surfaces/surface-with-contour.md
-        plot-types/surfaces/surface.md: user/plot-types/surfaces/surface.md
-        plot-types/surfaces/waterfall.md: user/plot-types/surfaces/waterfall.md
-        plot-types/vector-fields/feather.md: user/plot-types/vector-fields/feather.md
-        plot-types/vector-fields/quiver-3d.md: user/plot-types/vector-fields/quiver-3d.md
-        plot-types/vector-fields/quiver.md: user/plot-types/vector-fields/quiver.md
+        plot-types/contour-plots/contour.md: gallery/contour-plots/contour/index.md
+        plot-types/contour-plots/filled-contour.md: gallery/contour-plots/filled-contour/index.md
+        plot-types/contour-plots/function-contour.md: gallery/contour-plots/function-contour/index.md
+        plot-types/data-distribution/binned-scatter-plots.md: gallery/data-distribution/binned-scatter-plots/index.md
+        plot-types/data-distribution/boxplot.md: gallery/data-distribution/boxplot/index.md
+        plot-types/data-distribution/heatmap.md: gallery/data-distribution/heatmap/index.md
+        plot-types/data-distribution/histogram.md: gallery/data-distribution/histogram/index.md
+        plot-types/data-distribution/parallel-coordinates.md: gallery/data-distribution/parallel-coordinates/index.md
+        plot-types/data-distribution/pie-chart.md: gallery/data-distribution/pie-chart/index.md
+        plot-types/data-distribution/plot-matrix.md: gallery/data-distribution/plot-matrix/index.md
+        plot-types/data-distribution/scatter-plot-3d.md: gallery/data-distribution/scatter-plot-3d/index.md
+        plot-types/data-distribution/scatter-plot.md: gallery/data-distribution/scatter-plot/index.md
+        plot-types/data-distribution/word-cloud.md: gallery/data-distribution/word-cloud/index.md
+        plot-types/discrete-data/bar-plot.md: gallery/discrete-data/bar-plot/index.md
+        plot-types/discrete-data/pareto-chart.md: gallery/discrete-data/pareto-chart/index.md
+        plot-types/discrete-data/stem-plot-3d.md: gallery/discrete-data/stem-plot-3d/index.md
+        plot-types/discrete-data/stem-plot.md: gallery/discrete-data/stem-plot/index.md
+        plot-types/geography/geobubble.md: gallery/geography/geobubble/index.md
+        plot-types/geography/geodensity-plot.md: gallery/geography/geodensity-plot/index.md
+        plot-types/geography/geoplot.md: gallery/geography/geoplot/index.md
+        plot-types/geography/geoscatter-plot.md: gallery/geography/geoscatter-plot/index.md
+        plot-types/graphs/directed-graph.md: gallery/graphs/directed-graph/index.md
+        plot-types/graphs/undirected-graph.md: gallery/graphs/undirected-graph/index.md
+        plot-types/images/image-matrix.md: gallery/images/image-matrix/index.md
+        plot-types/images/image-show.md: gallery/images/image-show/index.md
+        plot-types/images/scaled-image.md: gallery/images/scaled-image/index.md
+        plot-types/line-plots/area.md: gallery/line-plots/area/index.md
+        plot-types/line-plots/error-bars.md: gallery/line-plots/error-bars/index.md
+        plot-types/line-plots/function-plot-3d.md: gallery/line-plots/function-plot-3d/index.md
+        plot-types/line-plots/function-plot.md: gallery/line-plots/function-plot/index.md
+        plot-types/line-plots/implicit-function.md: gallery/line-plots/implicit-function/index.md
+        plot-types/line-plots/line-plot-3d.md: gallery/line-plots/line-plot-3d/index.md
+        plot-types/line-plots/line-plot.md: gallery/line-plots/line-plot/index.md
+        plot-types/line-plots/loglog-plot.md: gallery/line-plots/loglog-plot/index.md
+        plot-types/line-plots/semilogx-plot.md: gallery/line-plots/semilogx-plot/index.md
+        plot-types/line-plots/semilogy-plot.md: gallery/line-plots/semilogy-plot/index.md
+        plot-types/line-plots/stairs.md: gallery/line-plots/stairs/index.md
+        plot-types/polar-plots/compass.md: gallery/polar-plots/compass/index.md
+        plot-types/polar-plots/polar-function.md: gallery/polar-plots/polar-function/index.md
+        plot-types/polar-plots/polar-histogram.md: gallery/polar-plots/polar-histogram/index.md
+        plot-types/polar-plots/polar-line-plot.md: gallery/polar-plots/polar-line-plot/index.md
+        plot-types/polar-plots/polar-scatter-plot.md: gallery/polar-plots/polar-scatter-plot/index.md
+        plot-types/surfaces/fence.md: gallery/surfaces/fence/index.md
+        plot-types/surfaces/function-mesh.md: gallery/surfaces/function-mesh/index.md
+        plot-types/surfaces/function-surface.md: gallery/surfaces/function-surface/index.md
+        plot-types/surfaces/mesh-with-contour.md: gallery/surfaces/mesh-with-contour/index.md
+        plot-types/surfaces/mesh-with-curtain.md: gallery/surfaces/mesh-with-curtain/index.md
+        plot-types/surfaces/mesh.md: gallery/surfaces/mesh/index.md
+        plot-types/surfaces/ribbon.md: gallery/surfaces/ribbon/index.md
+        plot-types/surfaces/surface-with-contour.md: gallery/surfaces/surface-with-contour/index.md
+        plot-types/surfaces/surface.md: gallery/surfaces/surface/index.md
+        plot-types/surfaces/waterfall.md: gallery/surfaces/waterfall/index.md
+        plot-types/vector-fields/feather.md: gallery/vector-fields/feather/index.md
+        plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
+        plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
+        user/plot-types/contour-plots/contour.md: gallery/contour-plots/contour/index.md
+        user/plot-types/contour-plots/filled-contour.md: gallery/contour-plots/filled-contour/index.md
+        user/plot-types/contour-plots/function-contour.md: gallery/contour-plots/function-contour/index.md
+        user/plot-types/data-distribution/binned-scatter-plots.md: gallery/data-distribution/binned-scatter-plots/index.md
+        user/plot-types/data-distribution/boxplot.md: gallery/data-distribution/boxplot/index.md
+        user/plot-types/data-distribution/heatmap.md: gallery/data-distribution/heatmap/index.md
+        user/plot-types/data-distribution/histogram.md: gallery/data-distribution/histogram/index.md
+        user/plot-types/data-distribution/parallel-coordinates.md: gallery/data-distribution/parallel-coordinates/index.md
+        user/plot-types/data-distribution/pie-chart.md: gallery/data-distribution/pie-chart/index.md
+        user/plot-types/data-distribution/plot-matrix.md: gallery/data-distribution/plot-matrix/index.md
+        user/plot-types/data-distribution/scatter-plot.md: gallery/data-distribution/scatter-plot/index.md
+        user/plot-types/data-distribution/scatter-plot-3d.md: gallery/data-distribution/scatter-plot-3d/index.md
+        user/plot-types/data-distribution/word-cloud.md: gallery/data-distribution/word-cloud/index.md
+        user/plot-types/discrete-data/bar-plot.md: gallery/discrete-data/bar-plot/index.md
+        user/plot-types/discrete-data/pareto-chart.md: gallery/discrete-data/pareto-chart/index.md
+        user/plot-types/discrete-data/stem-plot.md: gallery/discrete-data/stem-plot/index.md
+        user/plot-types/discrete-data/stem-plot-3d.md: gallery/discrete-data/stem-plot-3d/index.md
+        user/plot-types/geography/geobubble.md: gallery/geography/geobubble/index.md
+        user/plot-types/geography/geodensity-plot.md: gallery/geography/geodensity-plot/index.md
+        user/plot-types/geography/geoplot.md: gallery/geography/geoplot/index.md
+        user/plot-types/geography/geoscatter-plot.md: gallery/geography/geoscatter-plot/index.md
+        user/plot-types/graphs/directed-graph.md: gallery/graphs/directed-graph/index.md
+        user/plot-types/graphs/undirected-graph.md: gallery/graphs/undirected-graph/index.md
+        user/plot-types/images/image-matrix.md: gallery/images/image-matrix/index.md
+        user/plot-types/images/image-show.md: gallery/images/image-show/index.md
+        user/plot-types/images/scaled-image.md: gallery/images/scaled-image/index.md
+        user/plot-types/line-plots/area.md: gallery/line-plots/area/index.md
+        user/plot-types/line-plots/error-bars.md: gallery/line-plots/error-bars/index.md
+        user/plot-types/line-plots/function-plot.md: gallery/line-plots/function-plot/index.md
+        user/plot-types/line-plots/function-plot-3d.md: gallery/line-plots/function-plot-3d/index.md
+        user/plot-types/line-plots/implicit-function.md: gallery/line-plots/implicit-function/index.md
+        user/plot-types/line-plots/line-plot.md: gallery/line-plots/line-plot/index.md
+        user/plot-types/line-plots/line-plot-3d.md: gallery/line-plots/line-plot-3d/index.md
+        user/plot-types/line-plots/loglog-plot.md: gallery/line-plots/loglog-plot/index.md
+        user/plot-types/line-plots/semilogx-plot.md: gallery/line-plots/semilogx-plot/index.md
+        user/plot-types/line-plots/semilogy-plot.md: gallery/line-plots/semilogy-plot/index.md
+        user/plot-types/line-plots/stairs.md: gallery/line-plots/stairs/index.md
+        user/plot-types/polar-plots/compass.md: gallery/polar-plots/compass/index.md
+        user/plot-types/polar-plots/polar-function.md: gallery/polar-plots/polar-function/index.md
+        user/plot-types/polar-plots/polar-histogram.md: gallery/polar-plots/polar-histogram/index.md
+        user/plot-types/polar-plots/polar-line-plot.md: gallery/polar-plots/polar-line-plot/index.md
+        user/plot-types/polar-plots/polar-scatter-plot.md: gallery/polar-plots/polar-scatter-plot/index.md
+        user/plot-types/surfaces/fence.md: gallery/surfaces/fence/index.md
+        user/plot-types/surfaces/function-mesh.md: gallery/surfaces/function-mesh/index.md
+        user/plot-types/surfaces/function-surface.md: gallery/surfaces/function-surface/index.md
+        user/plot-types/surfaces/mesh.md: gallery/surfaces/mesh/index.md
+        user/plot-types/surfaces/mesh-with-contour.md: gallery/surfaces/mesh-with-contour/index.md
+        user/plot-types/surfaces/mesh-with-curtain.md: gallery/surfaces/mesh-with-curtain/index.md
+        user/plot-types/surfaces/ribbon.md: gallery/surfaces/ribbon/index.md
+        user/plot-types/surfaces/surface.md: gallery/surfaces/surface/index.md
+        user/plot-types/surfaces/surface-with-contour.md: gallery/surfaces/surface-with-contour/index.md
+        user/plot-types/surfaces/waterfall.md: gallery/surfaces/waterfall/index.md
+        user/plot-types/vector-fields/feather.md: gallery/vector-fields/feather/index.md
+        user/plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
+        user/plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
         references.md: user/references.md
         user/coding-styles/backends.md: user/backends.md
         user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md

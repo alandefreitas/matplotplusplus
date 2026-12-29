@@ -9,4 +9,4 @@ The `geoscatter` function places markers on a world map. Each point can have its
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/geography/geoscatter-plot.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#geography)

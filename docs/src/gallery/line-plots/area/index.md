@@ -11,4 +11,4 @@ The `area` function fills the space under lines. The series can be stacked or ov
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/line-plots/area.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)

@@ -17,4 +17,4 @@ The `stairs` function draws values as steps. These examples use one or many line
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/line-plots/stairs.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)

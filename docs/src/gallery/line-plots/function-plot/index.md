@@ -13,4 +13,4 @@ The `fplot` function plots functions without sampled data. It takes text or lamb
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/line-plots/function-plot.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)

@@ -12,4 +12,4 @@ The `image` function draws a matrix as a grid of colored cells, or three matrice
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/images/image-matrix.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#images)

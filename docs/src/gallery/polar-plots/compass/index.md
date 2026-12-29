@@ -9,4 +9,4 @@ The `compass` function draws vectors as arrows that start at the center of polar
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/polar-plots/compass.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#polar-plots)

@@ -11,4 +11,4 @@ The `imagesc` function draws a matrix with colors scaled to its values. The exam
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/images/scaled-image.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#images)

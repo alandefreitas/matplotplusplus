@@ -16,4 +16,4 @@ The `loglog` function plots lines with logarithmic x and y axes. You can draw ma
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/line-plots/loglog-plot.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)

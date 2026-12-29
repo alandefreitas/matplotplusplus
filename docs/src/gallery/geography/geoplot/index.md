@@ -14,4 +14,4 @@ The `geoplot` function draws lines on a world map from latitudes and longitudes.
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/geography/geoplot.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#geography)

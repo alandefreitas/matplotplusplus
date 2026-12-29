@@ -13,4 +13,4 @@ The `contourf` function colors the regions between contour levels. The levels ca
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/contour-plots/filled-contour.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#contour-plots)

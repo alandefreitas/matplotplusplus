@@ -9,4 +9,4 @@ The `ezpolar` function plots a function of the angle in polar coordinates, given
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/polar-plots/polar-function.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#polar-plots)

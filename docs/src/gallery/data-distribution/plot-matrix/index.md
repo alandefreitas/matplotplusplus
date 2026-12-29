@@ -11,4 +11,4 @@ The `plotmatrix` function creates a grid of scatter plots to compare many variab
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/data-distribution/plot-matrix.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)

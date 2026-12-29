@@ -10,4 +10,4 @@ The `meshz` function draws a wireframe surface with a curtain that hangs from it
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/surfaces/mesh-with-curtain.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)

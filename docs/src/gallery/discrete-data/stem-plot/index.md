@@ -16,4 +16,4 @@ The `stem` function draws each value as a marker on a vertical line. These examp
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/discrete-data/stem-plot.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#discrete-data)

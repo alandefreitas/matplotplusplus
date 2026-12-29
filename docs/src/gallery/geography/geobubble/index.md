@@ -9,4 +9,4 @@ The `geobubble` function draws bubbles on a world map, sized by a value at each 
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/geography/geobubble.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#geography)

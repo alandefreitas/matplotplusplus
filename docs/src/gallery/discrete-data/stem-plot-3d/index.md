@@ -18,4 +18,4 @@ The `stem3` function draws stems that rise from the x-y plane in 3D. These examp
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/discrete-data/stem-plot-3d.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#3d-plots)

@@ -13,4 +13,4 @@ The `graph` function draws nodes and edges from a list of pairs. The examples co
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/graphs/undirected-graph.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#graphs)

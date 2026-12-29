@@ -20,4 +20,4 @@ The `bar` function draws values as bars. These examples cover x positions, width
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/discrete-data/bar-plot.md)
+[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#discrete-data)

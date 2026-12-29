@@ -11,4 +11,4 @@ The `surfc` function draws a surface with contour lines on the plane below it. T
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/surfaces/surface-with-contour.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)

@@ -17,4 +17,4 @@ The `plot3` function draws lines in 3D from x, y and z values. You can draw seve
 
 </div>
 
-[How to use it in your code](../../../user/plot-types/line-plots/line-plot-3d.md)
+[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#3d-plots)

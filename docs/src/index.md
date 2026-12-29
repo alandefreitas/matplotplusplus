@@ -111,7 +111,7 @@ The C++ graphics library for data visualization
 
 - :material-rocket-launch: **New to Matplot++?**
 
-    [Add the library to your project](user/integration/cmake/embed-with-automatic-download.md), then draw your first [line plot](user/plot-types/line-plots/line-plot.md).
+    [Add the library to your project](user/integration/cmake/embed-with-automatic-download.md), then draw your first [line plot](user/data-and-plots/pick-a-plot.md#line-plots).
 
 - :material-image-search: **Looking for a plot?**
 
@@ -131,25 +131,25 @@ The C++ graphics library for data visualization
 
 <div class="home-plots" markdown>
 
-[![](user/examples/line_plot/plot/plot_4.svg) **Line Plots**](user/plot-types/line-plots/line-plot.md)
+[![](user/examples/line_plot/plot/plot_4.svg) **Line Plots**](gallery/line-plots/index.md)
 
-[![](user/examples/data_distribution/histogram/histogram_1.png) **Data Distribution**](user/plot-types/data-distribution/histogram.md)
+[![](user/examples/data_distribution/histogram/histogram_1.png) **Data Distribution**](gallery/data-distribution/index.md)
 
-[![](user/examples/discrete_data/bar/bar_1.png) **Discrete Data**](user/plot-types/discrete-data/bar-plot.md)
+[![](user/examples/discrete_data/bar/bar_1.png) **Discrete Data**](gallery/discrete-data/index.md)
 
-[![](user/examples/geography/geoscatter/geoscatter_1.png) **Geography**](user/plot-types/geography/geoscatter-plot.md)
+[![](user/examples/geography/geoscatter/geoscatter_1.png) **Geography**](gallery/geography/index.md)
 
-[![](user/examples/polar_plots/polarplot/polarplot_1.svg) **Polar Plots**](user/plot-types/polar-plots/polar-line-plot.md)
+[![](user/examples/polar_plots/polarplot/polarplot_1.svg) **Polar Plots**](gallery/polar-plots/index.md)
 
-[![](user/examples/contour_plots/contourf/contourf_1.svg) **Contour Plots**](user/plot-types/contour-plots/filled-contour.md)
+[![](user/examples/contour_plots/contourf/contourf_1.svg) **Contour Plots**](gallery/contour-plots/index.md)
 
-[![](user/examples/vector_fields/quiver/quiver_1.svg) **Vector Fields**](user/plot-types/vector-fields/quiver.md)
+[![](user/examples/vector_fields/quiver/quiver_1.svg) **Vector Fields**](gallery/vector-fields/index.md)
 
-[![](user/examples/surfaces/surf/surf_1.png) **Surfaces**](user/plot-types/surfaces/surface.md)
+[![](user/examples/surfaces/surf/surf_1.png) **Surfaces**](gallery/surfaces/index.md)
 
-[![](user/examples/graphs/digraph/digraph_1.svg) **Graphs**](user/plot-types/graphs/directed-graph.md)
+[![](user/examples/graphs/digraph/digraph_1.svg) **Graphs**](gallery/graphs/index.md)
 
-[![](user/examples/images/imagesc/imagesc_1.png) **Images**](user/plot-types/images/scaled-image.md)
+[![](user/examples/images/imagesc/imagesc_1.png) **Images**](gallery/images/index.md)
 
 </div>
 
