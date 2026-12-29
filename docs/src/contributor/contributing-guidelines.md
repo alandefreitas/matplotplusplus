@@ -6,9 +6,9 @@ Example: CLion
 
 ![CLion Settings with Pedantic Mode](../user/img/pedantic_clion.png)
 
-If contributing to the documentation, edit the pages in [`docs/src`](https://github.com/alandefreitas/matplotplusplus/tree/master/docs/src). The `.pages` file in each directory defines its part of the menu. To preview the website, run this from the root of the repository:
+If contributing to the documentation, edit the pages in [`docs/src`](https://github.com/alandefreitas/matplotplusplus/tree/master/docs/src). The menu is the `nav` list in `docs/mkdocs.yml`. If you move a page, add its old address to `redirect_maps` in the same file. To preview the website, run this from the root of the repository:
 
 ```bash
-pip install mkdocs-material mkdocs-awesome-pages-plugin
-mkdocs serve --config-file docs/mkdocs.yml
+pip install zensical
+zensical serve --config-file docs/mkdocs.yml
 ```

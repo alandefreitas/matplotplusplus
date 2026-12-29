@@ -6,11 +6,14 @@ repo_name: alandefreitas/matplotplusplus
 site_description: "Matplot++: A C++ Graphics Library for Data Visualization"
 
 docs_dir: src
-site_dir: ../build/site
+site_dir: site
 
 theme:
   name: material
   custom_dir: overrides
+  features:
+    - navigation.footer
+    - navigation.tabs
   palette:
     scheme: preference
   icon:
@@ -18,10 +21,6 @@ theme:
     logo: fontawesome/solid/code
 
 edit_uri: ""
-
-plugins:
-  - search
-  - awesome-pages
 
 copyright: Copyright &copy; Alan Freitas
 
@@ -47,3 +46,302 @@ extra:
   analytics:
     provider: goatcounter
     property: matplotplusplus
+
+# The menu
+nav:
+  - Home: index.md
+  - User Guide:
+    - Integration:
+      - Package Managers:
+        - Vcpkg: user/integration/package-managers/vcpkg.md
+        - Homebrew: user/integration/package-managers/homebrew.md
+        - Arch Linux: user/integration/package-managers/arch-linux.md
+      - CMake:
+        - Embed as Subdirectory: user/integration/cmake/embed-as-subdirectory.md
+        - Install as a Package via CMake: user/integration/cmake/install-as-a-package-via-cmake.md
+        - Embed with Automatic Download: user/integration/cmake/embed-with-automatic-download.md
+        - Embed with CPM.cmake: user/integration/cmake/embed-with-cpmcmake.md
+        - Find as External Package: user/integration/cmake/find-as-external-package.md
+        - Supporting Both: user/integration/cmake/supporting-both.md
+      - Install:
+        - Binary Packages: user/integration/install/binary-packages.md
+        - Build from Source:
+          - Dependencies: user/integration/install/build-from-source/dependencies.md
+          - Build and Install: user/integration/install/build-from-source/build-and-install.md
+    - Plot Types:
+      - Line Plots:
+        - Line Plot: user/plot-types/line-plots/line-plot.md
+        - Line Plot 3D: user/plot-types/line-plots/line-plot-3d.md
+        - Stairs: user/plot-types/line-plots/stairs.md
+        - Error Bars: user/plot-types/line-plots/error-bars.md
+        - Area: user/plot-types/line-plots/area.md
+        - Loglog Plot: user/plot-types/line-plots/loglog-plot.md
+        - Semilogx Plot: user/plot-types/line-plots/semilogx-plot.md
+        - Semilogy Plot: user/plot-types/line-plots/semilogy-plot.md
+        - Function Plot: user/plot-types/line-plots/function-plot.md
+        - Function Plot 3D: user/plot-types/line-plots/function-plot-3d.md
+        - Implicit function: user/plot-types/line-plots/implicit-function.md
+      - Data Distribution:
+        - Histogram: user/plot-types/data-distribution/histogram.md
+        - Boxplot: user/plot-types/data-distribution/boxplot.md
+        - Scatter Plot: user/plot-types/data-distribution/scatter-plot.md
+        - Scatter Plot 3D: user/plot-types/data-distribution/scatter-plot-3d.md
+        - Binned Scatter Plots: user/plot-types/data-distribution/binned-scatter-plots.md
+        - Plot Matrix: user/plot-types/data-distribution/plot-matrix.md
+        - Parallel Coordinates: user/plot-types/data-distribution/parallel-coordinates.md
+        - Pie Chart: user/plot-types/data-distribution/pie-chart.md
+        - Heatmap: user/plot-types/data-distribution/heatmap.md
+        - Word Cloud: user/plot-types/data-distribution/word-cloud.md
+      - Discrete Data:
+        - Bar Plot: user/plot-types/discrete-data/bar-plot.md
+        - Pareto Chart: user/plot-types/discrete-data/pareto-chart.md
+        - Stem Plot: user/plot-types/discrete-data/stem-plot.md
+        - Stem Plot 3D: user/plot-types/discrete-data/stem-plot-3d.md
+      - Geography:
+        - Geoplot: user/plot-types/geography/geoplot.md
+        - Geoscatter Plot: user/plot-types/geography/geoscatter-plot.md
+        - Geobubble: user/plot-types/geography/geobubble.md
+        - Geodensity Plot: user/plot-types/geography/geodensity-plot.md
+      - Polar Plots:
+        - Polar Line Plot: user/plot-types/polar-plots/polar-line-plot.md
+        - Polar Scatter Plot: user/plot-types/polar-plots/polar-scatter-plot.md
+        - Polar Histogram: user/plot-types/polar-plots/polar-histogram.md
+        - Compass: user/plot-types/polar-plots/compass.md
+        - Polar Function: user/plot-types/polar-plots/polar-function.md
+      - Contour Plots:
+        - Contour: user/plot-types/contour-plots/contour.md
+        - Filled Contour: user/plot-types/contour-plots/filled-contour.md
+        - Function Contour: user/plot-types/contour-plots/function-contour.md
+      - Vector Fields:
+        - Quiver: user/plot-types/vector-fields/quiver.md
+        - Quiver 3D: user/plot-types/vector-fields/quiver-3d.md
+        - Feather: user/plot-types/vector-fields/feather.md
+      - Surfaces:
+        - Surface: user/plot-types/surfaces/surface.md
+        - Surface with Contour: user/plot-types/surfaces/surface-with-contour.md
+        - Mesh: user/plot-types/surfaces/mesh.md
+        - Mesh with Contour: user/plot-types/surfaces/mesh-with-contour.md
+        - Mesh with Curtain: user/plot-types/surfaces/mesh-with-curtain.md
+        - Function Surface: user/plot-types/surfaces/function-surface.md
+        - Function Mesh: user/plot-types/surfaces/function-mesh.md
+        - Waterfall: user/plot-types/surfaces/waterfall.md
+        - Fence: user/plot-types/surfaces/fence.md
+        - Ribbon: user/plot-types/surfaces/ribbon.md
+      - Graphs:
+        - Undirected Graph: user/plot-types/graphs/undirected-graph.md
+        - Directed Graph: user/plot-types/graphs/directed-graph.md
+      - Images:
+        - Image Show: user/plot-types/images/image-show.md
+        - Image Matrix: user/plot-types/images/image-matrix.md
+        - Scaled Image: user/plot-types/images/scaled-image.md
+    - Annotations:
+      - Text: user/annotations/text.md
+      - Text with Arrow: user/annotations/text-with-arrow.md
+      - Rectangle: user/annotations/rectangle.md
+      - Filled Polygon: user/annotations/filled-polygon.md
+      - Ellipse: user/annotations/ellipse.md
+      - Textbox: user/annotations/textbox.md
+      - Arrow: user/annotations/arrow.md
+      - Line: user/annotations/line.md
+    - Appearance:
+      - Labels:
+        - Title: user/appearance/labels/title.md
+        - Subplot Title: user/appearance/labels/subplot-title.md
+        - X Label: user/appearance/labels/x-label.md
+        - Y Label: user/appearance/labels/y-label.md
+        - Z Label: user/appearance/labels/z-label.md
+        - Legend: user/appearance/labels/legend.md
+      - Axis:
+        - X Limits: user/appearance/axis/x-limits.md
+        - Y Limits: user/appearance/axis/y-limits.md
+        - Z Limits: user/appearance/axis/z-limits.md
+        - Adjust Axis: user/appearance/axis/adjust-axis.md
+        - Box: user/appearance/axis/box.md
+      - Grid:
+        - Grid Background: user/appearance/grid/grid-background.md
+        - X Ticks: user/appearance/grid/x-ticks.md
+        - Y Ticks: user/appearance/grid/y-ticks.md
+        - Z Ticks: user/appearance/grid/z-ticks.md
+        - X Tick Labels: user/appearance/grid/x-tick-labels.md
+        - Y Tick Labels: user/appearance/grid/y-tick-labels.md
+        - X Tick Format: user/appearance/grid/x-tick-format.md
+        - Y Tick Format: user/appearance/grid/y-tick-format.md
+        - Z Tick Format: user/appearance/grid/z-tick-format.md
+        - X Tick Angle: user/appearance/grid/x-tick-angle.md
+        - Y Tick Angle: user/appearance/grid/y-tick-angle.md
+      - Multiplot:
+        - Hold: user/appearance/multiplot/hold.md
+        - YY-axis: user/appearance/multiplot/yy-axis.md
+        - Color Order: user/appearance/multiplot/color-order.md
+        - Subplots: user/appearance/multiplot/subplots.md
+        - Tiled Layout: user/appearance/multiplot/tiled-layout.md
+      - Colormaps:
+        - Colormap: user/appearance/colormaps/colormap.md
+        - Color Bar: user/appearance/colormaps/color-bar.md
+        - RGB Plot: user/appearance/colormaps/rgb-plot.md
+      - Camera:
+        - View: user/appearance/camera/view.md
+        - Lighting: user/appearance/camera/lighting.md
+      - Figure Object: user/appearance/figure-object.md
+      - Line Specs: user/appearance/line-specs.md
+      - Axes Object: user/appearance/axes-object.md
+      - Clear Axes: user/appearance/clear-axes.md
+    - Exporting:
+      - Saving (Manually): user/exporting/saving-manually.md
+      - Saving (Programatically): user/exporting/saving-programatically.md
+    - Coding styles:
+      - Member vs. Free-standing Functions: user/coding-styles/member-vs-free-standing-functions.md
+      - Reactive vs. Quiet Figures: user/coding-styles/reactive-vs-quiet-figures.md
+      - Method Chaining: user/coding-styles/method-chaining.md
+      - Ranges: user/coding-styles/ranges.md
+      - Common Utilities: user/coding-styles/common-utilities.md
+      - Backends: user/coding-styles/backends.md
+      - Motivation and Details: user/coding-styles/motivation-and-details.md
+    - Community:
+      - Get Involved: user/community/get-involved.md
+      - Contributors: user/community/contributors.md
+    - References: user/references.md
+  - Contributor Guide:
+    - Contributing Guidelines: contributor/contributing-guidelines.md
+    - Codebase Layout: contributor/codebase-layout.md
+    - Markdown Links: contributor/markdown-links.md
+    - Ideas and Roadmap: contributor/ideas-and-roadmap.md
+
+# Pages that are left out of the menu on purpose
+not_in_nav: |
+  /user/COMPLETE_GALLERY.md
+  /user/white-paper.md
+
+plugins:
+  - search
+  # The old address of each page that moved, and its page now
+  - redirects:
+      redirect_maps:
+        COMPLETE_GALLERY.md: user/COMPLETE_GALLERY.md
+        annotations/arrow.md: user/annotations/arrow.md
+        annotations/ellipse.md: user/annotations/ellipse.md
+        annotations/filled-polygon.md: user/annotations/filled-polygon.md
+        annotations/line.md: user/annotations/line.md
+        annotations/rectangle.md: user/annotations/rectangle.md
+        annotations/text-with-arrow.md: user/annotations/text-with-arrow.md
+        annotations/text.md: user/annotations/text.md
+        annotations/textbox.md: user/annotations/textbox.md
+        appearance/axes-object.md: user/appearance/axes-object.md
+        appearance/axis/adjust-axis.md: user/appearance/axis/adjust-axis.md
+        appearance/axis/box.md: user/appearance/axis/box.md
+        appearance/axis/x-limits.md: user/appearance/axis/x-limits.md
+        appearance/axis/y-limits.md: user/appearance/axis/y-limits.md
+        appearance/axis/z-limits.md: user/appearance/axis/z-limits.md
+        appearance/camera/lighting.md: user/appearance/camera/lighting.md
+        appearance/camera/view.md: user/appearance/camera/view.md
+        appearance/clear-axes.md: user/appearance/clear-axes.md
+        appearance/colormaps/color-bar.md: user/appearance/colormaps/color-bar.md
+        appearance/colormaps/colormap.md: user/appearance/colormaps/colormap.md
+        appearance/colormaps/rgb-plot.md: user/appearance/colormaps/rgb-plot.md
+        appearance/figure-object.md: user/appearance/figure-object.md
+        appearance/grid/grid-background.md: user/appearance/grid/grid-background.md
+        appearance/grid/x-tick-angle.md: user/appearance/grid/x-tick-angle.md
+        appearance/grid/x-tick-format.md: user/appearance/grid/x-tick-format.md
+        appearance/grid/x-tick-labels.md: user/appearance/grid/x-tick-labels.md
+        appearance/grid/x-ticks.md: user/appearance/grid/x-ticks.md
+        appearance/grid/y-tick-angle.md: user/appearance/grid/y-tick-angle.md
+        appearance/grid/y-tick-format.md: user/appearance/grid/y-tick-format.md
+        appearance/grid/y-tick-labels.md: user/appearance/grid/y-tick-labels.md
+        appearance/grid/y-ticks.md: user/appearance/grid/y-ticks.md
+        appearance/grid/z-tick-format.md: user/appearance/grid/z-tick-format.md
+        appearance/grid/z-ticks.md: user/appearance/grid/z-ticks.md
+        appearance/labels/legend.md: user/appearance/labels/legend.md
+        appearance/labels/subplot-title.md: user/appearance/labels/subplot-title.md
+        appearance/labels/title.md: user/appearance/labels/title.md
+        appearance/labels/x-label.md: user/appearance/labels/x-label.md
+        appearance/labels/y-label.md: user/appearance/labels/y-label.md
+        appearance/labels/z-label.md: user/appearance/labels/z-label.md
+        appearance/line-specs.md: user/appearance/line-specs.md
+        appearance/multiplot/color-order.md: user/appearance/multiplot/color-order.md
+        appearance/multiplot/hold.md: user/appearance/multiplot/hold.md
+        appearance/multiplot/subplots.md: user/appearance/multiplot/subplots.md
+        appearance/multiplot/tiled-layout.md: user/appearance/multiplot/tiled-layout.md
+        appearance/multiplot/yy-axis.md: user/appearance/multiplot/yy-axis.md
+        coding-styles/backends.md: user/coding-styles/backends.md
+        coding-styles/common-utilities.md: user/coding-styles/common-utilities.md
+        coding-styles/member-vs-free-standing-functions.md: user/coding-styles/member-vs-free-standing-functions.md
+        coding-styles/method-chaining.md: user/coding-styles/method-chaining.md
+        coding-styles/motivation-and-details.md: user/coding-styles/motivation-and-details.md
+        coding-styles/ranges.md: user/coding-styles/ranges.md
+        coding-styles/reactive-vs-quiet-figures.md: user/coding-styles/reactive-vs-quiet-figures.md
+        community/contributing-guidelines.md: contributor/contributing-guidelines.md
+        community/contributors.md: user/community/contributors.md
+        community/get-involved.md: user/community/get-involved.md
+        community/ideas-and-roadmap.md: contributor/ideas-and-roadmap.md
+        contribute/codebase-layout.md: contributor/codebase-layout.md
+        exporting/saving-manually.md: user/exporting/saving-manually.md
+        exporting/saving-programatically.md: user/exporting/saving-programatically.md
+        integration/cmake/embed-as-subdirectory.md: user/integration/cmake/embed-as-subdirectory.md
+        integration/cmake/embed-with-automatic-download.md: user/integration/cmake/embed-with-automatic-download.md
+        integration/cmake/embed-with-cpmcmake.md: user/integration/cmake/embed-with-cpmcmake.md
+        integration/cmake/find-as-external-package.md: user/integration/cmake/find-as-external-package.md
+        integration/cmake/install-as-a-package-via-cmake.md: user/integration/cmake/install-as-a-package-via-cmake.md
+        integration/cmake/supporting-both.md: user/integration/cmake/supporting-both.md
+        integration/install/binary-packages.md: user/integration/install/binary-packages.md
+        integration/install/build-from-source/build-and-install.md: user/integration/install/build-from-source/build-and-install.md
+        integration/install/build-from-source/dependencies.md: user/integration/install/build-from-source/dependencies.md
+        integration/package-managers/arch-linux.md: user/integration/package-managers/arch-linux.md
+        integration/package-managers/homebrew.md: user/integration/package-managers/homebrew.md
+        integration/package-managers/vcpkg.md: user/integration/package-managers/vcpkg.md
+        plot-types/contour-plots/contour.md: user/plot-types/contour-plots/contour.md
+        plot-types/contour-plots/filled-contour.md: user/plot-types/contour-plots/filled-contour.md
+        plot-types/contour-plots/function-contour.md: user/plot-types/contour-plots/function-contour.md
+        plot-types/data-distribution/binned-scatter-plots.md: user/plot-types/data-distribution/binned-scatter-plots.md
+        plot-types/data-distribution/boxplot.md: user/plot-types/data-distribution/boxplot.md
+        plot-types/data-distribution/heatmap.md: user/plot-types/data-distribution/heatmap.md
+        plot-types/data-distribution/histogram.md: user/plot-types/data-distribution/histogram.md
+        plot-types/data-distribution/parallel-coordinates.md: user/plot-types/data-distribution/parallel-coordinates.md
+        plot-types/data-distribution/pie-chart.md: user/plot-types/data-distribution/pie-chart.md
+        plot-types/data-distribution/plot-matrix.md: user/plot-types/data-distribution/plot-matrix.md
+        plot-types/data-distribution/scatter-plot-3d.md: user/plot-types/data-distribution/scatter-plot-3d.md
+        plot-types/data-distribution/scatter-plot.md: user/plot-types/data-distribution/scatter-plot.md
+        plot-types/data-distribution/word-cloud.md: user/plot-types/data-distribution/word-cloud.md
+        plot-types/discrete-data/bar-plot.md: user/plot-types/discrete-data/bar-plot.md
+        plot-types/discrete-data/pareto-chart.md: user/plot-types/discrete-data/pareto-chart.md
+        plot-types/discrete-data/stem-plot-3d.md: user/plot-types/discrete-data/stem-plot-3d.md
+        plot-types/discrete-data/stem-plot.md: user/plot-types/discrete-data/stem-plot.md
+        plot-types/geography/geobubble.md: user/plot-types/geography/geobubble.md
+        plot-types/geography/geodensity-plot.md: user/plot-types/geography/geodensity-plot.md
+        plot-types/geography/geoplot.md: user/plot-types/geography/geoplot.md
+        plot-types/geography/geoscatter-plot.md: user/plot-types/geography/geoscatter-plot.md
+        plot-types/graphs/directed-graph.md: user/plot-types/graphs/directed-graph.md
+        plot-types/graphs/undirected-graph.md: user/plot-types/graphs/undirected-graph.md
+        plot-types/images/image-matrix.md: user/plot-types/images/image-matrix.md
+        plot-types/images/image-show.md: user/plot-types/images/image-show.md
+        plot-types/images/scaled-image.md: user/plot-types/images/scaled-image.md
+        plot-types/line-plots/area.md: user/plot-types/line-plots/area.md
+        plot-types/line-plots/error-bars.md: user/plot-types/line-plots/error-bars.md
+        plot-types/line-plots/function-plot-3d.md: user/plot-types/line-plots/function-plot-3d.md
+        plot-types/line-plots/function-plot.md: user/plot-types/line-plots/function-plot.md
+        plot-types/line-plots/implicit-function.md: user/plot-types/line-plots/implicit-function.md
+        plot-types/line-plots/line-plot-3d.md: user/plot-types/line-plots/line-plot-3d.md
+        plot-types/line-plots/line-plot.md: user/plot-types/line-plots/line-plot.md
+        plot-types/line-plots/loglog-plot.md: user/plot-types/line-plots/loglog-plot.md
+        plot-types/line-plots/semilogx-plot.md: user/plot-types/line-plots/semilogx-plot.md
+        plot-types/line-plots/semilogy-plot.md: user/plot-types/line-plots/semilogy-plot.md
+        plot-types/line-plots/stairs.md: user/plot-types/line-plots/stairs.md
+        plot-types/polar-plots/compass.md: user/plot-types/polar-plots/compass.md
+        plot-types/polar-plots/polar-function.md: user/plot-types/polar-plots/polar-function.md
+        plot-types/polar-plots/polar-histogram.md: user/plot-types/polar-plots/polar-histogram.md
+        plot-types/polar-plots/polar-line-plot.md: user/plot-types/polar-plots/polar-line-plot.md
+        plot-types/polar-plots/polar-scatter-plot.md: user/plot-types/polar-plots/polar-scatter-plot.md
+        plot-types/surfaces/fence.md: user/plot-types/surfaces/fence.md
+        plot-types/surfaces/function-mesh.md: user/plot-types/surfaces/function-mesh.md
+        plot-types/surfaces/function-surface.md: user/plot-types/surfaces/function-surface.md
+        plot-types/surfaces/mesh-with-contour.md: user/plot-types/surfaces/mesh-with-contour.md
+        plot-types/surfaces/mesh-with-curtain.md: user/plot-types/surfaces/mesh-with-curtain.md
+        plot-types/surfaces/mesh.md: user/plot-types/surfaces/mesh.md
+        plot-types/surfaces/ribbon.md: user/plot-types/surfaces/ribbon.md
+        plot-types/surfaces/surface-with-contour.md: user/plot-types/surfaces/surface-with-contour.md
+        plot-types/surfaces/surface.md: user/plot-types/surfaces/surface.md
+        plot-types/surfaces/waterfall.md: user/plot-types/surfaces/waterfall.md
+        plot-types/vector-fields/feather.md: user/plot-types/vector-fields/feather.md
+        plot-types/vector-fields/quiver-3d.md: user/plot-types/vector-fields/quiver-3d.md
+        plot-types/vector-fields/quiver.md: user/plot-types/vector-fields/quiver.md
+        references.md: user/references.md
+        white-paper.md: user/white-paper.md

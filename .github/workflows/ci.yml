@@ -279,17 +279,17 @@ jobs:
         with:
           python-version: 3.x
 
-      - name: Install MkDocs
-        run: pip install mkdocs-material mkdocs-awesome-pages-plugin
+      - name: Install Zensical
+        run: pip install zensical~=0.1.8
 
       - name: Build website
-        run: mkdocs build --strict --config-file docs/mkdocs.yml
+        run: zensical build --strict --config-file docs/mkdocs.yml
 
       - name: Upload website
         uses: actions/upload-artifact@v7
         with:
           name: website
-          path: build/site
+          path: docs/site
           if-no-files-found: error
           retention-days: 30
 
@@ -309,12 +309,12 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: website
-          path: build/site
+          path: docs/site
 
       - name: Deploy website to gh-pages branch
         run: |
           pip install ghp-import
-          ghp-import --no-jekyll --push --force --message "Deployed ${GITHUB_SHA::7}" build/site
+          ghp-import --no-jekyll --push --force --message "Deployed ${GITHUB_SHA::7}" docs/site
 
   releases:
     needs: build

@@ -1,9 +1,0 @@
-nav:
-  - Text: text.md
-  - Text with Arrow: text-with-arrow.md
-  - Rectangle: rectangle.md
-  - Filled Polygon: filled-polygon.md
-  - Ellipse: ellipse.md
-  - Textbox: textbox.md
-  - Arrow: arrow.md
-  - Line: line.md
