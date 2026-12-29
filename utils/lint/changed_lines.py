@@ -85,16 +85,20 @@ def _count_lines(data):
 
 
 def _parse_diff(output):
-    """Return `(new_paths, ranges, renamed)` from `git diff -M -U0 --raw -p` output.
+    """Return `(new_paths, ranges, renamed, removed)` from `git diff -M -U0 --raw -p` output.
 
     `new_paths` holds the paths of the files the change added, copied or
     renamed; `ranges` maps each path to its added or modified `(first, last)`
-    line ranges; `renamed` maps a renamed path to the list holding its old path.
+    line ranges; `renamed` maps a renamed path to the list holding its old path;
+    `removed` maps a path to `{line: removed lines}`, where `line` is the new
+    line they followed, or the last line that replaced them.
     """
     new_paths = set()
     ranges = {}
     renamed = {}
+    removed = {}
     current = None
+    after = 0
     in_header = False
     for line in output.split("\n"):
         if line.startswith("diff --git "):
@@ -113,6 +117,9 @@ def _parse_diff(output):
                 length = 1 if match.group(2) is None else int(match.group(2))
                 if length:
                     ranges[current].append((start, start + length - 1))
+                after = start + length - 1 if length else start
+        elif not in_header and current is not None and line.startswith("-"):
+            removed.setdefault(current, {}).setdefault(after, []).append(line[1:])
         elif not in_header and current is None and line.startswith(":"):
             head, _, names = line.partition("\t")
             status = head.split(" ")[-1][:1]
@@ -123,7 +130,7 @@ def _parse_diff(output):
                 new_paths.add(fields[1])
                 if status == "R":
                     renamed[fields[1]] = [fields[0]]
-    return new_paths, ranges, renamed
+    return new_paths, ranges, renamed, removed
 
 
 class Change:
@@ -143,13 +150,14 @@ class Change:
         self._new_paths = set()
         self._ranges = {}
         self._renamed = {}
+        self._removed = {}
 
     def _load(self):
         if self._loaded:
             return
         self._loaded = True
         diff = git(self.repo, "diff", "-M", "--no-color", "--no-ext-diff", "-U0", "--raw", "-p", self.base) or ""
-        self._new_paths, self._ranges, self._renamed = _parse_diff(diff)
+        self._new_paths, self._ranges, self._renamed, self._removed = _parse_diff(diff)
         raw = [line for line in diff.split("\n") if line.startswith(":")]
         names = set()
         for line in raw:
@@ -196,6 +204,11 @@ class Change:
             count = _count_lines((self.repo / relative).read_bytes())
             return [(1, max(count, 1))]
         return self._ranges.get(relative, [])
+
+    def removed(self, relative):
+        """Return `{line: removed lines}` for `relative`: the new line they followed, 0 for the top."""
+        self._load()
+        return self._removed.get(relative, {})
 
     def lines(self, relative):
         """Return the set of 1-based lines of `relative` the change touched."""

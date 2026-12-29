@@ -75,7 +75,10 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
-  - pymdownx.snippets
+  - pymdownx.snippets:
+      # A missing file or section stops the build
+      check_paths: true
+      dedent_subsections: true
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.emoji:
@@ -1047,6 +1050,7 @@ nav:
       - Environment: contributor/getting-started/environment.md
     - Codebase Layout: contributor/codebase-layout.md
     - Project Invariants:
+      - Code in the Pages: contributor/project-invariants/code-in-the-pages.md
       - Markdown Links: contributor/project-invariants/markdown-links.md
       - Menu: contributor/project-invariants/menu.md
     - Documentation:

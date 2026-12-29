@@ -1,2 +1,3 @@
 add_subdirectory(axes_objects)
 add_subdirectory(layouts)
+add_subdirectory(documentation)
