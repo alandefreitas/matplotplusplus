@@ -6,7 +6,7 @@ ylim({ymin,ymax});
 
 ===! "Plot"
 
-[![example_ylim_1](../../examples/appearance/axis/ylim/ylim_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_1.cpp)
+    [![example_ylim_1](../../examples/appearance/axis/ylim/ylim_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ ylim({ymin,ymax});
 
 ===! "Plot"
 
-[![example_ylim_2](../../examples/appearance/axis/ylim/ylim_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_2.cpp)
+    [![example_ylim_2](../../examples/appearance/axis/ylim/ylim_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ ylim({ymin,ymax});
 
 ===! "Plot"
 
-[![example_ylim_3](../../examples/appearance/axis/ylim/ylim_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_3.cpp)
+    [![example_ylim_3](../../examples/appearance/axis/ylim/ylim_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ ylim({ymin,ymax});
 
 ===! "Plot"
 
-[![example_ylim_4](../../examples/appearance/axis/ylim/ylim_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_4.cpp)
+    [![example_ylim_4](../../examples/appearance/axis/ylim/ylim_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ ylim({ymin,ymax});
 
 ===! "Plot"
 
-[![example_ylim_5](../../examples/appearance/axis/ylim/ylim_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_5.cpp)
+    [![example_ylim_5](../../examples/appearance/axis/ylim/ylim_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ ylim({ymin,ymax});
 
 ===! "Plot"
 
-[![example_ylim_6](../../examples/appearance/axis/ylim/ylim_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_6.cpp)
+    [![example_ylim_6](../../examples/appearance/axis/ylim/ylim_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/axis/ylim/ylim_6.cpp)
 
 === "C++"
 

@@ -6,7 +6,7 @@ boxplot(data);
 
 ===! "Plot"
 
-[![example_boxplot_1](../../examples/data_distribution/boxplot/boxplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/boxplot/boxplot_1.cpp)
+    [![example_boxplot_1](../../examples/data_distribution/boxplot/boxplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/boxplot/boxplot_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ boxplot(data);
 
 ===! "Plot"
 
-[![example_boxplot_2](../../examples/data_distribution/boxplot/boxplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/boxplot/boxplot_2.cpp)
+    [![example_boxplot_2](../../examples/data_distribution/boxplot/boxplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/boxplot/boxplot_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ boxplot(data);
 
 ===! "Plot"
 
-[![example_boxplot_3](../../examples/data_distribution/boxplot/boxplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/boxplot/boxplot_3.cpp)
+    [![example_boxplot_3](../../examples/data_distribution/boxplot/boxplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/boxplot/boxplot_3.cpp)
 
 === "C++"
 

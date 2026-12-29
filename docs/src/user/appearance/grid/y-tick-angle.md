@@ -6,7 +6,7 @@ ytickangle(ang);
 
 ===! "Plot"
 
-[![example_ytickangle_1](../../examples/appearance/grid/ytickangle/ytickangle_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ytickangle/ytickangle_1.cpp)
+    [![example_ytickangle_1](../../examples/appearance/grid/ytickangle/ytickangle_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ytickangle/ytickangle_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ ytickangle(ang);
 
 ===! "Plot"
 
-[![example_ytickangle_2](../../examples/appearance/grid/ytickangle/ytickangle_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ytickangle/ytickangle_2.cpp)
+    [![example_ytickangle_2](../../examples/appearance/grid/ytickangle/ytickangle_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ytickangle/ytickangle_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ ytickangle(ang);
 
 ===! "Plot"
 
-[![example_ytickangle_3](../../examples/appearance/grid/ytickangle/ytickangle_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ytickangle/ytickangle_3.cpp)
+    [![example_ytickangle_3](../../examples/appearance/grid/ytickangle/ytickangle_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ytickangle/ytickangle_3.cpp)
 
 === "C++"
 

@@ -6,7 +6,7 @@ geobubble(lat,lon,sizes);
 
 ===! "Plot"
 
-[![example_geobubble_1](../../examples/geography/geobubble/geobubble_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geobubble/geobubble_1.cpp)
+    [![example_geobubble_1](../../examples/geography/geobubble/geobubble_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geobubble/geobubble_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ geobubble(lat,lon,sizes);
 
 ===! "Plot"
 
-[![example_geobubble_2](../../examples/geography/geobubble/geobubble_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geobubble/geobubble_2.cpp)
+    [![example_geobubble_2](../../examples/geography/geobubble/geobubble_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geobubble/geobubble_2.cpp)
 
 === "C++"
 

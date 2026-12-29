@@ -6,15 +6,15 @@ Make sure your C++ compiler supports C++17:
 
 === "Ubuntu + GCC"
 
-```bash
-g++ --version
-```
+    ```bash
+    g++ --version
+    ```
 
 === "Mac Os + Clang"
 
-```bash
-clang --version
-```
+    ```bash
+    clang --version
+    ```
 
 === "Windows + MSVC"
 
@@ -26,15 +26,15 @@ The output should be something like:
 
 === "Ubuntu + GCC"
 
-```console
-g++-8 (Ubuntu 8.4.0-1ubuntu1~18.04) 8.4.0
-```
+    ```console
+    g++-8 (Ubuntu 8.4.0-1ubuntu1~18.04) 8.4.0
+    ```
 
 === "Mac Os + Clang"
 
-```console
-Apple clang version 11.0.0 (clang-1100.0.33.8)
-```
+    ```console
+    Apple clang version 11.0.0 (clang-1100.0.33.8)
+    ```
 
 === "Windows + MSVC"
 
@@ -46,53 +46,53 @@ If you need to update your compiler:
 
 === "Ubuntu + GCC"
 
-```bash
-# install GCC-8
-sudo apt update
-sudo apt install gcc-8
-sudo apt install g++-8
-```
+    ```bash
+    # install GCC-8
+    sudo apt update
+    sudo apt install gcc-8
+    sudo apt install g++-8
+    ```
 
-To update to any other version, like GCC-9 or GCC-10:
+    To update to any other version, like GCC-9 or GCC-10:
 
-```bash
-sudo apt install build-essential
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-sudo apt-get update
-sudo apt install g++-10
-```
+    ```bash
+    sudo apt install build-essential
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+    sudo apt-get update
+    sudo apt install g++-10
+    ```
 
-Once you installed a newer version of GCC, you can link it to `update-alternatives`. For instance, if you have GCC-7 and GCC-10, you can link them with:
+    Once you installed a newer version of GCC, you can link it to `update-alternatives`. For instance, if you have GCC-7 and GCC-10, you can link them with:
 
-```bash
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 7
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 7
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 10
-```
+    ```bash
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 7
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 7
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 10
+    ```
 
-You can now use `update-alternatives` to set your default `gcc` and `g++` to a more recent version:
+    You can now use `update-alternatives` to set your default `gcc` and `g++` to a more recent version:
 
-```bash
-update-alternatives --config g++
-update-alternatives --config gcc
-```
+    ```bash
+    update-alternatives --config g++
+    update-alternatives --config gcc
+    ```
 
 === "Mac Os + Clang"
 
-```bash
-# download clang
-curl --output clang.tar.xz -L https://github.com/llvm/llvm-project/releases/download/llvmorg-11.0.0/clang+llvm-11.0.0-x86_64-apple-darwin.tar.xz
-mkdir clang
-tar -xvJf clang.tar.xz -C clang
+    ```bash
+    # download clang
+    curl --output clang.tar.xz -L https://github.com/llvm/llvm-project/releases/download/llvmorg-11.0.0/clang+llvm-11.0.0-x86_64-apple-darwin.tar.xz
+    mkdir clang
+    tar -xvJf clang.tar.xz -C clang
 
-# copy files to /usr/local
-cd clang/clang+llvm-11.0.0-x86_64-apple-darwin
-sudo cp -R * /usr/local/
+    # copy files to /usr/local
+    cd clang/clang+llvm-11.0.0-x86_64-apple-darwin
+    sudo cp -R * /usr/local/
 
-# update default compiler
-export CXX=/usr/local/bin/clang++
-```
+    # update default compiler
+    export CXX=/usr/local/bin/clang++
+    ```
 
 === "Windows + MSVC"
 
@@ -106,45 +106,45 @@ Also check your CMake version is at least 3.14+:
 
 === "Ubuntu + GCC"
 
-```bash
-cmake --version
-```
+    ```bash
+    cmake --version
+    ```
 
 === "Mac Os + Clang"
 
-```bash
-cmake --version
-```
+    ```bash
+    cmake --version
+    ```
 
 === "Windows + MSVC"
 
-```bash
-cmake --version
-```
+    ```bash
+    cmake --version
+    ```
 
 If CMake is not installed or its version is older than CMake 3.14, update it with
 
 === "Ubuntu + GCC"
 
-```bash
-sudo apt upgrade cmake
-```
+    ```bash
+    sudo apt upgrade cmake
+    ```
 
     !!! warning ""
         Alternatively, download the most recent version from [cmake.org](https://cmake.org/).
 
 === "Mac Os + Clang"
 
-```bash
-brew upgrade cmake
-```
+    ```bash
+    brew upgrade cmake
+    ```
 
     !!! warning "Homebrew"
         If this command fails because you don't have [Homebrew](https://brew.sh) on your computer, you can install it with
 
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-```
+        ```bash
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+        ```
 
         or you can follow the instructions in [https://brew.sh](https://brew.sh).
 
@@ -162,19 +162,19 @@ Install Gnuplot 5.2.6+ (Required at runtime)
 
 === "Ubuntu + GCC"
 
-```bash
-sudo apt update
-sudo apt install gnuplot
-```
+    ```bash
+    sudo apt update
+    sudo apt install gnuplot
+    ```
 
     !!! note ""
         Or download the latest version from [www.gnuplot.info](http://www.gnuplot.info). If you're using an installer, make sure you mark the option "Add application directory to your PATH environment variable".
 
 === "Mac Os + Clang"
 
-```bash
-brew install gnuplot
-```
+    ```bash
+    brew install gnuplot
+    ```
 
     !!! note ""
         Or download the latest version from [www.gnuplot.info](http://www.gnuplot.info). If you're using an installer, make sure you mark the option "Add application directory to your PATH environment variable".
@@ -224,9 +224,9 @@ If these dependencies are not found, the build script will download them. In any
 
 === "Ubuntu + GCC"
 
-```bash
-sudo apt-get install libglfw3-dev
-```
+    ```bash
+    sudo apt-get install libglfw3-dev
+    ```
 
 === "Mac Os + Clang"
 

@@ -6,7 +6,7 @@ quiver(x, y, u, v);
 
 ===! "Plot"
 
-[![example_quiver_1](../../examples/vector_fields/quiver/quiver_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_1.cpp)
+    [![example_quiver_1](../../examples/vector_fields/quiver/quiver_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ quiver(x, y, u, v);
 
 ===! "Plot"
 
-[![example_quiver_2](../../examples/vector_fields/quiver/quiver_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_2.cpp)
+    [![example_quiver_2](../../examples/vector_fields/quiver/quiver_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ quiver(x, y, u, v);
 
 ===! "Plot"
 
-[![example_quiver_3](../../examples/vector_fields/quiver/quiver_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_3.cpp)
+    [![example_quiver_3](../../examples/vector_fields/quiver/quiver_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ quiver(x, y, u, v);
 
 ===! "Plot"
 
-[![example_quiver_4](../../examples/vector_fields/quiver/quiver_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_4.cpp)
+    [![example_quiver_4](../../examples/vector_fields/quiver/quiver_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ quiver(x, y, u, v);
 
 ===! "Plot"
 
-[![example_quiver_6](../../examples/vector_fields/quiver/quiver_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_6.cpp)
+    [![example_quiver_6](../../examples/vector_fields/quiver/quiver_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/vector_fields/quiver/quiver_6.cpp)
 
 === "C++"
 

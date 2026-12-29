@@ -6,7 +6,7 @@ ribbon(X, Y, Z);
 
 ===! "Plot"
 
-[![example_ribbon_1](../../examples/surfaces/ribbon/ribbon_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_1.cpp)
+    [![example_ribbon_1](../../examples/surfaces/ribbon/ribbon_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ ribbon(X, Y, Z);
 
 ===! "Plot"
 
-[![example_ribbon_2](../../examples/surfaces/ribbon/ribbon_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_2.cpp)
+    [![example_ribbon_2](../../examples/surfaces/ribbon/ribbon_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ ribbon(X, Y, Z);
 
 ===! "Plot"
 
-[![example_ribbon_3](../../examples/surfaces/ribbon/ribbon_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_3.cpp)
+    [![example_ribbon_3](../../examples/surfaces/ribbon/ribbon_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ ribbon(X, Y, Z);
 
 ===! "Plot"
 
-[![example_ribbon_4](../../examples/surfaces/ribbon/ribbon_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_4.cpp)
+    [![example_ribbon_4](../../examples/surfaces/ribbon/ribbon_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/ribbon/ribbon_4.cpp)
 
 === "C++"
 

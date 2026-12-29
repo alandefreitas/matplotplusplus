@@ -7,7 +7,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_1](../../examples/appearance/multiplot/tiledlayout/tiledlayout_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_1.cpp)
+    [![example_tiledlayout_1](../../examples/appearance/multiplot/tiledlayout/tiledlayout_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_1.cpp)
 
 === "C++"
 
@@ -19,7 +19,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_2](../../examples/appearance/multiplot/tiledlayout/tiledlayout_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_2.cpp)
+    [![example_tiledlayout_2](../../examples/appearance/multiplot/tiledlayout/tiledlayout_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_2.cpp)
 
 === "C++"
 
@@ -29,7 +29,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_3](../../examples/appearance/multiplot/tiledlayout/tiledlayout_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_3.cpp)
+    [![example_tiledlayout_3](../../examples/appearance/multiplot/tiledlayout/tiledlayout_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_3.cpp)
 
 === "C++"
 
@@ -39,7 +39,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_4](../../examples/appearance/multiplot/tiledlayout/tiledlayout_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_4.cpp)
+    [![example_tiledlayout_4](../../examples/appearance/multiplot/tiledlayout/tiledlayout_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_4.cpp)
 
 === "C++"
 
@@ -49,7 +49,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_5](../../examples/appearance/multiplot/tiledlayout/tiledlayout_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_5.cpp)
+    [![example_tiledlayout_5](../../examples/appearance/multiplot/tiledlayout/tiledlayout_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_5.cpp)
 
 === "C++"
 
@@ -59,7 +59,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_6](../../examples/appearance/multiplot/tiledlayout/tiledlayout_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_6.cpp)
+    [![example_tiledlayout_6](../../examples/appearance/multiplot/tiledlayout/tiledlayout_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_6.cpp)
 
 === "C++"
 
@@ -69,7 +69,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_7](../../examples/appearance/multiplot/tiledlayout/tiledlayout_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_7.cpp)
+    [![example_tiledlayout_7](../../examples/appearance/multiplot/tiledlayout/tiledlayout_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_7.cpp)
 
 === "C++"
 
@@ -79,7 +79,7 @@ nexttile();
 
 ===! "Plot"
 
-[![example_tiledlayout_8](../../examples/appearance/multiplot/tiledlayout/tiledlayout_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_8.cpp)
+    [![example_tiledlayout_8](../../examples/appearance/multiplot/tiledlayout/tiledlayout_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/tiledlayout/tiledlayout_8.cpp)
 
 === "C++"
 

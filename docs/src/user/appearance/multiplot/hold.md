@@ -6,7 +6,7 @@ hold(on);
 
 ===! "Plot"
 
-[![example_hold_1](../../examples/appearance/multiplot/hold/hold_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_1.cpp)
+    [![example_hold_1](../../examples/appearance/multiplot/hold/hold_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ hold(on);
 
 ===! "Plot"
 
-[![example_hold_2](../../examples/appearance/multiplot/hold/hold_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_2.cpp)
+    [![example_hold_2](../../examples/appearance/multiplot/hold/hold_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ hold(on);
 
 ===! "Plot"
 
-[![example_hold_3](../../examples/appearance/multiplot/hold/hold_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_3.cpp)
+    [![example_hold_3](../../examples/appearance/multiplot/hold/hold_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ hold(on);
 
 ===! "Plot"
 
-[![example_hold_4](../../examples/appearance/multiplot/hold/hold_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_4.cpp)
+    [![example_hold_4](../../examples/appearance/multiplot/hold/hold_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/hold/hold_4.cpp)
 
 === "C++"
 

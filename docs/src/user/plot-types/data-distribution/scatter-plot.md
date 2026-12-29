@@ -6,7 +6,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_1](../../examples/data_distribution/scatter/scatter_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_1.cpp)
+    [![example_scatter_1](../../examples/data_distribution/scatter/scatter_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_2](../../examples/data_distribution/scatter/scatter_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_2.cpp)
+    [![example_scatter_2](../../examples/data_distribution/scatter/scatter_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_3](../../examples/data_distribution/scatter/scatter_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_3.cpp)
+    [![example_scatter_3](../../examples/data_distribution/scatter/scatter_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_4](../../examples/data_distribution/scatter/scatter_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_4.cpp)
+    [![example_scatter_4](../../examples/data_distribution/scatter/scatter_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_5](../../examples/data_distribution/scatter/scatter_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_5.cpp)
+    [![example_scatter_5](../../examples/data_distribution/scatter/scatter_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_6](../../examples/data_distribution/scatter/scatter_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_6.cpp)
+    [![example_scatter_6](../../examples/data_distribution/scatter/scatter_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_6.cpp)
 
 === "C++"
 
@@ -68,7 +68,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_7](../../examples/data_distribution/scatter/scatter_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_7.cpp)
+    [![example_scatter_7](../../examples/data_distribution/scatter/scatter_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_7.cpp)
 
 === "C++"
 
@@ -78,7 +78,7 @@ scatter(x,y);
 
 ===! "Plot"
 
-[![example_scatter_8](../../examples/data_distribution/scatter/scatter_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_8.cpp)
+    [![example_scatter_8](../../examples/data_distribution/scatter/scatter_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/scatter/scatter_8.cpp)
 
 === "C++"
 

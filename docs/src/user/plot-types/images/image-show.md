@@ -6,7 +6,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_1](../../examples/images/imshow/imshow_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_1.cpp)
+    [![example_imshow_1](../../examples/images/imshow/imshow_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_2](../../examples/images/imshow/imshow_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_2.cpp)
+    [![example_imshow_2](../../examples/images/imshow/imshow_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_3](../../examples/images/imshow/imshow_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_3.cpp)
+    [![example_imshow_3](../../examples/images/imshow/imshow_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_4](../../examples/images/imshow/imshow_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_4.cpp)
+    [![example_imshow_4](../../examples/images/imshow/imshow_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_5](../../examples/images/imshow/imshow_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_5.cpp)
+    [![example_imshow_5](../../examples/images/imshow/imshow_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_6](../../examples/images/imshow/imshow_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_6.cpp)
+    [![example_imshow_6](../../examples/images/imshow/imshow_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_6.cpp)
 
 === "C++"
 
@@ -68,7 +68,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_7](../../examples/images/imshow/imshow_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_7.cpp)
+    [![example_imshow_7](../../examples/images/imshow/imshow_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_7.cpp)
 
 === "C++"
 
@@ -78,7 +78,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_8](../../examples/images/imshow/imshow_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_8.cpp)
+    [![example_imshow_8](../../examples/images/imshow/imshow_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_8.cpp)
 
 === "C++"
 
@@ -88,7 +88,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_9](../../examples/images/imshow/imshow_9.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_9.cpp)
+    [![example_imshow_9](../../examples/images/imshow/imshow_9.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_9.cpp)
 
 === "C++"
 
@@ -98,7 +98,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_10](../../examples/images/imshow/imshow_10.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_10.cpp)
+    [![example_imshow_10](../../examples/images/imshow/imshow_10.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_10.cpp)
 
 === "C++"
 
@@ -108,7 +108,7 @@ imshow(image);
 
 ===! "Plot"
 
-[![example_imshow_11](../../examples/images/imshow/imshow_11.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_11.cpp)
+    [![example_imshow_11](../../examples/images/imshow/imshow_11.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/imshow/imshow_11.cpp)
 
 === "C++"
 

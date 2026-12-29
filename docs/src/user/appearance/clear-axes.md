@@ -6,7 +6,7 @@ cla();
 
 ===! "Plot"
 
-[![example_cla_1](../examples/appearance/cla/cla_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/cla/cla_1.cpp)
+    [![example_cla_1](../examples/appearance/cla/cla_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/cla/cla_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ cla();
 
 ===! "Plot"
 
-[![example_cla_2](../examples/appearance/cla/cla_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/cla/cla_2.cpp)
+    [![example_cla_2](../examples/appearance/cla/cla_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/cla/cla_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ cla();
 
 ===! "Plot"
 
-[![example_cla_3](../examples/appearance/cla/cla_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/cla/cla_3.cpp)
+    [![example_cla_3](../examples/appearance/cla/cla_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/cla/cla_3.cpp)
 
 === "C++"
 

@@ -8,7 +8,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_1](../../examples/data_distribution/histogram/histogram_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_1.cpp)
+    [![example_histogram_1](../../examples/data_distribution/histogram/histogram_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_1.cpp)
 
 === "C++"
 
@@ -20,7 +20,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_2](../../examples/data_distribution/histogram/histogram_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_2.cpp)
+    [![example_histogram_2](../../examples/data_distribution/histogram/histogram_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_2.cpp)
 
 === "C++"
 
@@ -30,7 +30,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_3](../../examples/data_distribution/histogram/histogram_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_3.cpp)
+    [![example_histogram_3](../../examples/data_distribution/histogram/histogram_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_3.cpp)
 
 === "C++"
 
@@ -40,7 +40,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_4](../../examples/data_distribution/histogram/histogram_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_4.cpp)
+    [![example_histogram_4](../../examples/data_distribution/histogram/histogram_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_4.cpp)
 
 === "C++"
 
@@ -50,7 +50,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_5](../../examples/data_distribution/histogram/histogram_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_5.cpp)
+    [![example_histogram_5](../../examples/data_distribution/histogram/histogram_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_5.cpp)
 
 === "C++"
 
@@ -60,7 +60,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_6](../../examples/data_distribution/histogram/histogram_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_6.cpp)
+    [![example_histogram_6](../../examples/data_distribution/histogram/histogram_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_6.cpp)
 
 === "C++"
 
@@ -70,7 +70,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_7](../../examples/data_distribution/histogram/histogram_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_7.cpp)
+    [![example_histogram_7](../../examples/data_distribution/histogram/histogram_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_7.cpp)
 
 === "C++"
 
@@ -80,7 +80,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_8](../../examples/data_distribution/histogram/histogram_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_8.cpp)
+    [![example_histogram_8](../../examples/data_distribution/histogram/histogram_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_8.cpp)
 
 === "C++"
 
@@ -90,7 +90,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_9](../../examples/data_distribution/histogram/histogram_9.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_9.cpp)
+    [![example_histogram_9](../../examples/data_distribution/histogram/histogram_9.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_9.cpp)
 
 === "C++"
 
@@ -100,7 +100,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_10](../../examples/data_distribution/histogram/histogram_10.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_10.cpp)
+    [![example_histogram_10](../../examples/data_distribution/histogram/histogram_10.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_10.cpp)
 
 === "C++"
 
@@ -110,7 +110,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_11](../../examples/data_distribution/histogram/histogram_11.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_11.cpp)
+    [![example_histogram_11](../../examples/data_distribution/histogram/histogram_11.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_11.cpp)
 
 === "C++"
 
@@ -120,7 +120,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_12](../../examples/data_distribution/histogram/histogram_12.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_12.cpp)
+    [![example_histogram_12](../../examples/data_distribution/histogram/histogram_12.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_12.cpp)
 
 === "C++"
 
@@ -130,7 +130,7 @@ hist(data);
 
 ===! "Plot"
 
-[![example_histogram_14](../../examples/data_distribution/histogram/histogram_14.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_14.cpp)
+    [![example_histogram_14](../../examples/data_distribution/histogram/histogram_14.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/histogram/histogram_14.cpp)
 
 === "C++"
 

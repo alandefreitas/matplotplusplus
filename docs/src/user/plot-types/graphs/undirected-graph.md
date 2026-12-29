@@ -6,7 +6,7 @@ graph(edges);
 
 ===! "Plot"
 
-[![example_graph_1](../../examples/graphs/graph/graph_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_1.cpp)
+    [![example_graph_1](../../examples/graphs/graph/graph_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ graph(edges);
 
 ===! "Plot"
 
-[![example_graph_2](../../examples/graphs/graph/graph_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_2.cpp)
+    [![example_graph_2](../../examples/graphs/graph/graph_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ graph(edges);
 
 ===! "Plot"
 
-[![example_graph_3](../../examples/graphs/graph/graph_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_3.cpp)
+    [![example_graph_3](../../examples/graphs/graph/graph_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ graph(edges);
 
 ===! "Plot"
 
-[![example_graph_4](../../examples/graphs/graph/graph_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_4.cpp)
+    [![example_graph_4](../../examples/graphs/graph/graph_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ graph(edges);
 
 ===! "Plot"
 
-[![example_graph_5](../../examples/graphs/graph/graph_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_5.cpp)
+    [![example_graph_5](../../examples/graphs/graph/graph_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/graphs/graph/graph_5.cpp)
 
 === "C++"
 

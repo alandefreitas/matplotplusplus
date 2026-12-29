@@ -6,7 +6,7 @@ parallelplot(X);
 
 ===! "Plot"
 
-[![example_parallelplot_1](../../examples/data_distribution/parallelplot/parallelplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/parallelplot/parallelplot_1.cpp)
+    [![example_parallelplot_1](../../examples/data_distribution/parallelplot/parallelplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/parallelplot/parallelplot_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ parallelplot(X);
 
 ===! "Plot"
 
-[![example_parallelplot_2](../../examples/data_distribution/parallelplot/parallelplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/parallelplot/parallelplot_2.cpp)
+    [![example_parallelplot_2](../../examples/data_distribution/parallelplot/parallelplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/parallelplot/parallelplot_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ parallelplot(X);
 
 ===! "Plot"
 
-[![example_parallelplot_3](../../examples/data_distribution/parallelplot/parallelplot_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/parallelplot/parallelplot_3.cpp)
+    [![example_parallelplot_3](../../examples/data_distribution/parallelplot/parallelplot_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/parallelplot/parallelplot_3.cpp)
 
 === "C++"
 

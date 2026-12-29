@@ -6,7 +6,7 @@ pareto(y);
 
 ===! "Plot"
 
-[![example_pareto_1](../../examples/discrete_data/pareto/pareto_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_1.cpp)
+    [![example_pareto_1](../../examples/discrete_data/pareto/pareto_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ pareto(y);
 
 ===! "Plot"
 
-[![example_pareto_2](../../examples/discrete_data/pareto/pareto_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_2.cpp)
+    [![example_pareto_2](../../examples/discrete_data/pareto/pareto_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ pareto(y);
 
 ===! "Plot"
 
-[![example_pareto_3](../../examples/discrete_data/pareto/pareto_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_3.cpp)
+    [![example_pareto_3](../../examples/discrete_data/pareto/pareto_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ pareto(y);
 
 ===! "Plot"
 
-[![example_pareto_4](../../examples/discrete_data/pareto/pareto_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_4.cpp)
+    [![example_pareto_4](../../examples/discrete_data/pareto/pareto_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/discrete_data/pareto/pareto_4.cpp)
 
 === "C++"
 

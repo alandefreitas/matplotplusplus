@@ -6,7 +6,7 @@ waterfall(X, Y, Z);
 
 ===! "Plot"
 
-[![example_waterfall_1](../../examples/surfaces/waterfall/waterfall_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/waterfall/waterfall_1.cpp)
+    [![example_waterfall_1](../../examples/surfaces/waterfall/waterfall_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/waterfall/waterfall_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ waterfall(X, Y, Z);
 
 ===! "Plot"
 
-[![example_waterfall_2](../../examples/surfaces/waterfall/waterfall_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/waterfall/waterfall_2.cpp)
+    [![example_waterfall_2](../../examples/surfaces/waterfall/waterfall_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/waterfall/waterfall_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ waterfall(X, Y, Z);
 
 ===! "Plot"
 
-[![example_waterfall_3](../../examples/surfaces/waterfall/waterfall_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/waterfall/waterfall_3.cpp)
+    [![example_waterfall_3](../../examples/surfaces/waterfall/waterfall_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/waterfall/waterfall_3.cpp)
 
 === "C++"
 

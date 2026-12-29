@@ -6,7 +6,7 @@ figure();
 
 ===! "Plot"
 
-[![example_figure_1](../examples/appearance/figure/figure_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/figure/figure_1.cpp)
+    [![example_figure_1](../examples/appearance/figure/figure_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/figure/figure_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ figure();
 
 ===! "Plot"
 
-[![example_figure_2](../examples/appearance/figure/figure_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/figure/figure_2.cpp)
+    [![example_figure_2](../examples/appearance/figure/figure_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/figure/figure_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ figure();
 
 ===! "Plot"
 
-[![example_figure_3](../examples/appearance/figure/figure_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/figure/figure_3.cpp)
+    [![example_figure_3](../examples/appearance/figure/figure_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/figure/figure_3.cpp)
 
 === "C++"
 

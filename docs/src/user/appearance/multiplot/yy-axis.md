@@ -6,7 +6,7 @@ plot(x, y)->use_y2(true);
 
 ===! "Plot"
 
-[![example_yyaxis_1](../../examples/appearance/multiplot/yyaxis/yyaxis_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_1.cpp)
+    [![example_yyaxis_1](../../examples/appearance/multiplot/yyaxis/yyaxis_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ plot(x, y)->use_y2(true);
 
 ===! "Plot"
 
-[![example_yyaxis_2](../../examples/appearance/multiplot/yyaxis/yyaxis_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_2.cpp)
+    [![example_yyaxis_2](../../examples/appearance/multiplot/yyaxis/yyaxis_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ plot(x, y)->use_y2(true);
 
 ===! "Plot"
 
-[![example_yyaxis_3](../../examples/appearance/multiplot/yyaxis/yyaxis_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_3.cpp)
+    [![example_yyaxis_3](../../examples/appearance/multiplot/yyaxis/yyaxis_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ plot(x, y)->use_y2(true);
 
 ===! "Plot"
 
-[![example_yyaxis_4](../../examples/appearance/multiplot/yyaxis/yyaxis_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_4.cpp)
+    [![example_yyaxis_4](../../examples/appearance/multiplot/yyaxis/yyaxis_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ plot(x, y)->use_y2(true);
 
 ===! "Plot"
 
-[![example_yyaxis_5](../../examples/appearance/multiplot/yyaxis/yyaxis_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_5.cpp)
+    [![example_yyaxis_5](../../examples/appearance/multiplot/yyaxis/yyaxis_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ plot(x, y)->use_y2(true);
 
 ===! "Plot"
 
-[![example_yyaxis_6](../../examples/appearance/multiplot/yyaxis/yyaxis_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_6.cpp)
+    [![example_yyaxis_6](../../examples/appearance/multiplot/yyaxis/yyaxis_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/multiplot/yyaxis/yyaxis_6.cpp)
 
 === "C++"
 

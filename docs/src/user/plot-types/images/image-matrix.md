@@ -6,7 +6,7 @@ image(C);
 
 ===! "Plot"
 
-[![example_image_1](../../examples/images/image/image_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_1.cpp)
+    [![example_image_1](../../examples/images/image/image_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ image(C);
 
 ===! "Plot"
 
-[![example_image_2](../../examples/images/image/image_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_2.cpp)
+    [![example_image_2](../../examples/images/image/image_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ image(C);
 
 ===! "Plot"
 
-[![example_image_3](../../examples/images/image/image_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_3.cpp)
+    [![example_image_3](../../examples/images/image/image_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ image(C);
 
 ===! "Plot"
 
-[![example_image_4](../../examples/images/image/image_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_4.cpp)
+    [![example_image_4](../../examples/images/image/image_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ image(C);
 
 ===! "Plot"
 
-[![example_image_5](../../examples/images/image/image_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_5.cpp)
+    [![example_image_5](../../examples/images/image/image_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/images/image/image_5.cpp)
 
 === "C++"
 

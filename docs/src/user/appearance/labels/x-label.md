@@ -6,7 +6,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_1](../../examples/appearance/labels/xlabel/xlabel_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_1.cpp)
+    [![example_xlabel_1](../../examples/appearance/labels/xlabel/xlabel_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_2](../../examples/appearance/labels/xlabel/xlabel_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_2.cpp)
+    [![example_xlabel_2](../../examples/appearance/labels/xlabel/xlabel_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_3](../../examples/appearance/labels/xlabel/xlabel_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_3.cpp)
+    [![example_xlabel_3](../../examples/appearance/labels/xlabel/xlabel_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_4](../../examples/appearance/labels/xlabel/xlabel_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_4.cpp)
+    [![example_xlabel_4](../../examples/appearance/labels/xlabel/xlabel_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_5](../../examples/appearance/labels/xlabel/xlabel_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_5.cpp)
+    [![example_xlabel_5](../../examples/appearance/labels/xlabel/xlabel_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_6](../../examples/appearance/labels/xlabel/xlabel_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_6.cpp)
+    [![example_xlabel_6](../../examples/appearance/labels/xlabel/xlabel_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_6.cpp)
 
 === "C++"
 
@@ -68,7 +68,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_7](../../examples/appearance/labels/xlabel/xlabel_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_7.cpp)
+    [![example_xlabel_7](../../examples/appearance/labels/xlabel/xlabel_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_7.cpp)
 
 === "C++"
 
@@ -78,7 +78,7 @@ xlabel(str);
 
 ===! "Plot"
 
-[![example_xlabel_8](../../examples/appearance/labels/xlabel/xlabel_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_8.cpp)
+    [![example_xlabel_8](../../examples/appearance/labels/xlabel/xlabel_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/xlabel/xlabel_8.cpp)
 
 === "C++"
 

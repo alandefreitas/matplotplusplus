@@ -6,7 +6,7 @@ heatmap(data);
 
 ===! "Plot"
 
-[![example_heatmap_1](../../examples/data_distribution/heatmap/heatmap_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_1.cpp)
+    [![example_heatmap_1](../../examples/data_distribution/heatmap/heatmap_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ heatmap(data);
 
 ===! "Plot"
 
-[![example_heatmap_2](../../examples/data_distribution/heatmap/heatmap_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_2.cpp)
+    [![example_heatmap_2](../../examples/data_distribution/heatmap/heatmap_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ heatmap(data);
 
 ===! "Plot"
 
-[![example_heatmap_3](../../examples/data_distribution/heatmap/heatmap_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_3.cpp)
+    [![example_heatmap_3](../../examples/data_distribution/heatmap/heatmap_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ heatmap(data);
 
 ===! "Plot"
 
-[![example_heatmap_4](../../examples/data_distribution/heatmap/heatmap_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_4.cpp)
+    [![example_heatmap_4](../../examples/data_distribution/heatmap/heatmap_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ heatmap(data);
 
 ===! "Plot"
 
-[![example_heatmap_5](../../examples/data_distribution/heatmap/heatmap_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_5.cpp)
+    [![example_heatmap_5](../../examples/data_distribution/heatmap/heatmap_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ heatmap(data);
 
 ===! "Plot"
 
-[![example_heatmap_6](../../examples/data_distribution/heatmap/heatmap_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_6.cpp)
+    [![example_heatmap_6](../../examples/data_distribution/heatmap/heatmap_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_6.cpp)
 
 === "C++"
 
@@ -68,7 +68,7 @@ heatmap(data);
 
 ===! "Plot"
 
-[![example_heatmap_7](../../examples/data_distribution/heatmap/heatmap_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_7.cpp)
+    [![example_heatmap_7](../../examples/data_distribution/heatmap/heatmap_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/heatmap/heatmap_7.cpp)
 
 === "C++"
 

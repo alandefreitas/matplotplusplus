@@ -6,49 +6,49 @@ fplot(fx);
 
 ===! "Plot"
 
-[![example_fplot_1](../../examples/line_plot/fplot/fplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_1.cpp)
+    [![example_fplot_1](../../examples/line_plot/fplot/fplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_1.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/fplot/fplot_1.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/fplot/fplot_1.cpp"
+    ```
 
 **More Examples:**
 
 ===! "Plot"
 
-[![example_fplot_2](../../examples/line_plot/fplot/fplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_2.cpp)
+    [![example_fplot_2](../../examples/line_plot/fplot/fplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_2.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/fplot/fplot_2.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/fplot/fplot_2.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_fplot_3](../../examples/line_plot/fplot/fplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_3.cpp)
+    [![example_fplot_3](../../examples/line_plot/fplot/fplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_3.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/fplot/fplot_3.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/fplot/fplot_3.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_fplot_4](../../examples/line_plot/fplot/fplot_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_4.cpp)
+    [![example_fplot_4](../../examples/line_plot/fplot/fplot_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_4.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/fplot/fplot_4.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/fplot/fplot_4.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_fplot_5](../../examples/line_plot/fplot/fplot_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_5.cpp)
+    [![example_fplot_5](../../examples/line_plot/fplot/fplot_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ fplot(fx);
 
 ===! "Plot"
 
-[![example_fplot_6](../../examples/line_plot/fplot/fplot_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_6.cpp)
+    [![example_fplot_6](../../examples/line_plot/fplot/fplot_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/fplot/fplot_6.cpp)
 
 === "C++"
 

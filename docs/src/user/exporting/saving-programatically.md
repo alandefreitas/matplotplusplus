@@ -14,7 +14,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_1](../examples/exporting/save/save_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_1.cpp)
+    [![example_save_1](../examples/exporting/save/save_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_1.cpp)
 
 === "C++"
 
@@ -26,7 +26,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_2](../examples/exporting/save/save_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_2.cpp)
+    [![example_save_2](../examples/exporting/save/save_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_2.cpp)
 
 === "C++"
 
@@ -36,7 +36,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_3](../examples/exporting/save/save_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_3.cpp)
+    [![example_save_3](../examples/exporting/save/save_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_3.cpp)
 
 === "C++"
 
@@ -46,7 +46,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_4](../examples/exporting/save/save_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_4.cpp)
+    [![example_save_4](../examples/exporting/save/save_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_4.cpp)
 
 === "C++"
 
@@ -56,7 +56,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_5](../examples/exporting/save/save_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_5.cpp)
+    [![example_save_5](../examples/exporting/save/save_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_5.cpp)
 
 === "C++"
 
@@ -66,7 +66,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_6](../examples/exporting/save/save_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_6.cpp)
+    [![example_save_6](../examples/exporting/save/save_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_6.cpp)
 
 === "C++"
 
@@ -76,7 +76,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_7](../examples/exporting/save/save_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_7.cpp)
+    [![example_save_7](../examples/exporting/save/save_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_7.cpp)
 
 === "C++"
 
@@ -86,7 +86,7 @@ save(filename, fileformat);
 
 ===! "Plot"
 
-[![example_save_8](../examples/exporting/save/save_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_8.cpp)
+    [![example_save_8](../examples/exporting/save/save_8.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/exporting/save/save_8.cpp)
 
 === "C++"
 

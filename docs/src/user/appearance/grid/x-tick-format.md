@@ -6,7 +6,7 @@ xtickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_xtickformat_1](../../examples/appearance/grid/xtickformat/xtickformat_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_1.cpp)
+    [![example_xtickformat_1](../../examples/appearance/grid/xtickformat/xtickformat_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ xtickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_xtickformat_2](../../examples/appearance/grid/xtickformat/xtickformat_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_2.cpp)
+    [![example_xtickformat_2](../../examples/appearance/grid/xtickformat/xtickformat_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ xtickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_xtickformat_3](../../examples/appearance/grid/xtickformat/xtickformat_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_3.cpp)
+    [![example_xtickformat_3](../../examples/appearance/grid/xtickformat/xtickformat_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ xtickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_xtickformat_4](../../examples/appearance/grid/xtickformat/xtickformat_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_4.cpp)
+    [![example_xtickformat_4](../../examples/appearance/grid/xtickformat/xtickformat_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ xtickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_xtickformat_5](../../examples/appearance/grid/xtickformat/xtickformat_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_5.cpp)
+    [![example_xtickformat_5](../../examples/appearance/grid/xtickformat/xtickformat_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/xtickformat/xtickformat_5.cpp)
 
 === "C++"
 

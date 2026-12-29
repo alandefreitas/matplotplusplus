@@ -6,7 +6,7 @@ arrow(x1, y1, x2, y2);
 
 ===! "Plot"
 
-[![example_arrow_1](../examples/annotations/arrow/arrow_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/arrow/arrow_1.cpp)
+    [![example_arrow_1](../examples/annotations/arrow/arrow_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/arrow/arrow_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ arrow(x1, y1, x2, y2);
 
 ===! "Plot"
 
-[![example_arrow_2](../examples/annotations/arrow/arrow_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/arrow/arrow_2.cpp)
+    [![example_arrow_2](../examples/annotations/arrow/arrow_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/arrow/arrow_2.cpp)
 
 === "C++"
 

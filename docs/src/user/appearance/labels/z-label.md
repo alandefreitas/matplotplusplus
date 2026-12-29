@@ -6,7 +6,7 @@ zlabel(str);
 
 ===! "Plot"
 
-[![example_zlabel_1](../../examples/appearance/labels/zlabel/zlabel_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/zlabel/zlabel_1.cpp)
+    [![example_zlabel_1](../../examples/appearance/labels/zlabel/zlabel_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/zlabel/zlabel_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ zlabel(str);
 
 ===! "Plot"
 
-[![example_zlabel_2](../../examples/appearance/labels/zlabel/zlabel_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/zlabel/zlabel_2.cpp)
+    [![example_zlabel_2](../../examples/appearance/labels/zlabel/zlabel_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/zlabel/zlabel_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ zlabel(str);
 
 ===! "Plot"
 
-[![example_zlabel_3](../../examples/appearance/labels/zlabel/zlabel_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/zlabel/zlabel_3.cpp)
+    [![example_zlabel_3](../../examples/appearance/labels/zlabel/zlabel_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/labels/zlabel/zlabel_3.cpp)
 
 === "C++"
 

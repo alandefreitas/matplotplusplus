@@ -6,7 +6,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_1](../../examples/polar_plots/polarplot/polarplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_1.cpp)
+    [![example_polarplot_1](../../examples/polar_plots/polarplot/polarplot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_2](../../examples/polar_plots/polarplot/polarplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_2.cpp)
+    [![example_polarplot_2](../../examples/polar_plots/polarplot/polarplot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_3](../../examples/polar_plots/polarplot/polarplot_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_3.cpp)
+    [![example_polarplot_3](../../examples/polar_plots/polarplot/polarplot_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_4](../../examples/polar_plots/polarplot/polarplot_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_4.cpp)
+    [![example_polarplot_4](../../examples/polar_plots/polarplot/polarplot_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_5](../../examples/polar_plots/polarplot/polarplot_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_5.cpp)
+    [![example_polarplot_5](../../examples/polar_plots/polarplot/polarplot_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_6](../../examples/polar_plots/polarplot/polarplot_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_6.cpp)
+    [![example_polarplot_6](../../examples/polar_plots/polarplot/polarplot_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_6.cpp)
 
 === "C++"
 
@@ -68,7 +68,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_7](../../examples/polar_plots/polarplot/polarplot_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_7.cpp)
+    [![example_polarplot_7](../../examples/polar_plots/polarplot/polarplot_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_7.cpp)
 
 === "C++"
 
@@ -78,7 +78,7 @@ polarplot(theta, rho);
 
 ===! "Plot"
 
-[![example_polarplot_8](../../examples/polar_plots/polarplot/polarplot_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_8.cpp)
+    [![example_polarplot_8](../../examples/polar_plots/polarplot/polarplot_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarplot/polarplot_8.cpp)
 
 === "C++"
 

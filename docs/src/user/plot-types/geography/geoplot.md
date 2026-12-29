@@ -6,7 +6,7 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-[![example_geoplot_1](../../examples/geography/geoplot/geoplot_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_1.cpp)
+    [![example_geoplot_1](../../examples/geography/geoplot/geoplot_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-[![example_geoplot_2](../../examples/geography/geoplot/geoplot_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_2.cpp)
+    [![example_geoplot_2](../../examples/geography/geoplot/geoplot_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-[![example_geoplot_3](../../examples/geography/geoplot/geoplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_3.cpp)
+    [![example_geoplot_3](../../examples/geography/geoplot/geoplot_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-[![example_geoplot_4](../../examples/geography/geoplot/geoplot_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_4.cpp)
+    [![example_geoplot_4](../../examples/geography/geoplot/geoplot_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-[![example_geoplot_5](../../examples/geography/geoplot/geoplot_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_5.cpp)
+    [![example_geoplot_5](../../examples/geography/geoplot/geoplot_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-[![example_geoplot_6](../../examples/geography/geoplot/geoplot_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_6.cpp)
+    [![example_geoplot_6](../../examples/geography/geoplot/geoplot_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_6.cpp)
 
 === "C++"
 
@@ -68,7 +68,7 @@ geoplot(lat,lon);
 
 ===! "Plot"
 
-[![example_geoplot_7](../../examples/geography/geoplot/geoplot_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_7.cpp)
+    [![example_geoplot_7](../../examples/geography/geoplot/geoplot_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/geography/geoplot/geoplot_7.cpp)
 
 === "C++"
 

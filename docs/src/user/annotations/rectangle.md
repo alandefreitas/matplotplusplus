@@ -6,7 +6,7 @@ rectangle(x, y, w, h);
 
 ===! "Plot"
 
-[![example_rectangle_1](../examples/annotations/rectangle/rectangle_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_1.cpp)
+    [![example_rectangle_1](../examples/annotations/rectangle/rectangle_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ rectangle(x, y, w, h);
 
 ===! "Plot"
 
-[![example_rectangle_2](../examples/annotations/rectangle/rectangle_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_2.cpp)
+    [![example_rectangle_2](../examples/annotations/rectangle/rectangle_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ rectangle(x, y, w, h);
 
 ===! "Plot"
 
-[![example_rectangle_3](../examples/annotations/rectangle/rectangle_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_3.cpp)
+    [![example_rectangle_3](../examples/annotations/rectangle/rectangle_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ rectangle(x, y, w, h);
 
 ===! "Plot"
 
-[![example_rectangle_4](../examples/annotations/rectangle/rectangle_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_4.cpp)
+    [![example_rectangle_4](../examples/annotations/rectangle/rectangle_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ rectangle(x, y, w, h);
 
 ===! "Plot"
 
-[![example_rectangle_5](../examples/annotations/rectangle/rectangle_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_5.cpp)
+    [![example_rectangle_5](../examples/annotations/rectangle/rectangle_5.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/annotations/rectangle/rectangle_5.cpp)
 
 === "C++"
 

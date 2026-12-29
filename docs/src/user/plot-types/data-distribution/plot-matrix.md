@@ -6,7 +6,7 @@ plotmatrix(X);
 
 ===! "Plot"
 
-[![example_plotmatrix_1](../../examples/data_distribution/plotmatrix/plotmatrix_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_1.cpp)
+    [![example_plotmatrix_1](../../examples/data_distribution/plotmatrix/plotmatrix_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ plotmatrix(X);
 
 ===! "Plot"
 
-[![example_plotmatrix_2](../../examples/data_distribution/plotmatrix/plotmatrix_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_2.cpp)
+    [![example_plotmatrix_2](../../examples/data_distribution/plotmatrix/plotmatrix_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ plotmatrix(X);
 
 ===! "Plot"
 
-[![example_plotmatrix_3](../../examples/data_distribution/plotmatrix/plotmatrix_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_3.cpp)
+    [![example_plotmatrix_3](../../examples/data_distribution/plotmatrix/plotmatrix_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ plotmatrix(X);
 
 ===! "Plot"
 
-[![example_plotmatrix_4](../../examples/data_distribution/plotmatrix/plotmatrix_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_4.cpp)
+    [![example_plotmatrix_4](../../examples/data_distribution/plotmatrix/plotmatrix_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/data_distribution/plotmatrix/plotmatrix_4.cpp)
 
 === "C++"
 

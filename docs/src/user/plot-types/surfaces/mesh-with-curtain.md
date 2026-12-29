@@ -6,7 +6,7 @@ meshz(X, Y, Z);
 
 ===! "Plot"
 
-[![example_meshz_1](../../examples/surfaces/meshz/meshz_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/meshz/meshz_1.cpp)
+    [![example_meshz_1](../../examples/surfaces/meshz/meshz_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/meshz/meshz_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ meshz(X, Y, Z);
 
 ===! "Plot"
 
-[![example_meshz_2](../../examples/surfaces/meshz/meshz_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/meshz/meshz_2.cpp)
+    [![example_meshz_2](../../examples/surfaces/meshz/meshz_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/meshz/meshz_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ meshz(X, Y, Z);
 
 ===! "Plot"
 
-[![example_meshz_3](../../examples/surfaces/meshz/meshz_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/meshz/meshz_3.cpp)
+    [![example_meshz_3](../../examples/surfaces/meshz/meshz_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/surfaces/meshz/meshz_3.cpp)
 
 === "C++"
 

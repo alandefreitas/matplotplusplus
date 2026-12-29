@@ -6,7 +6,7 @@ polarhistogram(theta, 6);
 
 ===! "Plot"
 
-[![example_polarhistogram_1](../../examples/polar_plots/polarhistogram/polarhistogram_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_1.cpp)
+    [![example_polarhistogram_1](../../examples/polar_plots/polarhistogram/polarhistogram_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ polarhistogram(theta, 6);
 
 ===! "Plot"
 
-[![example_polarhistogram_2](../../examples/polar_plots/polarhistogram/polarhistogram_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_2.cpp)
+    [![example_polarhistogram_2](../../examples/polar_plots/polarhistogram/polarhistogram_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ polarhistogram(theta, 6);
 
 ===! "Plot"
 
-[![example_polarhistogram_3](../../examples/polar_plots/polarhistogram/polarhistogram_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_3.cpp)
+    [![example_polarhistogram_3](../../examples/polar_plots/polarhistogram/polarhistogram_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ polarhistogram(theta, 6);
 
 ===! "Plot"
 
-[![example_polarhistogram_4](../../examples/polar_plots/polarhistogram/polarhistogram_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_4.cpp)
+    [![example_polarhistogram_4](../../examples/polar_plots/polarhistogram/polarhistogram_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ polarhistogram(theta, 6);
 
 ===! "Plot"
 
-[![example_polarhistogram_5](../../examples/polar_plots/polarhistogram/polarhistogram_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_5.cpp)
+    [![example_polarhistogram_5](../../examples/polar_plots/polarhistogram/polarhistogram_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/polar_plots/polarhistogram/polarhistogram_5.cpp)
 
 === "C++"
 

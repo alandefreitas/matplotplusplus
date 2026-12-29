@@ -6,7 +6,7 @@ colorbar();
 
 ===! "Plot"
 
-[![example_colorbar_1](../../examples/appearance/colormaps/colorbar/colorbar_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_1.cpp)
+    [![example_colorbar_1](../../examples/appearance/colormaps/colorbar/colorbar_1.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ colorbar();
 
 ===! "Plot"
 
-[![example_colorbar_2](../../examples/appearance/colormaps/colorbar/colorbar_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_2.cpp)
+    [![example_colorbar_2](../../examples/appearance/colormaps/colorbar/colorbar_2.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ colorbar();
 
 ===! "Plot"
 
-[![example_colorbar_3](../../examples/appearance/colormaps/colorbar/colorbar_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_3.cpp)
+    [![example_colorbar_3](../../examples/appearance/colormaps/colorbar/colorbar_3.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ colorbar();
 
 ===! "Plot"
 
-[![example_colorbar_4](../../examples/appearance/colormaps/colorbar/colorbar_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_4.cpp)
+    [![example_colorbar_4](../../examples/appearance/colormaps/colorbar/colorbar_4.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ colorbar();
 
 ===! "Plot"
 
-[![example_colorbar_5](../../examples/appearance/colormaps/colorbar/colorbar_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_5.cpp)
+    [![example_colorbar_5](../../examples/appearance/colormaps/colorbar/colorbar_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_5.cpp)
 
 === "C++"
 
@@ -58,7 +58,7 @@ colorbar();
 
 ===! "Plot"
 
-[![example_colorbar_6](../../examples/appearance/colormaps/colorbar/colorbar_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_6.cpp)
+    [![example_colorbar_6](../../examples/appearance/colormaps/colorbar/colorbar_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_6.cpp)
 
 === "C++"
 
@@ -68,7 +68,7 @@ colorbar();
 
 ===! "Plot"
 
-[![example_colorbar_7](../../examples/appearance/colormaps/colorbar/colorbar_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_7.cpp)
+    [![example_colorbar_7](../../examples/appearance/colormaps/colorbar/colorbar_7.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/colormaps/colorbar/colorbar_7.cpp)
 
 === "C++"
 

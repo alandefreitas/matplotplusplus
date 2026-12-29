@@ -11,13 +11,13 @@ Where `x` and `y` are are any value ranges.
 
 === "Plot"
 
-[![example_plot_1](../../examples/line_plot/plot/plot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_1.cpp)
+    [![example_plot_1](../../examples/line_plot/plot/plot_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_1.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_1.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_1.cpp"
+    ```
 
 !!! tip
     Setters return a reference to `*this` to allow method chaining:
@@ -33,110 +33,110 @@ plot(x,y)->line_width(2).color("red");
 
 ===! "Plot"
 
-[![example_plot_2](../../examples/line_plot/plot/plot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_2.cpp)
+    [![example_plot_2](../../examples/line_plot/plot/plot_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_2.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_2.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_2.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_3](../../examples/line_plot/plot/plot_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_3.cpp)
+    [![example_plot_3](../../examples/line_plot/plot/plot_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_3.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_3.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_3.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_4](../../examples/line_plot/plot/plot_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_4.cpp)
+    [![example_plot_4](../../examples/line_plot/plot/plot_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_4.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_4.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_4.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_5](../../examples/line_plot/plot/plot_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_5.cpp)
+    [![example_plot_5](../../examples/line_plot/plot/plot_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_5.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_5.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_5.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_6](../../examples/line_plot/plot/plot_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_6.cpp)
+    [![example_plot_6](../../examples/line_plot/plot/plot_6.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_6.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_6.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_6.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_7](../../examples/line_plot/plot/plot_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_7.cpp)
+    [![example_plot_7](../../examples/line_plot/plot/plot_7.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_7.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_7.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_7.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_8](../../examples/line_plot/plot/plot_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_8.cpp)
+    [![example_plot_8](../../examples/line_plot/plot/plot_8.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_8.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_8.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_8.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_9](../../examples/line_plot/plot/plot_9.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_9.cpp)
+    [![example_plot_9](../../examples/line_plot/plot/plot_9.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_9.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_9.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_9.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_10](../../examples/line_plot/plot/plot_10.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_10.cpp)
+    [![example_plot_10](../../examples/line_plot/plot/plot_10.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_10.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_10.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_10.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_11](../../examples/line_plot/plot/plot_11.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_11.cpp)
+    [![example_plot_11](../../examples/line_plot/plot/plot_11.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_11.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_11.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_11.cpp"
+    ```
 
 ===! "Plot"
 
-[![example_plot_12](../../examples/line_plot/plot/plot_12.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_12.cpp)
+    [![example_plot_12](../../examples/line_plot/plot/plot_12.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/line_plot/plot/plot_12.cpp)
 
 === "C++"
 
-```cpp
---8<-- "examples/line_plot/plot/plot_12.cpp"
-```
+    ```cpp
+    --8<-- "examples/line_plot/plot/plot_12.cpp"
+    ```

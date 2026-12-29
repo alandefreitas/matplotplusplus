@@ -6,7 +6,7 @@ ztickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_ztickformat_1](../../examples/appearance/grid/ztickformat/ztickformat_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_1.cpp)
+    [![example_ztickformat_1](../../examples/appearance/grid/ztickformat/ztickformat_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_1.cpp)
 
 === "C++"
 
@@ -18,7 +18,7 @@ ztickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_ztickformat_2](../../examples/appearance/grid/ztickformat/ztickformat_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_2.cpp)
+    [![example_ztickformat_2](../../examples/appearance/grid/ztickformat/ztickformat_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_2.cpp)
 
 === "C++"
 
@@ -28,7 +28,7 @@ ztickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_ztickformat_3](../../examples/appearance/grid/ztickformat/ztickformat_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_3.cpp)
+    [![example_ztickformat_3](../../examples/appearance/grid/ztickformat/ztickformat_3.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_3.cpp)
 
 === "C++"
 
@@ -38,7 +38,7 @@ ztickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_ztickformat_4](../../examples/appearance/grid/ztickformat/ztickformat_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_4.cpp)
+    [![example_ztickformat_4](../../examples/appearance/grid/ztickformat/ztickformat_4.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_4.cpp)
 
 === "C++"
 
@@ -48,7 +48,7 @@ ztickformat(fmtstr);
 
 ===! "Plot"
 
-[![example_ztickformat_5](../../examples/appearance/grid/ztickformat/ztickformat_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_5.cpp)
+    [![example_ztickformat_5](../../examples/appearance/grid/ztickformat/ztickformat_5.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/appearance/grid/ztickformat/ztickformat_5.cpp)
 
 === "C++"
 
