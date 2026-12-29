@@ -910,7 +910,6 @@ nav:
       - Control When a Figure Is Drawn: user/figures/when-a-figure-is-drawn.md
       - Set Up the Figure Window: user/figures/figure-window.md
       - Save a Figure: user/figures/save-a-figure.md
-      - Saving (Manually): user/exporting/saving-manually.md
     - Axes and Subplots:
       - Work with Axes: user/axes-and-subplots/axes.md
       - Put Several Plots on the Same Axes: user/axes-and-subplots/several-plots.md
@@ -921,7 +920,6 @@ nav:
     - Data and Plots:
       - Pass Data to Plot Functions: user/data-and-plots/pass-data.md
       - Change a Plot After Creating It: user/data-and-plots/change-a-plot.md
-      - Common Utilities: user/coding-styles/common-utilities.md
       - Pick a Plot for Your Data: user/data-and-plots/pick-a-plot.md
       - Polar and 3D Coordinates: user/data-and-plots/polar-and-3d.md
     - Appearance:
@@ -962,6 +960,8 @@ nav:
       - reference/design-rationale/index.md
       - Functions and Objects: reference/design-rationale/functions-and-objects.md
       - Reactive Figures: reference/design-rationale/reactive-figures.md
+      - Any Range as Data: reference/design-rationale/any-range-as-data.md
+      - Method Chaining: reference/design-rationale/method-chaining.md
     - Literature: reference/literature.md
     - Glossary: reference/glossary.md
     - Release Notes: reference/release-notes.md
@@ -1021,7 +1021,7 @@ plugins:
         appearance/multiplot/tiled-layout.md: user/axes-and-subplots/subplots.md#functions
         appearance/multiplot/yy-axis.md: user/axes-and-subplots/second-y-axis.md#functions
         coding-styles/backends.md: user/backends.md
-        coding-styles/common-utilities.md: user/coding-styles/common-utilities.md
+        coding-styles/common-utilities.md: user/data-and-plots/pass-data.md#common-utilities
         coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
         coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
         coding-styles/motivation-and-details.md: user/coding-styles/motivation-and-details.md
@@ -1038,7 +1038,7 @@ plugins:
         contributor/markdown-links.md: contributor/project-invariants/markdown-links.md
         contributor/menu.md: contributor/project-invariants/menu.md
         contributor/website.md: contributor/documentation/website.md
-        exporting/saving-manually.md: user/exporting/saving-manually.md
+        exporting/saving-manually.md: user/figures/save-a-figure.md#saving-manually
         exporting/saving-programatically.md: user/figures/save-a-figure.md
         integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md
         integration/cmake/embed-with-automatic-download.md: user/getting-started/installation.md
@@ -1109,10 +1109,12 @@ plugins:
         plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
         references.md: reference/literature.md
         user/coding-styles/backends.md: user/backends.md
+        user/coding-styles/common-utilities.md: user/data-and-plots/pass-data.md#common-utilities
         user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
         user/coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
         user/coding-styles/ranges.md: user/data-and-plots/pass-data.md
         user/coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
+        user/exporting/saving-manually.md: user/figures/save-a-figure.md#saving-manually
         user/exporting/saving-programatically.md: user/figures/save-a-figure.md
         user/integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md
         user/integration/cmake/embed-with-automatic-download.md: user/getting-started/installation.md

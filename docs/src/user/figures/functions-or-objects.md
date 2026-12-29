@@ -6,20 +6,14 @@ These two examples would generate the same plot:
 
 === "Free-standing functions"
 
-    <!-- not tested: my_function is not defined -->
     ```cpp
-    auto ax = gca();
-    plot(ax, x, y)->color("red").line_width(2);
-    my_function(ax);
+    --8<-- "tests/documentation/functions_or_objects.cpp:free-standing"
     ```
 
 === "Object-oriented interface"
 
-    <!-- not tested: my_function is not defined -->
     ```cpp
-    auto ax = gca();
-    ax->plot(x, y)->color("red").line_width(2);
-    my_function(ax);
+    --8<-- "tests/documentation/functions_or_objects.cpp:object-oriented"
     ```
 
 Note that, because the example needs the `axes` object for the function `my_function`, we also need to get a reference to the `axes` object with the free-standing functions. In that case, the free-standing functions are not less verbose than the object-oriented interface.

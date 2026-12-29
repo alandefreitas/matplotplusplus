@@ -47,3 +47,15 @@ python3 -I utils/lint/lint.py
 --8<-- "docs/src/reference/design-rationale/reactive-figures.md:contributors"
 
 [How we got to this rule](../../reference/design-rationale/reactive-figures.md)
+
+## Any Range as Data
+
+--8<-- "docs/src/reference/design-rationale/any-range-as-data.md:contributors"
+
+[How we got to this rule](../../reference/design-rationale/any-range-as-data.md)
+
+## Method Chaining
+
+--8<-- "docs/src/reference/design-rationale/method-chaining.md:contributors"
+
+[How we got to this rule](../../reference/design-rationale/method-chaining.md)
