@@ -3,21 +3,53 @@
   --md-primary-fg-color: #0072bd;
   --md-primary-fg-color--light: #3d9fe6;
   --md-primary-fg-color--dark: #00598f;
+  --md-text-font: "Archivo";
+  --md-code-font: "Red Hat Mono";
 }
 [data-md-color-scheme="default"] {
   --md-typeset-a-color: #0072bd;
   --md-accent-fg-color: #00598f;
   --md-accent-fg-color--transparent: #0072bd1a;
+  --md-typeset-color: #16203a;
+  --brand-ink: #16203a;
+  --brand-line: #d5dfea;
+  --brand-line--light: #edf2f7;
+  --brand-plusplus: url(../img/plusplus.svg);
 }
 [data-md-color-scheme="slate"] {
   --md-typeset-a-color: #3d9fe6;
   --md-accent-fg-color: #7cc0f2;
   --md-accent-fg-color--transparent: #3d9fe61a;
+  --color-background: 18 21 29;
+  --md-default-bg-color: #12151d;
+  --md-code-bg-color: #1b1f2a;
+  --brand-ink: #eceff5;
+  --brand-line: #2a3040;
+  --brand-line--light: #1b1f2a;
+  --brand-plusplus: url(../img/plusplus-dark.svg);
+}
+
+/* Only the name and the page titles use the wide and heavy letters */
+.md-header__topic:first-child,
+.md-typeset h1 {
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.md-header__topic:first-child,
+.md-typeset :is(h1, h2) {
+  color: var(--brand-ink);
+}
+.md-typeset h2 {
+  font-weight: 700;
+}
+.md-typeset h3 {
+  font-weight: 700;
 }
 
 /* The plots are transparent and their text is dark, so they need a light background */
 [data-md-color-scheme="slate"] .md-typeset img[src*="examples/"],
-[data-md-color-scheme="slate"] .md-typeset img[src*="img/"] {
+[data-md-color-scheme="slate"] .md-typeset img[src*="img/"]:not([src$="#only-dark"]) {
   background-color: #fff;
   border-radius: 0.2rem;
   filter: brightness(0.8);
@@ -29,15 +61,103 @@
   display: none;
 }
 
-/* Home page */
-.md-typeset .home-intro h1 {
-  margin: 0;
-  font-size: 2.6rem;
+/* Graph paper: the banner of the home page, the titles of the guides and the footer */
+.md-typeset .home-intro::before,
+.md-content__inner:not(:has(.home-intro)) > h1,
+.md-footer {
+  background-color: var(--md-default-bg-color);
+  background-image:
+    linear-gradient(var(--brand-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--brand-line) 1px, transparent 1px),
+    linear-gradient(var(--brand-line--light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--brand-line--light) 1px, transparent 1px);
+  background-size: 5rem 5rem, 5rem 5rem, 1rem 1rem, 1rem 1rem;
 }
-.md-typeset .home-intro h1 + p {
-  margin: 0.3rem 0 1.2rem;
-  font-size: 1.05rem;
-  color: var(--md-default-fg-color--light);
+.md-typeset .home-intro::before,
+.md-footer {
+  background-position: 50% 0;
+}
+.md-content__inner:not(:has(.home-intro)) > h1 {
+  margin-bottom: 1.4rem;
+  padding: 1.4rem 1rem;
+  border: 1px solid var(--brand-line);
+}
+.md-footer {
+  border-top: 1px solid var(--brand-line);
+}
+.md-footer__inner,
+.md-footer-meta {
+  background: none;
+}
+
+/* Buttons */
+.md-typeset .md-button {
+  border: 0.1rem solid var(--md-typeset-a-color);
+  border-radius: 0.2rem;
+  color: var(--md-typeset-a-color);
+  background-color: var(--md-default-bg-color);
+}
+.md-typeset .md-button--primary {
+  color: var(--md-default-bg-color);
+  background-color: var(--md-typeset-a-color);
+}
+.md-typeset .md-button:is(:hover, :focus) {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-default-bg-color);
+  background-color: var(--md-accent-fg-color);
+}
+
+/* Home page */
+.md-container {
+  overflow-x: clip;
+}
+.md-typeset .home-intro {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 2.4rem;
+  padding: 0 0 1.8rem;
+}
+/* From one side of the window to the other */
+.md-typeset .home-intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: -2.6rem calc(50% - 50vw) 0;
+  content: "";
+  border-bottom: 1px solid var(--brand-line);
+}
+.md-typeset .home-intro h1 {
+  flex: 1 0 100%;
+  margin: 0 0 0 -0.045em;
+  font-size: min(14.4vw, 9.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+/* The text stays in the page for search and screen readers */
+.md-typeset .home-intro .plusplus {
+  display: inline-block;
+  width: 1.3em;
+  height: 1em;
+  margin-left: -0.02em;
+  overflow: hidden;
+  vertical-align: -0.12em;
+  color: transparent;
+  background: var(--brand-plusplus) center / contain no-repeat;
+}
+.md-typeset .home-intro > p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--brand-ink);
+}
+.md-typeset .home-buttons p {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
 }
 .md-typeset .home-intro .headerlink {
   display: none;
@@ -65,6 +185,29 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     min-height: 22rem;
   }
+}
+
+/* A pale contour behind the reasons, and solid cards so that their text is easy to read */
+.md-typeset .home-why {
+  position: relative;
+  isolation: isolate;
+  margin: 1.6rem 0;
+  padding: 1.6rem 0;
+}
+.md-typeset .home-why::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  content: "";
+  background: url(../img/contour.svg) center / cover;
+  opacity: 0.17;
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+.md-typeset .home-why > h2 {
+  margin-top: 0;
+}
+.md-typeset .home-why .home-cards > ul > li {
+  background-color: var(--md-default-bg-color);
 }
 
 /* Two cards per row */

@@ -1,5 +1,5 @@
 # Matplot++
 
-[![Matplot++ Documentation](docs/src/user/img/matplotcover.png)](https://alandefreitas.github.io/matplotplusplus/)
+[![Matplot++, the C++ graphics library for data visualization](docs/src/img/cover.png)](https://alandefreitas.github.io/matplotplusplus/)
 
 Visit the Matplot++ documentation at https://alandefreitas.github.io/matplotplusplus/.

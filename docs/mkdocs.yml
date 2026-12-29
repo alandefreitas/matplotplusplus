@@ -3,7 +3,7 @@ site_url: https://alandefreitas.github.io/matplotplusplus/
 repo_url: https://github.com/alandefreitas/matplotplusplus
 repo_name: alandefreitas/matplotplusplus
 
-site_description: "Matplot++: A C++ Graphics Library for Data Visualization"
+site_description: "The C++ graphics library for data visualization"
 
 docs_dir: src
 site_dir: site
@@ -13,6 +13,7 @@ theme:
   custom_dir: overrides
   logo: img/logo.svg
   favicon: img/favicon.svg
+  font: false
   features:
     - content.code.annotate
     - content.code.copy
@@ -252,6 +253,7 @@ nav:
     - Codebase Layout: contributor/codebase-layout.md
     - Markdown Links: contributor/markdown-links.md
     - Menu: contributor/menu.md
+    - Brand: contributor/brand.md
     - Website: contributor/website.md
     - Ideas and Roadmap: contributor/ideas-and-roadmap.md
 

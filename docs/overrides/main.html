@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {# The picture and text of a link to the website when it is shared #}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title ~ " - " if page and page.title and page.title != "Home" }}{{ config.site_name }}">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:image" content="{{ config.site_url }}img/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block fonts %}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100,400..700&amp;family=Red+Hat+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap">
+{% endblock %}

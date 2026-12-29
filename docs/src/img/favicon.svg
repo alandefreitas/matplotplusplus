@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 48 48">
-  <!-- One set of colors for light and dark tabs, because Safari ignores prefers-color-scheme here -->
-  <rect x="11" y="34" width="9" height="18" rx="2" fill="#008eeb"/>
-  <rect x="23" y="22" width="9" height="30" rx="2" fill="#e65e23"/>
-  <path d="M37 18h14M44 11v14" stroke="#edb120" stroke-width="5" stroke-linecap="round"/>
-  <path d="M37 42h14M44 35v14" stroke="#bb66cc" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <path d="M3 44C8.5 44 7 12 12 12S18 34 24 34S31 12 36 12S39.5 44 45 44" fill="none" stroke="#7f8aa3" stroke-width="6" stroke-linecap="round"/>
+  <path d="M9 3h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#008eeb"/>
+  <path d="M33 3h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#e65e23"/>
 </svg>

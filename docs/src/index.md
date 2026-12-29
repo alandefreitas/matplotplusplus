@@ -6,12 +6,16 @@ hide:
 ---
 <div class="home-intro" markdown>
 
-# Matplot++
+# Matplot<span class="plusplus">++</span>
 
 The C++ graphics library for data visualization
 
+<div class="home-buttons" markdown>
+
 [Get started](user/integration/cmake/embed-with-automatic-download.md){ .md-button .md-button--primary }
 [Gallery](user/COMPLETE_GALLERY.md){ .md-button }
+
+</div>
 
 </div>
 
@@ -75,6 +79,8 @@ The C++ graphics library for data visualization
 
     </div>
 
+<div class="home-why" markdown>
+
 ## Why Matplot++
 
 <div class="grid cards home-cards" markdown>
@@ -94,6 +100,8 @@ The C++ graphics library for data visualization
 - :material-cursor-default-click: **Interactive**
 
     Rotate and zoom in a window, or [update the plot](user/coding-styles/reactive-vs-quiet-figures.md) while the program runs.
+
+</div>
 
 </div>
 
