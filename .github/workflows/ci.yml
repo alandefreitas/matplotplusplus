@@ -79,8 +79,9 @@ jobs:
           trace-commands: true
 
       # The Windows images still install the v142 toolset, but cpp-matrix only
-      # lists the default toolset of each image
-      - name: Add MSVC 14.29 Entry
+      # lists the default toolset of each image. The main GCC and Apple-Clang
+      # entries also build with the optional libraries
+      - name: Adjust Test Matrix
         id: extra-entries
         shell: bash
         env:
@@ -89,6 +90,9 @@ jobs:
           matrix=$(jq -c '
             [.[] | select(.compiler == "msvc" and .["is-main"] and (.["has-factors"] | not))] as $main
             | if ($main | length) != 1 then error("expected one main MSVC entry") else . end
+            | map(if .["is-main"] and (.compiler == "gcc" or .compiler == "apple-clang") and (.["has-factors"] | not)
+                  then . + {"optional-libraries": true} else . end)
+            | if map(select(.["optional-libraries"])) | length != 2 then error("expected two entries with the optional libraries") else . end
             | . + [$main[0] + {
                 "name": "MSVC 14.29: C++20", "version": "14.29", "major": 14, "minor": 29, "patch": "*",
                 "cxxstd": "20", "latest-cxxstd": "20",
@@ -121,12 +125,16 @@ jobs:
 
       # Before checkout so containers have git and get a real clone
       # The coverage entry runs the examples as tests, which need gnuplot and, to
-      # read the images of the imshow examples, libtiff
+      # read the images of the imshow examples, libtiff. The optional libraries
+      # are the ones external/cimg/CMakeLists.txt looks for, without OpenCV, which
+      # tools/cmake/FindOpenCV.cmake only finds on Windows. macOS has ZLIB,
+      # BLAS and LAPACK in its SDK
       - name: Install packages
-        if: matrix.install != ''
+        if: matrix.install != '' || matrix.optional-libraries
         uses: alandefreitas/cpp-actions/package-install@v1.9.7
         with:
-          apt-get: ${{ matrix.install }} ${{ (matrix.coverage && 'gnuplot libtiff-dev') || '' }}
+          apt-get: ${{ matrix.install }} ${{ (matrix.coverage && 'gnuplot libtiff-dev') || '' }} ${{ (matrix.optional-libraries && 'libjpeg-dev libtiff-dev zlib1g-dev libpng-dev liblapack-dev libblas-dev libfftw3-dev') || '' }}
+          brew: ${{ (matrix.optional-libraries && runner.os == 'macOS' && 'jpeg-turbo libtiff libpng fftw') || '' }}
 
       - name: Clone matplot++
         uses: actions/checkout@v7
@@ -149,6 +157,16 @@ jobs:
       # Forward slashes, and the path inside the container rather than on the host
       - name: Set install prefix
         run: echo "MATPLOT_PREFIX=${GITHUB_WORKSPACE//\\//}/.local" >> "$GITHUB_ENV"
+
+      # Fail the configuration when an installed library is not found
+      - name: Require the optional libraries
+        if: matrix.optional-libraries
+        run: |
+          args=
+          for package in JPEG TIFF ZLIB PNG LAPACK BLAS FFTW; do
+            args="$args -D CMAKE_REQUIRE_FIND_PACKAGE_$package=ON"
+          done
+          echo "MATPLOT_REQUIRE_ARGS=$args" >> "$GITHUB_ENV"
 
       - name: CMake Workflow
         uses: alandefreitas/cpp-actions/cmake-workflow@v1.9.7
@@ -178,7 +196,7 @@ jobs:
           export-compile-commands: ${{ matrix.time-trace }}
           # There are cases where the environment cannot store all examples, and we need to disable them.
           # The image libraries of Strawberry Perl on Windows runners are 64-bit, so x86 ignores them.
-          extra-args: -D MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS=ON ${{ format('-D MATPLOTPP_BUILD_EXAMPLES={0}', (!matrix.asan && !matrix.ubsan && !matrix.x86 && 'ON') || 'OFF' ) }} ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }}
+          extra-args: -D MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS=ON ${{ format('-D MATPLOTPP_BUILD_EXAMPLES={0}', (!matrix.asan && !matrix.ubsan && !matrix.x86 && 'ON') || 'OFF' ) }} ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }} ${{ env.MATPLOT_REQUIRE_ARGS }}
           trace-commands: true
 
       - name: CMake Integration

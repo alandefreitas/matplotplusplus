@@ -35,7 +35,7 @@ set_debug_booleans() # detect if debug
 set_compiler_booleans() # detect compiler
 
 # What to build
-option(MATPLOTPP_BUILD_EXAMPLES "Build examples" ${MASTER_PROJECT})
+option(MATPLOTPP_BUILD_EXAMPLES "Build examples" OFF)
 if (${MASTER_PROJECT} AND BUILD_TESTING)
     option(MATPLOTPP_BUILD_TESTS "Build tests" ON)
 else()

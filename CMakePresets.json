@@ -2,61 +2,74 @@
   "version": 3,
   "cmakeMinimumRequired": {
     "major": 3,
-    "minor": 19,
+    "minor": 21,
     "patch": 0
   },
   "configurePresets": [
     {
-      "name": "dev",
-      "displayName": "Development Mode",
-      "description": "Build with warnings and debug symbols",
-      "binaryDir": "build",
-      "generator": "Unix Makefiles",
+      "name": "debug",
+      "displayName": "Debug",
+      "description": "Debug build with tests and examples, for developing the library",
+      "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+        "CMAKE_BUILD_TYPE": "Debug",
+        "MATPLOTPP_BUILD_TESTS": "ON",
+        "MATPLOTPP_BUILD_EXAMPLES": "ON"
       }
     },
     {
-      "name": "system",
-      "displayName": "Build for system installation",
-      "description": "Build for system installation (MATPLOTPP_BUILD_EXAMPLES and MATPLOTPP_BUILD_TESTS are OFF)",
-      "binaryDir": "${sourceDir}/build/system",
-      "generator": "Unix Makefiles",
+      "name": "release",
+      "displayName": "Release",
+      "description": "Release build with tests and examples",
+      "inherits": "debug",
       "cacheVariables": {
-        "MATPLOTPP_BUILD_EXAMPLES": "OFF",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "dist",
+      "displayName": "Distribution",
+      "description": "Release build without tests and examples, to install the library",
+      "inherits": "release",
+      "cacheVariables": {
         "MATPLOTPP_BUILD_TESTS": "OFF",
-        "MATPLOTPP_BUILD_SHARED_LIBS": "ON",
-        "CMAKE_BUILD_TYPE": "Release",
-        "CMAKE_INTERPROCEDURAL_OPTIMIZATION": "ON"
+        "MATPLOTPP_BUILD_EXAMPLES": "OFF"
       }
-    },
-    {
-      "name": "local",
-      "displayName": "Build for installation in $HOME/.local",
-      "description": "Build for installaton in $HOME/.local",
-      "inherits": "system",
-      "binaryDir": "${sourceDir}/build/local",
-      "installDir": "$env{HOME}/.local"
     }
   ],
   "buildPresets": [
     {
-      "name": "dev",
-      "configurePreset": "dev",
-      "configuration": "RelWithDebInfo",
-      "jobs": 8
+      "name": "debug",
+      "configurePreset": "debug",
+      "configuration": "Debug"
     },
     {
-      "name": "system",
-      "configurePreset": "system",
-      "configuration": "Release",
-      "jobs": 8
+      "name": "release",
+      "configurePreset": "release",
+      "configuration": "Release"
     },
     {
-      "name": "local",
-      "configurePreset": "local",
+      "name": "dist",
+      "configurePreset": "dist",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "configuration": "Debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
       "configuration": "Release",
-      "jobs": 8
+      "output": {
+        "outputOnFailure": true
+      }
     }
   ]
 }
