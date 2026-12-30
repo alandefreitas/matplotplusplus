@@ -1,16 +1,14 @@
 # Control Ticks and Grid
 
-===! "Plot"
+Ticks are the marked values along an axis, and the grid continues them across the plot. Change them so readers see the values that matter, with words and units they know.
 
-    [![example_xticks_1](../examples/appearance/grid/xticks/xticks_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/appearance/grid/xticks/xticks_1.cpp)
-
-=== "C++"
-
-    ```cpp
-    --8<-- "examples/gallery/appearance/grid/xticks/xticks_1.cpp"
-    ```
+![A plot with automatic ticks, and with its own positions, labels, format, angle and grid](../img/axes-and-subplots/ticks.svg)
 
 ## Grid
+
+```cpp
+--8<-- "tests/documentation/ticks_and_grid.cpp:grid"
+```
 
 <div class="gallery" markdown>
 
@@ -19,6 +17,18 @@
 </div>
 
 ## Ticks
+
+Give the positions of the ticks:
+
+```cpp
+--8<-- "tests/documentation/ticks_and_grid.cpp:ticks"
+```
+
+To let the library choose them again:
+
+```cpp
+--8<-- "tests/documentation/ticks_and_grid.cpp:automatic"
+```
 
 <div class="gallery" markdown>
 
@@ -30,6 +40,26 @@
 
 ## Tick Labels
 
+Replace the numbers with your own words:
+
+```cpp
+--8<-- "tests/documentation/ticks_and_grid.cpp:labels"
+```
+
+!!! warning
+
+    Set the positions before the labels. Without your own positions, the labels do not show.
+
+===! "Plot"
+
+    [![example_xticks_1](../examples/appearance/grid/xticks/xticks_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/appearance/grid/xticks/xticks_1.cpp)
+
+=== "C++"
+
+    ```cpp
+    --8<-- "examples/gallery/appearance/grid/xticks/xticks_1.cpp"
+    ```
+
 <div class="gallery" markdown>
 
 - [![](../examples/appearance/grid/xticklabels/xticklabels_1.svg){ loading=lazy } X Tick Labels](../../gallery/appearance/grid/x-tick-labels/index.md) `xticklabels(xstrs)`
@@ -38,6 +68,14 @@
 </div>
 
 ## Tick Format
+
+To keep the numbers and add a unit or change the decimals, give a `printf` format for a decimal number, such as `%.0f`, not `%d`:
+
+```cpp
+--8<-- "tests/documentation/ticks_and_grid.cpp:format"
+```
+
+The names `"usd"`, `"degrees"` and `"percentage"` are shortcuts for common formats.
 
 <div class="gallery" markdown>
 
@@ -48,6 +86,12 @@
 </div>
 
 ## Tick Angle
+
+Turn long labels so they do not run into each other. The angle is in degrees:
+
+```cpp
+--8<-- "tests/documentation/ticks_and_grid.cpp:angle"
+```
 
 <div class="gallery" markdown>
 

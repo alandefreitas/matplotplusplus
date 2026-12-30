@@ -1,6 +1,57 @@
 # Set Up the Figure Window
 
-The central object in Matplot++ is a [figure][glossary], which describes a window or image on which we can plot one or more [axes][glossary] objects.
+A new figure is a window with a number in its title bar. You can change its name, size and title, and some of these changes also show in the files you [save](save-a-figure.md).
+
+## Name the Window
+
+The name goes in the title bar, so you can tell your windows apart:
+
+```cpp
+--8<-- "tests/documentation/figure_window.cpp:name"
+```
+
+## Set the Size and Position
+
+Sizes and positions are in pixels. A new window is 560 by 420.
+
+```cpp
+--8<-- "tests/documentation/figure_window.cpp:size"
+```
+
+## Add a Title and Change the Font
+
+The title of a figure is above all its axes. Each axes can also have a [title of its own](../appearance/titles-and-labels.md).
+
+```cpp
+--8<-- "tests/documentation/figure_window.cpp:title"
+```
+
+Set the font before you plot: each axes copies it when it is created.
+
+## Color the Background
+
+```cpp
+--8<-- "tests/documentation/figure_window.cpp:color"
+```
+
+The color shows only in the window of a figure with no title.
+
+## What Applies Where
+
+The default [backend](../backends.md) does not use every property in every output:
+
+| Property | Window | Saved file |
+|---|---|---|
+| Name | Title bar | No |
+| Position | With the `qt`, `wxt` and `windows` terminals of gnuplot | No |
+| Size | Yes | PNG, SVG, JPEG and GIF. Not PDF, EPS or LaTeX |
+| Title | Yes | Yes |
+| Font name | Yes | SVG, PNG and EPS. In JPEG and GIF, only the figure title. Not PDF or LaTeX |
+| Background color | Without a title | No |
+
+## Example
+
+This example asks for a green background. It does not show, because the figure has a title.
 
 ===! "Plot"
 
@@ -20,10 +71,4 @@ The central object in Matplot++ is a [figure][glossary], which describes a windo
 
 </div>
 
-## Several Figures
-
-You can create multiple figures in the same process. If they are all interactive figures, this opens multiple windows in the same process. All new figures go to a global [figure registry][glossary] of figure handles.
-
-If you call a plotting command, it uses the current figure in the registry. The free-standing function [`gcf()`][matplot::gcf] returns a handle to the current figure. If there is no current figure, `gcf()` adds a new figure to the registry and returns its handle. The free-standing functions that create plots rely on `gcf()`, so the registry creates a figure for your first plot command. This lets you use the library to stream your data without thinking about figures.
-
-Unless you need to control these objects directly, generating and maintaining the figure of a plot is transparent. A data scientist running a short experiment would probably just call a single command to stream their data to whatever plot category seems more suitable.
+To open more than one window, see [Show Your First Figure](first-figure.md#open-more-than-one-figure). All the properties are in the reference of [`figure_type`][matplot::figure_type].

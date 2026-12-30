@@ -1,10 +1,11 @@
 # Control When a Figure Is Drawn
 
-Figures have two modes: reactive (or interactive) mode and quiet mode.
+Drawing takes time. You choose whether each change draws the figure, or whether you say when. Figures have two modes:
 
-Figures in [reactive mode][glossary] are updated whenever any of their child objects change.
-
-Figures in [quiet mode][glossary] are updated by calling the functions [`draw()`][matplot::figure_type::draw] or [`show()`][matplot::figure_type::show]. Unless these functions are called, nothing changes in the figure.
+| Mode | The figure is updated | Use it |
+|---|---|---|
+| [Reactive mode][glossary] (or interactive) | Whenever any of its child objects changes | To watch each change |
+| [Quiet mode][glossary] | When you call [`draw()`][matplot::figure_type::draw] or [`show()`][matplot::figure_type::show]. Unless these functions are called, nothing changes in the figure | When you draw many changes at once |
 
 Figures created by `figure()` and `gcf()` are in reactive mode. One can turn this reactive mode on and off with:
 
@@ -18,13 +19,26 @@ A more complete example of the reactive mode is:
 --8<-- "tests/documentation/when_a_figure_is_drawn.cpp:reactive"
 ```
 
-For convenience, most examples of the gallery use the reactive mode. The `show` function is a variant of `draw` that blocks the execution until the user closes the figure or interacts with the console. This is useful to make sure one can see the results before the execution terminates. With the default backend, `show` draws the figure and calls `wait`, which pauses the console. If the backend is based on process pipes, because these are unidirectional, closing the window is not enough to resume. The user needs to use the console to unblock execution. A similar example in quiet mode would be
+For convenience, most examples of the gallery use the reactive mode.
+
+## Keep the Window Open
+
+The `show` function is a variant of `draw` that blocks the execution until the user closes the figure or interacts with the console. This is useful to make sure one can see the results before the execution terminates.
+
+* With the default backend, `show` draws the figure and calls `wait`, which pauses the console.
+* If the backend is based on process pipes, because these are unidirectional, closing the window is not enough to resume. The user needs to use the console to unblock execution.
+
+A similar example in quiet mode would be
 
 ```cpp
 --8<-- "tests/documentation/when_a_figure_is_drawn.cpp:quiet"
 ```
 
-In this example, the figure is only updated once. The user could replace the `show` function with the `draw` function, but the window would close as soon as execution completes. It is important to use `wait()` and `show()` with caution. These functions are meant for some particular executables so that an interactive plot does not close before the user can see it. It is probably unreasonable to call these functions inside a library because the user would have to manually interfere with the execution to continue.
+In this example, the figure is only updated once. The user could replace the `show` function with the `draw` function, but the window would close as soon as execution completes.
+
+!!! warning
+
+    It is important to use `wait()` and `show()` with caution. These functions are meant for some particular executables so that an interactive plot does not close before the user can see it. It is probably unreasonable to call these functions inside a library because the user would have to manually interfere with the execution to continue.
 
 ??? design "Design rationale: two modes"
 
@@ -62,7 +76,12 @@ Because the `axes` object is going to be managed inside an application, we creat
 
 ### Limit How Often the Figure Is Drawn
 
-The search calls `draw_if_improvement` after each route it tries. This function will only call `draw` if there has been some improvement on the best solution, whose distance is in `min_dist_`. We also use this opportunity to check the last time we called `draw` and skip the function call if the frame rate happens to be higher than necessary, which here means more than once a second. This is useful in this sort of algorithm to make sure we do not spend more time plotting than searching for solutions.
+The search calls `draw_if_improvement` after each route it tries. This function will only call `draw` if both are true:
+
+* There has been some improvement on the best solution, whose distance is in `min_dist_`.
+* The last call to `draw` was long enough ago. We skip the function call if the frame rate happens to be higher than necessary, which here means more than once a second.
+
+This is useful in this sort of algorithm to make sure we do not spend more time plotting than searching for solutions.
 
 ```cpp
 --8<-- "tests/documentation/scenarios/logistics.cpp:draw-if-improvement"

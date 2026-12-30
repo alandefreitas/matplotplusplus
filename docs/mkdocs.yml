@@ -921,6 +921,7 @@ nav:
       - Data Analysis: user/common-scenarios/data-analysis.md
       - Logistics: user/common-scenarios/logistics.md
     - Figures:
+      - Show Your First Figure: user/figures/first-figure.md
       - Choose Functions or Objects: user/figures/functions-or-objects.md
       - Control When a Figure Is Drawn: user/figures/when-a-figure-is-drawn.md
       - Set Up the Figure Window: user/figures/figure-window.md
@@ -929,8 +930,10 @@ nav:
       - Work with Axes: user/axes-and-subplots/axes.md
       - Put Several Plots on the Same Axes: user/axes-and-subplots/several-plots.md
       - Arrange Subplots: user/axes-and-subplots/subplots.md
+      - Place Axes Freely: user/axes-and-subplots/place-axes.md
       - Use a Second Y Axis: user/axes-and-subplots/second-y-axis.md
       - Set the Limits and Aspect: user/axes-and-subplots/limits.md
+      - Use Logarithmic Scales: user/axes-and-subplots/log-scales.md
       - Control Ticks and Grid: user/axes-and-subplots/ticks-and-grid.md
     - Data and Plots:
       - Pass Data to Plot Functions: user/data-and-plots/pass-data.md
