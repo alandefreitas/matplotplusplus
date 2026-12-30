@@ -14,7 +14,7 @@ CI checks that each reference is cited by a page, and that no key is repeated. A
 
 ```bibtex
 @software{nana2020,
-  author = {Hao, J},
+  author = {{Jinhao}},
   year = {2020},
   title = {Nana},
   uncited = {listed in the white paper, not cited there}
