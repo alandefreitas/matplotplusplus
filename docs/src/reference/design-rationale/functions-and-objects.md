@@ -1,8 +1,6 @@
 # Functions and Objects
 
-## Two Styles in Matplotlib
-
-Matplotlib has a syntax comparable to the Matlab graphics library, which simplifies the transition from Matlab to Python for data scientists. Differently from Matlab, though, Matplotlib supports two coding styles. The first coding style uses the object-oriented class methods while the second is a wrapper around these objects to make the plots available as free-standing functions. The second coding style is designed to emulate the Matlab environment for transitioning users. In the first versions of Matplotlib, Barrett et al. had a major express plan to conceive an interface as similar as possible to Matlab [@barrett2005].
+Every plot in Matplot++ is both a free-standing function and a method of an object, like the [two styles in Matplotlib](../research/plotting-libraries.md#two-styles-in-matplotlib).
 
 For convenience, the interface of Matplot++ has a syntax similar to Matplotlib and Matlab. This is helpful to accommodate users transitioning from these environments.
 

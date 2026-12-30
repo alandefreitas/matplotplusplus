@@ -1,5 +1,7 @@
 # Reactive Figures
 
+A figure in Matplot++ can draw on each change, or only when asked.
+
 ## Two Styles of Plotting
 
 If we combine interactive figures with free-standing functions, we have a "Matlab-like style" for plots. This is a coding pattern where the figure registry works as a stream for plots. The problem with this coding style is that the user might unnecessarily create useless intermediary plots.

@@ -1,12 +1,14 @@
 # A Separate Backend Interface
 
+Matplot++ keeps the objects that manage a plot apart from the backend that draws it.
+
 ## Why Objects and Drawing Are Separate
 
 While **Matplot++** provides a shared representation for plots, there are innumerable technologies through which these objects can become interactive or non-interactive images. Users might want to export images for scientific papers, monitor metrics in real-time, generate images for GUIs that might involve several libraries, display their plots on a web page through WebGL, or stream their plots to the console. It is unrealistic to anticipate the technologies involved in all applications that might benefit from **Matplot++**.
 
 The only way to open these possibilities to users is by separating the implementation layers managing objects from the layers that generate the images for a given application. This enables users to reuse the **Matplot++** data structures in any application. For this reason, the [`figure`][matplot::figure_type] object stores a shared pointer to a [`backend_interface`][matplot::backend::backend_interface] that is responsible for ultimately drawing the plots. What is most important is that the implementation layer is open for more advanced users to adapt the library to their needs. This makes it viable to use **Matplot++** in countless contexts.
 
-Libraries such as Matplotlib, and languages with plotting capabilities, like Octave, usually have many backends for drawing objects, depending on the operating system and user demands. For interactive plots, these usually involve backends that are specific to the operating system.
+Other plotting libraries also draw through [several backends](../research/plotting-libraries.md#backends-in-other-libraries).
 
 ## Three Groups of Functions
 

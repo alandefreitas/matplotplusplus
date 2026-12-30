@@ -8,9 +8,11 @@
 
 """Check the pages of design rationale in docs/src/reference/design-rationale.
 
-Each page has three parts, in this order, none of them empty: the research, in
-free sections, then `## For contributors` and `## For users`, which ends the
-page. The last two have a snippet section, `contributors` and `users`, which:
+Each page has three parts, in this order, none of them empty: the decision and
+its reasons, in free sections, then `## For contributors` and `## For users`,
+which ends the page. What was studied before the decision goes to
+docs/src/reference/research. The last two parts have a snippet section,
+`contributors` and `users`, which:
 
 - holds all the text of its part, so only the heading is outside its marks;
 - has no relative link, because other pages include it;
@@ -41,7 +43,7 @@ RULE = "rationale"
 PAGES = "docs/src/"
 FOLDER = PAGES + "reference/design-rationale/"
 INDEX = FOLDER + "index.md"
-# Each part after the research: its heading, its section, and the guide that includes it
+# Each part after the decision and its reasons: its heading, its section, and the guide that includes it
 PARTS = (
     ("For contributors", "contributors", PAGES + "contributor/"),
     ("For users", "users", PAGES + "user/"),
@@ -89,11 +91,11 @@ def page_errors(text):
         return errors
     if titles[-len(wanted):] != wanted:
         return [(headings[0][0] + 1,
-                 "the research comes first, then `## %s`, then `## %s`, which ends the page" % tuple(wanted))]
+                 "the decision and its reasons come first, then `## %s`, then `## %s`, which ends the page" % tuple(wanted))]
 
     starts = [number for number, title in headings if title in wanted]
     if not has_text(lines[:starts[0]]):
-        errors.append((1, "the research, before `## %s`, is empty" % wanted[0]))
+        errors.append((1, "the decision and its reasons, before `## %s`, are empty" % wanted[0]))
     ends = starts[1:] + [len(lines)]
     for (title, name, _), start, end in zip(PARTS, starts, ends):
         marks = {}

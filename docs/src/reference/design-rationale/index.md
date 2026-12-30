@@ -1,6 +1,6 @@
 # Design Rationale
 
-Why some things in Matplot++ are the way they are. Each page tells how we got to a decision, the rule for contributors, and what it means for users.
+Why some things in Matplot++ are the way they are. Each page tells a decision and its reasons, the rule for contributors, and what it means for users. What we studied before deciding is in [Research](../research/index.md).
 
 - [Design Goals](design-goals.md): what the library is for, and what it should make easy
 - [A Native C++ Library](native-cpp-library.md): why not bindings, exported data, GUI widgets or raw Gnuplot

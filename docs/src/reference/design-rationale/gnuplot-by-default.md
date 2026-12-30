@@ -1,8 +1,10 @@
 # Gnuplot by Default
 
+Matplot++ draws its figures with Gnuplot by default, through a pipe.
+
 ## Why Gnuplot
 
-As usual in [many C++ plotting libraries](native-cpp-library.md#alternative-gnuplot-pipes), this library offers a complete backend that uses pipes to Gnuplot processes. Each Gnuplot output format represents a possible backend in **Matplot++**. That was also the approach in the [early versions of Octave](design-goals.md#prior-art), which now provides an additional backend based on OpenGL.
+As usual in [many C++ plotting libraries](../research/plotting-in-cpp.md#gnuplot-pipes), this library offers a complete backend that uses pipes to Gnuplot processes. Each Gnuplot output format represents a possible backend in **Matplot++**. That was also the approach in the [early versions of Octave](../research/plotting-libraries.md#prior-art).
 
 The main advantage of a default Gnuplot backend is that it can work in interactive and non-interactive mode. Its various auxiliary terminals can be used as additional non-interactive backends to export plots to a variety of useful formats that would be impossible otherwise, such as the [SVG and LaTeX file formats](../../user/figures/save-a-figure.md). The second benefit of Gnuplot is that it allows us to abstract away technologies that are specific to each operating system. Without Gnuplot, these features would only be possible through a large number of other backends. For this reason, it is our default backend.
 
