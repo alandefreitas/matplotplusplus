@@ -10,6 +10,12 @@ maybe_target_pedantic_warnings(matplot_range_templates_test)
 add_test(NAME range_templates COMMAND matplot_range_templates_test)
 set_tests_properties(range_templates PROPERTIES ENVIRONMENT "GNUTERM=dumb")
 
+add_executable(matplot_greedy_tsp_test greedy_tsp.cpp)
+target_link_libraries(matplot_greedy_tsp_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_greedy_tsp_test)
+add_test(NAME greedy_tsp COMMAND matplot_greedy_tsp_test)
+set_tests_properties(greedy_tsp PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
 # A string is not a list of edge weights, so these calls must not compile
 foreach (CALL RANGE 1 4)
     set(TARGET_NAME matplot_string_weights_${CALL})

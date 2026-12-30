@@ -769,8 +769,11 @@ namespace matplot {
     }
 
     std::tuple<std::vector<double>, std::vector<double>, std::vector<size_t>> greedy_tsp_with_idx(const std::vector<double>& x, const std::vector<double>& y, size_t starting_city) {
-        std::vector<size_t> route_idx = {starting_city};
-        while (route_idx.size() < x.size()) {
+        std::vector<size_t> route_idx;
+        if (starting_city < x.size()) {
+            route_idx.emplace_back(starting_city);
+        }
+        while (!route_idx.empty() && route_idx.size() < x.size()) {
             double x1 = x[route_idx.back()];
             double y1 = y[route_idx.back()];
             bool min_is_set = false;
@@ -781,11 +784,10 @@ namespace matplot {
                     std::none_of(route_idx.begin(), route_idx.end(),
                                  [i](size_t idx) { return idx == i; });
                 if (not_there_yet) {
-                    double x2 = x[route_idx.back()];
-                    double y2 = y[route_idx.back()];
-                    double d = distance(x1,y1,x2,y2);
+                    double d = distance(x1,y1,x[i],y[i]);
                     if (!min_is_set || d < min_distance) {
-                        min_distance = distance(x1,y1,x2,y2);
+                        min_is_set = true;
+                        min_distance = d;
                         min_distance_idx = i;
                     }
                 }
@@ -802,36 +804,9 @@ namespace matplot {
     }
 
     std::tuple<std::vector<double>, std::vector<double>> greedy_tsp(const std::vector<double>& x, const std::vector<double>& y, size_t starting_city) {
-        std::vector<size_t> route_idx = {starting_city};
-        while (route_idx.size() < x.size()) {
-            double x1 = x[route_idx.back()];
-            double y1 = y[route_idx.back()];
-            bool min_is_set = false;
-            double min_distance = 0;
-            size_t min_distance_idx = 0;
-            for (size_t i = 0; i < x.size(); ++i) {
-                bool not_there_yet =
-                    std::none_of(route_idx.begin(), route_idx.end(),
-                                 [i](size_t idx) { return idx == i; });
-                if (not_there_yet) {
-                    double x2 = x[route_idx.back()];
-                    double y2 = y[route_idx.back()];
-                    double d = distance(x1,y1,x2,y2);
-                    if (!min_is_set || d < min_distance) {
-                        min_distance = distance(x1,y1,x2,y2);
-                        min_distance_idx = i;
-                    }
-                }
-            }
-            route_idx.emplace_back(min_distance_idx);
-        }
-        std::vector<double> xstar;
-        std::vector<double> ystar;
-        for (const auto &idx : route_idx) {
-            xstar.emplace_back(x[idx]);
-            ystar.emplace_back(y[idx]);
-        }
-        return std::make_pair(xstar, ystar);
+        auto [xstar, ystar, route_idx] = greedy_tsp_with_idx(x, y, starting_city);
+        (void)route_idx;
+        return std::make_tuple(xstar, ystar);
     }
 
     std::tuple<std::vector<double>, std::vector<double>, std::vector<std::string>> clear_overlapping_labels(const std::vector<double>& x, const std::vector<double>& y, const std::vector<std::string>& names, double min_x_distance_per_char, double min_y_distance) {

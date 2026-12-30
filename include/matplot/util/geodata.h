@@ -58,7 +58,10 @@ namespace matplot {
     /** Short route through all cities
 
         The route goes from each city to the nearest one that is left, so it
-        is not always the shortest route.
+        is not always the shortest route. The distance is the straight line
+        in the units of `x` and `y`, so it is not in kilometers for longitudes
+        and latitudes. The route is empty if `starting_city` is not the index
+        of a city.
 
         @param x Horizontal position of each city
         @param y Vertical position of each city
