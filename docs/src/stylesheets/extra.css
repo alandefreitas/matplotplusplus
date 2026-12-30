@@ -333,3 +333,101 @@
 .md-typeset details.design > summary::after {
   color: var(--brand-design);
 }
+
+/* Long lines of code wrap. The number and a deeper indent tell a new line from a wrapped one. */
+.md-typeset pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* The theme puts the lines in a grid, which is as wide as the longest line */
+.md-typeset pre > code.md-code__content {
+  grid-template-columns: minmax(0, 1fr);
+}
+.md-typeset .highlight code > [id^="__span-"] {
+  display: block;
+  padding-left: 7ch;
+  text-indent: -7ch;
+}
+/* The number is out of the flow, so the line cannot break between it and a long first word */
+.md-typeset .highlight code > [id^="__span-"]:has(> [data-linenos]) {
+  position: relative;
+  text-indent: -2ch;
+}
+.md-typeset .highlight [data-linenos]::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  float: none;
+  box-sizing: border-box;
+  width: 5ch;
+  margin: 0;
+  padding: 0 1.5ch 0 0;
+  text-align: right;
+  text-indent: 0;
+  box-shadow: none;
+}
+/* Declarations of the API reference have no numbers. Only some browsers can indent their wrapped lines. */
+@supports (text-indent: 8ch hanging each-line) {
+  .md-typeset pre.highlight > code {
+    text-indent: 8ch hanging each-line;
+  }
+}
+/* Drawings made of text keep their lines. The code of the home page has no numbers, so it does not wrap either. */
+.md-typeset .home-example .highlight code > [id^="__span-"] {
+  padding-left: 0;
+  text-indent: 0;
+}
+.md-typeset .home-example pre > code,
+.md-typeset .language-text pre > code {
+  grid-template-columns: none;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+/* Or the copy button of the theme adds an empty line after each line */
+.md-typeset .highlight code[data-md-copying] > [id^="__span-"] {
+  display: contents;
+}
+
+/* The content of a tab has a border, so it does not look like part of the text around it */
+.md-typeset .tabbed-set > .tabbed-labels {
+  box-shadow: 0 -0.05rem var(--brand-line) inset;
+}
+.md-typeset .tabbed-set > .tabbed-content {
+  border: 0.05rem solid var(--brand-line);
+  border-top: 0;
+}
+.md-typeset .tabbed-block {
+  padding: 0 0.8rem;
+}
+/* A tab with only code or only a picture has no space around it, or it looks like a box in a box */
+.md-typeset .tabbed-block:has(> .highlight:only-child),
+.md-typeset .tabbed-block:has(> p:only-child > img:only-child),
+.md-typeset .tabbed-block:has(> p:only-child > a:only-child > img:only-child) {
+  padding: 0;
+}
+.md-typeset .tabbed-block > .highlight:only-child,
+.md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) {
+  margin: 0;
+}
+.md-typeset .tabbed-block > .highlight:only-child > pre > code,
+.md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) img {
+  display: block;
+  margin-inline: auto;
+  border-radius: 0;
+}
+/* Code at the start of a tab with more text keeps some space from the line of the labels */
+.md-typeset .tabbed-block > .highlight:first-child:not(:only-child) > pre {
+  margin-top: 0.8rem;
+}
+.md-typeset .tabbed-block > .highlight:first-child:not(:only-child) > pre > code {
+  border-radius: 0.4rem;
+}
+/* In the dark mode, the light background of a picture fills its tab, for the same reason */
+[data-md-color-scheme="slate"] .md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) {
+  background-color: #fff;
+  filter: brightness(0.8);
+}
+[data-md-color-scheme="slate"] .md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) img {
+  background: none;
+  filter: none;
+}
