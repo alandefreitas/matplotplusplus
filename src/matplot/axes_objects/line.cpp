@@ -7,6 +7,7 @@
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
 #include <matplot/util/regex.h>
+#include <numeric>
 #include <sstream>
 
 namespace matplot {
@@ -543,7 +544,17 @@ namespace matplot {
     void line::run_draw_commands() {
         // ask axes to draw the line
         maybe_update_line_spec();
-        parent_->draw_path(x_data_, y_data_, line_spec_.color());
+        if (!visible_) {
+            return;
+        }
+        if (x_data_.empty()) {
+            // the same x values as in data_string(), xmin() and xmax()
+            std::vector<double> x(y_data_.size());
+            std::iota(x.begin(), x.end(), 1.);
+            parent_->draw_path(x, y_data_, line_spec_.color());
+        } else {
+            parent_->draw_path(x_data_, y_data_, line_spec_.color());
+        }
     }
 
 } // namespace matplot

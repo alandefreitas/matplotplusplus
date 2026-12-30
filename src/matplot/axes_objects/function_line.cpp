@@ -37,6 +37,11 @@ namespace matplot {
         return line::plot_string();
     }
 
+    void function_line::run_draw_commands() {
+        make_sure_data_is_preprocessed();
+        line::run_draw_commands();
+    }
+
     double function_line::xmax() {
         if (fn_x_ && !fn_y_ && !polar_) {
             return t_range_[1];

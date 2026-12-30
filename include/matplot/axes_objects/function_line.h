@@ -99,6 +99,13 @@ namespace matplot {
         */
         std::string plot_string() override;
 
+        /** Draw the function line on the parent axes with the backend
+
+            The function is sampled into x, y and z data before the line
+            path is drawn.
+        */
+        void run_draw_commands() override;
+
         /** Get the maximum x value of the line
 
             For a non-polar line y = f(x), the result is the upper end of

@@ -88,8 +88,9 @@ namespace matplot {
 
             Assigns the next color from the color order when the user did
             not set a color, then draws the x and y values as a path with
-            the line color. Markers, fill, impulse and z values are not
-            drawn by this function.
+            the line color. A line with no x values is drawn at 1, 2, 3,
+            and so on, and a hidden line is not drawn. Markers, fill,
+            impulse and z values are not drawn by this function.
         */
         void run_draw_commands() override;
 
