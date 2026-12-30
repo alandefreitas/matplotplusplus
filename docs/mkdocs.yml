@@ -941,7 +941,12 @@ nav:
       - Shapes and Boxes: user/annotations/shapes.md
     - Backends: user/backends.md
     - User Community:
-      - Get Involved: user/community/get-involved.md
+      - user/community/index.md
+      - Ask for Help: user/community/ask-for-help.md
+      - Report an Issue: user/community/report-an-issue.md
+      - Propose an Idea: user/community/propose-an-idea.md
+      - Cite Matplot++: user/community/cite.md
+      - License: user/community/license.md
       - Contributors: user/community/contributors.md
   - Contributor Guide:
     - Getting Started:
@@ -1043,7 +1048,7 @@ plugins:
         coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
         community/contributing-guidelines.md: contributor/getting-started/environment.md
         community/contributors.md: user/community/contributors.md
-        community/get-involved.md: user/community/get-involved.md
+        community/get-involved.md: user/community/index.md
         community/ideas-and-roadmap.md: contributor/getting-started/contribution-types.md
         contribute/codebase-layout.md: contributor/codebase-layout.md
         contributor/brand.md: contributor/documentation/brand.md
@@ -1129,6 +1134,7 @@ plugins:
         user/coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
         user/coding-styles/ranges.md: user/data-and-plots/pass-data.md
         user/coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
+        user/community/get-involved.md: user/community/index.md
         user/exporting/saving-manually.md: user/figures/save-a-figure.md#saving-manually
         user/exporting/saving-programatically.md: user/figures/save-a-figure.md
         user/integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md

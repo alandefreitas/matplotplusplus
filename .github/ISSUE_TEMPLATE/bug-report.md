@@ -18,6 +18,15 @@ assignees: ''
 **Describe the bug**
 <!--Please be civil. This is an environment for collaboration.-->
 
+**Small Program**
+<!--The shortest code that shows the problem-->
+
+```cpp
+```
+
+**Picture**
+<!--If the problem is in the plot: what you get and what you expected-->
+
 **Steps to Reproduce**
 
 ```bash
@@ -43,6 +52,8 @@ cmake .. <options> -DCMAKE_BUILD_TYPE=Release
 - [ ] *cross-platform issue - macos*
 
 **Environment Details:**
+ - Matplot++ version (release tag or commit):
+ - Gnuplot version (`gnuplot --version`):
  - OS: 
  - OS Version: 
  - Compiler:
