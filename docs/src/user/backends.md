@@ -17,3 +17,9 @@ If you're in a hurry, here is a summary of the backends we have and the backends
 * AGG
     * Pros: Great for vector graphics
     * Cons: Unmaintained, 2D only, and non-interactive by itself <sup>see [1](https://github.com/ghaerr/agg-2.6#roadmap), [2](https://github.com/mapnik/mapnik/wiki/MapnikRenderers), [3](http://www.antigrain.com/) </sup>
+
+??? design "Design rationale: a native C++ library"
+
+    --8<-- "docs/src/reference/design-rationale/native-cpp-library.md:users"
+
+    [The full design rationale](../reference/design-rationale/native-cpp-library.md)

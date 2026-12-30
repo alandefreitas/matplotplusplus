@@ -2,6 +2,8 @@
 
 Why some things in Matplot++ are the way they are. Each page tells how we got to a decision, the rule for contributors, and what it means for users.
 
+- [Design Goals](design-goals.md): what the library is for, and what it should make easy
+- [A Native C++ Library](native-cpp-library.md): why not bindings, exported data, GUI widgets or raw Gnuplot
 - [Functions and Objects](functions-and-objects.md): every plot as a free-standing function and as a method
 - [Reactive Figures](reactive-figures.md): figures that draw on each change, or only when asked
 - [Any Range as Data](any-range-as-data.md): plotting any range of values convertible to `double`

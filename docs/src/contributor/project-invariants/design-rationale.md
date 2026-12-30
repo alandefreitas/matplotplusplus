@@ -36,6 +36,18 @@ CI checks the pages. To check your branch against `master`:
 python3 -I utils/lint/lint.py
 ```
 
+## Design Goals
+
+--8<-- "docs/src/reference/design-rationale/design-goals.md:contributors"
+
+[How we got to this rule](../../reference/design-rationale/design-goals.md)
+
+## A Native C++ Library
+
+--8<-- "docs/src/reference/design-rationale/native-cpp-library.md:contributors"
+
+[How we got to this rule](../../reference/design-rationale/native-cpp-library.md)
+
 ## Functions and Objects
 
 --8<-- "docs/src/reference/design-rationale/functions-and-objects.md:contributors"

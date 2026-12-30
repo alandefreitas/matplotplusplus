@@ -962,6 +962,8 @@ nav:
       - reference/index.md
     - Design Rationale:
       - reference/design-rationale/index.md
+      - Design Goals: reference/design-rationale/design-goals.md
+      - A Native C++ Library: reference/design-rationale/native-cpp-library.md
       - Functions and Objects: reference/design-rationale/functions-and-objects.md
       - Reactive Figures: reference/design-rationale/reactive-figures.md
       - Any Range as Data: reference/design-rationale/any-range-as-data.md
