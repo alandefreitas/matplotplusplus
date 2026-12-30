@@ -8,7 +8,7 @@ You have some numbers and want to see them. Plot them, then show the window:
 
 ![A window with a line plot of the squares of 1 to 4](../img/figures/first-figure.svg)
 
-`plot` draws the line, and `show` keeps the window open until you press Enter in the console. The default [backend](../backends.md) draws with gnuplot, so [install it](../getting-started/installation.md) first. The lines above go in `main`, with `using namespace matplot;`: [Usage](../getting-started/installation.md#usage) shows how to build a program.
+`plot` draws the line, and `show` keeps the window open until you press Enter in the console. The default [backend](../backends.md) draws with gnuplot, so [install it](../getting-started/installation.md) first. The lines above go in `main`, with `using namespace matplot;`: [Basic Usage](../getting-started/basic-usage.md) shows how to build a program.
 
 ## What Is in a Figure
 

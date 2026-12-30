@@ -44,7 +44,7 @@ In `plot(x, y)`, `x` and `y` are [any value ranges](pass-data.md).
 * Plots in this category depend on the [`line`][matplot::line] object. This object stores data for two or three-dimensional lines.
 * The `stair` object renders the line with stairs between data points to denote discrete data.
 * The `error bar` object includes extra lines to represent error around data points.
-* Log plots are utility functions that adjust the x or y axes to a logarithmic scale.
+* Log plots are utility functions that adjust the x or y axes to a [logarithmic scale](../axes-and-subplots/log-scales.md).
 
 ### Area
 

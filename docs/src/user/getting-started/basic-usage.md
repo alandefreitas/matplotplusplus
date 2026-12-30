@@ -8,7 +8,7 @@ You have [installed the library](installation.md) and want to see a plot from yo
 --8<-- "tests/integration/main.cpp:program"
 ```
 
-`plot` draws a line through the numbers, and `show` keeps the window open. [Control When a Figure Is Drawn](../figures/when-a-figure-is-drawn.md) says more about it.
+`plot` draws a line through the numbers, and `show` keeps the window open. [Show Your First Figure](../figures/first-figure.md) explains what these calls create, and [Control When a Figure Is Drawn](../figures/when-a-figure-is-drawn.md) says more about `show`.
 
 ## Build It
 

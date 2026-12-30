@@ -67,13 +67,8 @@ double largest_error(size_t n) {
 void plot_temperature(axes_handle ax) {
     auto [x, y] = meshgrid(linspace(0., 1., 65));
     const auto temperature = solve_plate(64);
-    // A color for each 10 degrees. The two levels around 0 give the band from
-    // 0 to 10 degrees its own color, down to the edges of the plate
-    vector<double> levels = {-0.001, 0.001};
-    for (double level : iota(10., 10., 100.)) {
-        levels.push_back(level);
-    }
-    auto bands = ax->contourf(x, y, temperature, levels);
+    // A color for each 10 degrees
+    auto bands = ax->contourf(x, y, temperature, iota(0., 10., 100.));
     // No lines between the bands, the colors show the levels. The line color
     // is {transparency, red, green, blue}
     bands->color({1.f, 0.f, 0.f, 0.f});

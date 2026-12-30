@@ -29,7 +29,7 @@ The names are close to both. Here are the same calls side by side, after `using 
 
 Watch out for these:
 
-* `subplot` counts the cells from 0, not from 1.
+* `subplot` [counts the cells](../axes-and-subplots/subplots.md) from 0, not from 1.
 * A new plot replaces the one before, unless you call `hold(on)`.
 * `show()` waits until you press Enter in the console.
 
