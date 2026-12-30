@@ -234,6 +234,18 @@ jobs:
           sed 's/find_package(matplot /find_package(Matplot++ /' tests/integration/CMakeLists.txt > old-name/CMakeLists.txt
           cmake -S old-name -B old-name/build -D Matplot++_ROOT="$MATPLOT_PREFIX"
 
+      # The script of the root, which installs the dependencies that are missing
+      # in the container, such as Gnuplot
+      - name: Bootstrap script
+        if: matrix.is-main && !matrix.has-factors && matrix.compiler == 'gcc'
+        env:
+          CC: ${{ steps.setup-cpp.outputs.cc || matrix.cc }}
+          CXX: ${{ steps.setup-cpp.outputs.cxx || matrix.cxx }}
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          command -v python3 || { apt-get update && apt-get install -y python3; }
+          python3 bootstrap.py --yes --prefix "$MATPLOT_PREFIX-bootstrap"
+
       # The documentation does not offer FetchContent, but it has to keep
       # working. It builds the library again, so only two entries do it
       - name: CMake FetchContent

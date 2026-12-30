@@ -32,6 +32,8 @@ The top level also holds these files:
 | `Matplot++Config.cmake.in` | The template of the CMake package config |
 | `LICENSE` | The license |
 | `README.md` | The readme |
+| `bootstrap.py` | The script that installs the dependencies and the library |
+| `justfile` | The recipes of [just](https://just.systems) for contributors |
 
 Tools need these entries at the top level too:
 

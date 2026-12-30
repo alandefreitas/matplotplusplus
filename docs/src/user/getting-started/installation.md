@@ -1,5 +1,7 @@
 # Installation
 
+The [Bootstrap Script](bootstrap.md) does the steps of this page for you.
+
 ## Download
 
 === "Release"

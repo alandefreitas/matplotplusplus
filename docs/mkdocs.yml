@@ -909,6 +909,7 @@ nav:
   - User Guide:
     - Getting Started:
       - Installation: user/getting-started/installation.md
+      - Bootstrap Script: user/getting-started/bootstrap.md
     - Common Scenarios:
       - Logistics: user/common-scenarios/logistics.md
     - Figures:

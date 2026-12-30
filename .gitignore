@@ -68,7 +68,6 @@ gh-md-toc
 # Local files
 /local
 /temp
-/justfile
 /.gdbinit
 /.lldbinit
 /.roadmap

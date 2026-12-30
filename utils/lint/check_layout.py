@@ -88,6 +88,8 @@ ALLOWED_FILES = (
     "Matplot++Config.cmake.in",
     "LICENSE",
     "README.md",
+    "bootstrap.py",
+    "justfile",
 )
 
 TOLERATED = (
