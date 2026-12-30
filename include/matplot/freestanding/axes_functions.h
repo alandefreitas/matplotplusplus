@@ -15,7 +15,7 @@ namespace matplot {
 
         The new axes starts at the default position and becomes the
         current axes. If axes already occupy that position, the existing
-        axes is returned instead.
+        axes becomes the current one and is returned instead.
 
         @return Handle to the new or existing axes
     */
@@ -26,7 +26,8 @@ namespace matplot {
 
         The new axes starts at the default position and becomes the
         current axes of the figure. If axes already occupy that position,
-        they are returned unless `replace_if_overlap` is true.
+        they become the current ones and are returned, unless
+        `replace_if_overlap` is true.
 
         @param parent Figure that receives the axes
         @param replace_if_overlap True to remove axes that overlap the new
@@ -50,8 +51,8 @@ namespace matplot {
     /** Put existing axes in a figure
 
         The axes is added to the figure and made the current axes. If axes
-        already occupy the same position, they are returned unless
-        `replace_if_overlap` is true.
+        already occupy the same position, they become the current ones and
+        are returned, unless `replace_if_overlap` is true.
 
         @param h Axes to put in the figure
         @param parent Figure that receives the axes
@@ -222,8 +223,8 @@ namespace matplot {
 
         The cells count from 0 at the top left, moving right and then
         down. Axes that overlap the new position are removed. When axes
-        already occupy the cell, they are returned unless
-        `replace_if_same_position` is true.
+        already occupy the cell, they become the current ones and are
+        returned, unless `replace_if_same_position` is true.
 
         @param rows Number of subplot rows
         @param cols Number of subplot columns
@@ -240,8 +241,8 @@ namespace matplot {
 
         The cells count from 0 at the top left, moving right and then
         down. Axes that overlap the new position are removed. When axes
-        already occupy the cell, they are returned unless
-        `replace_if_same_position` is true.
+        already occupy the cell, they become the current ones and are
+        returned, unless `replace_if_same_position` is true.
 
         @param f Figure that receives the subplot
         @param rows Number of subplot rows
@@ -261,7 +262,8 @@ namespace matplot {
 
         The position of the axes is set to the cell. When the axes is not
         yet in the current figure, it is added and axes that overlap its
-        position are removed.
+        position are removed. An axes already in the figure becomes the
+        current axes.
 
         @param rows Number of subplot rows
         @param cols Number of subplot columns
@@ -297,8 +299,9 @@ namespace matplot {
 
         The position is {x, y, width, height} as fractions of the figure
         size, from 0 to 1. Axes that overlap the new position are removed.
-        When axes already occupy the exact position, they are returned
-        unless `replace_if_same_position` is true.
+        When axes already occupy the exact position, they become the
+        current ones and are returned, unless `replace_if_same_position` is
+        true.
 
         @param f Figure that receives the axes
         @param position Left, bottom, width and height of the axes, from
@@ -314,8 +317,9 @@ namespace matplot {
 
         The position is {x, y, width, height} as fractions of the figure
         size, from 0 to 1. Axes that overlap the new position are removed.
-        When axes already occupy the exact position, they are returned
-        unless `replace_if_same_position` is true.
+        When axes already occupy the exact position, they become the
+        current ones and are returned, unless `replace_if_same_position` is
+        true.
 
         @param position Left, bottom, width and height of the axes, from
         0 to 1
@@ -370,14 +374,16 @@ namespace matplot {
 
         With the layout from `tiledlayout()` without arguments, the grid
         grows by a row or a column when all cells are used. In a fixed
-        grid, the position wraps to the first cell and its existing axes
-        is returned.
+        grid, the position wraps to the first cell, and its existing axes
+        becomes the current one and is returned.
 
         @return Handle to the axes of the tile
     */
     MATPLOT_EXPORTS
     axes_handle nexttile();
     /** Add the tile at a given position in the tiled layout
+
+        The axes of the tile, new or existing, become the current axes.
 
         @param index Position of the tile, counting from 0
         @return Handle to the axes of the tile
@@ -1569,10 +1575,9 @@ namespace matplot {
 
     /** Make the axes box square
 
-        It fits the x and y limits to the current box as `axis(equal)` does,
-        then shrinks the longer side of the axes so the width equals the
-        height. The axes stays centered. The limits are not fitted again, so
-        one unit can have different lengths on x and y.
+        It shrinks the longer side of the axes so the width equals the
+        height. The axes stays centered. The limits do not change, so one unit
+        can have different lengths on x and y.
 
         @param square Keyword for a square axes box
     */

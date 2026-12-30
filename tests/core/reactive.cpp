@@ -175,7 +175,119 @@ void check_save() {
           "save sends commands to a drawing backend");
 }
 
+// Keeps the position and size it receives
+class geometry_backend : public recording_backend {
+  public:
+    using backend_interface::height;
+    using backend_interface::position_x;
+    using backend_interface::position_y;
+    using backend_interface::width;
+    unsigned width() override { return 800; }
+    unsigned height() override { return 400; }
+    void position_x(unsigned x) override { add("x", x); }
+    void position_y(unsigned y) override { add("y", y); }
+    void width(unsigned w) override { add("w", w); }
+    void height(unsigned h) override { add("h", h); }
+    void add(const std::string &name, unsigned value) {
+        calls += name + "=" + std::to_string(value) + " ";
+    }
+
+    std::string calls;
+};
+
+// A cell that already has axes makes them the current ones again
+void check_current_axes() {
+    auto f = matplot::figure_no_backend(true);
+    auto first = f->add_subplot(1, 2, 0);
+    auto second = f->add_subplot(1, 2, 1);
+    check(f->add_subplot(1, 2, 0, first) == first && f->current_axes() == first,
+          "current axes after add_subplot with axes");
+    f->current_axes(second);
+    check(f->add_subplot(1, 2, 0) == first && f->current_axes() == first,
+          "current axes after add_subplot");
+    f->add_subplot(1, 2, 1);
+    f->tiledlayout(1, 2);
+    first = f->nexttile();
+    f->nexttile();
+    check(f->nexttile() == first && f->current_axes() == first,
+          "current axes after nexttile");
+}
+
+// clear() does not choose the grid for the user: log axes keep their grids
+void check_grid_after_clear() {
+    auto f = matplot::figure_no_backend(true);
+    auto backend = std::make_shared<recording_backend>();
+    f->backend(backend);
+    auto ax = f->current_axes();
+    const std::vector<double> x = {1, 10, 100};
+    for (int i = 0; i < 2; ++i) {
+        ax->loglog(x, x);
+        std::string grid = draw_grid(f, *backend);
+        check(contains(grid, " xtics mxtics ytics mytics"),
+              "log grid after " + std::to_string(i) + " clear(): " + grid);
+        ax->clear();
+    }
+    ax->x_minor_grid(true);
+    ax->clear();
+    check(!ax->x_minor_grid(), "clear() turns the minor grid off");
+
+    // A minor grid turned off by the user stays off
+    auto g = matplot::figure_no_backend(true);
+    g->backend(backend);
+    ax = g->current_axes();
+    ax->loglog(x, x);
+    ax->x_minor_grid(false);
+    ax->clear();
+    ax->loglog(x, x);
+    std::string grid = draw_grid(g, *backend);
+    check(contains(grid, " xtics ytics mytics"),
+          "x_minor_grid(false) after clear(): " + grid);
+}
+
+// A figure without a backend keeps what it is told and has default sizes
+void check_no_backend() {
+    auto f = matplot::figure_no_backend(true);
+    auto ax = f->current_axes();
+    check(f->width() == 560 && f->height() == 420, "default size");
+    check(f->x_position() == 680 && f->y_position() == 558,
+          "default position");
+    check(!f->should_close(), "should_close without a backend");
+    ax->xlim({1, 2});
+    check(ax->xlim()[0] == 1 && ax->xlim()[1] == 2, "xlim without a backend");
+    check(contains(ax->x_axis().label_string(), "\"\""),
+          "label without a backend");
+    ax->run_command("unset key");
+    ax->plot(std::vector<double>{1, 2});
+    ax->axis(matplot::equal);
+
+    // The position and size set without a backend
+    f->x_position(5);
+    check(f->x_position() == 5 && f->y_position() == 558, "x_position is kept");
+    f->position({1, 2, 300, 200});
+    check(f->position() == std::array<unsigned, 4>{1, 2, 300, 200},
+          "position is kept");
+    check(!f->backend(), "the position needs no backend");
+
+    // A backend given by the program only receives what was set
+    auto all = std::make_shared<geometry_backend>();
+    f->backend(all);
+    check(all->calls == "x=1 y=2 w=300 h=200 ", "kept values: " + all->calls);
+    auto g = matplot::figure_no_backend(true);
+    g->height(100);
+    auto one = std::make_shared<geometry_backend>();
+    g->backend(one);
+    check(one->calls == "h=100 " && g->width() == 800,
+          "only the values set: " + one->calls);
+    // and they are given only once
+    auto next = std::make_shared<geometry_backend>();
+    g->backend(next);
+    check(next->calls.empty(), "values given twice: " + next->calls);
+}
+
 int main() {
+    check_current_axes();
+    check_grid_after_clear();
+    check_no_backend();
     auto f = matplot::figure(true);
     auto backend = std::make_shared<recording_backend>();
     f->backend(backend);

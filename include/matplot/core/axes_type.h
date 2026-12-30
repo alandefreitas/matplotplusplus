@@ -230,10 +230,9 @@ namespace matplot {
 
         /** Make the axes box square
 
-            Fits the x and y limits to the current box as `axis(equal)` does,
-            then shrinks the longer side of the axes so the width equals the
-            height. The axes stays centered. The limits are not fitted again,
-            so one unit can have different lengths on x and y.
+            Shrinks the longer side of the axes so the width equals the
+            height. The axes stays centered. The limits do not change, so one
+            unit can have different lengths on x and y.
 
             @param square Keyword tag `square`
         */
@@ -1805,7 +1804,9 @@ namespace matplot {
 
             Removes the children and legend, resets the color order index,
             switches the x, y, y2 and z limits to automatic, unreverses the x
-            and y axes and turns off the minor grid.
+            and y axes and turns off the minor grid. Log scales show the
+            minor grid again, unless grid(), minor_grid(), x_grid() or
+            x_minor_grid() (or their y and z versions) chose the grid.
         */
         void clear();
 

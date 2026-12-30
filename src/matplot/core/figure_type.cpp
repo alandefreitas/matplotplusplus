@@ -9,6 +9,7 @@
 #include <matplot/core/figure_type.h>
 #include <matplot/util/common.h>
 #include <sstream>
+#include <utility>
 
 namespace matplot {
     namespace {
@@ -44,20 +45,47 @@ namespace matplot {
 #endif
 
     void figure_type::include_comment(const std::string &text) {
-        backend_->include_comment(text);
+        if (backend_) {
+            backend_->include_comment(text);
+        }
     }
 
     void figure_type::run_command(const std::string &command) {
-        backend_->run_command(command);
+        if (backend_) {
+            backend_->run_command(command);
+        }
+    }
+
+    void figure_type::require_backend() {
+        if (backend_ == nullptr) {
+            backend(create_default_backend());
+        }
+    }
+
+    void figure_type::apply_geometry() {
+        if (backend_ == nullptr) {
+            return;
+        }
+        const auto [x, y, w, h] = std::exchange(geometry_, {});
+        if (x) {
+            backend_->position_x(*x);
+        }
+        if (y) {
+            backend_->position_y(*y);
+        }
+        if (w) {
+            backend_->width(*w);
+        }
+        if (h) {
+            backend_->height(*h);
+        }
     }
 
     void figure_type::draw() {
         // if there's no backend, then we use the default
+        require_backend();
         if (backend_ == nullptr) {
-            backend_ = create_default_backend();
-            if (backend_ == nullptr) {
-                return;
-            }
+            return;
         }
 
         // we cannot call draw if we are already drawing
@@ -142,7 +170,10 @@ namespace matplot {
         }
     }
 
-    void figure_type::show() { backend_->show(this); }
+    void figure_type::show() {
+        require_backend();
+        backend_->show(this);
+    }
 
     void figure_type::touch() {
         if (!quiet_mode_) {
@@ -158,6 +189,7 @@ namespace matplot {
     bool figure_type::save(const std::string &filename,
                            const std::string &format) {
         try {
+            require_backend();
             auto poutput = backend_->output();
             auto pformat = backend_->output_format();
             const bool ok = backend_->output(filename, format);
@@ -174,6 +206,7 @@ namespace matplot {
 
     bool figure_type::save(const std::string &filename) {
         try {
+            require_backend();
             auto pout = backend_->output();
             auto pformat = backend_->output_format();
             const bool ok = backend_->output(filename);
@@ -225,10 +258,8 @@ namespace matplot {
     color_array figure_type::color() const { return color_; }
 
     void figure_type::position(const std::array<unsigned, 4> &c) {
-        backend_->position_x(c[0]);
-        backend_->position_y(c[1]);
-        backend_->width(c[2]);
-        backend_->height(c[3]);
+        geometry_ = {c[0], c[1], c[2], c[3]};
+        apply_geometry();
         touch();
     }
 
@@ -236,11 +267,12 @@ namespace matplot {
         // get x_position from the backend because the user
         // might have changed it manually by dragging the
         // window
-        return backend_->position_x();
+        return backend_ ? backend_->position_x() : geometry_[0].value_or(680);
     }
 
     void figure_type::x_position(unsigned x) {
-        backend_->position_x(x);
+        geometry_[0] = x;
+        apply_geometry();
         touch();
     }
 
@@ -248,11 +280,12 @@ namespace matplot {
         // get y_position from the backend because the user
         // might have changed it manually by dragging the
         // window
-        return backend_->position_y();
+        return backend_ ? backend_->position_y() : geometry_[1].value_or(558);
     }
 
     void figure_type::y_position(unsigned y) {
-        backend_->position_y(y);
+        geometry_[1] = y;
+        apply_geometry();
         touch();
     }
 
@@ -260,11 +293,12 @@ namespace matplot {
         // get width from the backend because the user
         // might have changed it manually by dragging the
         // window
-        return backend_->width();
+        return backend_ ? backend_->width() : geometry_[2].value_or(560);
     }
 
     void figure_type::width(unsigned w) {
-        backend_->width(w);
+        geometry_[2] = w;
+        apply_geometry();
         touch();
     }
 
@@ -272,11 +306,12 @@ namespace matplot {
         // get height from the backend because the user
         // might have changed it manually by dragging the
         // window
-        return backend_->height();
+        return backend_ ? backend_->height() : geometry_[3].value_or(420);
     }
 
     void figure_type::height(unsigned h) {
-        backend_->height(h);
+        geometry_[3] = h;
+        apply_geometry();
         touch();
     }
 
@@ -285,14 +320,16 @@ namespace matplot {
     }
 
     void figure_type::position(unsigned x, unsigned y) {
-        backend_->position_x(x);
-        backend_->position_y(y);
+        geometry_[0] = x;
+        geometry_[1] = y;
+        apply_geometry();
         touch();
     }
 
     void figure_type::size(unsigned w, unsigned h) {
-        backend_->width(w);
-        backend_->height(h);
+        geometry_[2] = w;
+        geometry_[3] = h;
+        apply_geometry();
         touch();
     }
 
@@ -330,6 +367,7 @@ namespace matplot {
             if (replace_if_same_position) {
                 children_.erase(it);
             } else {
+                current_axes_ = *it;
                 return *it;
             }
         }
@@ -438,6 +476,7 @@ namespace matplot {
         if (it == children_.end()) {
             return add_axes(ax, true, false);
         }
+        current_axes_ = ax;
         return ax;
     }
 
@@ -901,8 +940,11 @@ namespace matplot {
     void figure_type::backend(
         const std::shared_ptr<backend::backend_interface> &new_backend) {
         backend_ = new_backend;
+        apply_geometry();
     }
 
-    bool figure_type::should_close() { return backend_->should_close(); }
+    bool figure_type::should_close() {
+        return backend_ && backend_->should_close();
+    }
 
 } // namespace matplot

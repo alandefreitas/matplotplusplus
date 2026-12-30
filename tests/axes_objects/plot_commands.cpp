@@ -1,5 +1,9 @@
+#include <algorithm>
+#include <cmath>
 #include <iostream>
 #include <matplot/matplot.h>
+#include <set>
+#include <sstream>
 
 using bar_type = matplot::error_bar::type;
 
@@ -35,7 +39,131 @@ void check_axes(const std::string &name, Handle h, size_t layers) {
           right);
 }
 
+// Each '-' of a filled contour needs its block of data, which ends with "e"
+void check_contourf_data() {
+    auto f = matplot::figure_no_backend(true);
+    auto ax = f->current_axes();
+    auto [x, y] = matplot::meshgrid(matplot::iota(0., 1., 2.));
+    const std::vector<std::vector<double>> z = {
+        {0, 5, 10}, {5, 50, 15}, {10, 15, 100}};
+    // The first level is below, at and above the minimum of the data
+    for (double first : {-1., 0., 1.}) {
+        auto c = ax->contourf(x, y, z, {first, 10, 50, 100});
+        std::string command = c->plot_string();
+        std::string data = "\n" + c->data_string();
+        data.erase(std::remove(data.begin(), data.end(), ' '), data.end());
+        check(count(command, "'-'") == count(data, "\ne\n"),
+              "contourf data from level " + std::to_string(first), command);
+    }
+}
+
+// Levels from the minimum to the maximum give one color to each band
+void check_contourf_colors() {
+    auto f = matplot::figure_no_backend(true);
+    auto ax = f->current_axes();
+    auto [x, y] = matplot::meshgrid(matplot::iota(0., 1., 10.));
+    auto z = matplot::transform(x, y, [](double x, double y) {
+        return 100 * std::exp(-((x - 5) * (x - 5) + (y - 5) * (y - 5)) / 8);
+    });
+    z[0][0] = 0;
+    auto c = ax->contourf(x, y, z, matplot::iota(0., 10., 100.));
+    std::istringstream data(c->data_string());
+    std::set<double> colors;
+    std::string line;
+    double background = -1;
+    while (std::getline(data, line)) {
+        std::istringstream values(line);
+        double px, py, color;
+        if (values >> px >> py >> color) {
+            if (colors.empty()) {
+                background = color;
+            }
+            colors.insert(color);
+        }
+    }
+    check(background == 0, "contourf background", std::to_string(background));
+    for (double level : matplot::iota(0., 10., 90.)) {
+        check(colors.count(level) == 1, "contourf band color",
+              std::to_string(level));
+    }
+}
+
+// The color of each filled polygon, which is the one of its first point
+std::vector<double> polygon_colors(const std::string &data_string) {
+    std::istringstream data(data_string);
+    std::vector<double> colors;
+    std::string line;
+    bool first = true;
+    while (std::getline(data, line)) {
+        std::istringstream values(line);
+        double x, y, color;
+        if (first && values >> x >> y >> color) {
+            colors.push_back(color);
+            first = false;
+        }
+        const size_t text = line.find_first_not_of(' ');
+        if (text != std::string::npos && line.substr(text) == "e") {
+            first = true;
+        }
+    }
+    return colors;
+}
+
+// A hole in a band has the color of the band above it, around a peak, or
+// below it, around a bowl
+void check_contourf_hole_colors() {
+    auto [x, y] = matplot::meshgrid(matplot::iota(0., 1., 10.));
+    for (bool bowl : {false, true}) {
+        auto f = matplot::figure_no_backend(true);
+        auto z = matplot::transform(x, y, [&](double x, double y) {
+            const double peak =
+                100 * std::exp(-((x - 5) * (x - 5) + (y - 5) * (y - 5)) / 8);
+            return bowl ? 100 - peak : peak;
+        });
+        if (!bowl) {
+            z[0][0] = 0;
+        }
+        auto c = f->current_axes()->contourf(x, y, z,
+                                             matplot::iota(0., 10., 100.));
+        // the background, then each band, the largest first, and its hole.
+        // The smallest band has no hole.
+        std::vector<double> expected = {0};
+        for (int i = 0; i < 9; ++i) {
+            const double level = bowl ? 90 - 10 * i : 10 * i;
+            expected.push_back(level);
+            expected.push_back(bowl ? level - 10 : level + 10);
+        }
+        expected.push_back(bowl ? 0 : 90);
+        const std::vector<double> colors = polygon_colors(c->data_string());
+        std::string got;
+        for (double color : colors) {
+            got += std::to_string(static_cast<int>(color)) + " ";
+        }
+        check(colors == expected,
+              bowl ? "contourf holes of a bowl" : "contourf holes of a peak",
+              got);
+    }
+}
+
+void check_axis_square() {
+    auto f = matplot::figure_no_backend(true);
+    auto ax = f->current_axes();
+    ax->plot(std::vector<double>{-1, 1}, std::vector<double>{-1, 1});
+    ax->axis(matplot::square);
+    check(ax->x_axis().limits_mode_auto() && ax->y_axis().limits_mode_auto(),
+          "axis(square) limits", "automatic limits became manual");
+    const float width = ax->width() * f->width();
+    const float height = ax->height() * f->height();
+    check(std::abs(width - height) < 0.5f, "axis(square) box",
+          std::to_string(width) + " x " + std::to_string(height));
+}
+
 int main() {
+    check_contourf_data();
+    check_contourf_colors();
+    check_contourf_hole_colors();
+    check_axis_square();
+
     auto f = matplot::figure(true);
     auto ax = f->current_axes();
     ax->hold(true);

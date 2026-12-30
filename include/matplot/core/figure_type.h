@@ -9,6 +9,7 @@
 #include <matplot/util/colors.h>
 #include <matplot/util/handle_types.h>
 #include <matplot/util/popen.h>
+#include <optional>
 #include <matplot/detail/config.h>
 #include <stdio.h>
 #include <string>
@@ -78,7 +79,7 @@ namespace matplot {
 
             The new axes becomes the current axes. If axes already occupy the
             default position and `replace_if_overlap` is false, those axes
-            are returned instead.
+            become the current ones and are returned instead.
 
             @param replace_if_overlap True to remove axes that overlap the new
             axes, including axes in the same position
@@ -101,9 +102,10 @@ namespace matplot {
         /** Put existing axes in the figure
 
             If axes already occupy the exact position, they are replaced when
-            `replace_if_same_position` is true and returned otherwise. When
-            `replace_if_overlap` is true, axes that overlap the new position
-            are removed. The axes becomes the current axes.
+            `replace_if_same_position` is true. Otherwise, they become the
+            current axes and are returned. When `replace_if_overlap` is true,
+            axes that overlap the new position are removed. The added axes
+            becomes the current axes.
 
             @param ax Handle to the axes to add
             @param replace_if_overlap True to remove axes that overlap the new
@@ -121,8 +123,8 @@ namespace matplot {
 
             Cells count from 0 at the top left, moving right and then down.
             Axes that overlap the new position are removed. When axes already
-            occupy the cell, they are returned unless
-            `replace_if_same_position` is true. A grid with one row and one
+            occupy the cell, they become the current axes and are returned,
+            unless `replace_if_same_position` is true. A grid with one row and one
             column and cell 0 creates axes at the default position.
 
             @param rows Number of subplot rows
@@ -141,7 +143,7 @@ namespace matplot {
             The position of the axes is set to the cell. When the axes is not
             yet in the figure, it is added and axes overlapping the cell are
             removed; when axes already occupy the cell, their handle is
-            returned.
+            returned. An axes already in the figure becomes the current axes.
 
             @param rows Number of subplot rows
             @param cols Number of subplot columns
@@ -177,8 +179,9 @@ namespace matplot {
 
             The position is {x, y, width, height} as fractions of the figure
             size, from 0 to 1. Axes that overlap the new position are
-            removed. When axes already occupy the exact position, they are
-            returned unless `replace_if_same_position` is true.
+            removed. When axes already occupy the exact position, they become
+            the current axes and are returned, unless
+            `replace_if_same_position` is true.
 
             @param position Left, bottom, width and height of the axes, from
             0 to 1
@@ -205,14 +208,16 @@ namespace matplot {
 
             When the layout has one row and one column, the grid grows by a
             row or a column when all cells are full. In any other grid, the
-            position wraps to the first cells and the axes already there is
-            returned.
+            position wraps to the first cells, and the axes already there
+            become the current ones and are returned.
 
             @return Handle to the axes of the tile
         */
         axes_handle nexttile();
 
         /** Add the tile at a given position in the tiled layout
+
+            The axes of the tile, new or existing, become the current axes.
 
             @param index Position of the tile, counting from 0
             @return Handle to the axes of the tile
@@ -425,15 +430,17 @@ namespace matplot {
       public /* figure properties */:
         /** Backend that draws the figure
 
-            The pointer is null until draw() creates the default backend for
-            the first time, or until backend() sets one.
+            The pointer is null until backend() sets one, or until the figure
+            creates the default backend in draw(), show() or save().
 
             @return Shared pointer to the backend
         */
         const std::shared_ptr<backend::backend_interface> &backend() const;
         /** Set the backend that draws the figure
 
-            It does not redraw the figure.
+            It does not redraw the figure. It receives the position and size
+            set while the figure had no backend; values never set stay as
+            the backend has them.
 
             @param new_backend Shared pointer to the backend, or nullptr to
             let draw() create the default backend
@@ -555,7 +562,8 @@ namespace matplot {
         /** Horizontal position of the window
 
             Matplot++ asks the backend because the user might have moved the
-            window manually.
+            window manually. Without a backend, it is the value
+            set before, or the default.
 
             @return Position in pixels along the x axis; 680 in the default
             gnuplot backend
@@ -569,7 +577,8 @@ namespace matplot {
         /** Vertical position of the window
 
             Matplot++ asks the backend because the user might have moved the
-            window manually.
+            window manually. Without a backend, it is the value
+            set before, or the default.
 
             @return Position in pixels along the y axis; 558 in the default
             gnuplot backend
@@ -583,7 +592,8 @@ namespace matplot {
         /** Width of the window
 
             Matplot++ asks the backend because the user might have changed
-            the width manually.
+            the width manually. Without a backend, it is the value
+            set before, or the default.
 
             @return Width in pixels; 560 in the default gnuplot backend
         */
@@ -596,7 +606,8 @@ namespace matplot {
         /** Height of the window
 
             Matplot++ asks the backend because the user might have changed
-            the height manually.
+            the height manually. Without a backend, it is the value
+            set before, or the default.
 
             @return Height in pixels; 420 in the default gnuplot backend
         */
@@ -700,8 +711,8 @@ namespace matplot {
 
         /** True if the figure has a backend
 
-            A figure gets the default backend when draw() is called for the
-            first time, or when backend() sets one.
+            A figure gets a backend from backend(), or gets the default one
+            in draw(), show() or save().
 
             @return True if the backend pointer is not null
         */
@@ -788,10 +799,15 @@ namespace matplot {
 
       private:
         [[nodiscard]] std::string generate_window_title() const;
+        void require_backend();
+        // Gives the position and size set without a backend to the backend
+        void apply_geometry();
 
       private:
         // The default backend for this figure
         std::shared_ptr<backend::backend_interface> backend_{nullptr};
+        // x, y, width and height set while there is no backend
+        std::array<std::optional<unsigned>, 4> geometry_{};
 
         // Figure properties
         bool quiet_mode_ = true;

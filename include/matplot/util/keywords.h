@@ -53,8 +53,8 @@ namespace matplot {
     class keyword_square_type {};
     /** Keyword that makes the axes square by changing the axes size
 
-        `axis(square)` calls `axis(equal)` and then shrinks the wider side of
-        the axes, centered in its parent, until the width equals the height.
+        `axis(square)` shrinks the longer side of the axes, which stays
+        centered, until the width equals the height. The limits do not change.
     */
     constexpr keyword_square_type square;
 

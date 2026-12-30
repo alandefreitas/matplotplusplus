@@ -810,13 +810,29 @@ namespace matplot {
 
         auto [lower_levels, upper_levels] = get_lowers_and_uppers();
 
+        // The color of a filled polygon. When the first level is the minimum
+        // of the data, every band takes the color of its lower level.
+        // Otherwise, it is the level of the line around the polygon.
+        auto z_level = [&, &lowers = lower_levels,
+                        &uppers = upper_levels](size_t i, bool is_ll,
+                                                bool is_hole) {
+            if (_levels[0] != zmin_) {
+                return is_ll ? lowers[i] : uppers[i];
+            }
+            if (is_hole) {
+                // a hole belongs to the band below or above
+                return _levels[is_ll ? i - std::min<size_t>(i, 1) : i + 1];
+            }
+            return _levels[i];
+        };
+
         std::stringstream ss;
         ss.precision(15);
         if (filled_) {
             // Plot the line segments
             // Create one filled curve for each segment of a contour.
 
-            bool plot_background = _levels[0] < zmin_;
+            bool plot_background = lower_levels[0] < zmin_;
             if (plot_background) {
                 // find background polygon level
                 auto &largest_segment_with_children = line_segments_[0];
@@ -828,9 +844,10 @@ namespace matplot {
                 size_t segment_end = std::get<2>(largest_segment);
                 bool parent_is_lower_level =
                     is_lower_level(line_index, segment_begin, segment_end);
-                double background_z_level = parent_is_lower_level
-                                                ? lower_levels[level_index]
-                                                : upper_levels[level_index];
+                double background_z_level =
+                    _levels[0] == zmin_
+                        ? _levels[0]
+                        : z_level(level_index, parent_is_lower_level, false);
                 // Plot background polygon
                 ss << "    " << _xmin << "  " << _ymin << "  "
                    << background_z_level << "\n";
@@ -858,8 +875,7 @@ namespace matplot {
                     // z = palette value
                     bool is_ll =
                         is_lower_level(line_index, begin_index, end_index);
-                    double segment_z_level = is_ll ? lower_levels[line_index]
-                                                   : upper_levels[line_index];
+                    double segment_z_level = z_level(line_index, is_ll, false);
                     ss << "    " << x << "  " << y << "  " << segment_z_level
                        << "\n";
 
@@ -935,8 +951,7 @@ namespace matplot {
                             is_lower_level(child_line_index, child_begin_index,
                                            child_end_index);
                         double segment_z_level =
-                            is_ll ? lower_levels[child_line_index]
-                                  : upper_levels[child_line_index];
+                            z_level(child_line_index, is_ll, true);
                         ss << "    " << x << "  " << y << "  "
                            << segment_z_level << "\n";
                         if (k != child_end_index - 1) {

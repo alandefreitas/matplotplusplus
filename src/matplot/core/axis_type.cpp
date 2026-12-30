@@ -40,7 +40,7 @@ namespace matplot {
     }
 
     std::array<double, 2> axis_type::limits() const {
-        if (!parent_ ||
+        if (!parent_ || !parent_->parent()->backend() ||
             parent_->parent()->backend()->consumes_gnuplot_commands()) {
             return limits_;
         } else {
@@ -153,7 +153,8 @@ namespace matplot {
             cmd += "}";
         }
         cmd += "\"";
-        if (parent_->parent()->backend()->supports_fonts()) {
+        if (parent_->parent()->backend() &&
+            parent_->parent()->backend()->supports_fonts()) {
             cmd += " font \"" + escape(parent_->font()) + "," +
                    num2str(unsigned(label_font_size_)) + "\"";
             cmd += " textcolor \"" + to_string(label_color_) + "\"";

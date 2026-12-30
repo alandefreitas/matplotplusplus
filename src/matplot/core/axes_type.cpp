@@ -1694,7 +1694,8 @@ namespace matplot {
     void axes_type::title(std::string_view title) {
         title_ = title;
         title_visible_ = !title.empty();
-        if (parent_->children_.size() == 1 && !parent_->quiet_mode()) {
+        if (parent_->backend_ && parent_->children_.size() == 1 &&
+            !parent_->quiet_mode()) {
             run_title_command();
             run_command("replot");
             parent_->flush_commands();
@@ -1907,7 +1908,8 @@ namespace matplot {
     void axes_type::azimuth(float azimuth) {
         if (azimuth != azimuth_) {
             azimuth_ = azimuth;
-            if (parent_->children_.size() == 1 && !parent_->quiet_mode()) {
+            if (parent_->backend_ && parent_->children_.size() == 1 &&
+                !parent_->quiet_mode()) {
                 // instead of touch(), we just run the view command and replot
                 float gnuplot_azimuth_ = azimuth_ + 360;
                 while (gnuplot_azimuth_ < 0) {
@@ -1930,7 +1932,8 @@ namespace matplot {
     void axes_type::elevation(float elevation) {
         if (elevation != elevation_) {
             elevation_ = elevation;
-            if (parent_->children_.size() == 1 && !parent_->quiet_mode()) {
+            if (parent_->backend_ && parent_->children_.size() == 1 &&
+                !parent_->quiet_mode()) {
                 // instead of touch(), we just run the view command and replot
                 float gnuplot_elevation_ = 90 - elevation_;
                 while (gnuplot_elevation_ < 0) {
@@ -1956,7 +1959,8 @@ namespace matplot {
         if (azimuth != azimuth_ || elevation != elevation_) {
             azimuth_ = azimuth;
             elevation_ = elevation;
-            if (parent_->children_.size() == 1 && !parent_->quiet_mode()) {
+            if (parent_->backend_ && parent_->children_.size() == 1 &&
+                !parent_->quiet_mode()) {
                 // instead of touch(), we just run the view command and replot
                 float gnuplot_azimuth_ = azimuth_ + 360;
                 while (gnuplot_azimuth_ < 0) {
@@ -2328,7 +2332,8 @@ namespace matplot {
         z_axis_.limits_mode_auto(true);
         axes_type::x_axis().reverse(false);
         axes_type::y_axis().reverse(false);
-        minor_grid(false);
+        // not minor_grid(false), which would mean that the user chose the grid
+        x_minor_grid_ = y_minor_grid_ = z_minor_grid_ = false;
         touch();
     }
 
@@ -4190,7 +4195,6 @@ namespace matplot {
 
     /** Make x/y-axis square with ratio 1 by changing the axes size */
     void axes_type::axis(keyword_square_type) {
-        axis(equal);
         float w = this->width() * this->parent()->width();
         float h = this->height() * this->parent()->height();
         // make w = h

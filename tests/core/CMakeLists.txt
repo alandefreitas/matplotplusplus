@@ -4,6 +4,15 @@ maybe_target_pedantic_warnings(matplot_reactive_test)
 add_test(NAME reactive COMMAND matplot_reactive_test)
 set_tests_properties(reactive PROPERTIES ENVIRONMENT "GNUTERM=dumb")
 
+# The test replaces create_default_backend(), which a program can do with a
+# static library, or with a shared library on Linux
+if (NOT MATPLOTPP_BUILD_SHARED_LIBS OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_executable(matplot_default_backend_test default_backend.cpp)
+    target_link_libraries(matplot_default_backend_test PRIVATE matplot)
+    maybe_target_pedantic_warnings(matplot_default_backend_test)
+    add_test(NAME default_backend COMMAND matplot_default_backend_test)
+endif ()
+
 add_executable(matplot_range_templates_test range_templates.cpp)
 target_link_libraries(matplot_range_templates_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_range_templates_test)

@@ -23,7 +23,8 @@ namespace matplot {
 
         The figure gets the lowest figure number not used in the
         registry and becomes the current figure. The figure creates a
-        default backend when it is first drawn.
+        default backend in draw(), show() or save(), unless backend() set
+        one before. Until then, it keeps its position and size.
 
         @param quiet_mode True for quiet mode, where changes do not
         redraw the figure until draw or show is called; false for
