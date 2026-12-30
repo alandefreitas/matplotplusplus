@@ -20,6 +20,23 @@ class silent_backend : public backend::backend_interface {
     unsigned int height() override { return 420; }
 };
 
+void change_the_look() {
+    // --8<-- [start:look]
+    auto p = plot(x, y);
+    p->line_width(3).color("red");
+    p->marker_style(line_spec::marker_style::circle);
+    p->display_name("squares");
+    // --8<-- [end:look]
+}
+
+// The page says that a new plot replaces the plot of the handle
+static bool a_new_plot_replaces_the_old() {
+    auto p = plot(x, y);
+    plot(y, x);
+    p->line_width(3);
+    return gca()->children().size() == 1;
+}
+
 // --8<-- [start:interface]
 class americas_trip_solver {
   public:
@@ -142,11 +159,29 @@ void method_chaining() {
     // --8<-- [end:method-chaining]
 }
 
+// Not called by main: needs gnuplot
+void save_pictures(const std::string &dir) {
+    auto f = figure(true);
+    f->size(900, 420);
+    subplot(1, 2, 0);
+    plot(x, y);
+    title("Before");
+    subplot(1, 2, 1);
+    change_the_look();
+    title("After");
+    f->save(dir + "/change-the-look.svg");
+}
+
 int main() {
     // A quiet figure with no backend opens no window and needs no gnuplot
     figure_no_backend(true);
     object_handle();
     method_chaining();
+    change_the_look();
+    if (!a_new_plot_replaces_the_old()) {
+        std::cerr << "A new plot should replace the old one" << std::endl;
+        return 1;
+    }
 
     figure_handle plain = figure_no_backend(true);
     plain->backend(std::make_shared<silent_backend>());

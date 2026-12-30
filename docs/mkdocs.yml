@@ -936,18 +936,18 @@ nav:
       - Pass Data to Plot Functions: user/data-and-plots/pass-data.md
       - Change a Plot After Creating It: user/data-and-plots/change-a-plot.md
       - Pick a Plot for Your Data: user/data-and-plots/pick-a-plot.md
-      - Polar and 3D Coordinates: user/data-and-plots/polar-and-3d.md
+      - Plot in Polar and 3D Coordinates: user/data-and-plots/polar-and-3d.md
     - Appearance:
       - Style Lines and Markers: user/appearance/lines-and-markers.md
       - Choose Colors: user/appearance/colors.md
-      - Colormaps and Color Bars: user/appearance/colormaps.md
-      - Titles and Labels: user/appearance/titles-and-labels.md
-      - Legend: user/appearance/legend.md
-      - 3D View and Lighting: user/appearance/view-and-lighting.md
+      - Use Colormaps and Color Bars: user/appearance/colormaps.md
+      - Add Titles and Labels: user/appearance/titles-and-labels.md
+      - Add a Legend: user/appearance/legend.md
+      - Set the 3D View and Lighting: user/appearance/view-and-lighting.md
     - Annotations:
-      - Text: user/annotations/text.md
-      - Arrows and Lines: user/annotations/arrows-and-lines.md
-      - Shapes and Boxes: user/annotations/shapes.md
+      - Write Text on a Plot: user/annotations/text.md
+      - Draw Arrows and Lines: user/annotations/arrows-and-lines.md
+      - Draw Shapes and Boxes: user/annotations/shapes.md
     - Backends: user/backends.md
     - User Community:
       - user/community/index.md

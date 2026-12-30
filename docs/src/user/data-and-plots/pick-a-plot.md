@@ -1,10 +1,23 @@
 # Pick a Plot for Your Data
 
-The [gallery](../../gallery/index.md) has hundreds of examples, which cover all plot categories.
+The [gallery](../../gallery/index.md) has hundreds of examples, which cover all plot categories. [Plot in Polar and 3D Coordinates](polar-and-3d.md) has the polar plots, the 3D plots and the surfaces.
 
-[Polar and 3D Coordinates](polar-and-3d.md) has the polar plots, the 3D plots and the surfaces.
+An [`axes`][matplot::axes_type] object can hold plots in many categories. Find yours by what you want to show:
 
-An [`axes`][matplot::axes_type] object can hold plots in many categories: [Line Plots](#line-plots), [Data Distribution](#data-distribution), [Discrete Data](#discrete-data), [Geography](#geography), [Polar Plots](polar-and-3d.md#polar-plots), [Contour Plots](#contour-plots), [Vector Fields](#vector-fields), [Surfaces](polar-and-3d.md#surfaces), [Graphs](#graphs), [Images](#images), and [Annotations](../annotations/text.md).
+| You want to show | Category | Start with |
+|---|---|---|
+| How a value changes, or a function | [Line Plots](#line-plots) | `plot`, `fplot` |
+| How values are spread, or how two relate | [Data Distribution](#data-distribution) | `hist`, `scatter`, `boxplot` |
+| Amounts of separate items | [Discrete Data](#discrete-data) | `bar`, `stem` |
+| Values that depend on an angle | [Polar Plots](polar-and-3d.md#polar-plots) | `polarplot` |
+| Places on a map | [Geography](#geography) | `geoplot`, `geoscatter` |
+| Level lines of a value over an area | [Contour Plots](#contour-plots) | `contour`, `contourf` |
+| A direction and a size at each point | [Vector Fields](#vector-fields) | `quiver` |
+| A value over an area, as a surface | [Surfaces](polar-and-3d.md#surfaces) | `surf`, `mesh` |
+| Points or a path in space | [3D Plots](polar-and-3d.md#3d-plots) | `plot3`, `scatter3` |
+| Things and the links between them | [Graphs](#graphs) | `graph`, `digraph` |
+| A picture, or a matrix as colors | [Images](#images) | `imshow`, `imagesc` |
+| Text, arrows and shapes on a plot | [Annotations](../annotations/text.md) | `text`, `arrow` |
 
 ??? note "How plots are made of objects"
 
@@ -26,13 +39,12 @@ An [`axes`][matplot::axes_type] object can hold plots in many categories: [Line 
 
 </div>
 
-In `plot(x, y)`, `x` and `y` are any value ranges.
+In `plot(x, y)`, `x` and `y` are [any value ranges](pass-data.md).
 
-Plots in this category depend on the [`line`][matplot::line] object. This object stores data for two or three-dimensional lines.
-
-The `stair` object renders the line with stairs between data points to denote discrete data.
-
-The `error bar` object includes extra lines to represent error around data points. Log plots are utility functions that adjust the x or y axes to a logarithmic scale.
+* Plots in this category depend on the [`line`][matplot::line] object. This object stores data for two or three-dimensional lines.
+* The `stair` object renders the line with stairs between data points to denote discrete data.
+* The `error bar` object includes extra lines to represent error around data points.
+* Log plots are utility functions that adjust the x or y axes to a logarithmic scale.
 
 ### Area
 
@@ -68,11 +80,9 @@ Instead of storing data points, the objects [`function line`][matplot::function_
 
 These plot subcategories depend on the object types `histogram`, `box chart`, [`line`][matplot::line], `matrix`, `parallel lines`, `circles`, and `labels`.
 
-Scatter plots also depend on the `line` object. As the line object can represent lines with markers, the `scatter` function simply creates markers without the lines.
-
-Binned scatter plots use variations of the [histogram](#histogram) algorithms as an extra step to place all the data into two-dimensional bins that can be represented with varying colors or sizes. This is useful when there are so many data points that a scatter plot would be impractical for visualizing the data.
-
-The Plot Matrix subcategory is a combination of histograms and scatter plots. It creates a matrix of [`axes`][matplot::axes_type] objects on the [`figure`][matplot::figure_type] and creates a scatter plot for each pair of data sets.
+* Scatter plots also depend on the `line` object. As the line object can represent lines with markers, the `scatter` function simply creates markers without the lines.
+* Binned scatter plots use variations of the [histogram](#histogram) algorithms as an extra step to place all the data into two-dimensional bins that can be represented with varying colors or sizes. This is useful when there are so many data points that a scatter plot would be impractical for visualizing the data.
+* The Plot Matrix subcategory is a combination of histograms and scatter plots. It creates a matrix of [`axes`][matplot::axes_type] objects on the [`figure`][matplot::figure_type] and creates a scatter plot for each pair of data sets.
 
 ### Histogram
 
@@ -226,9 +236,10 @@ For instance, consider the Rastrigin function. `fcontour(rastrigin)->filled(true
 
 </div>
 
-All these subcategories depend on the `vectors` object type. In a two-dimensional plot, for each value of $x$ and $y$ with the position of a vector, it also requires the value of $u$ and $v$ indicating its direction and magnitude. In a three-dimensional plot, the direction and magnitude are defined by $u$, $v$, and $w$.
+All these subcategories depend on the `vectors` object type.
 
-A [quiver plot][glossary] (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.
+* In a two-dimensional plot, for each value of $x$ and $y$ with the position of a vector, it also requires the value of $u$ and $v$ indicating its direction and magnitude. In a three-dimensional plot, the direction and magnitude are defined by $u$, $v$, and $w$.
+* A [quiver plot][glossary] (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.
 
 Still considering the Rastrigin function, we can generate a grid with its data values and its gradient with `meshgrid`, `transform`, and `gradient`, which are simple convenience functions. We can then present the contour lines and the gradient directions. In the results, the quiver vectors help us identify the directions in which the function is increasing in the contour plot.
 

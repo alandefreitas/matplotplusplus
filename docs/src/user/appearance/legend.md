@@ -1,4 +1,20 @@
-# Legend
+# Add a Legend
+
+A legend says which line is which when there is more than one plot in the same axes.
+
+## Name the Plots
+
+Give the names in the order of the plots:
+
+```cpp
+--8<-- "tests/documentation/legend.cpp:names"
+```
+
+To give a name to chosen plots, pass their handles. The other objects in the axes are listed as `data1`, `data2`, and so on:
+
+```cpp
+--8<-- "tests/documentation/legend.cpp:chosen"
+```
 
 ===! "Plot"
 
@@ -9,14 +25,6 @@
     ```cpp
     --8<-- "examples/gallery/appearance/labels/legend/legend_4.cpp"
     ```
-
-## Functions
-
-<div class="gallery" markdown>
-
-- [![](../examples/appearance/labels/legend/legend_1.svg){ loading=lazy } Legend](../../gallery/appearance/labels/legend/index.md) `legend({str1, str2, str3})`
-
-</div>
 
 ## Labels and Display Names
 
@@ -31,3 +39,32 @@ The plot objects can get their labels from the `legend` object or from their [`d
 ![A legend with three labels](../img/legend.svg)
 
 In this example, `plot` receives four lines as input and returns a list of line handles. We use the `legend` function to give a label to the first two lines, which have no display name. The third line has its label defined with `display_name`. The fourth line has no legend.
+
+## Move and Arrange It
+
+Move the legend when it covers the data, or spread it over several columns:
+
+```cpp
+--8<-- "tests/documentation/legend.cpp:layout"
+```
+
+![The default legend, and a legend at the bottom with three columns and no box](../img/appearance/legend-layout.svg)
+
+To hide it:
+
+```cpp
+--8<-- "tests/documentation/legend.cpp:hide"
+```
+
+## What Can Go Wrong
+
+* **A name is on the wrong line.** Every object in the axes takes the next name, also a [shape or an arrow](../annotations/shapes.md). Add them after the plots you name.
+* **A new plot keeps the old names.** A legend belongs to the axes. Call `legend` again after you replace a plot.
+
+## Functions
+
+<div class="gallery" markdown>
+
+- [![](../examples/appearance/labels/legend/legend_1.svg){ loading=lazy } Legend](../../gallery/appearance/labels/legend/index.md) `legend({str1, str2, str3})`
+
+</div>

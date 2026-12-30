@@ -1,6 +1,15 @@
-# Polar and 3D Coordinates
+# Plot in Polar and 3D Coordinates
+
+Use polar coordinates when a value depends on a direction or repeats with each turn. Use three dimensions when each point has a third value.
 
 ## Polar Plots
+
+Give an angle, in radians, and a distance from the center for each point:
+
+```cpp
+--8<-- "tests/documentation/polar_and_3d.cpp:polar"
+```
+
 
 <div class="gallery" markdown>
 
@@ -14,11 +23,9 @@
 
 These subcategories depend on the object types [`line`][matplot::line], `histogram`, `vectors`, `string function`, and `function line`.
 
-By emplacing a polar plot in the [`axes`][matplot::axes_type], the `axes` move to a polar mode, where we use the $r$ and $t$ axis instead of the $x$ and $y$ axis.
-
-From the backend point of view, these axes are an abstraction to the user. The data points in the $r$ and $t$ axis are drawn by converting the positions from the polar coordinates $r$ and $t$ to the Cartesian coordinates $x$ and $y$ with the relationships $x=r\cos{t}$ and $y=r\sin{t}$.
-
-Aside from this conversion, these plot subcategories are analogous to line plots, scatter plots, histograms, quiver plots, and line functions.
+* By emplacing a polar plot in the [`axes`][matplot::axes_type], the `axes` move to a polar mode, where we use the $r$ and $t$ axis instead of the $x$ and $y$ axis.
+* From the backend point of view, these axes are an abstraction to the user. The data points in the $r$ and $t$ axis are drawn by converting the positions from the polar coordinates $r$ and $t$ to the Cartesian coordinates $x$ and $y$ with the relationships $x=r\cos{t}$ and $y=r\sin{t}$.
+* Aside from this conversion, these plot subcategories are analogous to line plots, scatter plots, histograms, quiver plots, and line functions.
 
 The function `polarhistogram` distributes the data into the number of bins provided as its second parameter.
 
@@ -31,6 +38,14 @@ The function `polarhistogram` distributes the data into the number of bins provi
     ```
 
 ## 3D Plots
+
+Give three ranges, one for each axis:
+
+```cpp
+--8<-- "tests/documentation/polar_and_3d.cpp:three-dimensions"
+```
+
+To look at it from another side, [set the view](../appearance/view-and-lighting.md).
 
 <div class="gallery" markdown>
 
@@ -49,6 +64,8 @@ The function `polarhistogram` distributes the data into the number of bins provi
 ```
 
 ## Surfaces
+
+`surf` and `mesh` need [values on a grid](pass-data.md#values-on-a-grid).
 
 <div class="gallery" markdown>
 

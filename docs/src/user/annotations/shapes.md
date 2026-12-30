@@ -1,4 +1,28 @@
-# Shapes and Boxes
+# Draw Shapes and Boxes
+
+Shapes mark a region of a plot, such as a safe range or a group of points.
+
+The rectangle object can have a border curvature from $0$ to $1$. We can also annotate with text, arrows, polygons, and lines.
+
+```cpp
+--8<-- "tests/documentation/shapes.cpp:rectangles"
+```
+
+An ellipse fits in the rectangle you give. A polygon takes its corners and a color:
+
+```cpp
+--8<-- "tests/documentation/shapes.cpp:others"
+```
+
+## Fill a Shape
+
+A rectangle and an ellipse are outlines. Fill them with a color:
+
+```cpp
+--8<-- "tests/documentation/shapes.cpp:filled"
+```
+
+![Rectangles with three curvatures, an ellipse, a polygon and a filled rectangle](../img/annotations/shapes.svg)
 
 ===! "Plot"
 
@@ -10,6 +34,13 @@
     --8<-- "examples/gallery/annotations/rectangle/rectangle_5.cpp"
     ```
 
+## What Can Go Wrong
+
+* **A circle looks like an ellipse.** The `x` and `y` axes have their own scales. Call [`axis(equal)`](../axes-and-subplots/limits.md) to use the same one.
+* **A filled shape hides the data.** It is drawn over what was there before. Draw the shape first, call `hold(on)`, and then plot.
+
+To put text in a box, use [`textbox`](text.md#text-in-a-box).
+
 ## Functions
 
 <div class="gallery" markdown>
@@ -19,5 +50,3 @@
 - [![](../examples/annotations/fill/fill_1.svg){ loading=lazy } Filled Polygon](../../gallery/annotations/filled-polygon/index.md) `polygon(x0, y0, color)`
 
 </div>
-
-The rectangle object can have a border curvature from $0$ to $1$. We can also annotate with text, arrows, polygons, and lines.

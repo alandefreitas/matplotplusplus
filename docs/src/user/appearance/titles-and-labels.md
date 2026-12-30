@@ -1,4 +1,10 @@
-# Titles and Labels
+# Add Titles and Labels
+
+A reader needs to know what a plot shows and what its numbers are. Give it a title, and name each axis with its unit.
+
+```cpp
+--8<-- "tests/documentation/titles_and_labels.cpp:labels"
+```
 
 ===! "Plot"
 
@@ -9,6 +15,49 @@
     ```cpp
     --8<-- "examples/gallery/line_plot/plot/plot_7.cpp"
     ```
+
+## Powers, Indices and Lines
+
+Some characters of a text are markup:
+
+```cpp
+--8<-- "tests/documentation/titles_and_labels.cpp:markup"
+```
+
+| In C++ | Shows |
+|---|---|
+| `x^2` | x<sup>2</sup> |
+| `a_{max}` | a<sub>max</sub> |
+| `\\n` | A new line |
+| `Δ`, `α` and other characters | The same characters, from a UTF-8 source file |
+
+![The markup as it is written, and the result](../img/appearance/label-markup.svg)
+
+## Fonts and Colors
+
+The font size of the axes changes the title and the numbers of the ticks. Each axis holds the size and the color of its own label:
+
+```cpp
+--8<-- "tests/documentation/titles_and_labels.cpp:fonts"
+```
+
+## One Title for Several Plots
+
+[`sgtitle`][matplot::sgtitle] writes over all the [subplots](../axes-and-subplots/subplots.md) of a figure:
+
+```cpp
+--8<-- "tests/documentation/titles_and_labels.cpp:sgtitle"
+```
+
+## What Can Go Wrong
+
+* **A name loses its underscore.** In a name such as `max_value`, the letter after the underscore becomes an index. Put backslashes before it:
+
+```cpp
+--8<-- "tests/documentation/titles_and_labels.cpp:literal"
+```
+
+The same works in labels, legends and [texts](../annotations/text.md), and with `^`.
 
 ## Functions
 

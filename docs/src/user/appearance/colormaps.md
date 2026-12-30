@@ -1,4 +1,51 @@
-# Colormaps and Color Bars
+# Use Colormaps and Color Bars
+
+A colormap turns numbers into colors. Surfaces, contours, images and heatmaps use it to show one more value, and a color bar says which color is which number.
+
+## Pick a Colormap
+
+```cpp
+--8<-- "tests/documentation/colormaps.cpp:pick"
+```
+
+The functions of the [`palette`][matplot::palette] namespace give the colormaps. Pick one by what your values mean:
+
+| Your values | Use | Such as |
+|---|---|---|
+| Go from low to high | A smooth or a sequential map | `viridis`, `blues` |
+| Go to both sides of a middle value | A diverging map, with the middle at that value | `rdbu` |
+| Are categories with no order | A qualitative map | `set1` |
+| Are angles | A map that ends where it starts | `hsv` |
+
+!!! warning
+
+    Rainbow maps such as `jet` change brightness unevenly, so they can show edges that are not in the data. `viridis`, `magma`, `inferno` and `plasma` are perceptually uniform: equal steps of value look like equal steps of color.
+
+## The Colormaps
+
+As a convenience, the `colors.h` header contains many functions to generate colors from strings and vice-versa. It also contains dozens of functions to generate colormaps.
+
+===! "Smooth"
+
+    ![Smooth colormaps](../img/appearance/colormaps-smooth.svg)
+
+=== "Sequential"
+
+    ![Sequential colormaps](../img/appearance/colormaps-sequential.svg)
+
+=== "Diverging"
+
+    ![Diverging colormaps](../img/appearance/colormaps-diverging.svg)
+
+=== "Qualitative"
+
+    ![Qualitative colormaps](../img/appearance/colormaps-qualitative.svg)
+
+=== "Other"
+
+    ![The hsv, jet and turbo colormaps](../img/appearance/colormaps-other.svg)
+
+`palette::white()` is not in the pictures: all its colors are white.
 
 ===! "Plot"
 
@@ -10,6 +57,28 @@
     --8<-- "examples/gallery/appearance/colormaps/colormap/colormap_8.cpp"
     ```
 
+## Change a Colormap
+
+A colormap is a list of `{red, green, blue}` colors from 0 to 1. Reverse it to swap the colors of low and high values:
+
+```cpp
+--8<-- "tests/documentation/colormaps.cpp:reversed"
+```
+
+Or write your own:
+
+```cpp
+--8<-- "tests/documentation/colormaps.cpp:custom"
+```
+
+## The Range of the Color Bar
+
+By default, the colors cover all the values. Set the range to compare two plots, or to keep a few extreme values from hiding the rest:
+
+```cpp
+--8<-- "tests/documentation/colormaps.cpp:range"
+```
+
 ## Functions
 
 <div class="gallery" markdown>
@@ -18,7 +87,3 @@
 - [![](../examples/appearance/colormaps/colorbar/colorbar_1.png){ loading=lazy } Color Bar](../../gallery/appearance/colormaps/color-bar/index.md) `colorbar()`
 
 </div>
-
-As a convenience, the `colors.h` header contains many functions to generate colors from strings and vice-versa. It also contains dozens of functions to generate colormaps.
-
-The colormaps can be used with two-dimensional plots to represent an extra dimension.

@@ -1,6 +1,52 @@
-# 3D View and Lighting
+# Set the 3D View and Lighting
 
-The `view` and `rotate` functions change the camera position of three-dimensional plots. The `lighting` setting of a surface turns the lighting on, and `primary` and `specular` change the light. The next example shows two camera and lighting configurations for the Ackley function.
+A 3D plot hides part of itself. Turn it so the part that matters faces the reader, and use light to make its shape easier to see.
+
+## View
+
+The `view` and `rotate` functions change the camera position of three-dimensional plots. The azimuth turns the camera around the vertical axis, and the elevation raises it. Both are in degrees, and the default is -37.5 and 30.
+
+```cpp
+--8<-- "tests/documentation/view_and_lighting.cpp:view"
+```
+
+```cpp
+--8<-- "tests/documentation/view_and_lighting.cpp:rotate"
+```
+
+To look straight down, as at a map:
+
+```cpp
+--8<-- "tests/documentation/view_and_lighting.cpp:above"
+```
+
+The same surface with four views:
+
+| `view(-37.5, 30)`, the default | `view(30, 45)` |
+|---|---|
+| ![The surface from the default view](../img/appearance/view-default.svg) | ![The surface turned and seen from higher](../img/appearance/view-30-45.svg) |
+| `view(2)`, from above | `view(0, 0)`, from the side |
+| ![The surface from above, as a map](../img/appearance/view-above.svg) | ![The outline of the surface from the side](../img/appearance/view-side.svg) |
+
+## Lighting
+
+The `lighting` setting of a surface turns the lighting on, and `primary` and `specular` change the light:
+
+```cpp
+--8<-- "tests/documentation/view_and_lighting.cpp:lighting"
+```
+
+* `lighting(true)` shades each face by the direction it points to.
+* `primary`, from 0 to 1, is how much of the light comes from one source instead of all around. More makes a stronger contrast between the faces.
+* `specular`, from 0 to 1, is the strength of the bright highlights.
+
+The same surface and view, where only the light changes:
+
+| Without light | With the light above |
+|---|---|
+| ![The surface without light](../img/appearance/view-default.svg) | ![The surface with shaded faces and highlights](../img/appearance/light-on.svg) |
+
+The next example shows two camera and lighting configurations for the Ackley function.
 
 ===! "Plot"
 
@@ -11,6 +57,11 @@ The `view` and `rotate` functions change the camera position of three-dimensiona
     ```cpp
     --8<-- "examples/gallery/appearance/camera/view/view_6.cpp"
     ```
+
+## What Can Go Wrong
+
+* **The light does not change.** `primary` and `specular` do nothing without `lighting(true)`.
+* **The view turns too far.** `rotate` adds to the current angles, so two calls turn twice. To set the angles, use `view`.
 
 ## Functions
 

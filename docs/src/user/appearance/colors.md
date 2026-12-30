@@ -1,5 +1,29 @@
 # Choose Colors
 
+Colors tell plots apart and draw the eye to what matters. The library picks them for you, and you can change one plot or all of them.
+
+## Give a Color
+
+The `color` function of a plot takes a color in any of these ways:
+
+```cpp
+--8<-- "tests/documentation/colors.cpp:ways"
+```
+
+* The names are `black`, `red`, `green`, `blue`, `cyan`, `magenta`, `yellow` and `white`, or their [letters](lines-and-markers.md#the-style-string). Only these eight names are known. For any other color, use its hexadecimal or RGB form, such as `"#FF8800"` for orange.
+* Hexadecimal colors are `#RRGGBB`. With eight digits, the first two are the alpha: `#AARRGGBB`.
+* In the arrays of numbers, the alpha comes first, and it is the transparency: 0 is opaque and 1 is invisible.
+
+## Color Order
+
+Each plot without a color of its own takes the next color of a list, so plots in the same axes look different. Replace the list with [`colororder`][matplot::colororder]:
+
+```cpp
+--8<-- "tests/documentation/colors.cpp:order"
+```
+
+![The default colors, own colors, and a transparent line](../img/appearance/colors.svg)
+
 ===! "Plot"
 
     [![example_colororder_1](../examples/appearance/multiplot/colororder/colororder_1.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/appearance/multiplot/colororder/colororder_1.cpp)
@@ -9,6 +33,26 @@
     ```cpp
     --8<-- "examples/gallery/appearance/multiplot/colororder/colororder_1.cpp"
     ```
+
+## Transparency
+
+A transparent line shows what is behind it:
+
+```cpp
+--8<-- "tests/documentation/colors.cpp:transparency"
+```
+
+For a surface, set how opaque its faces are, from 0 (invisible) to 1:
+
+```cpp
+--8<-- "tests/documentation/colors.cpp:face-alpha"
+```
+
+## What Can Go Wrong
+
+* **The plot disappears.** An alpha of 1 is fully transparent, the opposite of many other libraries.
+
+To color by a value, as in a surface, use a [colormap](colormaps.md).
 
 ## Functions
 
