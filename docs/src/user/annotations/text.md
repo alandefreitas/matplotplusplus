@@ -19,4 +19,4 @@
 
 </div>
 
-The annotations category is meant to create individual objects on the plot rather than representations of data sets. An important difference between the annotations category and other categories is that, by default, the annotations do not replace the plot that already exists in the [`axes`][matplot::axes_type] object, even if the user does not call the `hold` function.
+The annotations category is meant to create individual objects on the plot rather than representations of data sets. It also has [arrows and lines](arrows-and-lines.md) and [shapes and boxes](shapes.md). These subcategories depend on the object types `labels`, [`line`][matplot::line], and `vectors`. An important difference between the annotations category and other categories is that, by default, the annotations do not replace the plot that already exists in the [`axes`][matplot::axes_type] object, even if the user does not call the `hold` function.

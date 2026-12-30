@@ -19,4 +19,6 @@
 
 </div>
 
-As a convenience, the `colors.h` header contains many functions to generate colors from strings and vice-versa.
+As a convenience, the `colors.h` header contains many functions to generate colors from strings and vice-versa. It also contains dozens of functions to generate colormaps.
+
+The colormaps can be used with two-dimensional plots to represent an extra dimension.

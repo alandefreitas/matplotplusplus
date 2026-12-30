@@ -2,6 +2,12 @@
 
 [Polar and 3D Coordinates](polar-and-3d.md) has the polar plots, the 3D plots and the surfaces.
 
+An [`axes`][matplot::axes_type] object can hold plots in many categories: [Line Plots](#line-plots), [Data Distribution](#data-distribution), [Discrete Data](#discrete-data), [Geography](#geography), [Polar Plots](polar-and-3d.md#polar-plots), [Contour Plots](#contour-plots), [Vector Fields](#vector-fields), [Surfaces](polar-and-3d.md#surfaces), [Graphs](#graphs), [Images](#images), and [Annotations](../annotations/text.md).
+
+??? note "How plots are made of objects"
+
+    Plots are made of objects that inherit from [`axes_object`][matplot::axes_object], an abstract class that represents what should be drawn in the axes. These objects represent primitives that can compose a plot. A plot category might depend on more than one of these objects. For instance, a pie chart depends on `circles` and `labels`. The same object can also serve a number of plot categories. For instance, a `matrix` can represent heatmaps and images. By composing these objects, the library offers functions to create plots in the categories above.
+
 ## Line Plots
 
 <div class="gallery" markdown>
@@ -20,9 +26,23 @@
 
 In `plot(x, y)`, `x` and `y` are any value ranges.
 
+Plots in this category depend on the [`line`][matplot::line] object. This object stores data for two or three-dimensional lines.
+
 The `stair` object renders the line with stairs between data points to denote discrete data.
 
 The `error bar` object includes extra lines to represent error around data points. Log plots are utility functions that adjust the x or y axes to a logarithmic scale.
+
+### Area
+
+The [`filled area`][matplot::filled_area] object creates a polygon filling the area between each line and a base value, which is the $x$ axis by default. For instance, `area(Y, -4.)` fills from `-4`, and a third boolean parameter tells whether the lines in `Y` should be stacked. They are stacked by default.
+
+[![Stacked and not stacked areas](../examples/line_plot/area/area_4.svg){ loading=lazy }](../../gallery/line-plots/area/saved-to-a-file.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/line_plot/area/area_4.cpp"
+    --8<-- "examples/gallery/line_plot/area/area_4.cpp"
+    ```
 
 ### Function Plot
 
@@ -44,19 +64,37 @@ Instead of storing data points, the objects [`function line`][matplot::function_
 
 </div>
 
+These plot subcategories depend on the object types `histogram`, `box chart`, [`line`][matplot::line], `matrix`, `parallel lines`, `circles`, and `labels`.
+
 Scatter plots also depend on the `line` object. As the line object can represent lines with markers, the `scatter` function simply creates markers without the lines.
 
 Binned scatter plots use variations of the [histogram](#histogram) algorithms as an extra step to place all the data into two-dimensional bins that can be represented with varying colors or sizes. This is useful when there are so many data points that a scatter plot would be impractical for visualizing the data.
 
 The Plot Matrix subcategory is a combination of histograms and scatter plots. It creates a matrix of [`axes`][matplot::axes_type] objects on the [`figure`][matplot::figure_type] and creates a scatter plot for each pair of data sets.
 
-The function `parallelplot` creates a plot with Parallel Coordinates. In this type of plot, a [`parallel lines`][matplot::parallel_lines] object stores an arbitrary set of [`axis`][matplot::axis_type] objects to represent multi-dimensional data.
-
 ### Histogram
 
 ??? note "How the edges and bins of a histogram are calculated"
 
     The `histogram` object creates the histogram edges and bins when the `draw` function is called for the first time with lazy evaluation. Lazy evaluation avoids calculating edges unnecessarily in case the user changes the object parameters before calling `draw`. This object includes several algorithms for automatically delimiting the edges and bins for the histograms.
+
+The `histogram` object has several algorithms to calculate the edges and bins. Some of them:
+
+[![Six binning algorithms on the same data](../img/histogram_2.png){ loading=lazy }](../../gallery/data-distribution/histogram/binning-algorithms.md)
+
+### Parallel Coordinates
+
+The function `parallelplot` creates a plot with Parallel Coordinates. In this type of plot, a [`parallel lines`][matplot::parallel_lines] object stores an arbitrary set of [`axis`][matplot::axis_type] objects to represent multi-dimensional data. These axes are generated on top of a two-dimensional `axes` object.
+
+The second parameter of `parallelplot` determines the color of each line. The next example uses `X[2]` for it. The functions `randn` and `transform` are shortcuts to generate random numbers with a normal distribution and to transform data.
+
+[![Parallel coordinates with line colors](../examples/data_distribution/parallelplot/parallelplot_3.svg){ loading=lazy }](../../gallery/data-distribution/parallel-coordinates/line-colors.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/data_distribution/parallelplot/parallelplot_3.cpp"
+    --8<-- "examples/gallery/data_distribution/parallelplot/parallelplot_3.cpp"
+    ```
 
 ### Word Cloud
 
@@ -65,6 +103,16 @@ Word clouds are generated from text or pairs of words and their frequency.
 ??? note "How the words are placed"
 
     After attributing a size proportional to each word frequency, the algorithm to position the labels iterates words from the largest to the smallest. For each word, it spins the word in polar coordinates converted to Cartesian coordinates until it does not overlap with any other word.
+
+For instance, `wordcloud(tokens, count)` takes the words and their frequencies:
+
+[![Word cloud of words and counts](../examples/data_distribution/wordcloud/wordcloud_2.svg){ loading=lazy }](../../gallery/data-distribution/word-cloud/words-and-counts.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/data_distribution/wordcloud/wordcloud_2.cpp"
+    --8<-- "examples/gallery/data_distribution/wordcloud/wordcloud_2.cpp"
+    ```
 
 By default, the colors and the sizes depend on the word frequencies. We can customize the colors by passing a third parameter to the `wordcloud` function.
 
@@ -80,11 +128,21 @@ By default, the colors and the sizes depend on the word frequencies. We can cust
 
 </div>
 
+These subcategories depend on the object types `bars` and [`line`][matplot::line]. Bar Plots depend on the `bars` object. Pareto Charts emplace a combination of `bars` and [`line`][matplot::line]. Stem plots rely on the `line` object.
+
 ### Pareto Chart
 
 Pareto Charts are a type of chart that uses both $y$ axes. The $y_1$ axis is used to represent bars with the data values in descending order. The $y_2$ axis is used to represent the cumulative distribution function of the data in the $y_1$ axis. By default, a Pareto Chart includes up to 10 items or as many items as needed to represent 95% of the cumulative distribution.
 
-If you need Pareto *fronts* rather than Pareto *charts*, we refer to [Scatter Plots](../../gallery/data-distribution/scatter-plot/index.md) for two-dimensional fronts, [Plot matrices](../../gallery/data-distribution/plot-matrix/index.md) for three-dimensional fronts, or [Parallel Coordinate Plots](../../gallery/data-distribution/parallel-coordinates/index.md) for many-objective fronts. These plot subcategories are described in Section [Data Distribution](#data-distribution). If you also need a tool to calculate these fronts efficiently, we refer to the [Pareto Front Library](https://github.com/alandefreitas/pareto-front).
+[![Pareto chart of unsorted values](../examples/discrete_data/pareto/pareto_4.svg){ loading=lazy }](../../gallery/discrete-data/pareto-chart/unsorted-values.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/discrete_data/pareto/pareto_4.cpp"
+    --8<-- "examples/gallery/discrete_data/pareto/pareto_4.cpp"
+    ```
+
+If you need Pareto *fronts* rather than Pareto *charts*, we refer to [Scatter Plots](../../gallery/data-distribution/scatter-plot/index.md) for two-dimensional fronts, [Plot matrices](../../gallery/data-distribution/plot-matrix/index.md) for three-dimensional fronts, or [Parallel Coordinate Plots](../../gallery/data-distribution/parallel-coordinates/index.md) for many-objective fronts. These plot subcategories are described in Section [Data Distribution](#data-distribution). If you also need a tool to calculate these fronts efficiently, we refer to the [Pareto Front Library](https://github.com/alandefreitas/pareto-front) [@freitas2020].
 
 ## Geography
 
@@ -97,11 +155,13 @@ If you need Pareto *fronts* rather than Pareto *charts*, we refer to [Scatter Pl
 
 </div>
 
+All the geography plots use the [`line`][matplot::line] object to draw the world map. Geoplot, Geoscatter, and Geodensity also draw the data over the map with it, while Geobubble draws `circles`.
+
 ### Geoplot
 
 For the first geography plot, **Matplot++** calls `geoplot()`, which creates a filled polygon with the world map. This first plot receives the tag `"map"` so that subsequent geography plots recognize there is no need to recreate this world map.
 
-The data for the world map comes from [Natural Earth](https://www.naturalearthdata.com/). They provide data at 1:10m, 1:50m, and 1:110m scales. The `geoplot` function will initially use the data at the 1:110m scales. The `geolimits` function can be used to update the axis limits for geography plots. The difference between the usual functions for adjusting axis limits (`xlim` and `ylim`) and `geolimits` is that the latter will also update the map resolution according to the new limits for the $x$ and $y$ axis.
+The data for the world map comes from [Natural Earth](https://www.naturalearthdata.com/) [@naturalearth2018]. They provide data at 1:10m, 1:50m, and 1:110m scales. The `geoplot` function will initially use the data at the 1:110m scales. The `geolimits` function can be used to update the axis limits for geography plots. The difference between the usual functions for adjusting axis limits (`xlim` and `ylim`) and `geolimits` is that the latter will also update the map resolution according to the new limits for the $x$ and $y$ axis.
 
 ??? note "How the world map is updated and cropped"
 
@@ -135,7 +195,7 @@ All these subcategories depend on the `contours` type. They also depend on lazy 
 
 ??? note "How contour lines are calculated"
 
-    Although it is relatively simple to show a heatmap with the values for the $z$-axis, calculating contour lines relative to the $yz$-axis is more complex than it might seem at first. We provide the function `contourc` for calculating contour lines. This function uses an adaptation of the algorithm adopted by Matplotlib.
+    Although it is relatively simple to show a heatmap with the values for the $z$-axis, calculating contour lines relative to the $z$-axis is more complex than it might seem at first. We provide the function `contourc` for calculating contour lines. This function uses an adaptation of the algorithm adopted by Matplotlib.
 
     The algorithm creates a quad grid defined by the $x$ and $y$ values. It uses this grid to infer a contour line passing through positions with the same $z$ value. The algorithm sweeps through the grid twice to generate these lines. The first sweep looks for lines that start on the boundaries. The second sweep looks for interior closed loops.
 
@@ -144,6 +204,16 @@ All these subcategories depend on the `contours` type. They also depend on lazy 
     Once we find the quads with the contour line, the line is generated by interpolating the $z$ values around that quad.
 
 By default, the function `fcontour` will generate 9 contour lines from a lambda function. The functions `contour` and `contourf`, on the other hand, plot contour lines and filled contour lines from a grid of data points for $x$, $y$, and $z$.
+
+For instance, consider the Rastrigin function. `fcontour(rastrigin)->filled(true)` draws its filled contour lines:
+
+[![Filled contour of the Rastrigin function](../examples/contour_plots/fcontour/fcontour_9.png){ loading=lazy }](../../gallery/contour-plots/function-contour/rastrigin-function.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/contour_plots/fcontour/fcontour_9.cpp"
+    --8<-- "examples/gallery/contour_plots/fcontour/fcontour_9.cpp"
+    ```
 
 ## Vector Fields
 
@@ -156,7 +226,17 @@ By default, the function `fcontour` will generate 9 contour lines from a lambda 
 
 All these subcategories depend on the `vectors` object type. In a two-dimensional plot, for each value of $x$ and $y$ with the position of a vector, it also requires the value of $u$ and $v$ indicating its direction and magnitude. In a three-dimensional plot, the direction and magnitude are defined by $u$, $v$, and $w$.
 
-A quiver plot (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.
+A [quiver plot][glossary] (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.
+
+Still considering the Rastrigin function, we can generate a grid with its data values and its gradient with `meshgrid`, `transform`, and `gradient`, which are simple convenience functions. We can then present the contour lines and the gradient directions. In the results, the quiver vectors help us identify the directions in which the function is increasing in the contour plot.
+
+[![Gradient of the Rastrigin function over its contour lines](../examples/vector_fields/quiver/quiver_5.svg){ loading=lazy }](../../gallery/vector-fields/quiver/rastrigin-gradient.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/vector_fields/quiver/quiver_5.cpp"
+    --8<-- "examples/gallery/vector_fields/quiver/quiver_5.cpp"
+    ```
 
 ## Graphs
 
@@ -171,9 +251,19 @@ All these subcategories depend on the `network` class. Graphs are abstract struc
 
 ??? note "How graph layouts are calculated"
 
-    In an abstract graph, the vertices have no specific position in space. Mathematically, a graph does not depend on its layout. However, the graph layout has a large impact on its understandability. The `network` class can calculate appropriate positions for graph vertices with several algorithms: Kamada Kawai algorithm, Fruchterman-Reingold algorithm, circle layout, random layout, and automatic layout.
+    In an abstract graph, the vertices have no specific position in space. Mathematically, a graph does not depend on its layout. However, the graph layout has a large impact on its understandability. The `network` class can calculate appropriate positions for graph vertices with several algorithms: Kamada Kawai algorithm [@kamada1989], Fruchterman-Reingold algorithm [@fruchterman1991], circle layout, random layout, and automatic layout.
 
-    The implementation of the Kamada Kawai and Fruchterman-Reingold algorithms depend on the NodeSoup library. The automatic layout uses the Kamada Kawai algorithm for small graphs and the Fruchterman-Reingold algorithm for larger graphs.
+    The implementation of the Kamada Kawai and Fruchterman-Reingold algorithms depend on the NodeSoup library [@birot2020]. The automatic layout uses the Kamada Kawai algorithm for small graphs and the Fruchterman-Reingold algorithm for larger graphs.
+
+For instance, this example uses `edge_labels` to write a weight as the label of each edge of an undirected graph:
+
+[![Undirected graph with edge weights](../examples/graphs/graph/graph_6.svg){ loading=lazy }](../../gallery/graphs/undirected-graph/edge-labels.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/graphs/graph/graph_6.cpp"
+    --8<-- "examples/gallery/graphs/graph/graph_6.cpp"
+    ```
 
 ## Images
 
@@ -189,9 +279,19 @@ These subcategories depend on the `matrix` class. The `matrix` class can have up
 
 ??? note "Libraries for image formats"
 
-    We use the CImg library to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries. The build links the [optional libraries](../getting-started/installation.md#optional-dependencies) that it finds to **Matplot++**.
+    We use the CImg library [@tschumperle2020] to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries. The build looks for the JPEG [@ijg2020], TIFF [@leffler2020], ZLIB [@gailly2020], PNG [@schalnat2020], LAPACK [@angerson1990], BLAS [@kagstrom2020], and FFTW [@frigo1998] libraries. It links the [optional libraries](../getting-started/installation.md#optional-dependencies) that it finds to **Matplot++**.
 
 **Matplot++** includes a few convenience functions to manipulate matrices with images: `imread`, `rgb2gray`, `gray2rgb`, `imresize`, and `imwrite`. All these functions work with lists of matrices.
+
+For instance, this example reads a gray image and shows it with a colormap. Because `image`{ .no-link } is a list of matrices, `image[0]` is a matrix with the gray channel. If we used `imread` to load a colored image, `image[0]` would represent the red channel. Because the matrix has only one channel, it is drawn with a colormap. By default, the `imshow` function sets the grayscale colormap as the axes colormap. We use the `colormap` function to change it to the default colormap and generate a colored image.
+
+[![Gray image with the default colormap](../examples/images/imshow/imshow_6.png){ loading=lazy }](../../gallery/images/image-show/default-colormap.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/images/imshow/imshow_6.cpp"
+    --8<-- "examples/gallery/images/imshow/imshow_6.cpp"
+    ```
 
 ??? design "Design rationale: design goals"
 

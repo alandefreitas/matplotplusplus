@@ -1,5 +1,7 @@
 # 3D View and Lighting
 
+The `view` and `rotate` functions change the camera position of three-dimensional plots. The `lighting` setting of a surface turns the lighting on, and `primary` and `specular` change the light. The next example shows two camera and lighting configurations for the Ackley function.
+
 ===! "Plot"
 
     [![example_view_6](../examples/appearance/camera/view/view_6.png)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/appearance/camera/view/view_6.cpp)

@@ -12,6 +12,8 @@
 
 </div>
 
+These subcategories depend on the object types [`line`][matplot::line], `histogram`, `vectors`, `string function`, and `function line`.
+
 By emplacing a polar plot in the [`axes`][matplot::axes_type], the `axes` move to a polar mode, where we use the $r$ and $t$ axis instead of the $x$ and $y$ axis.
 
 From the backend point of view, these axes are an abstraction to the user. The data points in the $r$ and $t$ axis are drawn by converting the positions from the polar coordinates $r$ and $t$ to the Cartesian coordinates $x$ and $y$ with the relationships $x=r\cos{t}$ and $y=r\sin{t}$.
@@ -19,6 +21,14 @@ From the backend point of view, these axes are an abstraction to the user. The d
 Aside from this conversion, these plot subcategories are analogous to line plots, scatter plots, histograms, quiver plots, and line functions.
 
 The function `polarhistogram` distributes the data into the number of bins provided as its second parameter.
+
+[![Polar histogram with 25 bins](../examples/polar_plots/polarhistogram/polarhistogram_5.svg){ loading=lazy }](../../gallery/polar-plots/polar-histogram/pareto-samples.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/polar_plots/polarhistogram/polarhistogram_5.cpp"
+    --8<-- "examples/gallery/polar_plots/polarhistogram/polarhistogram_5.cpp"
+    ```
 
 ## 3D Plots
 
@@ -54,3 +64,15 @@ The function `polarhistogram` distributes the data into the number of bins provi
 - [![](../examples/surfaces/ribbon/ribbon_1.png){ loading=lazy } Ribbon](../../gallery/surfaces/ribbon/index.md) `ribbon(X, Y, Z)`
 
 </div>
+
+All these subcategories depend on the [`surface`][matplot::surface] class. The Waterfall and Fence subcategories create surface slices for each value of $y$. The Ribbon subcategory creates surface slices for each value of $x$.
+
+For instance, this is the Ribbon plot of the [Rastrigin function](pick-a-plot.md#contour-plots), a test function with many peaks. To make the visualization more comfortable, we define a larger step size on the $x$ axis.
+
+[![Ribbon plot of the Rastrigin function](../examples/surfaces/ribbon/ribbon_4.png){ loading=lazy }](../../gallery/surfaces/ribbon/rastrigin-function.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/surfaces/ribbon/ribbon_4.cpp"
+    --8<-- "examples/gallery/surfaces/ribbon/ribbon_4.cpp"
+    ```
