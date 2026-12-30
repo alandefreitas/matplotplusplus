@@ -911,6 +911,10 @@ nav:
       - Installation: user/getting-started/installation.md
       - Bootstrap Script: user/getting-started/bootstrap.md
     - Common Scenarios:
+      - Robotics: user/common-scenarios/robotics.md
+      - Simulation: user/common-scenarios/simulation.md
+      - Scientific Research: user/common-scenarios/scientific-research.md
+      - Data Analysis: user/common-scenarios/data-analysis.md
       - Logistics: user/common-scenarios/logistics.md
     - Figures:
       - Choose Functions or Objects: user/figures/functions-or-objects.md
