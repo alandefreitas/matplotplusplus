@@ -35,6 +35,8 @@ The code of this guide assumes `using namespace matplot;`, and writes some names
     - This is less verbose and provides better control in large projects where we need to pass these objects around
     - The user manages axes handles containing plots.
 
+**Matplot++** can work at various levels of complexity and abstraction. Free-standing functions are a solution for users who want to create simple plots for experiments. The object-oriented interface and its handles also serve more complex applications that require more efficient interactive plots, such as the one that [changes the data of a plot](../data-and-plots/change-a-plot.md#change-the-data-of-a-plot).
+
 ??? design "Design rationale: two coding styles"
 
     --8<-- "docs/src/reference/design-rationale/functions-and-objects.md:users"

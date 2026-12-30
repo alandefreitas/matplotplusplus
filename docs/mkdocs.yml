@@ -910,8 +910,7 @@ nav:
     - Getting Started:
       - Installation: user/getting-started/installation.md
     - Common Scenarios:
-      - Plot While an Algorithm Runs: user/common-scenarios/plot-while-an-algorithm-runs.md
-      - Update a Plot Instead of Creating It Again: user/common-scenarios/update-a-plot.md
+      - Logistics: user/common-scenarios/logistics.md
     - Figures:
       - Choose Functions or Objects: user/figures/functions-or-objects.md
       - Control When a Figure Is Drawn: user/figures/when-a-figure-is-drawn.md
@@ -948,11 +947,11 @@ nav:
     - Getting Started:
       - Contribution Types: contributor/getting-started/contribution-types.md
       - Environment: contributor/getting-started/environment.md
+    - Common Scenarios:
+      - Add a Plot Type: contributor/common-scenarios/add-a-plot-type.md
     - Codebase Layout: contributor/codebase-layout.md
     - Concepts:
       - Architecture: contributor/concepts/architecture.md
-    - Advanced Scenarios:
-      - Add a Plot Type: contributor/advanced-scenarios/add-a-plot-type.md
     - Project Invariants:
       - Code in the Pages: contributor/project-invariants/code-in-the-pages.md
       - Markdown Links: contributor/project-invariants/markdown-links.md

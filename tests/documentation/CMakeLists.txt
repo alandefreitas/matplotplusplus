@@ -1,5 +1,5 @@
 # The C++ that the pages of the documentation include: each file is a test
-file(GLOB sources CONFIGURE_DEPENDS *.cpp)
+file(GLOB_RECURSE sources CONFIGURE_DEPENDS *.cpp)
 foreach (source ${sources})
     get_filename_component(name ${source} NAME_WE)
     add_executable(matplot_documentation_${name}_test ${source})
