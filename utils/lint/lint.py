@@ -19,6 +19,7 @@ and the exit status is 1 when any guard failed and 0 otherwise.
 5. `code-in-the-pages`: `check_snippets.py`.
 6. `literature`: `check_literature.py`.
 7. `rationale`: `check_rationale.py`.
+8. `prose`: `check_prose.py`.
 
 To add a guard, append a `Guard` to `GUARDS`. There are two kinds:
 
@@ -109,6 +110,7 @@ GUARDS = [
           inputs=("docs/literature.bib", "docs/extensions/bibliography.py", "docs/src/*.md")),
     Guard("rationale", [[HERE / "check_rationale.py"]], writes_sarif=True,
           inputs=("docs/src/*.md",)),
+    Guard("prose", [[HERE / "check_prose.py"]], incremental=True, writes_sarif=True),
 ]
 
 

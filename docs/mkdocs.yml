@@ -979,6 +979,7 @@ nav:
       - Menu: contributor/project-invariants/menu.md
       - Citations and Terms: contributor/project-invariants/citations-and-terms.md
       - Design Rationale: contributor/project-invariants/design-rationale.md
+      - Text of the Pages: contributor/project-invariants/prose.md
     - Documentation:
       - Website: contributor/documentation/website.md
       - Brand: contributor/documentation/brand.md

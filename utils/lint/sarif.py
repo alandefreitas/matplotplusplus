@@ -40,6 +40,11 @@ RULE_PAGES = {
     "literature": "project-invariants/citations-and-terms",
     "rationale": "project-invariants/design-rationale",
     "gallery": "documentation/website",
+    "question-word": "project-invariants/prose",
+    "question": "project-invariants/prose",
+    "verb-title": "project-invariants/prose",
+    "wall-of-text": "project-invariants/prose",
+    "parentheses-title": "project-invariants/prose",
 }
 LEVELS = ("error", "warning", "note", "none")
 
