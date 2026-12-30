@@ -17,3 +17,15 @@
 - [![](../examples/appearance/multiplot/yyaxis/yyaxis_1.svg){ loading=lazy } YY-axis](../../gallery/appearance/multiplot/yy-axis/index.md) `plot(x, y)->use_y2(true)`
 
 </div>
+
+## Plot on the Second Axis
+
+We can use the `y2` axis with:
+
+```cpp
+--8<-- "tests/documentation/second_y_axis.cpp:use-y2"
+```
+
+Note how we call `use_y2` through method chaining, which can directly alter properties on the handle. [`hold`](several-plots.md#hold) keeps the first line in the axes. This is the resulting plot:
+
+![A plot with a second y axis](../img/yyaxis.svg)

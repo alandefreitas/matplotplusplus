@@ -2,7 +2,7 @@
 
 Like in Matplotlib, we support two coding styles: Free-standing functions and an Object-oriented interface.
 
-These two examples would generate the same plot:
+Suppose another function, `my_function`, needs the axes of the plot. These two examples would generate the same plot:
 
 === "Free-standing functions"
 
@@ -15,6 +15,8 @@ These two examples would generate the same plot:
     ```cpp
     --8<-- "tests/documentation/functions_or_objects.cpp:object-oriented"
     ```
+
+The code of this guide assumes `using namespace matplot;`, and writes some names of `std` without `std::`. This is convenient here, but probably not recommendable in large projects, and surely not advisable in header files.
 
 Note that, because the example needs the `axes` object for the function `my_function`, we also need to get a reference to the `axes` object with the free-standing functions. In that case, the free-standing functions are not less verbose than the object-oriented interface.
 

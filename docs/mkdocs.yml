@@ -947,6 +947,10 @@ nav:
       - Contribution Types: contributor/getting-started/contribution-types.md
       - Environment: contributor/getting-started/environment.md
     - Codebase Layout: contributor/codebase-layout.md
+    - Concepts:
+      - Architecture: contributor/concepts/architecture.md
+    - Advanced Scenarios:
+      - Add a Plot Type: contributor/advanced-scenarios/add-a-plot-type.md
     - Project Invariants:
       - Code in the Pages: contributor/project-invariants/code-in-the-pages.md
       - Markdown Links: contributor/project-invariants/markdown-links.md

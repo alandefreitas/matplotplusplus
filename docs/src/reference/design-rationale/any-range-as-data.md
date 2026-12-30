@@ -17,5 +17,5 @@ A plot function does its work in the overload that takes `std::vector<double>`, 
 ## For users
 
 <!-- --8<-- [start:users] -->
-Most plotting functions work on any range of elements convertible to `double`. Most `axes object` subclasses use `vector<double>` or `vector<vector<double>>` to store their data. For convenience, the `common.h` header file includes the aliases `vector_1d` and `vector_2d` to these data types.
+Most plotting functions work on any range of elements convertible to `double`. Most `axes_object` subclasses use `vector<double>` or `vector<vector<double>>` to store their data. For convenience, the `common.h` header file includes the aliases `vector_1d` and `vector_2d` to these data types.
 <!-- --8<-- [end:users] -->

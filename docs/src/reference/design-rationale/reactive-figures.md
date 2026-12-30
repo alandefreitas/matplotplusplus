@@ -15,7 +15,7 @@ Figures in reactive mode are updated through the [`touch`][matplot::axes_object:
 ## For contributors
 
 <!-- --8<-- [start:contributors] -->
-In a setter that changes how the figure looks, change the member and then call `touch`, not `draw`. Only `touch` decides whether to draw, from the mode of the figure. A few older setters do not follow this yet, such as `string_function::equation`, which calls `draw`, and `filled_area::stacked`, which does not call `touch`. A function that makes many changes can put the figure in quiet mode, restore the previous mode at the end, and then draw once if the figure was reactive.
+In a setter that changes how the figure looks, change the member and then call `touch`, not `draw`. Only `touch` decides whether to draw, from the mode of the figure. A few functions do it their own way: `title`, `view`, `azimuth` and `elevation` of the axes check the mode themselves, to send only what changed, and `figure_type::children`, `figure_type::backend` and `figure_type::tiledlayout` do not redraw. A function that makes many changes can put the figure in quiet mode, restore the previous mode at the end, and then draw once if the figure was reactive.
 
 **Checked by:** review.
 <!-- --8<-- [end:contributors] -->
