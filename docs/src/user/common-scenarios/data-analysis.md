@@ -25,6 +25,10 @@ The rents go from 503 to 1962 per month, mostly between 800 and 1400, with a sec
     The program makes the table with a small random number generator with a fixed seed, so you get the same data with any compiler. Your program would read your table instead.
 
     ```cpp
+    --8<-- "tests/documentation/scenarios/random_numbers.h:generator"
+    ```
+
+    ```cpp
     --8<-- "tests/documentation/scenarios/data_analysis.cpp:data"
     ```
 
@@ -76,7 +80,7 @@ The histogram, the box plot, and the lines make a report on one page:
 --8<-- "tests/documentation/scenarios/data_analysis.cpp:save"
 ```
 
-The whole program is in [`data_analysis.cpp`](https://github.com/alandefreitas/matplotplusplus/blob/master/tests/documentation/scenarios/data_analysis.cpp).
+The whole program is in [`data_analysis.cpp`](https://github.com/alandefreitas/matplotplusplus/blob/master/tests/documentation/scenarios/data_analysis.cpp), and its random numbers in [`random_numbers.h`](https://github.com/alandefreitas/matplotplusplus/blob/master/tests/documentation/scenarios/random_numbers.h).
 
 ## Next
 

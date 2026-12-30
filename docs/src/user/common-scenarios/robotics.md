@@ -39,6 +39,10 @@ The estimate is a single path near the true one. In the turns at both ends it te
     The simulated sensor uses a small random number generator with a fixed seed, so you get the same pictures with any compiler.
 
     ```cpp
+    --8<-- "tests/documentation/scenarios/random_numbers.h:generator"
+    ```
+
+    ```cpp
     --8<-- "tests/documentation/scenarios/robotics.cpp:data"
     ```
 
@@ -78,7 +82,7 @@ To show the result to someone else, put the path above and the two errors below,
 --8<-- "tests/documentation/scenarios/robotics.cpp:save"
 ```
 
-The whole program is in [`robotics.cpp`](https://github.com/alandefreitas/matplotplusplus/blob/master/tests/documentation/scenarios/robotics.cpp).
+The whole program is in [`robotics.cpp`](https://github.com/alandefreitas/matplotplusplus/blob/master/tests/documentation/scenarios/robotics.cpp), and its random numbers in [`random_numbers.h`](https://github.com/alandefreitas/matplotplusplus/blob/master/tests/documentation/scenarios/random_numbers.h).
 
 ## Next
 

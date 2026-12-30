@@ -1,37 +1,15 @@
 // The code of docs/src/user/common-scenarios/robotics.md
+#include "random_numbers.h"
 #include <iostream>
 #include <matplot/matplot.h>
 
 // --8<-- [start:data]
 #include <cmath>
-#include <cstdint>
 #include <string>
 #include <vector>
 
 using namespace matplot;
 using std::vector;
-
-// The same noise with every compiler, unlike std::normal_distribution
-class noise {
-  public:
-    explicit noise(std::uint64_t seed) : state_(seed) {}
-    // A number from a normal distribution with mean 0 and deviation 1
-    double normal() {
-        const double radius = std::sqrt(-2. * std::log(uniform()));
-        return radius * std::cos(2. * matplot::pi * uniform());
-    }
-
-  private:
-    // splitmix64, as a number in (0, 1]
-    double uniform() {
-        std::uint64_t z = (state_ += 0x9e3779b97f4a7c15);
-        z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9;
-        z = (z ^ (z >> 27)) * 0x94d049bb133111eb;
-        z ^= z >> 31;
-        return (static_cast<double>(z >> 11) + 1.) * 0x1.0p-53;
-    }
-    std::uint64_t state_;
-};
 
 // A Kalman filter for one axis, with a constant velocity model
 struct kalman_filter {
@@ -77,7 +55,7 @@ robot_run drive_robot() {
     constexpr double sensor_variance = sensor_deviation * sensor_deviation;
     constexpr double acceleration_variance = 0.12 * 0.12;
 
-    noise sensor(7);
+    random_numbers sensor(7);
     robot_run r;
     kalman_filter fx{0., 0., sensor_variance};
     kalman_filter fy{0., 0., sensor_variance};

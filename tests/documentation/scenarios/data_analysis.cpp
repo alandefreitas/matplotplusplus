@@ -1,4 +1,5 @@
 // The code of docs/src/user/common-scenarios/data-analysis.md
+#include "random_numbers.h"
 #include <iostream>
 #include <matplot/matplot.h>
 
@@ -6,35 +7,12 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cstdint>
 #include <string>
 #include <vector>
 
 using namespace matplot;
 using std::string;
 using std::vector;
-
-// The same numbers with every compiler, unlike std::normal_distribution
-class random_numbers {
-  public:
-    explicit random_numbers(std::uint64_t seed) : state_(seed) {}
-    // Uniform in (0, 1]
-    double uniform() {
-        std::uint64_t z = (state_ += 0x9e3779b97f4a7c15);
-        z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9;
-        z = (z ^ (z >> 27)) * 0x94d049bb133111eb;
-        z ^= z >> 31;
-        return (static_cast<double>(z >> 11) + 1.) * 0x1.0p-53;
-    }
-    // Normal with mean 0 and deviation 1
-    double normal() {
-        const double radius = std::sqrt(-2. * std::log(uniform()));
-        return radius * std::cos(2. * pi * uniform());
-    }
-
-  private:
-    std::uint64_t state_;
-};
 
 // A table of rented apartments, one column in each vector
 struct apartments {

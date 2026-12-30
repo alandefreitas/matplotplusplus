@@ -919,6 +919,10 @@ nav:
       - Simulation: user/common-scenarios/simulation.md
       - Scientific Research: user/common-scenarios/scientific-research.md
       - Data Analysis: user/common-scenarios/data-analysis.md
+      - Machine Learning: user/common-scenarios/machine-learning.md
+      - Embedded Systems: user/common-scenarios/embedded-systems.md
+      - Benchmarks: user/common-scenarios/benchmarks.md
+      - Finance: user/common-scenarios/finance.md
       - Logistics: user/common-scenarios/logistics.md
     - Figures:
       - Show Your First Figure: user/figures/first-figure.md
