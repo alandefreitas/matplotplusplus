@@ -43,7 +43,7 @@ These are its members:
 * `curr_tour_` is the route the search is improving now, and `curr_dist_` is its distance. A tour is the list of the cities, as indexes, in the order of the visit.
 * `best_tour_` is the best route found so far, and `min_dist_` is its distance. This is the route on the map.
 
-A note to programmers not familiar with C++ is that [`size_t`][std::size_t] is an unsigned integer type commonly used to represent sizes and indexes, and [`vector`][std::vector] is a list. This is all the information we need to plot our map. Because we are moving the handles around, we use the [object-oriented coding style](../figures/functions-or-objects.md).
+Because we are moving the handles around, we use the [object-oriented coding style](../figures/functions-or-objects.md).
 
 The object draws on the axes of a figure in [quiet mode](../figures/when-a-figure-is-drawn.md), which is only drawn when we ask for it. We create the figure, pass its only `axes` object to the solver, and start the search:
 
@@ -117,3 +117,9 @@ A trip around the Americas is the same problem in another place:
 The example is also in the gallery, as [Trip across the Americas](../../gallery/geography/geoplot/trip-across-the-americas.md).
 
 This program creates the plots once, and then only [changes the data](../data-and-plots/change-a-plot.md#change-the-data-of-a-plot) of the line of the route. The rest of the `americas_trip_solver` class remains the same as `eurotrip_solver`, except that the constructor calls `setup_axes` and the figure is saved to `americastrip.svg`.
+
+## Next
+
+- [Pick a Plot for Your Data](../data-and-plots/pick-a-plot.md#geography), for the other geography plots
+- [Change a Plot After Creating It](../data-and-plots/change-a-plot.md)
+- [Control When a Figure Is Drawn](../figures/when-a-figure-is-drawn.md)

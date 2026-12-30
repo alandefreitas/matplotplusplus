@@ -22,7 +22,7 @@
                 <a href="https://github.com/lacc97">
                     <img src="https://avatars.githubusercontent.com/u/23489037?v=4" width="100;" alt="lacc97"/>
                     <br />
-                    <sub><b>Luis CC!ceres</b></sub>
+                    <sub><b>Luis Cáceres</b></sub>
                 </a>
             </td>
             <td align="center">
@@ -263,7 +263,7 @@
                 <a href="https://github.com/avocadoboi">
                     <img src="https://avatars.githubusercontent.com/u/24738592?v=4" width="100;" alt="avocadoboi"/>
                     <br />
-                    <sub><b>BjC6rn Sundin</b></sub>
+                    <sub><b>Björn Sundin</b></sub>
                 </a>
             </td>
 		</tr>
@@ -279,7 +279,7 @@
                 <a href="https://github.com/csernib">
                     <img src="https://avatars.githubusercontent.com/u/26774231?v=4" width="100;" alt="csernib"/>
                     <br />
-                    <sub><b>BC!lint Cserni</b></sub>
+                    <sub><b>Bálint Cserni</b></sub>
                 </a>
             </td>
             <td align="center">

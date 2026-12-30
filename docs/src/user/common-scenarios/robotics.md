@@ -89,5 +89,5 @@ The whole program is in [`robotics.cpp`](https://github.com/alandefreitas/matplo
 - [Put Several Plots on the Same Axes](../axes-and-subplots/several-plots.md), with `hold`
 - [Arrange Subplots](../axes-and-subplots/subplots.md), to place axes where you want them
 - [Set the Limits and Aspect](../axes-and-subplots/limits.md) of your axes
-- [Legend](../appearance/legend.md)
+- [Add a Legend](../appearance/legend.md)
 - In the gallery: [filled areas](../../gallery/line-plots/area/index.md), [error bars](../../gallery/line-plots/error-bars/index.md), and [3D lines](../../gallery/line-plots/line-plot-3d/index.md) for a path in space

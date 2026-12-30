@@ -49,20 +49,6 @@ The default [backend](../backends.md) does not use every property in every outpu
 | Font name | Yes | SVG, PNG and EPS. In JPEG and GIF, only the figure title. Not PDF or LaTeX |
 | Background color | Without a title | No |
 
-## Example
-
-This example asks for a green background. It does not show, because the figure has a title.
-
-===! "Plot"
-
-    [![example_figure_2](../examples/appearance/figure/figure_2.svg)](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/gallery/appearance/figure/figure_2.cpp)
-
-=== "C++"
-
-    ```cpp
-    --8<-- "examples/gallery/appearance/figure/figure_2.cpp"
-    ```
-
 ## Functions
 
 <div class="gallery" markdown>

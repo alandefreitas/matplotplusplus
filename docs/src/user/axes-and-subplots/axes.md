@@ -26,7 +26,7 @@ Just as `gcf()` returns the current figure, `gca()` returns a handle to the curr
 
 The functions [`add_axes`, `add_subplot`, and `nexttile`](subplots.md#add-axes-to-a-figure) return an `axes_handle`, which is a shared pointer to an [`axes`][matplot::axes_type] object. You can use this handle to update the axes properties. When the last shared pointer to an axes ceases to exist, the axes is deallocated from memory. A figure keeps a handle to each of its axes, so an axes stays alive while it is in a figure.
 
-The figure also holds a handle, [`current_axes`][matplot::figure_type::current_axes], which points to the last axes added to the figure, unless you change it.
+The figure also holds a handle, [`current_axes`][matplot::figure_type::current_axes], which points to the last axes you added to the figure or went back to.
 
 ## Remove the Box
 

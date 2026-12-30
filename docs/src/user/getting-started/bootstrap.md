@@ -52,3 +52,7 @@ On Windows, open a new terminal after `winget` installs something. Gnuplot also 
 The environment variable `MATPLOTPP_PRESET` changes the default preset. `--preset` comes before it. On Ubuntu and macOS, the variable `CXX` picks another compiler. It counts for the first configuration of a build directory, `build/dist` for instance. Visual Studio ignores it.
 
 If you use `--prefix`, set `matplot_ROOT` to the same directory, as in [Install](installation.md#install).
+
+## Where to Go Next
+
+* [Basic Usage](basic-usage.md): draw your first plot from your own project.

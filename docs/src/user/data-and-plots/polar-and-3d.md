@@ -4,6 +4,8 @@ Use polar coordinates when a value depends on a direction or repeats with each t
 
 ## Polar Plots
 
+Use `polarplot` for a curve over angles, `polarscatter` for separate points, `polarhistogram` to count how often each direction appears, `compass` for arrows from the center, and `ezpolar` when you have a formula.
+
 Give an angle, in radians, and a distance from the center for each point:
 
 ```cpp
@@ -21,8 +23,6 @@ Give an angle, in radians, and a distance from the center for each point:
 
 </div>
 
-These subcategories depend on the object types [`line`][matplot::line], `histogram`, `vectors`, `string function`, and `function line`.
-
 * By emplacing a polar plot in the [`axes`][matplot::axes_type], the `axes` move to a polar mode, where we use the $r$ and $t$ axis instead of the $x$ and $y$ axis.
 * From the backend point of view, these axes are an abstraction to the user. The data points in the $r$ and $t$ axis are drawn by converting the positions from the polar coordinates $r$ and $t$ to the Cartesian coordinates $x$ and $y$ with the relationships $x=r\cos{t}$ and $y=r\sin{t}$.
 * Aside from this conversion, these plot subcategories are analogous to line plots, scatter plots, histograms, quiver plots, and line functions.
@@ -38,6 +38,8 @@ The function `polarhistogram` distributes the data into the number of bins provi
     ```
 
 ## 3D Plots
+
+Use `plot3` for a path in space, `fplot3` when you have formulas, `scatter3` for separate points, `stem3` to show the height of each point, and `quiver3` for vectors in space.
 
 Give three ranges, one for each axis:
 
@@ -65,6 +67,8 @@ To look at it from another side, [set the view](../appearance/view-and-lighting.
 
 ## Surfaces
 
+Use `surf` to see a shape with colored faces, `mesh` to see it as a wire frame, `surfc` or `meshc` to add contour lines below, `fsurf` or `fmesh` when you have a formula, and `waterfall`, `fence`, or `ribbon` to compare slices.
+
 `surf` and `mesh` need [values on a grid](pass-data.md#values-on-a-grid).
 
 <div class="gallery" markdown>
@@ -82,7 +86,7 @@ To look at it from another side, [set the view](../appearance/view-and-lighting.
 
 </div>
 
-All these subcategories depend on the [`surface`][matplot::surface] class. The Waterfall and Fence subcategories create surface slices for each value of $y$. The Ribbon subcategory creates surface slices for each value of $x$.
+The Waterfall and Fence subcategories create surface slices for each value of $y$. The Ribbon subcategory creates surface slices for each value of $x$.
 
 For instance, this is the Ribbon plot of the [Rastrigin function](pick-a-plot.md#contour-plots), a test function with many peaks. To make the visualization more comfortable, we define a larger step size on the $x$ axis.
 
@@ -93,3 +97,5 @@ For instance, this is the Ribbon plot of the [Rastrigin function](pick-a-plot.md
     ```cpp title="examples/gallery/surfaces/ribbon/ribbon_4.cpp"
     --8<-- "examples/gallery/surfaces/ribbon/ribbon_4.cpp"
     ```
+
+Next, [style the lines](../appearance/lines-and-markers.md), or [choose a colormap](../appearance/colormaps.md) for your surface.

@@ -1,19 +1,19 @@
 // The code of docs/src/user/data-and-plots/pass-data.md
 #include <array>
 #include <cmath>
+#include <deque>
 #include <iostream>
 #include <matplot/matplot.h>
-#include <set>
 #include <string>
 #include <vector>
 
 using namespace matplot;
-using std::set;
+using std::deque;
 using std::vector;
 
 void range() {
     // --8<-- [start:range]
-    set<int> y = {6,3,8,2,5};
+    deque<int> y = {6,3,8,2,5};
     plot(y);
     // --8<-- [end:range]
 }
@@ -28,7 +28,7 @@ void x_and_y() {
 
 void range_of_ranges() {
     // --8<-- [start:range-of-ranges]
-    vector<set<int>> Y = { {6, 3, 8, 2, 5}, {6, 3, 5, 8, 2} };
+    vector<deque<int>> Y = { {6, 3, 8, 2, 5}, {6, 3, 5, 8, 2} };
     plot(Y);
     // --8<-- [end:range-of-ranges]
 }

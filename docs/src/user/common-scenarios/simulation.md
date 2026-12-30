@@ -67,6 +67,6 @@ The whole program is in [`simulation.cpp`](https://github.com/alandefreitas/matp
 ## Next
 
 - [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Lines and Markers](../appearance/lines-and-markers.md), to tell your curves apart
-- [Legend](../appearance/legend.md)
+- [Style Lines and Markers](../appearance/lines-and-markers.md), to tell your curves apart
+- [Add a Legend](../appearance/legend.md)
 - In the gallery: [quiver plots](../../gallery/vector-fields/quiver/index.md), [3D lines](../../gallery/line-plots/line-plot-3d/index.md) for an orbit, and [function plots](../../gallery/line-plots/function-plot/index.md) to draw a formula directly

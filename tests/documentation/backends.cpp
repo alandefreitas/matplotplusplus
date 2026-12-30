@@ -34,7 +34,6 @@ void save_for_your_application() {
     {
         // a figure of its own, in quiet mode: no window
         auto f = std::make_shared<figure_type>();
-        f->backend(create_backend<backend::gnuplot>());
         f->current_axes()->plot(std::vector<double>{1, 4, 9, 16});
         f->save("chart.svg");
     } // the figure ends here and waits for Gnuplot

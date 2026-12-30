@@ -23,7 +23,20 @@ An [`axes`][matplot::axes_type] object can hold plots in many categories. Find y
 
     Plots are made of objects that inherit from [`axes_object`][matplot::axes_object], an abstract class that represents what should be drawn in the axes. For instance, a pie chart depends on `circles` and `labels`. The [class diagram](../../contributor/concepts/architecture.md#plot-objects) shows these objects and how they compose plots.
 
+    * **Line plots** depend on the [`line`][matplot::line] object. This object stores data for two or three-dimensional lines. The `stair` object renders the line with stairs between data points to denote discrete data. The `error bar` object includes extra lines to represent error around data points.
+    * **Data distribution** plots depend on the object types `histogram`, `box chart`, [`line`][matplot::line], `matrix`, `parallel lines`, `circles`, and `labels`. Scatter plots also depend on the `line` object. As the line object can represent lines with markers, the `scatter` function simply creates markers without the lines.
+    * **Discrete data** plots depend on the object types `bars` and [`line`][matplot::line]. Bar Plots depend on the `bars` object. Pareto Charts emplace a combination of `bars` and [`line`][matplot::line]. Stem plots rely on the `line` object.
+    * **Geography** plots use the [`line`][matplot::line] object to draw the world map. Geoplot, Geoscatter, and Geodensity also draw the data over the map with it, while Geobubble draws `circles`.
+    * **Contour plots** depend on the `contours` type. They also depend on lazy evaluation for generating the contour lines. When the function [`draw`][matplot::figure_type::draw] is called in the `contours` class, it preprocesses all contour lines for a three-dimensional function.
+    * **Vector fields** depend on the `vectors` object type.
+    * **Graphs** depend on the `network` class.
+    * **Images** depend on the `matrix` class.
+    * **Polar plots** depend on the object types [`line`][matplot::line], `histogram`, `vectors`, `string function`, and `function line`.
+    * **Surfaces** depend on the [`surface`][matplot::surface] class.
+
 ## Line Plots
+
+Use `plot` for values in an order, such as over time, `fplot` when you have a formula, `stairs` for values that hold until the next one, `errorbar` when each value has an uncertainty, `area` to show parts of a total, and `loglog`, `semilogx`, or `semilogy` when values span many orders of magnitude.
 
 <div class="gallery" markdown>
 
@@ -41,10 +54,7 @@ An [`axes`][matplot::axes_type] object can hold plots in many categories. Find y
 
 In `plot(x, y)`, `x` and `y` are [any value ranges](pass-data.md).
 
-* Plots in this category depend on the [`line`][matplot::line] object. This object stores data for two or three-dimensional lines.
-* The `stair` object renders the line with stairs between data points to denote discrete data.
-* The `error bar` object includes extra lines to represent error around data points.
-* Log plots are utility functions that adjust the x or y axes to a [logarithmic scale](../axes-and-subplots/log-scales.md).
+Log plots are utility functions that adjust the x or y axes to a [logarithmic scale](../axes-and-subplots/log-scales.md).
 
 ### Area
 
@@ -64,6 +74,8 @@ Instead of storing data points, the objects [`function line`][matplot::function_
 
 ## Data Distribution
 
+Use `hist` for the shape of one variable, `boxplot` to compare groups, `scatter` for how two variables relate, `binscatter` when there are too many points for that, `plotmatrix` or `parallelplot` for more than two variables, `pie` for shares of a whole, `heatmap` for a table of values, and `wordcloud` for how often words appear.
+
 <div class="gallery" markdown>
 
 - [![](../examples/data_distribution/histogram/histogram_1.png){ loading=lazy } Histogram](../../gallery/data-distribution/histogram/index.md) `hist(data)`
@@ -78,9 +90,6 @@ Instead of storing data points, the objects [`function line`][matplot::function_
 
 </div>
 
-These plot subcategories depend on the object types `histogram`, `box chart`, [`line`][matplot::line], `matrix`, `parallel lines`, `circles`, and `labels`.
-
-* Scatter plots also depend on the `line` object. As the line object can represent lines with markers, the `scatter` function simply creates markers without the lines.
 * Binned scatter plots use variations of the [histogram](#histogram) algorithms as an extra step to place all the data into two-dimensional bins that can be represented with varying colors or sizes. This is useful when there are so many data points that a scatter plot would be impractical for visualizing the data.
 * The Plot Matrix subcategory is a combination of histograms and scatter plots. It creates a matrix of [`axes`][matplot::axes_type] objects on the [`figure`][matplot::figure_type] and creates a scatter plot for each pair of data sets.
 
@@ -132,6 +141,8 @@ By default, the colors and the sizes depend on the word frequencies. We can cust
 
 ## Discrete Data
 
+Use `bar` to compare the amounts of separate items, `pareto` to find the few items that make most of the total, and `stem` for samples at separate points, such as a signal.
+
 <div class="gallery" markdown>
 
 - [![](../examples/discrete_data/bar/bar_1.png){ loading=lazy } Bar Plot](../../gallery/discrete-data/bar-plot/index.md) `bar(y)`
@@ -139,8 +150,6 @@ By default, the colors and the sizes depend on the word frequencies. We can cust
 - [![](../examples/discrete_data/stem/stem_1.svg){ loading=lazy } Stem Plot](../../gallery/discrete-data/stem-plot/index.md) `stem(Y)`
 
 </div>
-
-These subcategories depend on the object types `bars` and [`line`][matplot::line]. Bar Plots depend on the `bars` object. Pareto Charts emplace a combination of `bars` and [`line`][matplot::line]. Stem plots rely on the `line` object.
 
 ### Pareto Chart
 
@@ -158,6 +167,8 @@ If you need Pareto *fronts* rather than Pareto *charts*, we refer to [Scatter Pl
 
 ## Geography
 
+Use `geoplot` for a route or a border, `geoscatter` for places, `geobubble` when each place has an amount, and `geodensityplot` to see where places crowd together.
+
 <div class="gallery" markdown>
 
 - [![](../examples/geography/geoplot/geoplot_1.png){ loading=lazy } Geoplot](../../gallery/geography/geoplot/index.md) `geoplot(lat, lon)`
@@ -166,8 +177,6 @@ If you need Pareto *fronts* rather than Pareto *charts*, we refer to [Scatter Pl
 - [![](../examples/geography/geodensityplot/geodensityplot_1.png){ loading=lazy } Geodensity Plot](../../gallery/geography/geodensity-plot/index.md) `geodensityplot(lat, lon)`
 
 </div>
-
-All the geography plots use the [`line`][matplot::line] object to draw the world map. Geoplot, Geoscatter, and Geodensity also draw the data over the map with it, while Geobubble draws `circles`.
 
 ### Geoplot
 
@@ -181,7 +190,7 @@ The data for the world map comes from [Natural Earth](https://www.naturalearthda
 
     Note that this does not only involve removing data points outside the new limits but it also needs to create new data points on the correct borders to create new polygons coherent with the map entry points in the region. For this reason, the algorithm needs to track all submaps represented as closed polygons in the original world map. If submaps are completely inside or outside the new ranges, we can respectively include or dismiss the data points. However, if the submap is only partially inside the new limits, to generate the correct borders for the polygons, we need to track all points outside the limits to classify the directions of these points outside the limits. We do that by only including points that change quadrants around the new limits so that the map entry points create polygons that look like they would if the complete world map were still being rendered outside these new limits.
 
-If you are not interested in geographic plots, the build script includes an option to remove the high-resolution maps at 1:10m and 1:50m scales from the library. In this case, the library will always use the map at a 1:110m scale no matter the axis limits.
+If you are not interested in geographic plots, the CMake option `MATPLOTPP_BUILD_HIGH_RESOLUTION_WORLD_MAP=OFF` removes the high-resolution maps at 1:10m and 1:50m scales from the library. In this case, the library will always use the map at a 1:110m scale no matter the axis limits.
 
 The function `world_cities` returns a list of major world cities. Its parameters define the minimum distances between cities in the $x$ and $y$ axes. The `greedy_tsp` function is a naive greedy algorithm to find a route between these cities as a Traveling Salesman Problem (TSP). We use the `geoplot` function to draw this route. Note that we use method chaining to define some further plot properties. Finally, the `text` function includes the city names in the map.
 
@@ -195,6 +204,8 @@ The function `world_cities` returns a list of major world cities. Its parameters
 
 ## Contour Plots
 
+Use `contour` to follow the lines of each level, `contourf` to see high and low regions at a glance, and `fcontour` when you have a formula.
+
 <div class="gallery" markdown>
 
 - [![](../examples/contour_plots/contour/contour_1.svg){ loading=lazy } Contour](../../gallery/contour-plots/contour/index.md) `contour(X, Y, Z)`
@@ -202,8 +213,6 @@ The function `world_cities` returns a list of major world cities. Its parameters
 - [![](../examples/contour_plots/fcontour/fcontour_1.svg){ loading=lazy } Function Contour](../../gallery/contour-plots/function-contour/index.md) `fcontour(f)`
 
 </div>
-
-All these subcategories depend on the `contours` type. They also depend on lazy evaluation for generating the contour lines. When the function [`draw`][matplot::figure_type::draw] is called in the `contours` class, it preprocesses all contour lines for a three-dimensional function.
 
 ??? note "How contour lines are calculated"
 
@@ -229,14 +238,14 @@ For instance, consider the Rastrigin function. `fcontour(rastrigin)->filled(true
 
 ## Vector Fields
 
+Use `quiver` for a vector at each point of a plane, such as a wind field, and `feather` for a series of vectors along the `x` axis, such as the wind over time.
+
 <div class="gallery" markdown>
 
 - [![](../examples/vector_fields/quiver/quiver_1.svg){ loading=lazy } Quiver](../../gallery/vector-fields/quiver/index.md) `quiver(x, y, u, v)`
 - [![](../examples/vector_fields/feather/feather_1.svg){ loading=lazy } Feather](../../gallery/vector-fields/feather/index.md) `feather(u, v)`
 
 </div>
-
-All these subcategories depend on the `vectors` object type.
 
 * In a two-dimensional plot, for each value of $x$ and $y$ with the position of a vector, it also requires the value of $u$ and $v$ indicating its direction and magnitude. In a three-dimensional plot, the direction and magnitude are defined by $u$, $v$, and $w$.
 * A [quiver plot][glossary] (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.
@@ -253,6 +262,8 @@ Still considering the Rastrigin function, we can generate a grid with its data v
 
 ## Graphs
 
+Use `graph` when a link goes both ways, such as a road, and `digraph` when it has a direction, such as a dependency.
+
 <div class="gallery" markdown>
 
 - [![](../examples/graphs/graph/graph_1.svg){ loading=lazy } Undirected Graph](../../gallery/graphs/undirected-graph/index.md) `graph(edges)`
@@ -260,7 +271,7 @@ Still considering the Rastrigin function, we can generate a grid with its data v
 
 </div>
 
-All these subcategories depend on the `network` class. Graphs are abstract structures that represent objects and relationships between these objects. The objects are represented as vertices and the relationships are depicted as edges.
+Graphs are abstract structures that represent objects and relationships between these objects. The objects are represented as vertices and the relationships are depicted as edges.
 
 ??? note "How graph layouts are calculated"
 
@@ -280,6 +291,8 @@ For instance, this example uses `edge_labels` to write a weight as the label of 
 
 ## Images
 
+Use `imshow` for a picture, `image` for a matrix of color numbers, and `imagesc` to scale a matrix of values to the colormap.
+
 <div class="gallery" markdown>
 
 - [![](../examples/images/imshow/imshow_1.png){ loading=lazy } Image Show](../../gallery/images/image-show/index.md) `imshow(image)`
@@ -288,7 +301,7 @@ For instance, this example uses `edge_labels` to write a weight as the label of 
 
 </div>
 
-These subcategories depend on the `matrix` class. The `matrix` class can have up to four matrices. If it has only one matrix, it is represented with a colormap. If it has three matrices, they represent the red, green, and blue channels. If it has four matrices, the fourth matrix represents an alpha channel to control the transparency of each pixel.
+An image can have up to four matrices. If it has only one matrix, it is represented with a colormap. If it has three matrices, they represent the red, green, and blue channels. If it has four matrices, the fourth matrix represents an alpha channel to control the transparency of each pixel.
 
 ??? note "Libraries for image formats"
 

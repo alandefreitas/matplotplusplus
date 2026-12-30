@@ -99,3 +99,5 @@ Turn long labels so they do not run into each other. The angle is in degrees:
 - [![](../examples/appearance/grid/ytickangle/ytickangle_1.svg){ loading=lazy } Y Tick Angle](../../gallery/appearance/grid/y-tick-angle/index.md) `ytickangle(ang)`
 
 </div>
+
+Next, [pass your data](../data-and-plots/pass-data.md) to a plot, or [save the figure](../figures/save-a-figure.md).

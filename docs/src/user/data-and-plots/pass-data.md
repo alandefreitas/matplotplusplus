@@ -45,6 +45,8 @@ The library has a few functions to create the values to plot:
 --8<-- "tests/documentation/pass_data.cpp:make-data"
 ```
 
+These and the other functions of `common.h` are small helpers for vectors, not a library of utilities.
+
 ## Functions Instead of Data
 
 If your data comes from a formula, pass the function itself. The library chooses the points:
@@ -84,20 +86,5 @@ The same happens with infinite values. A bar plot leaves the place of the bar em
     --8<-- "docs/src/reference/design-rationale/any-range-as-data.md:users"
 
     [The full design rationale](../../reference/design-rationale/any-range-as-data.md)
-
-## Common Utilities
-
-The headers `common.h` and `colors.h` include a number of utilities we use in our examples. These include naive functions to:
-
-* generate and manipulate vectors and strings;
-* handle RGBA color arrays;
-* convert points to and from polar coordinates;
-* read files to strings;
-* write strings to files;
-* calculate gradients;
-* read, write, and manipulate images;
-* and generate vectors with random numbers.
-
-Although some of these functions might be helpful, most functions only operate on `std::vector<double>` and they are not intended to be a library of utilities. The sole purpose of these algorithms is to simplify the examples.
 
 Next, [change a plot after creating it](change-a-plot.md), or [pick a plot for your data](pick-a-plot.md).

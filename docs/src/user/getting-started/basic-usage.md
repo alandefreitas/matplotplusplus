@@ -70,7 +70,7 @@ Next, say what the reader of the plot is looking at:
 
 ![The two lines with a title and a label on each axis](../img/getting-started/title-and-labels.svg)
 
-More in [Titles and Labels](../appearance/titles-and-labels.md).
+More in [Add Titles and Labels](../appearance/titles-and-labels.md).
 
 ## Save It to a File
 
@@ -113,3 +113,4 @@ More in [Change a Plot After Creating It](../data-and-plots/change-a-plot.md).
 
 * Choose how to call the library, and when it draws: [Choose Functions or Objects](../figures/functions-or-objects.md) and [Control When a Figure Is Drawn](../figures/when-a-figure-is-drawn.md).
 * Find the plot for your data: [Pick a Plot for Your Data](../data-and-plots/pick-a-plot.md) or the [gallery](../../gallery/index.md).
+* See it solve a problem like yours: [Robotics](../common-scenarios/robotics.md), [Data Analysis](../common-scenarios/data-analysis.md), [Finance](../common-scenarios/finance.md), or [another scenario](index.md).

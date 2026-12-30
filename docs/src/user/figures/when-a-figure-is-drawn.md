@@ -7,6 +7,8 @@ Drawing takes time. You choose whether each change draws the figure, or whether 
 | [Reactive mode][glossary] (or interactive) | Whenever any of its child objects changes | To watch each change |
 | [Quiet mode][glossary] | When you call [`draw()`][matplot::figure_type::draw] or [`show()`][matplot::figure_type::show]. Unless these functions are called, nothing changes in the figure | When you draw many changes at once |
 
+[`save`](save-a-figure.md) draws the figure into the file by itself, so you do not need to call `draw()` before it.
+
 Figures created by `figure()` and `gcf()` are in reactive mode. One can turn this reactive mode on and off with:
 
 * [`ion()`][matplot::figure_type::ion] or [`ioff()`][matplot::figure_type::ioff] on the `figure` object
@@ -23,10 +25,10 @@ For convenience, most examples of the gallery use the reactive mode.
 
 ## Keep the Window Open
 
-The `show` function is a variant of `draw` that blocks the execution until the user closes the figure or interacts with the console. This is useful to make sure one can see the results before the execution terminates.
+The `show` function is a variant of `draw` that blocks the execution until you press Enter in the console. Closing the window does not end it. This is useful to make sure one can see the results before the execution terminates.
 
 * With the default backend, `show` draws the figure and calls `wait`, which pauses the console.
-* If the backend is based on process pipes, because these are unidirectional, closing the window is not enough to resume. The user needs to use the console to unblock execution.
+* The default backend talks to Gnuplot through a pipe, which only goes one way, so the program does not know that the window was closed.
 
 A similar example in quiet mode would be
 
@@ -64,27 +66,12 @@ If drawing often would slow your application down, also limit how often it calls
 
 The library architecture allows tighter integration with GUIs with the development of [backends](../backends.md) that are specific to the domain of a GUI library.
 
-### A Route on a Map
-
-A larger application plans a route through many cities, and draws the route while it searches for a better one. [Logistics](../common-scenarios/logistics.md) shows the whole program, in an object called `eurotrip_solver`.
-
-Because the `axes` object is going to be managed inside an application, we create a quiet figure and pass its only `axes` object to our object `eurotrip_solver` representing the application. Here `lat`, `lon` and `names` are the positions and names of the cities, and `run` searches for the route:
-
-```cpp
---8<-- "tests/documentation/scenarios/logistics.cpp:quiet-figure"
-```
-
 ### Limit How Often the Figure Is Drawn
 
-The search calls `draw_if_improvement` after each route it tries. This function will only call `draw` if both are true:
-
-* There has been some improvement on the best solution, whose distance is in `min_dist_`.
-* The last call to `draw` was long enough ago. We skip the function call if the frame rate happens to be higher than necessary, which here means more than once a second.
-
-This is useful in this sort of algorithm to make sure we do not spend more time plotting than searching for solutions.
+When your program changes a plot many times a second, call `draw()` only when there is something new to show and the last drawing was long enough ago. In this function, long enough is more than a second:
 
 ```cpp
 --8<-- "tests/documentation/scenarios/logistics.cpp:draw-if-improvement"
 ```
 
-The `draw` function changes the `axes` object and ends with `ax_->draw()`. Because the figure is in quiet mode, we need this call. In this case, the quiet mode avoided rendering the figure many times with unnecessary intermediary plots.
+It comes from [Logistics](../common-scenarios/logistics.md), a whole program that draws a route while it searches for a shorter one.

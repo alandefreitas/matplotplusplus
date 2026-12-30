@@ -31,10 +31,10 @@ The code of this guide assumes `using namespace matplot;`, and writes some names
 
 ## Object-Oriented Interface
 
-- We explicitly create figures and call methods on them
+- We keep handles to figures and axes, and call methods on them
 - For instance, one can use `ax->plot(y);` to plot on the `axes` object `ax`
 - We can create the same line plot on the current axes by `auto ax = gca(); ax->plot(y);`
-- This is less verbose and provides better control in large projects where we need to pass these objects around
+- This provides better control in large projects where we need to pass these objects around
 - The user manages axes handles containing plots.
 
 ## Which One to Use

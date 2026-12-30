@@ -2,7 +2,7 @@
 
 Shapes mark a region of a plot, such as a safe range or a group of points.
 
-The rectangle object can have a border curvature from $0$ to $1$. We can also annotate with text, arrows, polygons, and lines.
+The rectangle object can have a border curvature from $0$ to $1$.
 
 ```cpp
 --8<-- "tests/documentation/shapes.cpp:rectangles"
@@ -50,3 +50,5 @@ To put text in a box, use [`textbox`](text.md#text-in-a-box).
 - [![](../examples/annotations/fill/fill_1.svg){ loading=lazy } Filled Polygon](../../gallery/annotations/filled-polygon/index.md) `polygon(x0, y0, color)`
 
 </div>
+
+Next, [write text on a plot](text.md), or [save the figure](../figures/save-a-figure.md).

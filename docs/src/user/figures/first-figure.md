@@ -31,13 +31,13 @@ You rarely create these objects first. `plot` uses the current figure and its cu
 
 ## Get the Current Figure
 
-If you call a plotting command, it uses the current figure in the registry. The free-standing function [`gcf()`][matplot::gcf] returns a handle to the current figure. If there is no current figure, `gcf()` adds a new figure to the registry and returns its handle. The free-standing functions that create plots rely on `gcf()`, so the registry creates a figure for your first plot command. This lets you use the library to stream your data without thinking about figures.
+If you call a plotting command, it uses the current figure in the [figure registry][glossary]. The free-standing function [`gcf()`][matplot::gcf] returns a handle to the current figure. If there is no current figure, `gcf()` adds a new figure to the registry and returns its handle. The free-standing functions that create plots rely on `gcf()`, so the registry creates a figure for your first plot command. This lets you use the library to stream your data without thinking about figures.
 
 Unless you need to control these objects directly, generating and maintaining the figure of a plot is transparent. A data scientist running a short experiment would probably just call a single command to stream their data to whatever plot category seems more suitable.
 
 ## Open More Than One Figure
 
-You can create multiple figures in the same process. If they are all interactive figures, this opens multiple windows in the same process. All new figures go to a global [figure registry][glossary] of figure handles.
+You can create multiple figures in the same process. If they are all interactive figures, this opens multiple windows in the same process. All new figures go to a global figure registry of figure handles.
 
 Call [`figure()`][matplot::figure] to make a new figure, and `figure(handle)` to go back to one you already have:
 

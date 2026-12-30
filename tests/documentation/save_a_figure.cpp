@@ -1,6 +1,5 @@
 // The code of docs/src/user/figures/save-a-figure.md
 #include <matplot/matplot.h>
-#include <string>
 #include <vector>
 
 using namespace matplot;
@@ -8,16 +7,15 @@ using std::vector;
 
 // The functions that call save are not called by main: they need gnuplot
 
-void save_to_file(const std::string &filename) {
+void save_to_file() {
     // --8<-- [start:save]
-    save(filename);
+    save("plot.svg");
     // --8<-- [end:save]
 }
 
-void save_in_format(const std::string &filename,
-                    const std::string &fileformat) {
+void save_in_format() {
     // --8<-- [start:save-format]
-    save(filename, fileformat);
+    save("plot.eps", "epscairo");
     // --8<-- [end:save-format]
 }
 

@@ -113,6 +113,10 @@ The C++ graphics library for data visualization
 
     [Install the library](user/getting-started/installation.md), then draw your [first plot](user/getting-started/basic-usage.md).
 
+- :material-lightbulb-on: **See it solve a problem like yours**
+
+    Follow an example in [robotics](user/common-scenarios/robotics.md), [data analysis](user/common-scenarios/data-analysis.md), [finance](user/common-scenarios/finance.md), or [another field](user/getting-started/index.md).
+
 - :material-image-search: **Looking for a plot?**
 
     Find it by its picture in the [gallery](gallery/index.md) and copy the code.

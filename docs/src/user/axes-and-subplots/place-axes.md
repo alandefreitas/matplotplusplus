@@ -38,7 +38,7 @@ The inset can also show the same data in another way:
 
 ## Go Back to an Axes
 
-Plots go to the last axes you created. Call `axes(handle)` to make another one current, which also draws it on top:
+Plots go to the last axes you added or went back to. Call `axes(handle)` to make another one current, which also draws it on top:
 
 ===! "Plot"
 

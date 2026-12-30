@@ -117,7 +117,7 @@ The whole program is in [`embedded_systems.cpp`](https://github.com/alandefreita
 
 ## Next
 
-- [Pass Your Data](../data-and-plots/pass-data.md), with the containers of your program
+- [Pass Data to Plot Functions](../data-and-plots/pass-data.md), with the containers of your program
 - [Arrange Subplots](../axes-and-subplots/subplots.md)
 - [Control Ticks and Grid](../axes-and-subplots/ticks-and-grid.md), to name the ticks
 - [Style Lines and Markers](../appearance/lines-and-markers.md)

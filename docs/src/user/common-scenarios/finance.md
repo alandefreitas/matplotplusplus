@@ -175,6 +175,6 @@ The whole program is in [`finance.cpp`](https://github.com/alandefreitas/matplot
 
 - [Put Several Plots on the Same Axes](../axes-and-subplots/several-plots.md), with `hold`
 - [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Legend](../appearance/legend.md)
+- [Add a Legend](../appearance/legend.md)
 - [Set the Limits and Aspect](../axes-and-subplots/limits.md)
 - In the gallery: [scatter plots](../../gallery/data-distribution/scatter-plot/index.md), [filled areas](../../gallery/line-plots/area/index.md), and [bar charts](../../gallery/discrete-data/bar-plot/index.md)

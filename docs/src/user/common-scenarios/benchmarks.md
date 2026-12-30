@@ -102,5 +102,5 @@ The whole program is in [`benchmarks.cpp`](https://github.com/alandefreitas/matp
 - [Control Ticks and Grid](../axes-and-subplots/ticks-and-grid.md)
 - [Arrange Subplots](../axes-and-subplots/subplots.md)
 - [Save a Figure](../figures/save-a-figure.md), to put it in a README
-- [Legend](../appearance/legend.md)
+- [Add a Legend](../appearance/legend.md)
 - In the gallery: [log-log plots](../../gallery/line-plots/loglog-plot/index.md), [box plots](../../gallery/data-distribution/boxplot/index.md), [error bars](../../gallery/line-plots/error-bars/index.md), and [bar charts](../../gallery/discrete-data/bar-plot/index.md)

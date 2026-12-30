@@ -4,7 +4,7 @@ A 3D plot hides part of itself. Turn it so the part that matters faces the reade
 
 ## View
 
-The `view` and `rotate` functions change the camera position of three-dimensional plots. The azimuth turns the camera around the vertical axis, and the elevation raises it. Both are in degrees, and the default is -37.5 and 30.
+The `view` and `rotate` functions change the camera position of three-dimensional plots. The azimuth turns the camera around the vertical axis, and the elevation raises it. Both are in degrees, and the default is -37.5 and 30. In the window, you can also turn a 3D plot with the mouse, [unless the figure has more than one axes](../backends.md#limits-of-gnuplot).
 
 ```cpp
 --8<-- "tests/documentation/view_and_lighting.cpp:view"
@@ -71,3 +71,5 @@ The next example shows two camera and lighting configurations for the Ackley fun
 - [![](../examples/appearance/camera/lighting/lighting_1.png){ loading=lazy } Lighting](../../gallery/appearance/camera/lighting/index.md) `surf(x, y, z)->lighting(true)`
 
 </div>
+
+Next, [choose the colormap](colormaps.md) of the surface, or [save the figure](../figures/save-a-figure.md).

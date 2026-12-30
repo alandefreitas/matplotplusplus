@@ -10,6 +10,8 @@ Give the names in the order of the plots:
 --8<-- "tests/documentation/legend.cpp:names"
 ```
 
+`::matplot::legend` is the full name of the function, which also works where another `legend` is visible.
+
 To give a name to chosen plots, pass their handles. The other objects in the axes are listed as `data1`, `data2`, and so on:
 
 ```cpp

@@ -96,7 +96,7 @@ Gnuplot is required at runtime.
 
 ### Optional Dependencies
 
-The build also looks for these libraries to work with images. None of them is required. You can see them in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
+The build also looks for these libraries, which `imread`, `imwrite`, and `imshow` of a file use to read and write images. None of them is required, and Gnuplot writes the files of [`save`](../figures/save-a-figure.md) without them. You can see them in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
 
 | Library      | Used for                                        | Ubuntu                        | macOS         | Windows                                             |
 |--------------|-------------------------------------------------|-------------------------------|---------------|-----------------------------------------------------|
@@ -249,3 +249,19 @@ In your project, find the package and link to the target `Matplot++::matplot`:
 
 * [Basic Usage](basic-usage.md): build this program, add to it, and save the plot.
 * [Demos](demos.md): see what else you can draw.
+
+## Give It a Star
+
+If you like this project, give it a star.
+
+=== "Command Line"
+
+    With the [GitHub CLI](https://cli.github.com) signed in, run:
+
+    ```bash
+    gh api --method PUT /user/starred/alandefreitas/matplotplusplus
+    ```
+
+=== "Website"
+
+    Open the [repository](https://github.com/alandefreitas/matplotplusplus), sign in, and click **Star** at the top of the page.
