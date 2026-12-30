@@ -972,6 +972,8 @@ nav:
       - Reactive Figures: reference/design-rationale/reactive-figures.md
       - Any Range as Data: reference/design-rationale/any-range-as-data.md
       - Method Chaining: reference/design-rationale/method-chaining.md
+      - A Separate Backend Interface: reference/design-rationale/backend-interface.md
+      - Gnuplot by Default: reference/design-rationale/gnuplot-by-default.md
     - Literature: reference/literature.md
     - Glossary: reference/glossary.md
     - Release Notes: reference/release-notes.md

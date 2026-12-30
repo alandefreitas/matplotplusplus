@@ -71,3 +71,15 @@ python3 -I utils/lint/lint.py
 --8<-- "docs/src/reference/design-rationale/method-chaining.md:contributors"
 
 [How we got to this rule](../../reference/design-rationale/method-chaining.md)
+
+## A Separate Backend Interface
+
+--8<-- "docs/src/reference/design-rationale/backend-interface.md:contributors"
+
+[How we got to this rule](../../reference/design-rationale/backend-interface.md)
+
+## Gnuplot by Default
+
+--8<-- "docs/src/reference/design-rationale/gnuplot-by-default.md:contributors"
+
+[How we got to this rule](../../reference/design-rationale/gnuplot-by-default.md)

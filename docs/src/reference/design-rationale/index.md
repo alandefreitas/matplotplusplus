@@ -8,3 +8,5 @@ Why some things in Matplot++ are the way they are. Each page tells how we got to
 - [Reactive Figures](reactive-figures.md): figures that draw on each change, or only when asked
 - [Any Range as Data](any-range-as-data.md): plotting any range of values convertible to `double`
 - [Method Chaining](method-chaining.md): changing a plot with one chain of calls
+- [A Separate Backend Interface](backend-interface.md): why the objects do not draw themselves
+- [Gnuplot by Default](gnuplot-by-default.md): why Gnuplot draws the figures, and why not OpenGL
