@@ -189,6 +189,6 @@ These subcategories depend on the `matrix` class. The `matrix` class can have up
 
 ??? note "Libraries for image formats"
 
-    We use the CImg library to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries. The **Matplot++** build script will look at compile-time for the following optional libraries: JPEG, TIFF, ZLIB, PNG, LAPACK, BLAS, OpenCV, X11, fftw3, OpenEXR, and Magick++. The build script will attempt to link all libraries from this list to **Matplot++**.
+    We use the CImg library to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries. The build links the [optional libraries](../getting-started/installation.md#optional-dependencies) that it finds to **Matplot++**.
 
 **Matplot++** includes a few convenience functions to manipulate matrices with images: `imread`, `rgb2gray`, `gray2rgb`, `imresize`, and `imwrite`. All these functions work with lists of matrices.

@@ -2,143 +2,70 @@
 
 ## Download
 
-```bash
-git clone https://github.com/alandefreitas/matplotplusplus/
-cd matplotplusplus
-```
+=== "Release"
 
-On Windows, download Git from [https://git-scm.com/download/win](https://git-scm.com/download/win) and install it. You can also get the source archive from the [release section](https://github.com/alandefreitas/matplotplusplus/releases).
+    Download **Source code (zip)** or **Source code (tar.gz)** from the [latest release](https://github.com/alandefreitas/matplotplusplus/releases/latest), extract it, and open a terminal in the extracted directory.
+
+=== "Git"
+
+    ```bash
+    git clone https://github.com/alandefreitas/matplotplusplus/
+    cd matplotplusplus
+    ```
+
+    If you do not have Git, [install it](https://git-scm.com/downloads) or download the release instead.
 
 ## Dependencies
 
 ### C++17
 
-Make sure your C++ compiler supports C++17:
+Matplot++ needs a compiler with C++17 support. Install the current compiler of your system:
 
 === "Ubuntu"
 
     ```bash
-    g++ --version
-    ```
-
-    The output should be something like:
-
-    ```console
-    g++-8 (Ubuntu 8.4.0-1ubuntu1~18.04) 8.4.0
+    sudo apt update
+    sudo apt install build-essential
     ```
 
 === "macOS"
 
     ```bash
-    clang --version
-    ```
-
-    The output should be something like:
-
-    ```console
-    Apple clang version 11.0.0 (clang-1100.0.33.8)
+    xcode-select --install
     ```
 
 === "Windows"
 
-    Visit the [Visual Studio](https://visualstudio.microsoft.com) website.
-
-??? note "Update your compiler"
-
-    === "Ubuntu"
-
-        ```bash
-        # install GCC-8
-        sudo apt update
-        sudo apt install gcc-8
-        sudo apt install g++-8
-        ```
-
-        To update to any other version, like GCC-9 or GCC-10:
-
-        ```bash
-        sudo apt install build-essential
-        sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-        sudo apt-get update
-        sudo apt install g++-10
-        ```
-
-        Once you installed a newer version of GCC, you can link it to `update-alternatives`. For instance, if you have GCC-7 and GCC-10, you can link them with:
-
-        ```bash
-        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 7
-        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 7
-        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10
-        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 10
-        ```
-
-        You can now use `update-alternatives` to set your default `gcc` and `g++` to a more recent version:
-
-        ```bash
-        sudo update-alternatives --config g++
-        sudo update-alternatives --config gcc
-        ```
-
-    === "macOS"
-
-        ```bash
-        # download clang
-        curl --output clang.tar.xz -L https://github.com/llvm/llvm-project/releases/download/llvmorg-11.0.0/clang+llvm-11.0.0-x86_64-apple-darwin.tar.xz
-        mkdir clang
-        tar -xvJf clang.tar.xz -C clang
-
-        # copy files to /usr/local
-        sudo cp -R clang/clang+llvm-11.0.0-x86_64-apple-darwin/* /usr/local/
-
-        # update default compiler
-        export CXX=/usr/local/bin/clang++
-        ```
-
-    === "Windows"
-
-        Get the most recent version from the [Visual Studio](https://visualstudio.microsoft.com) website.
+    Install [Visual Studio](https://visualstudio.microsoft.com) with the **Desktop development with C++** workload.
 
 ### CMake 3.15+
 
-Check your CMake version is at least 3.15:
+Check your version with `cmake --version`. The presets need CMake 3.21 or later.
 
-```bash
-cmake --version
-```
+=== "Ubuntu"
 
-??? note "Install or update CMake"
+    ```bash
+    sudo apt update
+    sudo apt install cmake
+    ```
 
-    === "Ubuntu"
+    Or download the latest version from [cmake.org](https://cmake.org/download/).
 
-        ```bash
-        sudo apt upgrade cmake
-        ```
+=== "macOS"
 
-        Alternatively, download the most recent version from [cmake.org](https://cmake.org/).
+    ```bash
+    brew install cmake
+    ```
 
-    === "macOS"
+    `brew` comes from [Homebrew](https://brew.sh).
 
-        ```bash
-        brew upgrade cmake
-        ```
+=== "Windows"
 
-        If this command fails because you don't have [Homebrew](https://brew.sh) on your computer, you can install it with
-
-        ```bash
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-        ```
-
-        or you can follow the instructions in [https://brew.sh](https://brew.sh).
-
-        Alternatively, download the most recent version from [cmake.org](https://cmake.org/).
-
-    === "Windows"
-
-        Download the most recent version from [cmake.org](https://cmake.org/).
+    Download the latest version from [cmake.org](https://cmake.org/download/).
 
 ### Gnuplot 5.2.6+
 
-Install Gnuplot 5.2.6+ (required at runtime):
+Gnuplot is required at runtime.
 
 === "Ubuntu"
 
@@ -167,7 +94,35 @@ Install Gnuplot 5.2.6+ (required at runtime):
 
 ### Optional Dependencies
 
-The build script will also look for these *optional* dependencies for manipulating images: JPEG, TIFF, ZLIB, PNG, LAPACK, BLAS, FFTW and OpenCV. You can see them in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
+The build also looks for these libraries to work with images. None of them is required. You can see them in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
+
+| Library      | Used for                                        | Ubuntu                        | macOS         | Windows                                             |
+|--------------|-------------------------------------------------|-------------------------------|---------------|-----------------------------------------------------|
+| JPEG         | `.jpg` images                                   | `libjpeg-dev`                 | `jpeg-turbo`  | [libjpeg-turbo](https://libjpeg-turbo.org)          |
+| TIFF         | `.tif` images                                   | `libtiff-dev`                 | `libtiff`     | [LibTIFF](https://libtiff.gitlab.io/libtiff/)       |
+| ZLIB         | Needed for PNG                                  | `zlib1g-dev`                  | Part of macOS | [zlib](https://zlib.net)                            |
+| PNG          | `.png` images                                   | `libpng-dev`                  | `libpng`      | [libpng](http://www.libpng.org/pub/png/libpng.html) |
+| LAPACK, BLAS | CImg functions that Matplot++ does not call     | `liblapack-dev` `libblas-dev` | Part of macOS | [LAPACK](https://www.netlib.org/lapack/)            |
+| FFTW         | CImg functions that Matplot++ does not call     | `libfftw3-dev`                | `fftw`        | [FFTW](https://www.fftw.org/install/windows.html)   |
+
+To install all of them:
+
+=== "Ubuntu"
+
+    ```bash
+    sudo apt update
+    sudo apt install libjpeg-dev libtiff-dev zlib1g-dev libpng-dev liblapack-dev libblas-dev libfftw3-dev
+    ```
+
+=== "macOS"
+
+    ```bash
+    brew install jpeg-turbo libtiff libpng fftw
+    ```
+
+=== "Windows"
+
+    There is no single command. Use the links in the table. For the image formats, set the environment variable `CMAKE_PREFIX_PATH` to the directories of the libraries, separated by `;`. CMake needs it to build Matplot++ and also to build your project.
 
 ??? note "System versions of the bundled libraries"
 
@@ -191,12 +146,14 @@ The build script will also look for these *optional* dependencies for manipulati
     === "Ubuntu"
 
         ```bash
-        sudo apt-get install libglfw3-dev
+        sudo apt install libglfw3-dev
         ```
 
     === "macOS"
 
-        Download GLFW3 from [https://www.glfw.org](https://www.glfw.org).
+        ```bash
+        brew install glfw
+        ```
 
     === "Windows"
 
@@ -204,82 +161,79 @@ The build script will also look for these *optional* dependencies for manipulati
 
 ## Build
 
-=== "CMake presets"
-
-    If you have CMake 3.21 or greater, you can use a build preset. The presets use the `Unix Makefiles` generator, so with Visual Studio use the CMake commands.
-
-    Use the `system` preset to install the package system-wide:
+=== "CMake 3.21+"
 
     ```bash
-    cmake --preset=system
-    cmake --build --preset=system
+    cmake --preset dist
+    cmake --build --preset dist --parallel 4
     ```
 
-    Or use the `local` preset to install it in `$HOME/.local`, which does not require `sudo`:
+=== "Older CMake"
 
     ```bash
-    cmake --preset=local
-    cmake --build --preset=local
+    cmake -B build -DCMAKE_BUILD_TYPE=Release
+    cmake --build build --parallel 4 --config Release
     ```
 
-=== "CMake commands"
-
-    ```bash
-    cmake -B build -DCMAKE_BUILD_TYPE=Release -DMATPLOTPP_BUILD_EXAMPLES=OFF -DMATPLOTPP_BUILD_TESTS=OFF
-    cmake --build build --parallel 2 --config Release
-    ```
-
-    Replace `--parallel 2` with `--parallel <number of cores in your machine>`.
-
-    To build what the presets build, add `-DMATPLOTPP_BUILD_SHARED_LIBS=ON -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON` to the first command. To install in `$HOME/.local`, also add `-DCMAKE_INSTALL_PREFIX="$HOME/.local"`.
-
-    Without the two `=OFF` options, the build includes the examples, in the `build/examples` directory.
+The `debug` and `release` presets also build the tests and examples, for contributors.
 
 ??? note "Set the C++ compiler"
 
-    If your C++ compiler that supports C++17 is not your default compiler, make sure you provide CMake with the compiler location with the `-DCMAKE_C_COMPILER` and `-DCMAKE_CXX_COMPILER` options. For instance, add them to the command that configures the build:
+    If your C++17 compiler is not the default one, add its name to the command that configures the build. For instance:
 
     ```bash
-    -DCMAKE_C_COMPILER=/usr/bin/gcc-8 -DCMAKE_CXX_COMPILER=/usr/bin/g++-8
+    cmake --preset dist -DCMAKE_CXX_COMPILER=g++
     ```
 
 ## Install
 
-=== "CMake presets"
-
-    With the `system` preset:
+=== "Ubuntu"
 
     ```bash
-    sudo cmake --install build/system
+    sudo cmake --install build/dist
     ```
 
-    With the `local` preset:
+=== "macOS"
 
     ```bash
-    cmake --install build/local
+    sudo cmake --install build/dist
     ```
 
-=== "CMake commands"
+=== "Windows"
 
-    === "Ubuntu and macOS"
+    ```bash
+    cmake --install build/dist
+    ```
 
-        ```bash
-        sudo cmake --install build
-        ```
+    Run it in a terminal opened as administrator, because it installs into a `Program Files` directory.
 
-    === "Windows"
+If you built without presets, replace `build/dist` with `build`.
 
-        ```bash
-        cmake --install build
-        ```
+Only if you installed the library outside the default directory, set the variable `matplot_ROOT` to that directory:
 
-        Run it in a terminal opened as administrator, because it installs into `C:/Program Files`.
+=== "Ubuntu"
 
-    Leave out `sudo` if you configured the build with `-DCMAKE_INSTALL_PREFIX="$HOME/.local"`.
+    ```bash title="~/.bashrc"
+    export matplot_ROOT="/path/to/matplot"
+    ```
 
-## Use It in Your Project
+=== "macOS"
 
-If you have the library installed on your system, you can call `find_package()` from your CMake build script and link the library to the targets you want:
+    ```bash title="~/.zshrc"
+    export matplot_ROOT="/path/to/matplot"
+    ```
+
+=== "Windows"
+
+    ```powershell title="PowerShell"
+    [Environment]::SetEnvironmentVariable("matplot_ROOT", "C:/path/to/matplot", "User")
+    ```
+
+Then open a new terminal.
+
+## Usage
+
+In your project, find the package and link to the target `Matplot++::matplot`:
 
 ```cmake title="CMakeLists.txt"
 --8<-- "tests/integration/CMakeLists.txt:project"
@@ -288,22 +242,3 @@ If you have the library installed on your system, you can call `find_package()` 
 ```cpp title="main.cpp"
 --8<-- "tests/integration/main.cpp:program"
 ```
-
-In larger projects, look for Matplot++ with `find_package` to avoid [ODR errors](https://en.wikipedia.org/wiki/One_Definition_Rule).
-
-CMake should be able to locate the `Matplot++Config.cmake` script automatically if you installed the library under `/usr/local/` (Linux / macOS). If you installed it in `$HOME/.local`, set the `CMAKE_PREFIX_PATH` environment variable. This can be set in `/etc/profile` or your shell config. This will not affect discovery of packages installed system-wide.
-
-```bash
-export CMAKE_PREFIX_PATH="$HOME/.local"
-```
-
-??? note "Finding packages on Windows and in other directories"
-
-    By default, the library is likely to be in `/usr/local/` (Linux / macOS) or `C:/Program Files/` (Windows).
-
-    Unfortunately, CMake does not have a single default directory for packages on Windows like `/usr/local/lib`. If CMake cannot find Matplot++ on Windows or if you installed the library outside the default directory on Linux/macOS, there are a few [options](https://stackoverflow.com/questions/21314893/what-is-the-default-search-path-for-find-package-in-windows-using-cmake):
-
-    * **Environment Variables**: The most reliable way to set this default directory is through environment variables. You can create an environment variable `MATPLOTPP_DIR` and then add `$ENV{MATPLOTPP_DIR}` to the `HINTS` section of the `find_package` command. This tends to be more convenient than requiring the path on the command line every time. Starting with version 3.12, CMake now implicitly considers the `<PackageName>_ROOT` environment variable a HINT for every `find_package` call.
-    * **Package Registry**: CMake offers the [Package Registry](https://cmake.org/cmake/help/v3.5/manual/cmake-packages.7.html#package-registry) as an alternative mechanism for finding package locations. CMake maintains a list of package information in the Windows registry under `HKEY_CURRENT_USER\Software\Kitware\CMake\Packages\`.
-    * **Append CMAKE_PREFIX_PATH**: You can append more directories to [`CMAKE_PREFIX_PATH`](https://cmake.org/cmake/help/latest/variable/CMAKE_PREFIX_PATH.html) with something like `list(APPEND CMAKE_PREFIX_PATH "C:\\Program Files\\Matplot++")`. `CMAKE_PREFIX_PATH` is a list of installation directories for the `find_package()` command to search.
-    * **Set the DIR variable directly**: Directly set the `Matplot++_DIR` variable with something like `set(Matplot++_DIR "C:\\Program Files\\Matplot++\\lib\\cmake\\Matplot++")`. This might be good enough for small local projects but it is hard-coding the directory in your build script. When your library gets out of your local environment, you need to choose one of the other options above (better) or make this variable an option and require the user to provide the directory on the command line every time (worse).
