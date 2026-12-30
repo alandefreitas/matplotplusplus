@@ -244,3 +244,8 @@ In your project, find the package and link to the target `Matplot++::matplot`:
 ```cpp title="main.cpp"
 --8<-- "tests/integration/main.cpp:program"
 ```
+
+## Where to Go Next
+
+* [Basic Usage](basic-usage.md): build this program, add to it, and save the plot.
+* [Demos](demos.md): see what else you can draw.

@@ -908,8 +908,12 @@ nav:
         - Surface: gallery/exporting/saving/surface.md
   - User Guide:
     - Getting Started:
+      - user/getting-started/index.md
+      - Demos: user/getting-started/demos.md
       - Installation: user/getting-started/installation.md
       - Bootstrap Script: user/getting-started/bootstrap.md
+      - Basic Usage: user/getting-started/basic-usage.md
+      - Migration Notes: user/getting-started/migration-notes.md
     - Common Scenarios:
       - Robotics: user/common-scenarios/robotics.md
       - Simulation: user/common-scenarios/simulation.md

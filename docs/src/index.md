@@ -12,7 +12,7 @@ The C++ graphics library for data visualization
 
 <div class="home-buttons" markdown>
 
-[Get started](user/getting-started/installation.md){ .md-button .md-button--primary }
+[Get started](user/getting-started/index.md){ .md-button .md-button--primary }
 [Gallery](gallery/index.md){ .md-button }
 
 </div>
@@ -111,7 +111,7 @@ The C++ graphics library for data visualization
 
 - :material-rocket-launch: **New to Matplot++?**
 
-    [Install the library](user/getting-started/installation.md), then draw your first [line plot](user/data-and-plots/pick-a-plot.md#line-plots).
+    [Install the library](user/getting-started/installation.md), then draw your [first plot](user/getting-started/basic-usage.md).
 
 - :material-image-search: **Looking for a plot?**
 
