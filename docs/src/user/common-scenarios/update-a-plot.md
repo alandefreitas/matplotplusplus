@@ -16,7 +16,7 @@ This is a more high-level use case than [Plot While an Algorithm Runs](plot-whil
 
 The example is also in the gallery, as [Trip across the Americas](../../gallery/geography/geoplot/trip-across-the-americas.md).
 
-## Keep a handle to the plot
+## Keep a Handle to the Plot
 
 We define the cities as before:
 
@@ -33,7 +33,7 @@ The `americas_trip_solver` now has two extra members in its interface:
 
 The extra handle to the line plot inside the `axes` object allows us to only modify the data in that plot instead of recreating all the plots.
 
-## Set up the axes once
+## Set Up the Axes Once
 
 The code that was previously in `draw` will now be split between `draw` and `setup_axes`. We plot almost everything in the `setup_axes` function:
 
@@ -41,7 +41,7 @@ The code that was previously in `draw` will now be split between `draw` and `set
 --8<-- "tests/documentation/update_a_plot.cpp:setup-axes"
 ```
 
-## Change only the data of the line
+## Change Only the Data of the Line
 
 Notice that we do not need to recreate the map, the scatter points, or the text annotation when drawing the plot. When plotting the route, we keep a handle to the [`line`][matplot::line] object in `lh_`. This is the only element we need to update when drawing the plot with a new route. Thus, the `draw` function is simplified to
 

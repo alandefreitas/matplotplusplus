@@ -16,7 +16,7 @@ Let us suppose our data scientist is using the Travelling Salesman Problem (TSP)
 
 The example is also in the gallery, as [Trip across Europe](../../gallery/geography/geoplot/trip-across-europe.md).
 
-## Use a quiet figure
+## Use a Quiet Figure
 
 We can define the city names and their geographical positions:
 
@@ -30,7 +30,7 @@ The complete example above has 44 cities. Because the `axes` object is going to 
 --8<-- "tests/documentation/plot_while_an_algorithm_runs.cpp:quiet-figure"
 ```
 
-## Keep the axes in the application
+## Keep the Axes in the Application
 
 The `eurotrip_solver` has the following interface:
 
@@ -46,7 +46,7 @@ The `run` function will generate a new starting tour `curr_tour_` and run an ite
 --8<-- "tests/documentation/plot_while_an_algorithm_runs.cpp:run"
 ```
 
-## Draw only the improvements
+## Draw Only the Improvements
 
 The `iteration` function runs a local search algorithm on the starting tour. After it tries each neighbor of `curr_tour_`, it calls the `draw_if_improvement` function:
 
@@ -68,7 +68,7 @@ The `draw_if_improvement` function will only call `draw` if there has been some 
 
     While calling `get_neighbors(curr_tour_)` to pre-calculate all neighbors is certainly not an efficient solution, it is an abstraction that serves this example well by abstracting away unnecessary details of the search algorithm.
 
-## Draw the best tour
+## Draw the Best Tour
 
 Finally, the `draw` function uses our `axes_handle` to update the figure with the best tour:
 
@@ -80,6 +80,6 @@ Because we are moving the handles around, we use the [object-oriented coding sty
 
 Because the figure is in quiet mode, we need to call `ax_->draw()`. In this case, the quiet mode avoided rendering the figure many times with unnecessary intermediary plots.
 
-## Save the result
+## Save the Result
 
 Besides interactively showing intermediary results during the algorithm execution, the `run` function also [saves the figure](../figures/save-a-figure.md) as vector graphics, which are appropriate for printing the results at any size. The `save` function will temporarily change the output of the figure's backend to a Scalable Vector Graphics (SVG) file, draw the figure to that file, and then restore the output.

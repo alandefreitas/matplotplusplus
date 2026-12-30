@@ -13,13 +13,10 @@ Matplotlib [@hunter2007] had that philosophy. Two works [@barrett2005; @zakai201
 CI checks that each reference is cited by a page, and that no key is repeated. A reference that stays on purpose without a citation says why:
 
 ```bibtex
-@software{nana2020,
-  author = {{Jinhao}},
-  year = {2020},
-  title = {Nana},
-  uncited = {listed in the white paper, not cited there}
-}
+  uncited = {why this reference stays without a citation}
 ```
+
+No reference needs this field today.
 
 To check your branch against `master`:
 

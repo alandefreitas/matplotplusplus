@@ -1,6 +1,6 @@
 # Control When a Figure Is Drawn
 
-There are also two modes for figures: reactive (or interactive) mode and quiet mode.
+Figures have two modes: reactive (or interactive) mode and quiet mode.
 
 Figures in [reactive mode][glossary] are updated whenever any of their child objects change.
 

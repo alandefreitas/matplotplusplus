@@ -29,7 +29,7 @@
   definition: The data is generated only when the draw function is called.
 
 - term: legend
-  definition: A legend object is responsible for storing a list of labels we can associate to each axes object, and the appearance of the box where we present these labels.
+  definition: A legend object is responsible for storing a list of labels we can associate with each object in the axes, and the appearance of the box where we present these labels.
 
 - term: quiet mode
   also: [non-reactive mode]

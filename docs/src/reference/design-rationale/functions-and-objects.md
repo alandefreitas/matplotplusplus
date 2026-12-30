@@ -26,7 +26,9 @@ These two examples would generate the same plot:
     --8<-- "tests/documentation/functions_or_objects.cpp:object-oriented"
     ```
 
+<!-- --8<-- [start:axes-needed] -->
 Note that, because the example needs the `axes` object for the function `my_function`, we also need to get a reference to the `axes` object with the free-standing functions. In that case, the free-standing functions are not less verbose than the object-oriented interface.
+<!-- --8<-- [end:axes-needed] -->
 
 To adhere to free-standing functions, we could create two versions of `my_function`: one that receives an `axes_handle`, and a second version that would get an `axes_handle` from the figure registry and call the first version. If `my_function` is going to be exposed to other users as a library, this could be a convenience to these users. However, notice that this is only moving the verbosity from the main function to `my_function`. In fact, this is how the free-standing functions in **Matplot++** work.
 

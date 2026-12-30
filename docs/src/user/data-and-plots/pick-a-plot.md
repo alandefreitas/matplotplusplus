@@ -1,12 +1,14 @@
 # Pick a Plot for Your Data
 
+The [gallery](../../gallery/index.md) has hundreds of examples, which cover all plot categories.
+
 [Polar and 3D Coordinates](polar-and-3d.md) has the polar plots, the 3D plots and the surfaces.
 
 An [`axes`][matplot::axes_type] object can hold plots in many categories: [Line Plots](#line-plots), [Data Distribution](#data-distribution), [Discrete Data](#discrete-data), [Geography](#geography), [Polar Plots](polar-and-3d.md#polar-plots), [Contour Plots](#contour-plots), [Vector Fields](#vector-fields), [Surfaces](polar-and-3d.md#surfaces), [Graphs](#graphs), [Images](#images), and [Annotations](../annotations/text.md).
 
 ??? note "How plots are made of objects"
 
-    Plots are made of objects that inherit from [`axes_object`][matplot::axes_object], an abstract class that represents what should be drawn in the axes. These objects represent primitives that can compose a plot. A plot category might depend on more than one of these objects. For instance, a pie chart depends on `circles` and `labels`. The same object can also serve a number of plot categories. For instance, a `matrix` can represent heatmaps and images. By composing these objects, the library offers functions to create plots in the categories above.
+    Plots are made of objects that inherit from [`axes_object`][matplot::axes_object], an abstract class that represents what should be drawn in the axes. For instance, a pie chart depends on `circles` and `labels`. The [class diagram](../../contributor/concepts/architecture.md#plot-objects) shows these objects and how they compose plots.
 
 ## Line Plots
 
@@ -76,7 +78,7 @@ The Plot Matrix subcategory is a combination of histograms and scatter plots. It
 
 ??? note "How the edges and bins of a histogram are calculated"
 
-    The `histogram` object creates the histogram edges and bins when the `draw` function is called for the first time with lazy evaluation. Lazy evaluation avoids calculating edges unnecessarily in case the user changes the object parameters before calling `draw`. This object includes several algorithms for automatically delimiting the edges and bins for the histograms.
+    The `histogram` object creates the histogram edges and bins when the `draw` function is called for the first time with lazy evaluation. Lazy evaluation avoids calculating edges unnecessarily in case the user changes the object parameters before calling `draw`.
 
 The `histogram` object has several algorithms to calculate the edges and bins. Some of them:
 
@@ -279,7 +281,7 @@ These subcategories depend on the `matrix` class. The `matrix` class can have up
 
 ??? note "Libraries for image formats"
 
-    We use the CImg library [@tschumperle2020] to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries. The build looks for the JPEG [@ijg2020], TIFF [@leffler2020], ZLIB [@gailly2020], PNG [@schalnat2020], LAPACK [@angerson1990], BLAS [@kagstrom2020], and FFTW [@frigo1998] libraries. It links the [optional libraries](../getting-started/installation.md#optional-dependencies) that it finds to **Matplot++**.
+    We use the CImg library [@tschumperle2020] to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries. The build looks for the JPEG [@ijg2020], TIFF [@leffler2020], ZLIB [@gailly2020], PNG [@schalnat2020], LAPACK [@angerson1990], BLAS [@kagstrom2020], and FFTW [@frigo1998] libraries. It links the [optional libraries](../getting-started/installation.md#optional-dependencies) that it finds to **Matplot++**. CImg can also use OpenCV [@intel2020], X11 [@xorg2020], OpenEXR [@kainz2003], and Magick++ [@imagemagick2020], but **Matplot++** does not link them today.
 
 **Matplot++** includes a few convenience functions to manipulate matrices with images: `imread`, `rgb2gray`, `gray2rgb`, `imresize`, and `imwrite`. All these functions work with lists of matrices.
 

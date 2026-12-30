@@ -18,7 +18,7 @@ Suppose another function, `my_function`, needs the axes of the plot. These two e
 
 The code of this guide assumes `using namespace matplot;`, and writes some names of `std` without `std::`. This is convenient here, but probably not recommendable in large projects, and surely not advisable in header files.
 
-Note that, because the example needs the `axes` object for the function `my_function`, we also need to get a reference to the `axes` object with the free-standing functions. In that case, the free-standing functions are not less verbose than the object-oriented interface.
+--8<-- "docs/src/reference/design-rationale/functions-and-objects.md:axes-needed"
 
 * Freestanding functions:
     - We call functions to create plots on the current axes

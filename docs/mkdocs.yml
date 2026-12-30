@@ -944,7 +944,6 @@ nav:
     - User Community:
       - Get Involved: user/community/get-involved.md
       - Contributors: user/community/contributors.md
-    - Motivation and Details: user/coding-styles/motivation-and-details.md
   - Contributor Guide:
     - Getting Started:
       - Contribution Types: contributor/getting-started/contribution-types.md
@@ -980,10 +979,6 @@ nav:
     - Literature: reference/literature.md
     - Glossary: reference/glossary.md
     - Release Notes: reference/release-notes.md
-
-# Pages that are left out of the menu on purpose
-not_in_nav: |
-  /user/white-paper.md
 
 plugins:
   - search
@@ -1039,7 +1034,7 @@ plugins:
         coding-styles/common-utilities.md: user/data-and-plots/pass-data.md#common-utilities
         coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
         coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
-        coding-styles/motivation-and-details.md: user/coding-styles/motivation-and-details.md
+        coding-styles/motivation-and-details.md: reference/design-rationale/design-goals.md
         coding-styles/ranges.md: user/data-and-plots/pass-data.md
         coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
         community/contributing-guidelines.md: contributor/getting-started/environment.md
@@ -1125,6 +1120,7 @@ plugins:
         references.md: reference/literature.md
         user/coding-styles/backends.md: user/backends.md
         user/coding-styles/common-utilities.md: user/data-and-plots/pass-data.md#common-utilities
+        user/coding-styles/motivation-and-details.md: reference/design-rationale/design-goals.md
         user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
         user/coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
         user/coding-styles/ranges.md: user/data-and-plots/pass-data.md
@@ -1199,7 +1195,8 @@ plugins:
         user/plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
         user/plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
         user/references.md: reference/literature.md
-        white-paper.md: user/white-paper.md
+        user/white-paper.md: reference/design-rationale/design-goals.md
+        white-paper.md: reference/design-rationale/design-goals.md
         user/appearance/figure-object.md: user/figures/figure-window.md#functions
         user/appearance/axes-object.md: user/axes-and-subplots/axes.md#functions
         user/appearance/clear-axes.md: user/axes-and-subplots/axes.md#functions

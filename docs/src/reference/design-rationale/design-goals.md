@@ -1,10 +1,8 @@
 # Design Goals
 
-Data visualization can help programmers and scientists identify trends in their data and efficiently communicate these results with their peers. It is fundamental to scientific computing and metrics-driven development. Programmers can use interactive plotting to monitor their quality metrics more efficiently. Scientists rely on these tools to export their graphics in high-quality formats for scientific writings. The process of generating these graphics cannot be more expensive, in terms of development time, than the resources spent on the main problem at hand.
+Data visualization can help programmers and scientists identify trends in their data and efficiently communicate these results with their peers. It is fundamental to scientific computing and metrics-driven development. It is an indispensable means to interpret large volumes of data and to watch high-performance applications. Programmers can use interactive plotting to monitor their quality metrics more efficiently. Scientists rely on these tools to export their graphics in high-quality formats for scientific writings. The process of generating these graphics cannot be more expensive, in terms of development time, than the resources spent on the main problem at hand.
 
-## Data Visualization
-
-Data visualization can help us promptly recognize trends in data. It is an indispensable means to interpret large volumes of data and to watch high-performance applications. Besides tests and benchmarks, data visualization also enables programmers to benefit more effectively from metrics-driven development. These metrics are particularly critical for high-performance computing, where unit tests can only identify bugs in scenarios we know about. Also, benchmarks cannot ordinarily identify bottlenecks for code optimization that replicate the production environment and its edge cases. It is ineffective to work to improve systems without proper instruments to measure their performance.
+Besides tests and benchmarks, data visualization also enables programmers to benefit more effectively from metrics-driven development. These metrics are particularly critical for high-performance computing, where unit tests can only identify bugs in scenarios we know about. Also, benchmarks cannot ordinarily identify bottlenecks for code optimization that replicate the production environment and its edge cases. It is ineffective to work to improve systems without proper instruments to measure their performance.
 
 ## Three Goals
 
@@ -42,11 +40,7 @@ The library maintains a high-level hierarchical structure to manage plots the us
 
 ## Performance
 
-We are incrementally improving the code for performance and avoid any counter-productive coding patterns. Some objects that depend on expensive calculations, such as histograms, function lines and contour lines, use [lazy evaluation][glossary] to avoid calculating data for unnecessary plots. Having said that, **Matplot++** concentrates intensively on the design goals above: interactive plotting, high-quality exporting tools, and productivity. The rationale is that, for now, most applications of interest are environments where plotting is inexpensive compared to the processes we are monitoring.
-
-## Conclusion
-
-**Matplot++** is an alternative for data visualization in C++. Aiming at scientific computing, its design goals are interactive plotting, high-quality exporting tools, and simplicity. The library allows users to create sophisticated plots with a compact syntax. This enables programmers to monitor metrics and scientists to create high-quality figures for publications. Directions for more work include continuous performance gains, further specialized backends for multiple operating systems, and more types of backends in the present plot categories.
+We are incrementally improving the code for performance and avoid any counter-productive coding patterns. Some objects that depend on expensive calculations, such as histograms, function lines and contour lines, use [lazy evaluation][glossary] to avoid calculating data for unnecessary plots. Having said that, **Matplot++** concentrates intensively on the design goals above: interactive plotting, high-quality exporting tools, and productivity. The rationale is that, for now, most applications of interest are environments where plotting is inexpensive compared to the processes we are monitoring. Directions for more work include continuous performance gains, further specialized backends for multiple operating systems, and more types of backends in the present plot categories.
 
 ## For contributors
 

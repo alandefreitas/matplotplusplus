@@ -9,7 +9,14 @@ nav:
     - Menu: contributor/project-invariants/menu.md
 ```
 
-To leave a page out on purpose, add it to `not_in_nav` in the same file. To check your branch against `master`:
+To leave a page out on purpose, add it to `not_in_nav` in the same file:
+
+```yaml
+not_in_nav: |
+  /user/some-page.md
+```
+
+To check your branch against `master`:
 
 ```bash
 python3 -I utils/lint/lint.py
