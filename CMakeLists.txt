@@ -168,6 +168,13 @@ if (MATPLOTPP_BUILD_INSTALLER)
     )
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/Matplot++Config.cmake
             DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
+
+    # The same package as `matplot`, for find_package(matplot) and matplot_ROOT
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/tools/cmake/matplot-config.cmake
+            DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/matplot)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/Matplot++ConfigVersion.cmake
+            DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/matplot
+            RENAME matplot-config-version.cmake)
 endif ()
 
 #######################################################

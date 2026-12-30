@@ -202,6 +202,8 @@ jobs:
       - name: CMake Integration
         uses: alandefreitas/cpp-actions/cmake-workflow@v1.9.7
         if: ${{ !matrix.ubsan && !matrix.asan }}
+        env:
+          matplot_ROOT: ${{ env.MATPLOT_PREFIX }}
         with:
           source-dir: tests/integration
           ref-source-dir: ./tests/integration
@@ -218,9 +220,19 @@ jobs:
           ldflags: ${{ matrix.ldflags }}
           shared: ${{ matrix.shared || matrix.coverage }}
           install: false
-          extra-args: -D Matplot++_ROOT="${{ env.MATPLOT_PREFIX }}" ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }}
+          extra-args: ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }}
           export-compile-commands: ${{ matrix.time-trace }}
           trace-commands: true
+
+      # The step above finds the package as `matplot`. Projects that use the
+      # name `Matplot++` have to keep working
+      - name: Check the package name Matplot++
+        if: matrix.is-main && matrix.compiler == 'apple-clang'
+        run: |
+          mkdir old-name
+          cp tests/integration/main.cpp old-name/
+          sed 's/find_package(matplot /find_package(Matplot++ /' tests/integration/CMakeLists.txt > old-name/CMakeLists.txt
+          cmake -S old-name -B old-name/build -D Matplot++_ROOT="$MATPLOT_PREFIX"
 
       # The documentation does not offer FetchContent, but it has to keep
       # working. It builds the library again, so only two entries do it
