@@ -1,4 +1,5 @@
 add_subdirectory(axes_objects)
+add_subdirectory(core)
 add_subdirectory(layouts)
 # docs/mrdocs.yml leaves them out of the API reference
 if (NOT MATPLOTPP_SKIP_DOCUMENTATION_TESTS)

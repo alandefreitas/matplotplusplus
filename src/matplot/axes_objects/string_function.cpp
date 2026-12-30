@@ -73,7 +73,7 @@ namespace matplot {
     class string_function &
     string_function::equation(std::string_view equation) {
         equation_ = equation;
-        parent()->draw();
+        touch();
         return *this;
     }
 

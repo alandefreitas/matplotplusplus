@@ -624,24 +624,6 @@ namespace matplot {
 
     void axis(keyword_square_type) { axis(gca(), square); }
 
-    void axis(axes_handle ax, keyword_square_type) {
-        axis(ax, equal);
-        float w = ax->width() * ax->parent()->width();
-        float h = ax->height() * ax->parent()->height();
-        // make w = h
-        if (w > h) {
-            double old_width = ax->width();
-            double new_width = h / ax->parent()->width();
-            ax->width(static_cast<float>(new_width));
-            ax->x_origin(ax->x_origin() +
-                         (static_cast<float>(old_width - new_width)) / 2.f);
-        } else if (h > w) {
-            double old_height = ax->height();
-            double new_height = w / ax->parent()->height();
-            ax->height(static_cast<float>(new_height));
-            ax->y_origin(ax->y_origin() +
-                         (static_cast<float>(old_height - new_height)) / 2.f);
-        }
-    }
+    void axis(axes_handle ax, keyword_square_type) { ax->axis(square); }
 
 } // namespace matplot

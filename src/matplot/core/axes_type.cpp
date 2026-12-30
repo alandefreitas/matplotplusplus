@@ -294,20 +294,28 @@ namespace matplot {
         // by default in logscale
         if (!x_user_grid_) {
             x_grid_ = x_axis().scale() == axis_type::axis_scale::log || is_3d();
-            x_minor_grid_ = x_axis().scale() == axis_type::axis_scale::log;
+            if (!x_user_minor_grid_) {
+                x_minor_grid_ = x_axis().scale() == axis_type::axis_scale::log;
+            }
         }
         if (!y_user_grid_) {
             y_grid_ = y_axis().scale() == axis_type::axis_scale::log || is_3d();
-            y_minor_grid_ = y_axis().scale() == axis_type::axis_scale::log;
+            if (!y_user_minor_grid_) {
+                y_minor_grid_ = y_axis().scale() == axis_type::axis_scale::log;
+            }
         }
         if (!z_user_grid_) {
             z_grid_ = z_axis().scale() == axis_type::axis_scale::log || is_3d();
-            z_minor_grid_ = z_axis().scale() == axis_type::axis_scale::log;
+            if (!z_user_minor_grid_) {
+                z_minor_grid_ = z_axis().scale() == axis_type::axis_scale::log;
+            }
         }
         if (!r_user_grid_) {
             r_grid_ =
                 r_axis().scale() == axis_type::axis_scale::log || is_polar();
-            r_minor_grid_ = r_axis().scale() == axis_type::axis_scale::log;
+            if (!r_user_minor_grid_) {
+                r_minor_grid_ = r_axis().scale() == axis_type::axis_scale::log;
+            }
         }
 
         // set grid xtics ytics mxtics mytics layerdefault linecolor 'blue'
@@ -887,7 +895,7 @@ namespace matplot {
     void axes_type::run_empty_plot_command() {
         include_comment("Empty xlim");
         if (x_axis().limits_mode_auto()) {
-            run_command("set yrange [0:1]");
+            run_command("set xrange [0:1]");
         }
         if (y_axis().limits_mode_auto()) {
             run_command("set yrange [0:1]");
@@ -1841,13 +1849,15 @@ namespace matplot {
 
     void axes_type::x_minor_grid(bool x_minor_grid) {
         x_minor_grid_ = x_minor_grid;
+        x_user_minor_grid_ = true;
+        touch();
     }
 
     bool axes_type::y_grid() const { return y_grid_; }
 
     void axes_type::y_grid(bool y_grid) {
         y_grid_ = y_grid;
-        x_user_grid_ = true;
+        y_user_grid_ = true;
         touch();
     }
 
@@ -1855,13 +1865,15 @@ namespace matplot {
 
     void axes_type::y_minor_grid(bool y_minor_grid) {
         y_minor_grid_ = y_minor_grid;
+        y_user_minor_grid_ = true;
+        touch();
     }
 
     bool axes_type::z_grid() const { return z_grid_; }
 
     void axes_type::z_grid(bool z_grid) {
         z_grid_ = z_grid;
-        x_user_grid_ = true;
+        z_user_grid_ = true;
         touch();
     }
 
@@ -1869,6 +1881,8 @@ namespace matplot {
 
     void axes_type::z_minor_grid(bool z_minor_grid) {
         z_minor_grid_ = z_minor_grid;
+        z_user_minor_grid_ = true;
+        touch();
     }
 
     bool axes_type::axes_aspect_ratio_auto() const {
@@ -2031,6 +2045,8 @@ namespace matplot {
 
     void axes_type::r_minor_grid(bool r_minor_grid) {
         r_minor_grid_ = r_minor_grid;
+        r_user_minor_grid_ = true;
+        touch();
     }
 
     const class axis_type &axes_type::t_axis() const { return t_axis_; }
@@ -3351,7 +3367,8 @@ namespace matplot {
             double theta_sum = 0.;
             for (size_t i = 0; i < x.size(); ++i) {
                 const double theta = theta_sum + (x[i] / pie_total_x) * pi;
-                const double explosion_radius = pie_radius * 0.1 * explode[i];
+                const double offset = i < explode.size() ? explode[i] : 0.;
+                const double explosion_radius = pie_radius * 0.1 * offset;
                 x_pos[i] = explosion_radius * cos(theta + pi / 2);
                 y_pos[i] = explosion_radius * sin(theta + pi / 2);
                 theta_sum += (x[i] / pie_total_x) * 2 * pi;
@@ -3509,7 +3526,10 @@ namespace matplot {
         std::vector<std::string> labels;
         std::vector<double> colors;
         std::vector<double> float_sizes;
-        double max_size = *std::max_element(sizes.begin(), sizes.end());
+        // there might be no words, such as when all of them are in the black
+        // list
+        double max_size =
+            sizes.empty() ? 0. : *std::max_element(sizes.begin(), sizes.end());
         constexpr double largest_word_size = 70;
         for (size_t i = 0; i < words.size(); ++i) {
             const std::string &word = words[i];
@@ -4182,7 +4202,7 @@ namespace matplot {
                            static_cast<float>(old_width - new_width) / 2.f);
         } else if (h > w) {
             double old_height = this->height();
-            double new_height = h / this->parent()->height();
+            double new_height = w / this->parent()->height();
             this->height(static_cast<float>(new_height));
             this->y_origin(this->y_origin() +
                            static_cast<float>(old_height - new_height) / 2.f);

@@ -228,10 +228,12 @@ namespace matplot {
         */
         void axis(keyword_tight_type tight);
 
-        /** Make the drawing area square with equal x and y scales
+        /** Make the axes box square
 
-            Changes the axes width or height and origin so the x and y scales
-            are equal and the drawing area is square.
+            Fits the x and y limits to the current box as `axis(equal)` does,
+            then shrinks the longer side of the axes so the width equals the
+            height. The axes stays centered. The limits are not fitted again,
+            so one unit can have different lengths on x and y.
 
             @param square Keyword tag `square`
         */
@@ -1614,8 +1616,7 @@ namespace matplot {
 
         /** Enable or disable minor grid lines on the x axis
 
-            The x grid is not marked as user-defined, so a log x axis or a 3D
-            axes resets the value when drawing.
+            Marks the x minor grid as user-defined.
 
             @param x_minor_grid True to draw minor grid lines on the x axis
         */
@@ -1629,7 +1630,7 @@ namespace matplot {
 
         /** Enable or disable grid lines on the y axis
 
-            Marks the x grid as user-defined, not the y grid.
+            Marks the y grid as user-defined.
 
             @param y_grid True to draw grid lines on the y axis
         */
@@ -1643,8 +1644,7 @@ namespace matplot {
 
         /** Enable or disable minor grid lines on the y axis
 
-            The y grid is not marked as user-defined, so a log y axis or a 3D
-            axes resets the value when drawing.
+            Marks the y minor grid as user-defined.
 
             @param y_minor_grid True to draw minor grid lines on the y axis
         */
@@ -1658,7 +1658,7 @@ namespace matplot {
 
         /** Enable or disable grid lines on the z axis
 
-            Marks the x grid as user-defined, not the z grid.
+            Marks the z grid as user-defined.
 
             @param z_grid True to draw grid lines on the z axis
         */
@@ -1672,8 +1672,7 @@ namespace matplot {
 
         /** Enable or disable minor grid lines on the z axis
 
-            The z grid is not marked as user-defined, so a log z axis or a 3D
-            axes resets the value when drawing.
+            Marks the z minor grid as user-defined.
 
             @param z_minor_grid True to draw minor grid lines on the z axis
         */
@@ -1701,8 +1700,7 @@ namespace matplot {
 
         /** Enable or disable minor polar grid lines
 
-            The radial grid is not marked as user-defined, so a log radial
-            axis resets the value when drawing.
+            Marks the radial minor grid as user-defined.
 
             @param r_minor_grid True to draw minor polar grid lines
         */
@@ -2904,7 +2902,8 @@ namespace matplot {
 
             @param x Size of each slice
             @param explode Offset factor for each slice; 1 moves the slice by
-            0.1 of the radius; empty for no explosion
+            0.1 of the radius; empty for no explosion, and missing values
+            are 0
             @param labels Text after each slice; missing labels show the
             percentage of the slice
             @return Handle to the circles object
@@ -5265,16 +5264,19 @@ namespace matplot {
             return parallelplot(to_vector_2d(X), line_spec);
         }
 
+        // The default of T2 takes a list of numbers in braces, such as {0, 0},
+        // and leaves a list of strings in braces to the labels
         /** Create a pie chart with exploded slices and labels
 
             @param x Size of each slice
             @param explode Offset factor for each slice; 1 moves the slice by
-            0.1 of the radius; empty for no explosion
+            0.1 of the radius; empty for no explosion, and missing values
+            are 0
             @param labels Text after each slice; missing labels show the
             percentage of the slice
             @return Handle to the circles object
         */
-        template <class T1, class T2>
+        template <class T1, class T2 = std::initializer_list<double>>
         circles_handle pie(const IterableValues<T1> &x,
                            const IterableValues<T2> &explode = {},
                            const std::vector<std::string> &labels = {}) {
@@ -5288,7 +5290,7 @@ namespace matplot {
             percentage of the slice
             @return Handle to the circles object
         */
-        template <class T1, class T2>
+        template <class T1, class T2 = void>
         circles_handle pie(const IterableValues<T1> &x,
                            const std::vector<std::string> &labels) {
             return pie(to_vector_1d(x), labels);
@@ -5304,7 +5306,8 @@ namespace matplot {
             colormap; empty uses the line color
             @return Handle to the line object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3 = std::vector<double>,
+                  class T4 = detail::values_unless_string_t<T3>>
         line_handle scatter(const IterableValues<T1> &x,
                             const IterableValues<T2> &y,
                             const IterableValues<T3> &sizes = {},
@@ -5322,7 +5325,7 @@ namespace matplot {
             colormap; empty uses the line color
             @return Handle to the line object
         */
-        template <class T1, class T2, class T3>
+        template <class T1, class T2, class T3 = std::vector<double>>
         line_handle scatter(const IterableValues<T1> &x,
                             const IterableValues<T2> &y, double sizes,
                             const IterableValues<T3> &colors = {}) {
@@ -5342,7 +5345,8 @@ namespace matplot {
             @param line_spec Gnuplot line style; `"o"` by default
             @return Handle to the line object
         */
-        template <class T1, class T2, class T3, class T4, class T5>
+        template <class T1, class T2, class T3, class T4 = std::vector<double>,
+                  class T5 = detail::values_unless_string_t<T4>>
         line_handle scatter3(const IterableValues<T1> &x,
                              const IterableValues<T2> &y,
                              const IterableValues<T3> &z,
@@ -5381,7 +5385,7 @@ namespace matplot {
             colormap; empty uses the word size
             @return Handle to the labels object
         */
-        template <class T1, class T2>
+        template <class T1, class T2 = std::vector<double>>
         labels_handle wordcloud(const std::vector<std::string> &words,
                                 const IterableValues<T1> &sizes,
                                 const IterableValues<T2> &custom_colors = {}) {
@@ -5402,7 +5406,7 @@ namespace matplot {
             colormap; empty uses the word count
             @return Handle to the labels object
         */
-        template <class T1, class T2>
+        template <class T1 = std::vector<double>, class T2 = void>
         labels_handle
         wordcloud(std::string_view text,
                   const std::vector<std::string> &black_list,
@@ -5546,7 +5550,7 @@ namespace matplot {
             @param line_spec Gnuplot line style; `"-o"` by default
             @return Handle to the line object
         */
-        template <class T1, class T2>
+        template <class T1, class T2 = void>
         line_handle stem3(const IterableIterables<T1> &Z,
                           std::string_view line_spec = "-o") {
             return stem3(to_vector_2d(Z), line_spec);
@@ -5563,7 +5567,8 @@ namespace matplot {
             colormap
             @return Handle to the circles object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3 = std::vector<double>,
+                  class T4 = detail::values_unless_string_t<T3>>
         circles_handle geobubble(const IterableValues<T1> &latitude,
                                  const IterableValues<T2> &longitude,
                                  const IterableValues<T3> &sizes = {},
@@ -5582,7 +5587,7 @@ namespace matplot {
             @param weights Weight of each point; missing weights count as 1
             @return Handle to the scatter line object
         */
-        template <class T1, class T2, class T3>
+        template <class T1, class T2, class T3 = std::vector<double>>
         line_handle geodensityplot(const IterableValues<T1> &latitude,
                                    const IterableValues<T2> &longitude,
                                    const IterableValues<T3> &weights = {}) {
@@ -5620,7 +5625,8 @@ namespace matplot {
             colormap
             @return Handle to the scatter line object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3 = std::vector<double>,
+                  class T4 = detail::values_unless_string_t<T3>>
         line_handle geoscatter(const IterableValues<T1> &latitude,
                                const IterableValues<T2> &longitude,
                                const IterableValues<T3> &sizes = {},
@@ -5724,6 +5730,35 @@ namespace matplot {
                                  std::string_view line_spec) {
             return polarscatter(to_vector_1d(theta), to_vector_1d(rho),
                                 line_spec);
+        }
+
+        /** Create a polar scatter plot from ranges
+
+            @param theta Angles in radians
+            @param rho Radius at each angle
+            @return Handle to the line object
+        */
+        template <class T1, class T2>
+        line_handle polarscatter(const IterableValues<T1> &theta,
+                                 const IterableValues<T2> &rho) {
+            return polarscatter(to_vector_1d(theta), to_vector_1d(rho));
+        }
+
+        /** Create a polar scatter plot from ranges, with marker sizes
+
+            @param theta Angles in radians
+            @param rho Radius at each angle
+            @param sizes Marker size for each point
+            @return Handle to the line object
+        */
+        template <class T1, class T2, class T3,
+                  class = std::enable_if_t<
+                      !std::is_convertible_v<T3, std::string_view>>>
+        line_handle polarscatter(const IterableValues<T1> &theta,
+                                 const IterableValues<T2> &rho,
+                                 const IterableValues<T3> &sizes) {
+            return polarscatter(to_vector_1d(theta), to_vector_1d(rho),
+                                to_vector_1d(sizes));
         }
 
         /** Create a contour plot with the given level values
@@ -6020,7 +6055,7 @@ namespace matplot {
             @param c Color data for each grid point; empty uses one color
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3, class T4 = std::vector<double>>
         surface_handle fence(const IterableIterables<T1> &X,
                              const IterableIterables<T2> &Y,
                              const IterableIterables<T3> &Z,
@@ -6038,7 +6073,8 @@ namespace matplot {
             from the z values
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<double>>>
         surface_handle mesh(const IterableIterables<T1> &X,
                             const IterableIterables<T2> &Y,
                             const IterableIterables<T3> &Z,
@@ -6056,7 +6092,8 @@ namespace matplot {
             from the z values
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<double>>>
         surface_handle meshc(const IterableIterables<T1> &X,
                              const IterableIterables<T2> &Y,
                              const IterableIterables<T3> &Z,
@@ -6074,7 +6111,8 @@ namespace matplot {
             from the z values
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<double>>>
         surface_handle meshz(const IterableIterables<T1> &X,
                              const IterableIterables<T2> &Y,
                              const IterableIterables<T3> &Z,
@@ -6096,7 +6134,8 @@ namespace matplot {
             default
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<double>>>
         surface_handle
         ribbon(const IterableIterables<T1> &X, const IterableIterables<T2> &Y,
                const IterableIterables<T3> &Z,
@@ -6135,7 +6174,8 @@ namespace matplot {
             from the z values
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<double>>>
         surface_handle surfc(const IterableIterables<T1> &X,
                              const IterableIterables<T2> &Y,
                              const IterableIterables<T3> &Z,
@@ -6156,7 +6196,8 @@ namespace matplot {
             from the z values
             @return Handle to the surface object
         */
-        template <class T1, class T2, class T3, class T4>
+        template <class T1, class T2, class T3,
+                  class T4 = std::vector<std::vector<double>>>
         surface_handle waterfall(const IterableIterables<T1> &X,
                                  const IterableIterables<T2> &Y,
                                  const IterableIterables<T3> &Z,
@@ -6177,12 +6218,15 @@ namespace matplot {
             @param line_spec Gnuplot line style; `"-o"` by default
             @return Handle to the network object
         */
-        template <class T1, class T2>
+        template <class T1, class T2 = std::vector<double>>
         network_handle graph(const IterableValues<T1> &edges,
                              const IterableValues<T2> &weights = {},
                              size_t n_vertices = 0,
                              std::string_view line_spec = "-o") {
-            return graph(to_vector_1d<T1, std::pair<size_t, size_t>>(edges),
+            static_assert(!std::is_convertible_v<T2, std::string_view>,
+                          "an edge weight cannot be a string");
+            return graph(std::vector<std::pair<size_t, size_t>>(edges.begin(),
+                                                                edges.end()),
                          to_vector_1d(weights), n_vertices, line_spec);
         }
 
@@ -6195,7 +6239,8 @@ namespace matplot {
         template <class T1>
         network_handle graph(const IterableValues<T1> &edges,
                              std::string_view line_spec) {
-            return graph(to_vector_1d<T1, std::pair<size_t, size_t>>(edges),
+            return graph(std::vector<std::pair<size_t, size_t>>(edges.begin(),
+                                                                edges.end()),
                          line_spec);
         }
 
@@ -6411,7 +6456,8 @@ namespace matplot {
             @param args Arguments for boxplot
             @return Handle to the box chart object
         */
-        template <class T1, class... Args> auto boxchart(Args &&...args) {
+        template <class T1 = void, class... Args>
+        auto boxchart(Args &&...args) {
             return boxplot(std::forward<Args>(args)...);
         }
 
@@ -6602,18 +6648,22 @@ namespace matplot {
 
         bool x_grid_{false};
         bool x_user_grid_{false};
+        bool x_user_minor_grid_{false};
         bool x_minor_grid_{false};
 
         bool y_grid_{false};
         bool y_user_grid_{false};
+        bool y_user_minor_grid_{false};
         bool y_minor_grid_{false};
 
         bool z_grid_{false};
         bool z_user_grid_{false};
+        bool z_user_minor_grid_{false};
         bool z_minor_grid_{false};
 
         bool r_grid_{false};
         bool r_user_grid_{false};
+        bool r_user_minor_grid_{false};
         bool r_minor_grid_{false};
         bool t_minor_grid_{false};
 

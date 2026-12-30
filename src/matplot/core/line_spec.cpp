@@ -479,6 +479,7 @@ namespace matplot {
 
     void line_spec::marker_user_color(bool user_color) {
         marker_user_color_ = user_color;
+        touch();
     }
 
     const std::array<float, 4> &line_spec::marker_face_color() const {
@@ -518,6 +519,7 @@ namespace matplot {
 
     void line_spec::marker_face_user_color(bool user_color) {
         marker_face_user_color_ = user_color;
+        touch();
     }
 
     bool line_spec::marker_face() const { return marker_face_; }

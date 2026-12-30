@@ -139,7 +139,8 @@ namespace matplot {
 
             An empty vector starts the area at 0.
 
-            @param base_data One value for all points or one per point
+            @param base_data One value for all points or one per point; missing
+            values are 0
             @return Reference to this object, so calls can be chained
         */
         class filled_area &base_data(const std::vector<double> &base_data);

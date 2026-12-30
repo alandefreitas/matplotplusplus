@@ -1569,9 +1569,10 @@ namespace matplot {
 
     /** Make the axes box square
 
-        It gives one unit on the x and y axes the same length, then shrinks the
-        longer side of the axes so the width equals the height. The axes stays
-        centered.
+        It fits the x and y limits to the current box as `axis(equal)` does,
+        then shrinks the longer side of the axes so the width equals the
+        height. The axes stays centered. The limits are not fitted again, so
+        one unit can have different lengths on x and y.
 
         @param square Keyword for a square axes box
     */

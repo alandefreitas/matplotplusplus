@@ -8,6 +8,16 @@
 #include <sstream>
 
 namespace matplot {
+    namespace {
+        // One base value applies to all points. Missing values are 0.
+        double base_value_at(const std::vector<double> &base_data, size_t i) {
+            if (base_data.size() == 1) {
+                return base_data[0];
+            }
+            return i < base_data.size() ? base_data[i] : 0.;
+        }
+    } // namespace
+
     filled_area::filled_area(class axes_type *parent) : line(parent) {}
 
     filled_area::filled_area(class axes_type *parent,
@@ -66,10 +76,7 @@ namespace matplot {
             // send data for filled curve
             for (size_t i = 0; i < y_data_.size(); ++i) {
                 if (std::isfinite(y_data_[i])) {
-                    double base_value = base_data_.empty() ? 0.0
-                                        : base_data_.size() == 1
-                                            ? base_data_[0]
-                                            : base_data_[i];
+                    double base_value = base_value_at(base_data_, i);
                     ss << "    " << x_data_[i] << " " << base_value << " "
                        << y_data_[i] << "\n";
                 } else {
@@ -102,9 +109,7 @@ namespace matplot {
             }
             // send data
             for (size_t i = 0; i < stacked_data.size(); ++i) {
-                double base_value = base_data_.empty()       ? 0.0
-                                    : base_data_.size() == 1 ? base_data_[0]
-                                                             : base_data_[i];
+                double base_value = base_value_at(base_data_, i);
                 ss << "    " << x_data_[i] << " " << base_value << " "
                    << stacked_data[i] << "\n";
             }
@@ -114,9 +119,7 @@ namespace matplot {
         // send data for base line, if plot_string plots it
         if (plot_base_line_ && line_spec_.has_line()) {
             for (size_t i = 0; i < y_data_.size(); ++i) {
-                double base_value = base_data_.empty()       ? 0.0
-                                    : base_data_.size() == 1 ? base_data_[0]
-                                                             : base_data_[i];
+                double base_value = base_value_at(base_data_, i);
                 if (std::isfinite(base_value) && std::isfinite(x_data_[i])) {
                     ss << "    " << x_data_[i] << " " << base_value << "\n";
                 } else {
@@ -146,6 +149,7 @@ namespace matplot {
 
     class filled_area &filled_area::stacked(bool stacked) {
         stacked_ = stacked;
+        touch();
         return *this;
     }
 
@@ -156,6 +160,7 @@ namespace matplot {
     class filled_area &
     filled_area::base_data(const std::vector<double> &base_data) {
         base_data_ = base_data;
+        touch();
         return *this;
     }
 
@@ -163,6 +168,7 @@ namespace matplot {
 
     class filled_area &filled_area::plot_base_line(bool plot_base_line) {
         plot_base_line_ = plot_base_line;
+        touch();
         return *this;
     }
 
@@ -171,6 +177,7 @@ namespace matplot {
     class filled_area &filled_area::face_color(const color_array &face_color) {
         face_color_ = face_color;
         fill_user_color_ = true;
+        touch();
         return *this;
     }
 
@@ -178,6 +185,7 @@ namespace matplot {
 
     class filled_area &filled_area::fill_user_color(bool fill_user_color) {
         fill_user_color_ = fill_user_color;
+        touch();
         return *this;
     }
 

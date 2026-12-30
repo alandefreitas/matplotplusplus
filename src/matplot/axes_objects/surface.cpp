@@ -915,6 +915,7 @@ namespace matplot {
     class surface &
     surface::contour_line_spec(const class line_spec &contour_line_spec) {
         contour_line_spec_ = contour_line_spec;
+        touch();
         return *this;
     }
 
