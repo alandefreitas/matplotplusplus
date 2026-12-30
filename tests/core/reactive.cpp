@@ -25,7 +25,16 @@ class recording_backend : public matplot::backend::backend_interface {
     }
     unsigned int width() override { return 800; }
     unsigned int height() override { return 400; }
+    const std::string &output() override { return file; }
+    bool output(const std::string &filename) override {
+        file = filename;
+        return filename.find(".unknown") == std::string::npos;
+    }
+    bool output(const std::string &filename, const std::string &) override {
+        return output(filename);
+    }
 
+    std::string file;
     std::string commands;
     size_t frames{0};
 };
@@ -121,6 +130,51 @@ void check_short_base_data() {
     }
 }
 
+// A backend that does not take gnuplot commands must receive none after save
+class drawing_backend : public recording_backend {
+  public:
+    bool consumes_gnuplot_commands() override { return false; }
+    void draw_background(const std::array<float, 4> &) override {}
+};
+
+// save closes the file, after the multiplot, so that gnuplot completes it
+void check_save() {
+    auto f = matplot::figure(true);
+    auto backend = std::make_shared<recording_backend>();
+    f->backend(backend);
+    f->add_subplot(1, 2, 0)->plot(std::vector<double>{1, 2, 3});
+    f->add_subplot(1, 2, 1)->plot(std::vector<double>{3, 2, 1});
+    const std::string end = "unset multiplot\nunset output\n";
+    auto ends_closed = [&] {
+        const std::string &c = backend->commands;
+        return c.size() >= end.size() &&
+               c.compare(c.size() - end.size(), end.size(), end) == 0;
+    };
+
+    check(f->save("chart.pdf"), "save result");
+    check(contains(backend->commands, "set output \"chart.pdf\""),
+          "save output");
+    check(ends_closed(), "save closes the output");
+    backend->commands.clear();
+    check(f->save("chart.svg", "svg"), "save with format result");
+    check(ends_closed(), "save with format closes the output");
+
+    backend->commands.clear();
+    f->draw();
+    check(!contains(backend->commands, "unset output"),
+          "draw closes the output");
+    backend->commands.clear();
+    check(!f->save("chart.unknown"), "failed save result");
+    check(backend->commands.empty(), "failed save sends commands");
+
+    auto g = matplot::figure(true);
+    auto drawing = std::make_shared<drawing_backend>();
+    g->backend(drawing);
+    g->save("chart.svg");
+    check(drawing->commands.empty(),
+          "save sends commands to a drawing backend");
+}
+
 int main() {
     auto f = matplot::figure(true);
     auto backend = std::make_shared<recording_backend>();
@@ -193,6 +247,7 @@ int main() {
 
     check_grids();
     check_short_base_data();
+    check_save();
 
     return failures;
 }

@@ -11,6 +11,17 @@
 #include <sstream>
 
 namespace matplot {
+    namespace {
+        // Gnuplot only completes some files, such as PDF, when the output
+        // closes
+        void close_output(backend::backend_interface &backend) {
+            if (backend.consumes_gnuplot_commands()) {
+                backend.run_command("unset output");
+                backend.render_data();
+            }
+        }
+    } // namespace
+
     figure_type::figure_type() : figure_type(1, true) {}
 
     figure_type::figure_type(bool quiet_mode) : figure_type(1, quiet_mode) {}
@@ -152,6 +163,7 @@ namespace matplot {
             const bool ok = backend_->output(filename, format);
             if (ok) {
                 draw();
+                close_output(*backend_);
             }
             backend_->output(poutput, pformat);
             return ok;
@@ -167,6 +179,7 @@ namespace matplot {
             const bool ok = backend_->output(filename);
             if (ok) {
                 draw();
+                close_output(*backend_);
             }
             backend_->output(pout, pformat);
             return ok;
