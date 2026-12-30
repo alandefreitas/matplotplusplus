@@ -156,6 +156,8 @@ namespace matplot {
               "^", "v" or "V", "p" or "pentagram", "h" or "hexagram" set
               the marker style
             - ">" and "<" set a custom marker with the text "▶" and "◀"
+            - The backends do not draw the markers of ">", "<", "h" and
+              "hexagram" yet
             - "f" or "filled" sets a marker face, and also sets a circle
               marker and a solid line when neither is set
             - "b", "k", "r", "g", "y", "c", "m" and "w" set the line, marker
@@ -364,6 +366,8 @@ namespace matplot {
               "v" or "V" for downward triangles, "p" or "P" for pentagrams
               and "h" or "H" for hexagrams
             - ">" and "<" for a custom marker with the text "▶" and "◀"
+            - The backends do not draw the markers of ">", "<", "h" and "H"
+              yet
 
             Other strings, and empty ones, leave the marker unchanged. Full
             words such as "square" are not read.

@@ -5308,7 +5308,7 @@ namespace matplot {
             @return Handle to the line object
         */
         template <class T1, class T2, class T3 = std::vector<double>,
-                  class T4 = detail::values_unless_string_t<T3>>
+                  class T4 = std::vector<double>>
         line_handle scatter(const IterableValues<T1> &x,
                             const IterableValues<T2> &y,
                             const IterableValues<T3> &sizes = {},
@@ -5347,7 +5347,7 @@ namespace matplot {
             @return Handle to the line object
         */
         template <class T1, class T2, class T3, class T4 = std::vector<double>,
-                  class T5 = detail::values_unless_string_t<T4>>
+                  class T5 = std::vector<double>>
         line_handle scatter3(const IterableValues<T1> &x,
                              const IterableValues<T2> &y,
                              const IterableValues<T3> &z,
@@ -5569,7 +5569,7 @@ namespace matplot {
             @return Handle to the circles object
         */
         template <class T1, class T2, class T3 = std::vector<double>,
-                  class T4 = detail::values_unless_string_t<T3>>
+                  class T4 = std::vector<double>>
         circles_handle geobubble(const IterableValues<T1> &latitude,
                                  const IterableValues<T2> &longitude,
                                  const IterableValues<T3> &sizes = {},
@@ -5627,7 +5627,7 @@ namespace matplot {
             @return Handle to the scatter line object
         */
         template <class T1, class T2, class T3 = std::vector<double>,
-                  class T4 = detail::values_unless_string_t<T3>>
+                  class T4 = std::vector<double>>
         line_handle geoscatter(const IterableValues<T1> &latitude,
                                const IterableValues<T2> &longitude,
                                const IterableValues<T3> &sizes = {},
@@ -5752,9 +5752,7 @@ namespace matplot {
             @param sizes Marker size for each point
             @return Handle to the line object
         */
-        template <class T1, class T2, class T3,
-                  class = std::enable_if_t<
-                      !std::is_convertible_v<T3, std::string_view>>>
+        template <class T1, class T2, class T3>
         line_handle polarscatter(const IterableValues<T1> &theta,
                                  const IterableValues<T2> &rho,
                                  const IterableValues<T3> &sizes) {
@@ -6224,8 +6222,6 @@ namespace matplot {
                              const IterableValues<T2> &weights = {},
                              size_t n_vertices = 0,
                              std::string_view line_spec = "-o") {
-            static_assert(!std::is_convertible_v<T2, std::string_view>,
-                          "an edge weight cannot be a string");
             return graph(std::vector<std::pair<size_t, size_t>>(edges.begin(),
                                                                 edges.end()),
                          to_vector_1d(weights), n_vertices, line_spec);

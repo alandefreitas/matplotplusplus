@@ -75,5 +75,48 @@ int main() {
     ax->polarscatter(v, v, spec);
     ax->scatter3(s, s, s, spec);
 
+    // A std::string is not a list of numbers, so it must not be a second line
+    // made of its character codes
+    ax->hold(false);
+    const std::string dashed = "r--";
+    auto is_dashed = [](auto line) {
+        return line->line_spec().line_style() ==
+               line_spec::line_style::dashed_line;
+    };
+    auto check_one = [&](auto line, const std::string &name) {
+        check(is_dashed(line) && ax->children().size() == 1,
+              name + " with a std::string line spec");
+    };
+    check_one(ax->plot(v, v, dashed), "plot");
+    check_one(ax->plot(s, s, dashed), "plot of sets");
+    check_one(ax->plot(v, dashed), "plot of y");
+    check_one(ax->semilogx(v, v, dashed), "semilogx");
+    check_one(ax->semilogy(v, v, dashed), "semilogy");
+    check_one(ax->loglog(v, v, dashed), "loglog");
+    check_one(ax->plot3(v, v, v, dashed), "plot3");
+    check_one(ax->stairs(v, v, dashed), "stairs");
+    check_one(ax->errorbar(v, v, v, dashed), "errorbar");
+    check_one(ax->polarplot(v, v, dashed), "polarplot");
+    check_one(ax->stem(v, v, dashed), "stem");
+    check_one(ax->stem3(v, v, v, dashed), "stem3");
+    // fill and geoplot keep the other objects of the axes
+    for (const auto &line : {ax->fill(v, v, dashed), ax->geoplot(v, v, dashed)}) {
+        check(is_dashed(line) && line->y_data() == v,
+              "fill or geoplot with a std::string line spec");
+    }
+    check_one(semilogy(v, v, dashed), "free semilogy");
+    check_one(ax->graph(edges, dashed), "graph");
+    check_one(ax->digraph(edges, dashed), "digraph");
+
+    // For the labels of a graph, a string is a list of letters
+    auto labelled = ax->graph(edges);
+    labelled->node_labels(std::string("ABC"));
+    check(labelled->node_labels() == std::vector<std::string>{"A", "B", "C"}, "node labels of a string");
+    labelled->node_labels(std::string_view("ABC"));
+    check(labelled->node_labels() == std::vector<std::string>{"A", "B", "C"},
+          "node labels of a string_view");
+    labelled->edge_labels(std::string("de"));
+    check(labelled->edge_labels().size() == 2, "edge labels of a string");
+
     return failures;
 }

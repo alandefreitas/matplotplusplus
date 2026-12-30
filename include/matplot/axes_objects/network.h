@@ -368,14 +368,14 @@ namespace matplot {
         /** Set the labels of the edges from an iterable of values
 
             Each value is wrapped in an italic gnuplot enhanced text block.
-            The figure is redrawn.
+            A string gives one label per character. The figure is redrawn.
 
             @tparam C Type of the iterable of label values
             @param e_labels Values to write as edge labels, one per edge
             @return Reference to this object, so calls can be chained
         */
         template <class C>
-        network &edge_labels(const IterableValues<C> &e_labels) {
+        network &edge_labels(const Iterable<C> &e_labels) {
             std::vector<std::string> str_labels;
             std::stringstream ss;
             for (const auto &edge_label : e_labels) {
@@ -405,8 +405,8 @@ namespace matplot {
 
         /** Set the labels of the vertices from an iterable of values
 
-            Each value is written as text with a stringstream. The figure
-            is redrawn.
+            Each value is written as text with a stringstream. A string
+            gives one label per character. The figure is redrawn.
 
             @tparam C Type of the iterable of label values
             @param e_labels Values to write as vertex labels, one per
@@ -414,7 +414,7 @@ namespace matplot {
             @return Reference to this object, so calls can be chained
         */
         template <class C>
-        network &node_labels(const IterableValues<C> &e_labels) {
+        network &node_labels(const Iterable<C> &e_labels) {
             std::vector<std::string> str_labels;
             std::stringstream ss;
             for (const auto &edge_label : e_labels) {

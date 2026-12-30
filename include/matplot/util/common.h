@@ -29,6 +29,10 @@ namespace matplot {
     std::string run_and_get_output(const std::string &command);
     MATPLOT_EXPORTS
     std::string escape(std::string_view label);
+    /** Put each line of an escaped text in its own group, such as
+        "{/:Bold text}". gnuplot ends a group at a line break.
+    */
+    std::string enhanced_group(std::string_view style, std::string_view text);
 
     inline void ltrim(std::string &s) {
         s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](int ch) {

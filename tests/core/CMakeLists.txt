@@ -25,17 +25,17 @@ maybe_target_pedantic_warnings(matplot_greedy_tsp_test)
 add_test(NAME greedy_tsp COMMAND matplot_greedy_tsp_test)
 set_tests_properties(greedy_tsp PROPERTIES ENVIRONMENT "GNUTERM=dumb")
 
-# A string is not a list of edge weights, so these calls must not compile
-foreach (CALL RANGE 1 4)
-    set(TARGET_NAME matplot_string_weights_${CALL})
-    add_executable(${TARGET_NAME} EXCLUDE_FROM_ALL string_weights.cpp)
-    target_link_libraries(${TARGET_NAME} PRIVATE matplot)
-    target_compile_definitions(${TARGET_NAME} PRIVATE CALL=${CALL})
-    add_test(NAME string_weights_${CALL} COMMAND ${CMAKE_COMMAND}
-            --build ${CMAKE_BINARY_DIR} --target ${TARGET_NAME}
-            --config $<CONFIG>)
-    set_tests_properties(string_weights_${CALL} PROPERTIES
-            PASS_REGULAR_EXPRESSION "an edge weight cannot be a string"
-            # each one builds in the same directory
-            RESOURCE_LOCK build_directory)
-endforeach ()
+add_executable(matplot_line_breaks_test line_breaks.cpp)
+target_link_libraries(matplot_line_breaks_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_line_breaks_test)
+add_test(NAME line_breaks COMMAND matplot_line_breaks_test)
+
+# On Windows, CreateProcess also looks for gnuplot out of the PATH
+if (UNIX)
+    add_executable(matplot_without_gnuplot_test without_gnuplot.cpp)
+    target_link_libraries(matplot_without_gnuplot_test PRIVATE matplot)
+    maybe_target_pedantic_warnings(matplot_without_gnuplot_test)
+    add_test(NAME without_gnuplot COMMAND matplot_without_gnuplot_test)
+    set_tests_properties(without_gnuplot PROPERTIES
+            ENVIRONMENT "GNUTERM=dumb;PATH=/nonexistent")
+endif ()

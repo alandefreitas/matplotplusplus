@@ -158,15 +158,6 @@ namespace matplot {
     // TypeConcept where C is true only if T is not a pair
     template <typename T> using NotPair = TypeConcept<T, is_pair<T>::value>;
 
-    namespace detail {
-        // Default type of an optional range that comes after another one. A
-        // string before it is a line spec, so the template does not apply.
-        template <typename T>
-        using values_unless_string_t =
-            std::conditional_t<std::is_convertible_v<T, std::string_view>, void,
-                               std::vector<double>>;
-    } // namespace detail
-
 } // namespace matplot
 
 #endif // MATPLOTPLUSPLUS_CONCEPTS_H

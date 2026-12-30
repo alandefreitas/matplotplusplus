@@ -6,6 +6,7 @@
 #define MATPLOTPLUSPLUS_TYPE_TRAITS_H
 
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <vector>
 
@@ -54,11 +55,12 @@ namespace matplot {
     constexpr bool has_iterable_value_type_v =
         has_iterable_value_type<C>::value;
 
-    // Something like std::vector<double>
+    // Something like std::vector<double>, but not a string, such as a line spec
     template <class C>
     struct is_iterable_value
         : public std::integral_constant<
-              bool, is_iterable_v<C> && !has_iterable_value_type_v<C>> {};
+              bool, is_iterable_v<C> && !has_iterable_value_type_v<C> &&
+                        !std::is_convertible_v<C, std::string_view>> {};
 
     template <typename C>
     constexpr bool is_iterable_value_v = is_iterable_value<C>::value;

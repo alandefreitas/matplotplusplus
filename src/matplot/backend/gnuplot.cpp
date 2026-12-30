@@ -38,6 +38,24 @@ static size_t gnuplot_pipe_capacity(FILE *) {
 
 #endif // MATPLOT_HAS_FBUFSIZE
 
+// The output of "gnuplot --version", read once in each program
+static const std::string &gnuplot_version_output() {
+    static const std::string output =
+        matplot::run_and_get_output("gnuplot --version 2>&1");
+    return output;
+}
+
+// The shell opens the pipe even without gnuplot, and then writing to the pipe
+// ends the program with SIGPIPE. On Windows, opening the pipe fails instead.
+static bool gnuplot_can_run() {
+#ifdef _WIN32
+    return true;
+#else
+    // The output, because a program that ignores SIGCHLD gets no exit status
+    return gnuplot_version_output().rfind("gnuplot ", 0) == 0;
+#endif
+}
+
 namespace matplot::backend {
     bool gnuplot::consumes_gnuplot_commands() { return true; }
 
@@ -70,17 +88,20 @@ namespace matplot::backend {
         }
 
         // Open the gnuplot pipe_
-        int perr;
-        if constexpr (windows_should_persist_by_default) {
-            perr = pipe_.open("gnuplot --persist");
-        } else {
-            perr = pipe_.open("gnuplot");
+        int perr = 0;
+        if (gnuplot_can_run()) {
+            if constexpr (windows_should_persist_by_default) {
+                perr = pipe_.open("gnuplot --persist");
+            } else {
+                perr = pipe_.open("gnuplot");
+            }
         }
 
         // Check if everything is OK
         if (perr != 0 || !pipe_.opened()) {
             std::cerr << "Opening the gnuplot failed: ";
-            std::cerr << pipe_.error() << std::endl;
+            std::cerr << (perr != 0 ? pipe_.error() : "cannot run gnuplot")
+                      << std::endl;
             std::cerr << "Please install gnuplot 5.2.6+: http://www.gnuplot.info"
                 << std::endl;
         }
@@ -366,7 +387,7 @@ namespace matplot::backend {
         constexpr auto version_zero = std::make_tuple(0, 0, 0);
         static auto version = version_zero;
         if (version == version_zero) { // unknown version
-            const auto version_str = run_and_get_output("gnuplot --version 2>&1");
+            const std::string_view version_str = gnuplot_version_output();
             // gnuplot version_str example: "5.2 patchlevel 6"
             const auto major_minor = word_after(version_str, "gnuplot"); // "5.2"
             const auto minor = word_after(major_minor, "."); // "2"

@@ -657,7 +657,7 @@ namespace matplot {
 
         if (!terminal.empty() &&
             backend::gnuplot::terminal_has_title_option(terminal)) {
-            ss << " title \"" << generate_window_title() << "\"";
+            ss << " title \"" << escape(generate_window_title()) << "\"";
             run_command(ss.str());
         }
 
@@ -724,7 +724,7 @@ namespace matplot {
     void figure_type::run_multiplot_command() {
         std::string cmd = "set multiplot";
         if (!title_.empty()) {
-            cmd += " title \"{/:Bold " + escape(title_) + "}\"";
+            cmd += " title \"" + enhanced_group("Bold", escape(title_)) + "\"";
             cmd += " font '" + font_ + "," +
                    num2str(unsigned(font_size_ * title_font_size_multiplier_)) +
                    "'";

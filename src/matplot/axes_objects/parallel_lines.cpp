@@ -2,7 +2,6 @@
 // Created by Alan Freitas on 15/07/20.
 //
 
-#include <iomanip>
 #include <matplot/axes_objects/parallel_lines.h>
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
@@ -253,7 +252,7 @@ namespace matplot {
                           (!is_last_dimension ? -tick_size - 0.01
                                               : +tick_size + 0.01)
                    << "  " << y << "  "
-                   << std::quoted(ticks[dimension].tickLabels[i]) << "\n\n";
+                   << '"' << escape(ticks[dimension].tickLabels[i]) << "\"\n\n";
             }
             if (dimension == data_.size() - 2) {
                 ss << "e\n";

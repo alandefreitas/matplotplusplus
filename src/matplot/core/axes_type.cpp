@@ -57,18 +57,14 @@ namespace matplot {
         if (title_visible_ && !title_.empty()) {
             std::string cmd;
             cmd += "set title \"";
+            const std::string text = escape(title());
             if (title_enhanced_ && iequals(title_font_weight_, "bold")) {
-                cmd += "{/:Bold ";
-            }
-            if (title_enhanced_ && iequals(title_font_weight_, "italic")) {
-                cmd += "{/:Italic ";
-            }
-            cmd += escape(title());
-            if (title_enhanced_ && iequals(title_font_weight_, "bold")) {
-                cmd += "}";
-            }
-            if (title_enhanced_ && iequals(title_font_weight_, "italic")) {
-                cmd += "}";
+                cmd += enhanced_group("Bold", text);
+            } else if (title_enhanced_ &&
+                       iequals(title_font_weight_, "italic")) {
+                cmd += enhanced_group("Italic", text);
+            } else {
+                cmd += text;
             }
              cmd += "\"";
             if (parent_->backend_->supports_fonts()) {
@@ -257,8 +253,19 @@ namespace matplot {
             x + width() - width() * rmargin_multiplier - colorbar_rmargin;
         const double bmargin = y + height() * bmargin_multiplier +
                                colorbar_bmargin + xlabel_bmargin;
-        const double tmargin =
-            y + height() - height() * tmargin_multiplier - colorbar_tmargin;
+        // The same for the title, unless the user moved the axes
+        double title_tmargin = 0.;
+        if ((!is_3d() || is_3d_map()) && title_visible_ &&
+            position_ == default_axes_position) {
+            constexpr double line_spacing = 1.5;
+            const double line_height = line_spacing * font_size() *
+                                       title_font_size_multiplier_ /
+                                       parent_->height();
+            title_tmargin = line_height * count_line_breaks(title_);
+        }
+
+        const double tmargin = y + height() - height() * tmargin_multiplier -
+                               colorbar_tmargin - title_tmargin;
 
         return std::make_tuple(bg_width, bg_height, lmargin, rmargin, bmargin,
                                tmargin);
@@ -790,13 +797,10 @@ namespace matplot {
                 // box
                 if (!legend_->title().empty()) {
                     cmd += " title \"";
-                    if (iequals(legend_->font_weight(), "bold")) {
-                        cmd += "{/:Bold ";
-                    }
-                    cmd += escape(legend_->title());
-                    if (iequals(legend_->font_weight(), "bold")) {
-                        cmd += "}";
-                    }
+                    const std::string text = escape(legend_->title());
+                    cmd += iequals(legend_->font_weight(), "bold")
+                               ? enhanced_group("Bold", text)
+                               : text;
                     cmd += "\"";
                     if (parent_->backend_->supports_fonts()) {
                         cmd += " font \"" + escape(legend_->font_name()) + "," +

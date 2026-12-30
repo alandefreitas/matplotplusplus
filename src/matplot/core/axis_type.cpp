@@ -139,18 +139,13 @@ namespace matplot {
 
     std::string axis_type::label_string() const {
         std::string cmd = " \"";
+        const std::string text = escape(label());
         if (label_weight_ == "bold") {
-            cmd += "{/:Bold ";
-        }
-        if (label_weight_ == "italic") {
-            cmd += "{/:Italic ";
-        }
-        cmd += escape(label());
-        if (label_weight_ == "bold") {
-            cmd += "}";
-        }
-        if (label_weight_ == "italic") {
-            cmd += "}";
+            cmd += enhanced_group("Bold", text);
+        } else if (label_weight_ == "italic") {
+            cmd += enhanced_group("Italic", text);
+        } else {
+            cmd += text;
         }
         cmd += "\"";
         if (parent_->parent()->backend() &&

@@ -28,7 +28,7 @@ Some characters of a text are markup:
 |---|---|
 | `x^2` | x<sup>2</sup> |
 | `a_{max}` | a<sub>max</sub> |
-| `\\n` | A new line |
+| `\\n` or `\n` | A new line |
 | `Δ`, `α` and other characters | The same characters, from a UTF-8 source file |
 
 ![The markup as it is written, and the result](../img/appearance/label-markup.svg)
@@ -51,6 +51,7 @@ The font size of the axes changes the title and the numbers of the ticks. Each a
 
 ## What Can Go Wrong
 
+* **The first line of a title is cut.** Axes in their default place make room for a title of two lines. In a subplot, or after you move the axes, make the axes less tall with [`position`][matplot::axes_type::position].
 * **A name loses its underscore.** In a name such as `max_value`, the letter after the underscore becomes an index. Put backslashes before it:
 
 ```cpp

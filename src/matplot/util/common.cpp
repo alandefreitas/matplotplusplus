@@ -10,7 +10,6 @@
 #include <matplot/util/common.h>
 #include <matplot/util/popen.h>
 #include <random>
-#include <matplot/util/regex.h>
 #include <set>
 #include <string>
 
@@ -67,9 +66,39 @@ namespace matplot {
         std::string escaped;
         escaped.reserve(label.size());
 
-        std::regex_replace(std::back_inserter(escaped), label.begin(), label.end(), std::regex("\""), "\\\"");
+        // A line break would end the gnuplot command, so it is written as \n
+        for (size_t i = 0; i < label.size(); ++i) {
+            const char c = label[i];
+            if (c == '\r' && label.substr(i + 1, 1) == "\n") {
+                continue;
+            }
+            if (c == '"') {
+                escaped += "\\\"";
+            } else if (c == '\n') {
+                escaped += "\\n";
+            } else {
+                escaped += c;
+            }
+        }
 
         return escaped;
+    }
+
+    std::string enhanced_group(std::string_view style, std::string_view text) {
+        const std::string open = "{/:" + std::string(style) + " ";
+        std::string group = open;
+        for (size_t i = 0; i < text.size(); ++i) {
+            if (text[i] != '\\' || i + 1 == text.size()) {
+                group += text[i];
+            } else if (text[++i] == 'n') {
+                group += "}\\n" + open;
+            } else {
+                // another escape sequence, such as a quote or a backslash
+                group += '\\';
+                group += text[i];
+            }
+        }
+        return group + "}";
     }
 
     std::vector<double> linspace(double d1, double d2, size_t n) {
