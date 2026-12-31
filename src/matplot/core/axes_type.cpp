@@ -642,9 +642,9 @@ namespace matplot {
                             escape(ax.tick_label_format()) + "\"");
                 std::string tics_str = "set " + axis_name +
                                        "tics textcolor \"" +
-                                       to_string(ax.color());
+                                       to_string(ax.color()) + "\"";
                 if (parent_->backend_->supports_fonts()) {
-                    tics_str += "\" font \"" + font() + "," +
+                    tics_str += " font \"" + font() + "," +
                                 num2str(unsigned(font_size())) + "\"";
                 }
                 tics_str +=

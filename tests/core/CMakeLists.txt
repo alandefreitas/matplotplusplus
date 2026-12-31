@@ -51,6 +51,11 @@ maybe_target_pedantic_warnings(matplot_empty_series_test)
 add_test(NAME empty_series COMMAND matplot_empty_series_test)
 set_tests_properties(empty_series PROPERTIES ENVIRONMENT "GNUTERM=dumb")
 
+add_executable(matplot_tick_settings_test tick_settings.cpp)
+target_link_libraries(matplot_tick_settings_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_tick_settings_test)
+add_test(NAME tick_settings COMMAND matplot_tick_settings_test)
+
 # On Windows, CreateProcess also looks for gnuplot out of the PATH
 if (UNIX)
     add_executable(matplot_without_gnuplot_test without_gnuplot.cpp)
