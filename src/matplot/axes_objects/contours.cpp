@@ -832,26 +832,19 @@ namespace matplot {
             return false;
         };
 
-        auto [lower_levels, upper_levels] = get_lowers_and_uppers();
+        const vector_1d lower_levels = get_lowers_and_uppers().first;
 
-        // The color of a filled polygon. When the user sets the levels, or the
-        // first one is the minimum of the data, every band takes the color of
-        // its lower level. Otherwise, it is the level of the line around the
-        // polygon. The bands below the first level and above the last one have
-        // internal limits, so they take the color of the closest level.
-        const auto [first_level, last_level] =
-            std::minmax_element(levels_.begin(), levels_.end());
-        auto z_level = [&, first = *first_level, last = *last_level,
-                        &lowers = lower_levels, &uppers = upper_levels](
-                           size_t i, bool is_ll, bool is_hole) {
-            if (!manual_levels_ && _levels[0] != zmin_) {
-                return std::clamp(is_ll ? lowers[i] : uppers[i], first, last);
-            }
+        // Every band of a filled contour has the color of its lower level. With
+        // automatic levels, the region below the first level is one step below
+        // it.
+        const double level_below =
+            levels_.size() > 1 ? 2. * levels_[0] - levels_[1] : zmin_;
+        auto z_level = [&](size_t i, bool is_ll, bool is_hole) {
             if (is_hole) {
                 // a hole belongs to the band below or above
-                return _levels[is_ll ? i - std::min<size_t>(i, 1) : i + 1];
+                i = is_ll ? i - std::min<size_t>(i, 1) : i + 1;
             }
-            return _levels[i];
+            return _levels[i] < levels_[0] ? level_below : _levels[i];
         };
 
         std::stringstream ss;
@@ -867,16 +860,14 @@ namespace matplot {
                 auto &largest_segment =
                     std::get<0>(largest_segment_with_children);
                 size_t line_index = std::get<0>(largest_segment);
-                size_t level_index = line_index > 0 ? line_index - 1 : 0;
                 size_t segment_begin = std::get<1>(largest_segment);
                 size_t segment_end = std::get<2>(largest_segment);
                 bool parent_is_lower_level =
                     is_lower_level(line_index, segment_begin, segment_end);
                 double background_z_level =
-                    _levels[0] == zmin_ ? _levels[0]
-                    : manual_levels_
-                        ? z_level(line_index, parent_is_lower_level, true)
-                        : z_level(level_index, parent_is_lower_level, false);
+                    _levels[0] == zmin_
+                        ? _levels[0]
+                        : z_level(line_index, parent_is_lower_level, true);
                 // Plot background polygon
                 ss << "    " << _xmin << "  " << _ymin << "  "
                    << background_z_level << "\n";

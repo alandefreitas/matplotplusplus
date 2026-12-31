@@ -2,6 +2,7 @@
 #include <cmath>
 #include <functional>
 #include <memory>
+#include <set>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -199,6 +200,33 @@ void objects() {
         check(ax->font_size() == 30.f && ax->x_axis().label_font_size() == 8.f,
               "axes with their own font size");
     });
+
+    // With automatic levels, a valley and a hill use different colors for each
+    // band: the background and the rings around it never share one
+    {
+        auto [X, Y] = meshgrid(linspace(-3, 3, 40));
+        auto Z = transform(X, Y, [](double x1, double x2) {
+            return 4 + 4 * std::exp(-std::pow(x1 + 1.5, 2) - x2 * x2) -
+                   4 * std::exp(-std::pow(x1 - 1.5, 2) - x2 * x2);
+        });
+        auto f = matplot::figure_no_backend(true);
+        auto c = f->current_axes()->contourf(X, Y, Z);
+        std::istringstream data(c->data_string());
+        std::set<double> bands;
+        std::string line;
+        while (std::getline(data, line)) {
+            std::istringstream row(line);
+            double x1 = 0, x2 = 0, z = 0;
+            if (row >> x1 >> x2 >> z) {
+                bands.insert(z);
+            }
+        }
+        // one color for each region between, below and above the levels
+        check(bands.size() == c->levels().size() + 1,
+              "bands of a contour with automatic levels: " +
+                  std::to_string(bands.size()) + " and " +
+                  std::to_string(c->levels().size()) + " levels");
+    }
 
     // Copied axes follow the font size of the new figure
     {
