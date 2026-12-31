@@ -44,7 +44,10 @@ endif ()
 if (NOT glad_FOUND AND NOT GLAD_FOUND)
     # Download it only if not found, to avoid ODR violations
     FetchContent_Declare(glad GIT_REPOSITORY https://github.com/Dav1dde/glad.git GIT_TAG v0.1.36)
+    # CMake 4 rejects the version that this release of glad asks for
+    set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
     FetchContent_MakeAvailable(glad)
+    unset(CMAKE_POLICY_VERSION_MINIMUM)
 endif ()
 if (TARGET glad AND NOT TARGET glad::glad)
     add_library(glad::glad ALIAS glad)
