@@ -918,6 +918,13 @@ namespace matplot {
 
         // Data range
         double range = limits_max - limits_min;
+        if (range == 0.) {
+            // A single value has no interval to choose from
+            ticks_results result;
+            result.ticks = {limits_min};
+            result.tickLabels = {num2str(limits_min, "%g")};
+            return result;
+        }
 
         // Get eps values for rounding
         double lEps = eps(limits_min);

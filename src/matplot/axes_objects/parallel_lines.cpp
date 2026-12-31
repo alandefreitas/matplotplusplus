@@ -175,8 +175,11 @@ namespace matplot {
         };
 
         auto normalize = [&](double y, size_t dimension) {
-            return (y - expanded_X_min[dimension]) /
-                   expanded_X_range[dimension];
+            // a constant column has no range of its own
+            return expanded_X_range[dimension] == 0.
+                       ? 0.5
+                       : (y - expanded_X_min[dimension]) /
+                             expanded_X_range[dimension];
         };
 
         const bool color_is_variable = !line_colors_.empty();

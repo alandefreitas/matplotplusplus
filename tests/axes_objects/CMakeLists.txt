@@ -18,6 +18,15 @@ maybe_target_pedantic_warnings(matplot_empty_data_test)
 add_test(NAME empty_data COMMAND matplot_empty_data_test)
 set_tests_properties(empty_data PROPERTIES ENVIRONMENT "GNUTERM=dumb")
 
+add_executable(matplot_constant_column_test constant_column.cpp)
+target_link_libraries(matplot_constant_column_test PRIVATE matplot)
+target_include_directories(matplot_constant_column_test
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../core)
+maybe_target_pedantic_warnings(matplot_constant_column_test)
+add_test(NAME constant_column COMMAND matplot_constant_column_test)
+set_tests_properties(constant_column PROPERTIES ENVIRONMENT "GNUTERM=dumb"
+                                                           TIMEOUT 60)
+
 add_executable(matplot_bar_values_test bar_values.cpp)
 target_link_libraries(matplot_bar_values_test PRIVATE matplot)
 target_include_directories(matplot_bar_values_test
