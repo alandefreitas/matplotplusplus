@@ -14,3 +14,8 @@ target_link_libraries(matplot_iota_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_iota_test)
 add_test(NAME iota COMMAND matplot_iota_test)
 set_tests_properties(iota PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
+add_executable(matplot_uneven_rows_test uneven_rows.cpp)
+target_link_libraries(matplot_uneven_rows_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_uneven_rows_test)
+add_test(NAME uneven_rows COMMAND matplot_uneven_rows_test)

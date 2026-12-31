@@ -238,6 +238,9 @@ namespace matplot {
                         std::function<double(double, double)> fn);
     /** Matrix with a function applied to each element
 
+        The rows can have different sizes, and each row of the result has the
+        size of the row of `x`.
+
         @param x Matrix of values to transform
         @param fn Function applied to each value
         @return Matrix with `fn(x[i][j])` at row `i` and column `j`
@@ -246,8 +249,9 @@ namespace matplot {
     vector_2d transform(const vector_2d &x, std::function<double(double)> fn);
     /** Matrix with a function applied to elements of two matrices
 
-        The result has the smaller number of rows and the smaller number
-        of columns of `x` and `y`.
+        The result has the smaller number of rows of `x` and `y`. The rows can
+        have different sizes, and each row of the result has the size of the
+        shorter of the two rows.
 
         @param x First matrix of values
         @param y Second matrix of values

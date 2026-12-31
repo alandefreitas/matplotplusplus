@@ -166,13 +166,10 @@ namespace matplot {
     }
 
     vector_2d transform(const vector_2d &x, std::function<double(double)> fn) {
-        const size_t n_rows = x.size();
-        const size_t n_cols = x[0].size();
-        vector_2d z(n_rows, vector_1d(n_cols, 0.));
-        for (size_t i = 0; i < n_rows; ++i) {
-            for (size_t j = 0; j < n_cols; ++j) {
-                z[i][j] = fn(x[i][j]);
-            }
+        vector_2d z;
+        z.reserve(x.size());
+        for (const vector_1d &row : x) {
+            z.emplace_back(transform(row, fn));
         }
         return z;
     }
@@ -180,11 +177,12 @@ namespace matplot {
     vector_2d transform(const vector_2d &x, const vector_2d &y,
                         std::function<double(double, double)> fn) {
         const size_t n_rows = std::min(x.size(), y.size());
-        const size_t n_cols = std::min(x[0].size(), y[0].size());
-        vector_2d z(n_rows, vector_1d(n_cols, 0.));
+        vector_2d z(n_rows);
         for (size_t i = 0; i < n_rows; ++i) {
+            const size_t n_cols = std::min(x[i].size(), y[i].size());
+            z[i].reserve(n_cols);
             for (size_t j = 0; j < n_cols; ++j) {
-                z[i][j] = fn(x[i][j], y[i][j]);
+                z[i].emplace_back(fn(x[i][j], y[i][j]));
             }
         }
         return z;
@@ -192,9 +190,13 @@ namespace matplot {
 
     vector_1d flatten(const vector_2d &x) {
         vector_1d x_line;
-        x_line.reserve(x.size() * x[0].size());
-        for (size_t i = 0; i < x.size(); ++i) {
-            x_line.insert(x_line.end(), x[i].begin(), x[i].end());
+        size_t n_values = 0;
+        for (const vector_1d &row : x) {
+            n_values += row.size();
+        }
+        x_line.reserve(n_values);
+        for (const vector_1d &row : x) {
+            x_line.insert(x_line.end(), row.begin(), row.end());
         }
         return x_line;
     }
