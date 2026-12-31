@@ -112,6 +112,33 @@ namespace matplot {
             }
             return result;
         }
+
+        // The values of each series of a stacked bar chart: each series goes
+        // over the ones before it, the positive values upwards and the negative
+        // values downwards.
+        std::vector<std::vector<double>>
+        stacked_values(const std::vector<std::vector<double>> &Y) {
+            size_t columns = 0;
+            for (const auto &row : Y) {
+                columns = std::max(columns, row.size());
+            }
+            std::vector<double> positive(columns);
+            std::vector<double> negative(columns);
+            std::vector<std::vector<double>> values;
+            for (const auto &row : Y) {
+                values.emplace_back(positive);
+                for (size_t j = 0; j < row.size(); ++j) {
+                    if (std::isnan(row[j])) {
+                        // a missing value adds nothing to the stack
+                        continue;
+                    }
+                    auto &stack = row[j] < 0 ? negative : positive;
+                    stack[j] += row[j];
+                    values.back()[j] = stack[j];
+                }
+            }
+            return values;
+        }
     } // namespace
 
     void axes_type::draw() { parent_->draw(); }
@@ -3337,50 +3364,10 @@ namespace matplot {
     axes_type::barstacked(const std::vector<std::vector<double>> &Y) {
         axes_silencer temp_silencer_{this};
         std::vector<bars_handle> hs;
-
-        auto stacked_positive_values = Y[0];
-        for (size_t i = 0; i < Y.size(); ++i) {
-            if (stacked_positive_values.size() < Y[i].size()) {
-                stacked_positive_values.resize(Y[i].size());
-            }
-            for (std::size_t j = 0; j < Y[i].size(); ++j) {
-                if (Y[i][j] < 0) {
-                    stacked_positive_values[j] = 0;
-                }
-            }
-        }
-
-        auto stacked_negative_values = Y[0];
-        for (size_t i = 0; i < Y.size(); ++i) {
-            if (stacked_negative_values.size() < Y[i].size()) {
-                stacked_negative_values.resize(Y[i].size());
-            }
-            for (std::size_t j = 0; j < Y[i].size(); ++j) {
-                if (Y[i][j] > 0) {
-                    stacked_negative_values[j] = 0;
-                }
-            }
-        }
-
-        for (size_t i = 0; i < Y.size(); ++i) {
-            auto current_stack = stacked_positive_values;
-            for (size_t j = 0; j < Y[i].size(); ++j) {
-                if (Y[i][j] < 0) {
-                    current_stack[j] = stacked_negative_values[j];
-                }
-            }
-            bars_handle h = std::make_shared<class bars>(this, current_stack);
+        for (const auto &values : stacked_values(Y)) {
+            bars_handle h = std::make_shared<class bars>(this, values);
             h->face_color(this->get_color_and_bump());
             hs.emplace_back(h);
-            if (i != Y.size() - 1) {
-                for (size_t j = 0; j < Y[i + 1].size(); ++j) {
-                    if (Y[i + 1][j] > 0) {
-                        stacked_positive_values[j] += Y[i + 1][j];
-                    } else {
-                        stacked_negative_values[j] += Y[i + 1][j];
-                    }
-                }
-            }
         }
 
         bool p2 = this->next_plot_replace();
@@ -3398,38 +3385,10 @@ namespace matplot {
                           const std::vector<std::vector<double>> &Y) {
         axes_silencer temp_silencer_{this};
         std::vector<bars_handle> hs;
-        auto stacked_positive_values = Y[0];
-        for (size_t i = 0; i < Y.size(); ++i) {
-            if (Y[0][i] < 0) {
-                stacked_positive_values[i] = 0;
-            }
-        }
-        auto stacked_negative_values = Y[0];
-        for (size_t i = 0; i < Y.size(); ++i) {
-            if (Y[0][i] > 0) {
-                stacked_negative_values[i] = 0;
-            }
-        }
-        for (size_t i = 0; i < Y.size(); ++i) {
-            auto current_stack = stacked_positive_values;
-            for (size_t j = 0; j < Y[i].size(); ++j) {
-                if (Y[i][j] < 0) {
-                    current_stack[j] = stacked_negative_values[j];
-                }
-            }
-            bars_handle h =
-                std::make_shared<class bars>(this, x, current_stack);
+        for (const auto &values : stacked_values(Y)) {
+            bars_handle h = std::make_shared<class bars>(this, x, values);
             h->face_color(this->get_color_and_bump());
             hs.emplace_back(h);
-            if (i != Y.size() - 1) {
-                for (size_t j = 0; j < Y[i + 1].size(); ++j) {
-                    if (Y[i + 1][j] > 0) {
-                        stacked_positive_values[j] += Y[i + 1][j];
-                    } else {
-                        stacked_negative_values[j] += Y[i + 1][j];
-                    }
-                }
-            }
         }
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);

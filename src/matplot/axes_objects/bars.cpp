@@ -47,13 +47,7 @@ namespace matplot {
                const std::vector<std::vector<double>> &Y)
         : axes_object(parent), x_(x), ys_(Y) {
         if (parent_->children().empty()) {
-            double min_x_diff = x_[1] - x_[0];
-            for (size_t i = 1; i < x_.size() - 1; ++i) {
-                double x_diff = x_[i + 1] - x_[i];
-                if (x_diff < min_x_diff) {
-                    min_x_diff = x_diff;
-                }
-            }
+            const double min_x_diff = x_minimum_difference();
             parent_->x_axis().limits(
                 {x.front() - min_x_diff, x.back() + min_x_diff});
             if (ys_[0].size() <= 15) {

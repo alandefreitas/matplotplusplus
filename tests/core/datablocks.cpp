@@ -3,15 +3,6 @@
 #include <set>
 #include <sstream>
 
-int failures = 0;
-
-void check(bool ok, const std::string &name, const std::string &result) {
-    if (!ok) {
-        ++failures;
-        std::cerr << name << ": " << result << "\n";
-    }
-}
-
 bool has(const std::string &commands, const std::string &text) {
     return commands.find(text) != std::string::npos;
 }

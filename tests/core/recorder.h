@@ -1,6 +1,7 @@
 #ifndef MATPLOTPLUSPLUS_TESTS_CORE_RECORDER_H
 #define MATPLOTPLUSPLUS_TESTS_CORE_RECORDER_H
 
+#include <iostream>
 #include <matplot/matplot.h>
 #include <string>
 
@@ -33,5 +34,20 @@ class recorder : public matplot::backend::backend_interface {
     std::string output_;
     std::string format_{"qt"};
 };
+
+// Tests that fail this many times, for main() to return
+inline int failures = 0;
+
+inline bool contains(const std::string &str, const std::string &pattern) {
+    return str.find(pattern) != std::string::npos;
+}
+
+inline void check(bool ok, const std::string &name,
+                  const std::string &result = "") {
+    if (!ok) {
+        ++failures;
+        std::cerr << name << ": " << result << "\n";
+    }
+}
 
 #endif // MATPLOTPLUSPLUS_TESTS_CORE_RECORDER_H

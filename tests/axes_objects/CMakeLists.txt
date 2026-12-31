@@ -9,3 +9,11 @@ target_link_libraries(matplot_line_vertices_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_line_vertices_test)
 add_test(NAME line_vertices COMMAND matplot_line_vertices_test)
 set_tests_properties(line_vertices PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
+add_executable(matplot_bar_values_test bar_values.cpp)
+target_link_libraries(matplot_bar_values_test PRIVATE matplot)
+target_include_directories(matplot_bar_values_test
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../core)
+maybe_target_pedantic_warnings(matplot_bar_values_test)
+add_test(NAME bar_values COMMAND matplot_bar_values_test)
+set_tests_properties(bar_values PROPERTIES ENVIRONMENT "GNUTERM=dumb")

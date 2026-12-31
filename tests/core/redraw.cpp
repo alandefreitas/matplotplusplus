@@ -2,15 +2,6 @@
 #include <iostream>
 #include <stdexcept>
 
-int failures = 0;
-
-void check(bool ok, const std::string &name, const std::string &result) {
-    if (!ok) {
-        ++failures;
-        std::cerr << name << ": " << result << "\n";
-    }
-}
-
 size_t count(const std::string &commands, const std::string &text) {
     size_t n = 0;
     for (size_t pos = commands.find(text); pos != std::string::npos;
