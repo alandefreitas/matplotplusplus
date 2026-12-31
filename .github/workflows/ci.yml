@@ -130,8 +130,7 @@ jobs:
       # MATPLOTPP_WITH_IMAGE_FILES=OFF. The job Bootstrap Script builds them on
       # Windows. The coverage entry runs the examples as tests, which need
       # gnuplot. The main GCC and Apple-Clang entries also install the optional
-      # libraries that external/cimg/CMakeLists.txt looks for, without OpenCV,
-      # which tools/cmake/FindOpenCV.cmake only finds on Windows. macOS has
+      # libraries that external/cimg/CMakeLists.txt looks for. macOS has
       # ZLIB, BLAS and LAPACK in its SDK
       - name: Install packages
         if: matrix.install != '' || runner.os != 'Windows'

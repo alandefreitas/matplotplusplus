@@ -19,6 +19,11 @@ target_link_libraries(cimg INTERFACE
 function(cimg_use_package package)
   target_link_libraries(cimg_dependencies INTERFACE ${${package}_LIBRARIES})
   foreach(include_dir ${${package}_INCLUDE_DIRS})
+    # The compiler already searches the headers of the macOS SDK. Added here,
+    # they would come before the headers of the C++ library of Homebrew's clang
+    if(include_dir MATCHES "\\.sdk/usr/include$")
+      continue()
+    endif()
     target_include_directories(cimg INTERFACE $<BUILD_INTERFACE:${include_dir}>)
   endforeach()
   set_property(GLOBAL APPEND PROPERTY MATPLOT_CIMG_PACKAGES ${package})
@@ -93,19 +98,6 @@ if(FFTW_FOUND)
   target_compile_definitions(cimg INTERFACE cimg_use_fftw3)
   cimg_use_package(FFTW)
 endif()
-
-if (NOT MATPLOTPP_WITH_OPENCV)
-  message("CImg will not use OpenCV")
-elseif (CMAKE_MODULE_PATH)
-  find_package(OpenCV QUIET)
-  if (OpenCV_FOUND)
-    target_compile_definitions(cimg INTERFACE cimg_use_opencv)
-    cimg_use_package(OpenCV)
-  endif()
-else()
-  message("No CMAKE_MODULE_PATH path for OpenCV configured")
-endif()
-
 
 if(LIBAVCODEC_FOUND AND LIBAVFORMAT_FOUND AND LIBSWSCALE_FOUND AND LIBAVUTIL_FOUND)
   target_compile_definitions(cimg INTERFACE cimg_use_ffmpeg)

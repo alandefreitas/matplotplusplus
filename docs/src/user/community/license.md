@@ -14,7 +14,6 @@ The library is under the [MIT License](https://github.com/alandefreitas/matplotp
 | `ensure_build_type.cmake` and `config.h` | `utils/cmake/functions`, `include/matplot/detail` | [Boost Software License 1.0](https://www.boost.org/LICENSE_1_0.txt) |
 | `FindFFTW.cmake`, from [layerlab](https://github.com/wjakob/layerlab) by Wenzel Jakob | `tools/cmake` | [BSD 2-Clause](https://github.com/alandefreitas/matplotplusplus/blob/master/external/licenses/layerlab.txt) |
 | Changes to `FindFFTW.cmake`, from [findFFTW](https://github.com/egpbos/findFFTW) by Patrick Bos | `tools/cmake` | [BSD 3-Clause](https://github.com/alandefreitas/matplotplusplus/blob/master/external/licenses/findfftw.txt) |
-| `FindOpenCV.cmake`, from [OpenCV](https://github.com/opencv/opencv) 2.4 to 3.x | `tools/cmake` | [BSD 3-Clause](https://github.com/alandefreitas/matplotplusplus/blob/master/external/licenses/opencv.txt) |
 | Tags of the C++ standard library, from [cppreference-doc](https://github.com/PeterFeicht/cppreference-doc) | `docs/tagfiles` | [CC BY-SA 3.0 or GFDL 1.3](https://github.com/alandefreitas/matplotplusplus/blob/master/docs/tagfiles/LICENSE.txt) |
 
 The CImg license is in the header of `CImg.h`. The copy of nodesoup has no license file, so the table gives the one of its repository.
