@@ -791,6 +791,8 @@ namespace matplot {
             Sends `unset object 1` so the background does not repeat on the
             other subplots. It is skipped when the color is white or when the
             first axes is 3D and not a 3D map, unless the color is custom.
+            A figure with one subplot sends nothing, so the background stays
+            when that subplot is plotted again.
         */
         void run_unset_window_color_command();
         /** Start a gnuplot multiplot with the figure title
@@ -804,6 +806,7 @@ namespace matplot {
       private:
         [[nodiscard]] std::string generate_window_title() const;
         void require_backend();
+        void forget_plot_commands();
         // Gives the position and size set without a backend to the backend
         void apply_geometry();
 

@@ -99,7 +99,12 @@ namespace matplot {
         }
 
         // Avoid infinite loops if the draw function calls
-        // "touch" for some reason
+        // "touch" for some reason. The guard also clears the flag when a
+        // plot object throws.
+        struct plotting_guard {
+            bool &flag;
+            ~plotting_guard() { flag = false; }
+        } guard{is_plotting_};
         is_plotting_ = true;
 
         // There are two different strategies
@@ -113,8 +118,6 @@ namespace matplot {
             send_gnuplot_draw_commands();
         }
         backend_->render_data();
-
-        is_plotting_ = false;
     }
 
     void figure_type::send_draw_commands() {
@@ -176,8 +179,18 @@ namespace matplot {
     }
 
     void figure_type::touch() {
+        // the stored plot commands are older than this change
+        if (!is_plotting_) {
+            forget_plot_commands();
+        }
         if (!quiet_mode_) {
             draw();
+        }
+    }
+
+    void figure_type::forget_plot_commands() {
+        for (const auto &ax : children_) {
+            ax->plot_command_.clear();
         }
     }
 
@@ -186,37 +199,66 @@ namespace matplot {
         backend_->render_data();
     }
 
+    // A backend can have only one of the two functions that set the output, or
+    // none of them
+    static void restore_output(backend::backend_interface &backend,
+                               const std::string &output,
+                               const std::string &format) {
+        try {
+            backend.output(output, format);
+        } catch (...) {
+            try {
+                backend.output(output);
+            } catch (...) {
+            }
+        }
+    }
+
     bool figure_type::save(const std::string &filename,
                            const std::string &format) {
+        std::string poutput;
+        std::string pformat;
         try {
             require_backend();
-            auto poutput = backend_->output();
-            auto pformat = backend_->output_format();
+            poutput = backend_->output();
+            pformat = backend_->output_format();
+        } catch (...) {
+            return false;
+        }
+        try {
             const bool ok = backend_->output(filename, format);
             if (ok) {
                 draw();
                 close_output(*backend_);
             }
-            backend_->output(poutput, pformat);
+            restore_output(*backend_, poutput, pformat);
             return ok;
         } catch (...) {
+            restore_output(*backend_, poutput, pformat);
             return false;
         }
     }
 
     bool figure_type::save(const std::string &filename) {
+        std::string pout;
+        std::string pformat;
         try {
             require_backend();
-            auto pout = backend_->output();
-            auto pformat = backend_->output_format();
+            pout = backend_->output();
+            pformat = backend_->output_format();
+        } catch (...) {
+            return false;
+        }
+        try {
             const bool ok = backend_->output(filename);
             if (ok) {
                 draw();
                 close_output(*backend_);
             }
-            backend_->output(pout, pformat);
+            restore_output(*backend_, pout, pformat);
             return ok;
         } catch (...) {
+            restore_output(*backend_, pout, pformat);
             return false;
         }
     }
@@ -713,9 +755,14 @@ namespace matplot {
     }
 
     void figure_type::run_unset_window_color_command() {
+        // With a single subplot, the background stays for the title and view
+        // changes that plot it again
+        if (children_.size() == 1) {
+            return;
+        }
         if (custom_color_ || children_.empty() || !children_[0]->is_3d() ||
             children_[0]->is_3d_map()) {
-            if (to_array(color::white) != color_) {
+            if (custom_color_ || to_array(color::white) != color_) {
                 run_command("unset object 1");
             }
         }
@@ -800,6 +847,7 @@ namespace matplot {
     void figure_type::children(
         const std::vector<std::shared_ptr<class axes_type>> &children) {
         children_ = children;
+        forget_plot_commands();
     }
 
     std::tuple<std::vector<std::vector<scatter_handle>>,
@@ -940,6 +988,8 @@ namespace matplot {
     void figure_type::backend(
         const std::shared_ptr<backend::backend_interface> &new_backend) {
         backend_ = new_backend;
+        // the new backend has none of the data
+        forget_plot_commands();
         apply_geometry();
     }
 

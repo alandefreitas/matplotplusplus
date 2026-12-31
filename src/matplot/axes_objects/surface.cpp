@@ -345,7 +345,8 @@ namespace matplot {
 
         // plot contour
         const bool contour = (contour_base_ || contour_surface_);
-        if (contour && contour_text_) {
+        // ribbons send no data for the labels
+        if (contour && contour_text_ && !ribbons_) {
             ss << ", '-' with labels ";
             const bool only_contour =
                 !surface_visible_ && !palette_map_at_bottom_ &&
@@ -413,6 +414,10 @@ namespace matplot {
 
         for (size_t data_replicate = 0; data_replicate < replicates;
              ++data_replicate) {
+            // Waterfalls and fences have one element per row, but one element
+            // for the labels of the whole contour
+            const bool one_block_per_row =
+                (waterfall_ || fences_) && data_replicate == 0;
             if (curtain_) {
                 // open curtain - first line with zmin instead of z
                 size_t i = Y_data_.size() - 1;
@@ -437,7 +442,7 @@ namespace matplot {
                 }
                 // send all points in that row
                 for (size_t j = 0; j < Y_data_[i].size(); ++j) {
-                    if (!fences_) {
+                    if (!fences_ || data_replicate != 0) {
                         send_point(ss, X_data_[i][j], Y_data_[i][j],
                                    Z_data_[i][j],
                                    color_value(data_replicate, i, j));
@@ -455,7 +460,7 @@ namespace matplot {
                         color_value(data_replicate, i, Y_data_[i].size() - 1));
                 }
                 // end the current isoline
-                if (!waterfall_ && !fences_) {
+                if (!one_block_per_row) {
                     // usually an empty line to indicate this isoline is over
                     ss << "\n";
                 } else {
@@ -464,7 +469,7 @@ namespace matplot {
                     ss << "e\n";
                 }
             }
-            if (curtain_) {
+            if (curtain_ && !one_block_per_row) {
                 // close curtain
                 size_t i = 0;
                 send_point(ss, X_data_[i][0], Y_data_[i][0], zmin_,
@@ -481,8 +486,8 @@ namespace matplot {
             }
 
             // finish the plot
-            // waterfalls don't need closing again
-            if (!waterfall_ && !fences_) {
+            // rows with their own elements don't need closing again
+            if (!one_block_per_row) {
                 ss << "e\n";
             }
         }

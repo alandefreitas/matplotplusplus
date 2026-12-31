@@ -1228,6 +1228,10 @@ namespace matplot {
             }
             // Send command for all labels at once
             for (size_t i = 0; i < labels_xs.size(); ++i) {
+                // plot_string() has no labels for a level with no line
+                if (lines_[i].first.empty()) {
+                    continue;
+                }
                 for (size_t j = 0; j < labels_xs[i].size(); ++j) {
                     ss << "    " << labels_xs[i][j] << "  " << labels_ys[i][j]
                        << " \"";

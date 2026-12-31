@@ -238,10 +238,15 @@ namespace matplot {
 
         /** Create the gnuplot inline data for the object
 
-            The axes runs the returned string after the plot command. Each
-            block is the data of one '-' element of the plot command and
-            ends with a line with "e". This implementation returns an empty
-            string.
+            The returned string has one block for each '-' element of
+            plot_string(), in the same order. A block is a set of data lines
+            followed by a line that starts with "e", after any spaces. The
+            axes sends each block before the plot command, in a named
+            datablock, and puts that name in the place of the '-', "-", or
+            empty name of the element. When the number of blocks and elements
+            differ, or lines follow the last "e" line, the axes changes
+            nothing and sends the string after the plot command, as inline
+            data. This implementation returns an empty string.
 
             @return Inline data for the '-' elements of the object
         */
@@ -249,9 +254,8 @@ namespace matplot {
 
         /** Create the gnuplot commands to unset variables for the object
 
-            The axes runs these commands after the plot command and the
-            inline data of all objects. This implementation returns an
-            empty string.
+            The axes runs these commands after the plot command and any
+            inline data. This implementation returns an empty string.
 
             @return Gnuplot commands to run after the plot command
         */

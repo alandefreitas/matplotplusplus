@@ -30,6 +30,16 @@ target_link_libraries(matplot_line_breaks_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_line_breaks_test)
 add_test(NAME line_breaks COMMAND matplot_line_breaks_test)
 
+add_executable(matplot_datablocks_test datablocks.cpp)
+target_link_libraries(matplot_datablocks_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_datablocks_test)
+add_test(NAME datablocks COMMAND matplot_datablocks_test)
+
+add_executable(matplot_redraw_test redraw.cpp)
+target_link_libraries(matplot_redraw_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_redraw_test)
+add_test(NAME redraw COMMAND matplot_redraw_test)
+
 # On Windows, CreateProcess also looks for gnuplot out of the PATH
 if (UNIX)
     add_executable(matplot_without_gnuplot_test without_gnuplot.cpp)

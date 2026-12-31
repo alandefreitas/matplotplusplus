@@ -6528,6 +6528,13 @@ namespace matplot {
         void run_legend_command();
         void run_background_command();
         void run_plot_objects_command();
+        void run_set_variables_command();
+        void run_unset_variables_command();
+        bool can_repeat_plot() const;
+        void repeat_plot();
+        bool is_map_view() const;
+        // The figure forgets plot_command_ when it gets older than the subplot
+        friend class figure_type;
         void run_unset_objects_command();
         void run_empty_plot_command();
 
@@ -6680,6 +6687,10 @@ namespace matplot {
         // children objects
         std::vector<axes_object_handle> children_;
         bool next_plot_replace_ = true;
+
+        // The last plot command sent to a window. Its data is still in the
+        // datablocks of gnuplot.
+        std::string plot_command_;
         legend_handle legend_;
 
         // parent figure

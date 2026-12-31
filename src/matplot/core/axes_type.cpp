@@ -38,6 +38,81 @@
 #include <matplot/freestanding/histcounts.h>
 
 namespace matplot {
+    namespace {
+        // Splits the data of a plot object into its blocks, without the lines
+        // that end them. As in gnuplot, such a line starts with "e", after any
+        // spaces. Returns false when something follows the last one.
+        bool split_data_blocks(std::string_view data,
+                               std::vector<std::string_view> &blocks) {
+            size_t block_begin = 0;
+            size_t line_begin = 0;
+            while (line_begin < data.size()) {
+                const size_t line_end =
+                    std::min(data.find('\n', line_begin), data.size());
+                const size_t text = data.find_first_not_of(" \t\r", line_begin);
+                if (text < line_end &&
+                    (data[text] == 'e' || data[text] == 'E')) {
+                    blocks.push_back(
+                        data.substr(block_begin, line_begin - block_begin));
+                    block_begin = line_end + 1;
+                }
+                line_begin = line_end + 1;
+            }
+            return block_begin >= data.size() ||
+                   data.find_first_not_of(" \t\r\n", block_begin) ==
+                       std::string_view::npos;
+        }
+
+        // Replaces each inline data source of a plot command with what
+        // next_name returns for it: '-', "-", and the empty names that stand
+        // for one of them.
+        // The other strings, such as titles and colors, stay as they are.
+        template <class Fn>
+        std::string name_data_sources(const std::string &plot,
+                                      bool &last_is_inline, Fn next_name) {
+            std::string result;
+            char quote = 0;
+            bool element_start = true;
+            int depth = 0;
+            for (size_t i = 0; i < plot.size(); ++i) {
+                const char c = plot[i];
+                if (quote == 0 && element_start && (c == '\'' || c == '"')) {
+                    const bool is_dash = i + 2 < plot.size() &&
+                                         plot[i + 1] == '-' && plot[i + 2] == c;
+                    const bool is_empty =
+                        i + 1 < plot.size() && plot[i + 1] == c;
+                    last_is_inline = is_dash || (is_empty && last_is_inline);
+                    if (last_is_inline) {
+                        result += next_name(plot.substr(i, is_dash ? 3 : 2));
+                        i += is_dash ? 2 : 1;
+                        element_start = false;
+                        continue;
+                    }
+                }
+                result += c;
+                if (quote == 0) {
+                    if (c == ',' && depth == 0) {
+                        element_start = true;
+                    } else if (std::string_view(" \t\n\\").find(c) ==
+                               std::string_view::npos) {
+                        element_start = false;
+                        if (c == '"' || c == '\'') {
+                            quote = c;
+                        } else if (c == '(') {
+                            ++depth;
+                        } else if (c == ')') {
+                            --depth;
+                        }
+                    }
+                } else if (quote == '"' && c == '\\' && i + 1 < plot.size()) {
+                    result += plot[++i];
+                } else if (c == quote) {
+                    quote = 0;
+                }
+            }
+            return result;
+        }
+    } // namespace
 
     void axes_type::draw() { parent_->draw(); }
 
@@ -50,6 +125,48 @@ namespace matplot {
         }
         children_.push_back(obj);
         touch();
+    }
+
+    bool axes_type::can_repeat_plot() const {
+        // Sending the last plot command again draws one subplot with the new
+        // settings, and without sending the data. It would lose the title of
+        // the figure, unless that is a label over a custom color, and a
+        // background that is not opaque.
+        // A "replot" would not do: gnuplot 6 repeats the whole multiplot with
+        // the settings it had.
+        return parent_->backend_ && parent_->children_.size() == 1 &&
+               parent_->children_.front().get() == this &&
+               !parent_->quiet_mode() && parent_->backend_->output().empty() &&
+               !plot_command_.empty() &&
+               (parent_->custom_color_ ? parent_->color_[0] == 0
+                                       : parent_->title_.empty());
+    }
+
+    void axes_type::repeat_plot() {
+        run_set_variables_command();
+        run_command(plot_command_);
+        run_unset_variables_command();
+        parent_->flush_commands();
+    }
+
+    bool axes_type::is_map_view() const {
+        return azimuth_ == 0 && elevation_ == 90;
+    }
+
+    void axes_type::run_set_variables_command() {
+        std::string set_variables_command;
+        for (const auto &child : children_) {
+            set_variables_command += child->set_variables_string();
+        }
+        run_command(set_variables_command);
+    }
+
+    void axes_type::run_unset_variables_command() {
+        std::string unset_variables_command;
+        for (const auto &child : children_) {
+            unset_variables_command += child->unset_variables_string();
+        }
+        run_command(unset_variables_command);
     }
 
     void axes_type::run_title_command() {
@@ -917,30 +1034,81 @@ namespace matplot {
     void axes_type::run_plot_objects_command() {
         include_comment("Axes objects");
         // Plot empty xlim if there are no objects
+        plot_command_.clear();
         if (children_.empty()) {
             run_empty_plot_command();
             return;
         }
 
-        // Set variable commands
-        std::string set_variables_command;
-        for (const auto &child : children_) {
-            set_variables_command += child->set_variables_string();
-        }
-        run_command(set_variables_command);
+        run_set_variables_command();
 
-        // Plot command
+        // Declare plot type
         std::string plot_command = !is_3d() ? "plot " : "splot ";
 
         // Plot all children
-        bool first = true;
+        std::vector<std::string> plot_strings;
         for (const auto &child : children_) {
+            plot_strings.push_back(child->plot_string());
+        }
+
+        // Send the data first, in datablocks named after the subplot, so the
+        // names are unique in the figure and the next draw reuses them
+        const auto &subplots = parent_->children_;
+        const size_t subplot = static_cast<size_t>(
+            std::find_if(subplots.begin(), subplots.end(),
+                         [this](const auto &a) { return a.get() == this; }) -
+            subplots.begin());
+        const std::string prefix = "$data_" + num2str(subplot + 1) + "_";
+        size_t n_blocks = 0;
+        bool last_is_inline = false;
+        std::vector<std::string> inline_data;
+        bool first = true;
+        for (size_t i = 0; i < children_.size(); ++i) {
+            std::string data = children_[i]->data_string();
+            std::vector<std::string_view> blocks;
+            const bool complete = split_data_blocks(data, blocks);
+            std::vector<std::string> names;
+            const bool was_inline = last_is_inline;
+            std::string element = name_data_sources(
+                plot_strings[i], last_is_inline, [&](const std::string &) {
+                    names.push_back(prefix +
+                                    num2str(n_blocks + names.size() + 1));
+                    return names.back();
+                });
             if (!first) {
                 plot_command += ",\\\n         ";
             } else {
                 first = false;
             }
-            plot_command += child->plot_string();
+            // Data that does not match its elements, as a custom object may
+            // have, goes after the plot command as gnuplot's inline data
+            if (!complete || names.size() != blocks.size()) {
+                // An empty name here would repeat the datablock of the
+                // object before this one, so it is written as '-'
+                bool is_inline = was_inline;
+                plot_command += name_data_sources(
+                    plot_strings[i], is_inline, [](const std::string &source) {
+                        return source.size() == 2 ? std::string("'-'") : source;
+                    });
+                inline_data.push_back(std::move(data));
+                continue;
+            }
+            plot_command += element;
+            n_blocks += names.size();
+            for (size_t b = 0; b < blocks.size(); ++b) {
+                constexpr std::string_view indent = "    ";
+                constexpr std::string_view begin = " << EOD\n";
+                constexpr std::string_view end = "EOD";
+                std::string command;
+                command.reserve(indent.size() + names[b].size() + begin.size() +
+                                blocks[b].size() + end.size());
+                command += indent;
+                command += names[b];
+                command += begin;
+                command += blocks[b];
+                command += end;
+                parent_->run_command(command);
+            }
         }
 
         // Keyentry commands (legends for each child)
@@ -985,21 +1153,19 @@ namespace matplot {
 
         if (plot_command != "plot ") {
             run_command(plot_command);
+            // inline data would have to be sent again with the command
+            if (parent_->backend_->output().empty() && inline_data.empty()) {
+                plot_command_ = plot_command;
+            }
         } else {
             run_empty_plot_command();
         }
 
-        // data commands
-        for (const auto &child : children_) {
-            run_command(child->data_string());
+        for (const std::string &data : inline_data) {
+            run_command(data);
         }
 
-        // unset variables command
-        std::string unset_variables_command;
-        for (const auto &child : children_) {
-            unset_variables_command += child->unset_variables_string();
-        }
-        run_command(unset_variables_command);
+        run_unset_variables_command();
     }
 
     void axes_type::run_commands() {
@@ -1698,11 +1864,9 @@ namespace matplot {
     void axes_type::title(std::string_view title) {
         title_ = title;
         title_visible_ = !title.empty();
-        if (parent_->backend_ && parent_->children_.size() == 1 &&
-            !parent_->quiet_mode()) {
+        if (can_repeat_plot()) {
             run_title_command();
-            run_command("replot");
-            parent_->flush_commands();
+            repeat_plot();
         } else {
             touch();
         }
@@ -1911,10 +2075,11 @@ namespace matplot {
 
     void axes_type::azimuth(float azimuth) {
         if (azimuth != azimuth_) {
+            const bool was_map = is_map_view();
             azimuth_ = azimuth;
-            if (parent_->backend_ && parent_->children_.size() == 1 &&
-                !parent_->quiet_mode()) {
-                // instead of touch(), we just run the view command and replot
+            if (!was_map && !is_map_view() && !is_3d_map() &&
+                can_repeat_plot()) {
+                // instead of touch(), we just set the view and plot again
                 float gnuplot_azimuth_ = azimuth_ + 360;
                 while (gnuplot_azimuth_ < 0) {
                     gnuplot_azimuth_ += 360;
@@ -1923,8 +2088,7 @@ namespace matplot {
                     gnuplot_azimuth_ -= 360;
                 }
                 run_command("set view ," + num2str(gnuplot_azimuth_));
-                run_command("replot");
-                parent_->flush_commands();
+                repeat_plot();
             } else {
                 touch();
             }
@@ -1935,10 +2099,11 @@ namespace matplot {
 
     void axes_type::elevation(float elevation) {
         if (elevation != elevation_) {
+            const bool was_map = is_map_view();
             elevation_ = elevation;
-            if (parent_->backend_ && parent_->children_.size() == 1 &&
-                !parent_->quiet_mode()) {
-                // instead of touch(), we just run the view command and replot
+            if (!was_map && !is_map_view() && !is_3d_map() &&
+                can_repeat_plot()) {
+                // instead of touch(), we just set the view and plot again
                 float gnuplot_elevation_ = 90 - elevation_;
                 while (gnuplot_elevation_ < 0) {
                     gnuplot_elevation_ += 180;
@@ -1947,8 +2112,7 @@ namespace matplot {
                     gnuplot_elevation_ -= 180;
                 }
                 run_command("set view " + num2str(gnuplot_elevation_));
-                run_command("replot");
-                parent_->flush_commands();
+                repeat_plot();
             } else {
                 touch();
             }
@@ -1961,11 +2125,12 @@ namespace matplot {
 
     void axes_type::view(float azimuth, float elevation) {
         if (azimuth != azimuth_ || elevation != elevation_) {
+            const bool was_map = is_map_view();
             azimuth_ = azimuth;
             elevation_ = elevation;
-            if (parent_->backend_ && parent_->children_.size() == 1 &&
-                !parent_->quiet_mode()) {
-                // instead of touch(), we just run the view command and replot
+            if (!was_map && !is_map_view() && !is_3d_map() &&
+                can_repeat_plot()) {
+                // instead of touch(), we just set the view and plot again
                 float gnuplot_azimuth_ = azimuth_ + 360;
                 while (gnuplot_azimuth_ < 0) {
                     gnuplot_azimuth_ += 360;
@@ -1984,13 +2149,7 @@ namespace matplot {
 
                 run_command("set view " + num2str(gnuplot_elevation_) + "," +
                             num2str(gnuplot_azimuth_));
-                const bool is_map = azimuth_ == 0 && elevation_ == 90;
-                if (is_map) {
-                    touch();
-                } else {
-                    run_command("replot");
-                    parent_->flush_commands();
-                }
+                repeat_plot();
             } else {
                 touch();
             }
