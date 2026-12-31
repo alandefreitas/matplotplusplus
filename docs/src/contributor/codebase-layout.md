@@ -111,6 +111,8 @@ Tools need these entries at the top level too:
 | `glossary.yml`, `literature.bib` | The terms and the references |
 | `requirements.txt` | The Python packages of the website |
 
+The section of each kind of page is in [Organization](documentation/organization.md).
+
 ## Layout Check
 
 CI fails on a change that adds any other entry at the top level, unless git ignores it. To check your branch against `master`:

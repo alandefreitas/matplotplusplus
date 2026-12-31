@@ -117,4 +117,5 @@ Three of the [linters](../project-invariants/index.md) check an example:
 | --- | --- |
 | Send the example | [Developer Workflow](../developer-workflow.md) |
 | Find the file of each part | [Codebase Layout](../codebase-layout.md) |
+| Find the section of a page | [Organization](../documentation/organization.md) |
 | Fix a bug of the library on the way | [Bug Fix](bug-fix.md) |

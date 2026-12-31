@@ -989,6 +989,7 @@ nav:
       - Design Rationale: contributor/project-invariants/design-rationale.md
       - Text of the Pages: contributor/project-invariants/prose.md
     - Documentation:
+      - Organization: contributor/documentation/organization.md
       - Website: contributor/documentation/website.md
       - Brand: contributor/documentation/brand.md
   - Reference:
