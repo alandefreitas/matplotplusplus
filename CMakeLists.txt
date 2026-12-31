@@ -4,7 +4,7 @@
 # Project information
 cmake_minimum_required(VERSION 3.15)
 include(utils/cmake/functions/ensure_build_type.cmake)
-project(Matplot++ VERSION 1.2.0)
+project(Matplot++ VERSION 1.2.2)
 set(MATPLOT_ROOT_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 set(MATPLOT_VERSION ${CMAKE_PROJECT_VERSION})
 
@@ -140,7 +140,7 @@ if (MATPLOTPP_BUILD_INSTALLER)
     # Create Matplot++ConfigVersion.cmake and install it
     write_basic_package_version_file(
             Matplot++ConfigVersion.cmake
-            VERSION ${PACKAGE_VERSION}
+            VERSION ${PROJECT_VERSION}
             COMPATIBILITY SameMajorVersion
     )
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/Matplot++ConfigVersion.cmake
