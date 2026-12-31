@@ -2,6 +2,7 @@
 // Created by Alan Freitas on 2020-07-07.
 //
 
+#include "../core/font_name.h"
 #include <algorithm>
 #include <cmath>
 #include <matplot/axes_objects/contours.h>
@@ -263,7 +264,8 @@ namespace matplot {
                     ss << " boxed ";
                 }
                 ss << " textcolor '" << to_string(font_color_) << "' ";
-                ss << " font '" << font() << "," << font_size() << "' ";
+                ss << " font '" << detail::font_name(*parent_->parent(), font())
+                   << "," << font_size() << "' ";
                 ss << " rotate variable ";
             }
         }

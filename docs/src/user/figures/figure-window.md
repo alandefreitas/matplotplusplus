@@ -76,7 +76,7 @@ The default [backend](../backends.md) does not use every property in every outpu
 | Position | With the `qt`, `wxt` and `windows` terminals of gnuplot | No |
 | Size | Yes | PNG, SVG, JPEG, GIF, PDF and EPS, with 72 pixels for each inch in the last two. Not LaTeX |
 | Title | Yes | Yes |
-| Font name | Yes | SVG, PNG, PDF and EPS. In JPEG and GIF, only the figure title. Not LaTeX |
+| Font name | Yes | SVG, PNG, PDF and EPS. In JPEG and GIF, only the figure title and the text inside the plot. Not LaTeX |
 | Background color | Yes | Yes |
 
 ## Functions

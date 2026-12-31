@@ -2,6 +2,7 @@
 // Created by Alan Freitas on 17/07/20.
 //
 
+#include "../core/font_name.h"
 #include <cmath>
 #include <matplot/axes_objects/matrix.h>
 #include <matplot/core/axes_type.h>
@@ -130,12 +131,14 @@ namespace matplot {
 
         if (should_plot_labels()) {
             // low values in black
-            res += ", '-' with labels font \"" + escape(parent_->font()) + "," +
-                   num2str(round(parent_->font_size())) +
+            res += ", '-' with labels font \"" +
+                   detail::font_name(*parent_->parent(), parent_->font()) +
+                   "," + num2str(round(parent_->font_size())) +
                    "\" textcolor 'black'";
             // high values in white
-            res += ", '-' with labels font \"" + escape(parent_->font()) + "," +
-                   num2str(round(parent_->font_size())) +
+            res += ", '-' with labels font \"" +
+                   detail::font_name(*parent_->parent(), parent_->font()) +
+                   "," + num2str(round(parent_->font_size())) +
                    "\" textcolor 'white'";
         }
         return res;

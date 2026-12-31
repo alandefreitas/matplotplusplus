@@ -2,6 +2,7 @@
 // Created by Alan Freitas on 2020-07-03.
 //
 
+#include "font_name.h"
 #include <algorithm>
 #include <exception>
 #include <iostream>
@@ -820,7 +821,7 @@ namespace matplot {
                 "set label 9999 \"" + enhanced_group("Bold", escape(title_)) +
                 "\" at screen 0.5, screen 1 center front "
                 "offset character 0,-1 font '" +
-                font_ + "," +
+                detail::font_name(*this, font_) + "," +
                 num2str(unsigned(font_size_ * title_font_size_multiplier_)) +
                 "' textcolor rgb '" + to_string(title_color_) + "'");
         }
@@ -845,7 +846,7 @@ namespace matplot {
         // with a custom color, run_window_color_command() draws the title
         if (!title_.empty() && !custom_color_) {
             cmd += " title \"" + enhanced_group("Bold", escape(title_)) + "\"";
-            cmd += " font '" + font_ + "," +
+            cmd += " font '" + detail::font_name(*this, font_) + "," +
                    num2str(unsigned(font_size_ * title_font_size_multiplier_)) +
                    "'";
             cmd += " textcolor '" + to_string(title_color_) + "'";

@@ -2,6 +2,7 @@
 // Created by Alan Freitas on 2020-07-07.
 //
 
+#include "../core/font_name.h"
 #include <cmath>
 #include <matplot/axes_objects/surface.h>
 #include <matplot/core/axes_type.h>
@@ -175,8 +176,9 @@ namespace matplot {
                 } else {
                     ss << "%8.3g";
                 }
-                ss << "' font '" << escape(font()) << "," << font_size()
-                   << "' start 5 interval 10\n";
+                ss << "' font '"
+                   << detail::font_name(*parent_->parent(), font()) << ","
+                   << font_size() << "' start 5 interval 10\n";
             }
 
             size_t n_contour_lines = explicit_contour_levels

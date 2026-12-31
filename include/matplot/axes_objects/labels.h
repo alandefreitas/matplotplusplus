@@ -5,13 +5,14 @@
 #ifndef MATPLOTPLUSPLUS_LABELS_H
 #define MATPLOTPLUSPLUS_LABELS_H
 
-#include <matplot/detail/config.h>
-#include <matplot/core/figure_type.h>
 #include <matplot/core/axes_object.h>
 #include <matplot/core/axis_type.h>
+#include <matplot/core/figure_type.h>
 #include <matplot/core/line_spec.h>
+#include <matplot/detail/config.h>
 #include <matplot/util/concepts.h>
 #include <matplot/util/handle_types.h>
+#include <optional>
 
 namespace matplot {
     class axes_type;
@@ -330,7 +331,7 @@ namespace matplot {
 
         /** Get the font of the labels
 
-            @return Font name as a string (default "Helvetica")
+            @return Font name as a string (default font of the axes)
         */
         const std::string &font() const;
         /** Set the font of the labels
@@ -373,7 +374,7 @@ namespace matplot {
         bool absolute_size_{true};          // reduce font size for
         bool visible_{true};
         enum alignment alignment_ { alignment::automatic };
-        std::string font_{"Helvetica"};
+        std::optional<std::string> font_{};
         float font_size_{10};
         color_array color_{0, 0, 0, 0};
     };

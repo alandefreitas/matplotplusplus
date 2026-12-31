@@ -2,6 +2,7 @@
 // Created by Alan Freitas on 16/07/20.
 //
 
+#include "../core/font_name.h"
 #include <algorithm>
 #include <cmath>
 #include <matplot/axes_objects/labels.h>
@@ -65,8 +66,8 @@ namespace matplot {
         default:
             break;
         }
-        res += " font \"" + escape(font()) + "," +
-               num2str(unsigned(font_size())) + "\"";
+        res += " font \"" + detail::font_name(*parent_->parent(), font()) +
+               "," + num2str(unsigned(font_size())) + "\"";
         if (!colors_.empty()) {
             res += " textcolor palette";
         } else {
@@ -220,7 +221,9 @@ namespace matplot {
         return *this;
     }
 
-    const std::string &labels::font() const { return font_; }
+    const std::string &labels::font() const {
+        return font_ ? *font_ : parent_->font();
+    }
 
     class labels &labels::font(std::string_view font) {
         font_ = font;

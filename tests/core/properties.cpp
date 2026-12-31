@@ -497,6 +497,44 @@ void line_through_axes() {
     check(contains(drawn, "set clip two"), "line through the axes", drawn);
 }
 
+// Text and legends use the font of the axes. Files that gnuplot draws with
+// libgd do not name Helvetica, because their text would be missing.
+void font_names() {
+    const auto f = std::make_shared<figure_type>();
+    f->quiet_mode(true);
+    const auto r = std::make_shared<recorder>(true);
+    f->backend(r);
+    const auto ax = f->current_axes();
+    ax->hold(true);
+    ax->plot({1., 2., 3.});
+    ax->text(1., 2., "word");
+    f->title("Title");
+    const auto saved = [&](const std::string &format) {
+        r->commands.clear();
+        f->save("file", format);
+        return r->commands;
+    };
+    const auto cairo = saved("pngcairo");
+    check(contains(cairo, "with labels") &&
+              contains(cairo, "font \"Helvetica,"),
+          "Helvetica in cairo", cairo);
+    r->fonts(false);
+    for (const std::string format : {"jpeg", "gif", "png"}) {
+        const auto drawn = saved(format);
+        check(contains(drawn, "font \",") && contains(drawn, "font ',") &&
+                  !contains(drawn, "Helvetica"),
+              "no Helvetica in " + format, drawn);
+    }
+    r->fonts(true);
+    ax->font("Hack");
+    ::matplot::legend(ax, {"line"});
+    const auto hack = saved("jpeg");
+    check(contains(hack, "set key on font \"Hack,"), "font of legend", hack);
+    r->fonts(false);
+    const auto text = saved("jpeg");
+    check(contains(text, "font \"Hack,"), "font of text", text);
+}
+
 void closed_figures() {
     const auto first = figure_no_backend(true);
     auto second = figure_no_backend(true);
@@ -530,5 +568,6 @@ int main() {
     bar_labels();
     line_through_axes();
     closed_figures();
+    font_names();
     return failures;
 }

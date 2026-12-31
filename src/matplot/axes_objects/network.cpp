@@ -2,14 +2,15 @@
 // Created by Alan Freitas on 2020-07-07.
 //
 
+#include "../core/font_name.h"
 #include <algorithm>
 #include <cmath>
 #include <matplot/axes_objects/network.h>
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
+#include <matplot/util/regex.h>
 #include <nodesoup.hpp>
 #include <random>
-#include <matplot/util/regex.h>
 #include <sstream>
 
 namespace matplot {
@@ -107,7 +108,9 @@ namespace matplot {
             }
         }
         if (show_labels_ || !edge_labels_.empty()) {
-            res += ", '-' with labels left font \"Helvetica,11\" offset char 1";
+            res += ", '-' with labels left font \"" +
+                   detail::font_name(*parent_->parent(), parent_->font()) +
+                   ",11\" offset char 1";
             if (use_y2_) {
                 res += " axes x1y2";
             }

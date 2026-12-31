@@ -444,7 +444,7 @@ namespace matplot {
 
             Only backends that support fonts use the font family.
 
-            @return Font family name; "Helvetica" by default
+            @return Font family name; the font of the axes by default
         */
         const std::string &font_name() const;
         /** Set the font family of the legend text and title
@@ -555,7 +555,7 @@ namespace matplot {
         vertical_alignment vertical_location_{vertical_alignment::top};
 
         // Font
-        std::string font_name_{"Helvetica"};
+        std::optional<std::string> font_name_{};
         std::optional<float> font_size_{};
         std::string font_angle_{"normal"};
         std::string font_weight_{"bold"};

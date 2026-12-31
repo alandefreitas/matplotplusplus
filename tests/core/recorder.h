@@ -12,6 +12,7 @@ class recorder : public matplot::backend::backend_interface {
     explicit recorder(bool fonts = false) : fonts_(fonts) {}
     bool consumes_gnuplot_commands() override { return true; }
     bool supports_fonts() override { return fonts_; }
+    void fonts(bool supported) { fonts_ = supported; }
     const std::string &output() override { return output_; }
     const std::string &output_format() override { return format_; }
     bool output(const std::string &filename) override {

@@ -257,7 +257,9 @@ namespace matplot {
         touch();
     }
 
-    const std::string &legend::font_name() const { return font_name_; }
+    const std::string &legend::font_name() const {
+        return font_name_ ? *font_name_ : parent_->font();
+    }
 
     void legend::font_name(std::string_view font_name) {
         font_name_ = font_name;
