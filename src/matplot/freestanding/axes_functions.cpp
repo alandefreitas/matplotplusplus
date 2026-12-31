@@ -104,13 +104,19 @@ namespace matplot {
     }
 
     legend_handle legend(axes_handle ax,
-                         std::initializer_list<std::string> names) {
-        return legend(ax, std::vector<std::string>(names));
+                         std::initializer_list<const char *> names) {
+        return legend(ax, std::vector<std::string>(names.begin(), names.end()));
     }
 
-    legend_handle legend(std::initializer_list<std::string> names) {
+    legend_handle legend(std::initializer_list<const char *> names) {
         return legend(gca(), names);
     }
+
+    legend_handle legend(axes_handle ax, const char *name) {
+        return legend(ax, std::vector<std::string>{name});
+    }
+
+    legend_handle legend(const char *name) { return legend(gca(), name); }
 
     legend_handle legend(axes_handle ax, bool v) {
         if (ax->legend() != nullptr) {

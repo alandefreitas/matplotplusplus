@@ -1257,7 +1257,7 @@ namespace matplot {
     */
     MATPLOT_EXPORTS
     legend_handle legend(axes_handle ax,
-                         std::initializer_list<std::string> names);
+                         std::initializer_list<const char *> names);
     /** Set the legend names on the current axes from a list
 
         With an empty list, as in `legend({})`, the entries use the display
@@ -1268,7 +1268,7 @@ namespace matplot {
         @return Handle to the legend
     */
     MATPLOT_EXPORTS
-    legend_handle legend(std::initializer_list<std::string> names);
+    legend_handle legend(std::initializer_list<const char *> names);
 
     /** Show or hide the legend of given axes
 
@@ -1314,45 +1314,17 @@ namespace matplot {
         @param name Legend entry
         @return Handle to the legend
     */
-    template <std::size_t N>
-    legend_handle legend(axes_handle ax, const char (&name)[N]) {
-        return legend(ax, std::vector<std::string>{name});
-    }
+    // MSVC accepts no template here because `legend` is also a class
+    MATPLOT_EXPORTS
+    legend_handle legend(axes_handle ax, const char *name);
 
     /** Set one legend name on the current axes
 
         @param name Legend entry
         @return Handle to the legend
     */
-    template <std::size_t N> legend_handle legend(const char (&name)[N]) {
-        return legend(std::vector<std::string>{name});
-    }
-
-    /** Set the legend names from texts in braces on given axes
-
-        Without this function, a single name in braces is read as
-        `true`.
-
-        @param ax Axes that receive the legend
-        @param names Legend entries in the order of the plotted objects
-        @return Handle to the legend
-    */
-    template <typename T,
-              typename = std::enable_if_t<std::is_same_v<T, const char *>>>
-    legend_handle legend(axes_handle ax, std::initializer_list<T> names) {
-        return legend(ax, std::vector<std::string>(names.begin(), names.end()));
-    }
-
-    /** Set the legend names from texts in braces on the current axes
-
-        @param names Legend entries in the order of the plotted objects
-        @return Handle to the legend
-    */
-    template <typename T,
-              typename = std::enable_if_t<std::is_same_v<T, const char *>>>
-    legend_handle legend(std::initializer_list<T> names) {
-        return legend(gca(), names);
-    }
+    MATPLOT_EXPORTS
+    legend_handle legend(const char *name);
 
     // Hackfix for a compiler bug in MSVC
     namespace {
