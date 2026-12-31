@@ -127,7 +127,8 @@ jobs:
       # The build needs JPEG, TIFF, ZLIB and PNG, so the Linux and macOS
       # entries install them. The Windows entries, MSVC, MinGW and clang-cl,
       # have no simple package for them and build with
-      # MATPLOTPP_WITH_IMAGE_FILES=OFF. The coverage entry runs the examples as tests, which need
+      # MATPLOTPP_WITH_IMAGE_FILES=OFF. The job Bootstrap Script builds them on
+      # Windows. The coverage entry runs the examples as tests, which need
       # gnuplot. The main GCC and Apple-Clang entries also install the optional
       # libraries that external/cimg/CMakeLists.txt looks for, without OpenCV,
       # which tools/cmake/FindOpenCV.cmake only finds on Windows. macOS has
@@ -235,18 +236,6 @@ jobs:
           sed 's/find_package(matplot /find_package(Matplot++ /' tests/integration/CMakeLists.txt > old-name/CMakeLists.txt
           cmake -S old-name -B old-name/build -D Matplot++_ROOT="$MATPLOT_PREFIX"
 
-      # The script of the root, which installs the dependencies that are missing
-      # in the container, such as Gnuplot
-      - name: Bootstrap script
-        if: matrix.is-main && !matrix.has-factors && matrix.compiler == 'gcc'
-        env:
-          CC: ${{ steps.setup-cpp.outputs.cc || matrix.cc }}
-          CXX: ${{ steps.setup-cpp.outputs.cxx || matrix.cxx }}
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          command -v python3 || { apt-get update && apt-get install -y python3; }
-          python3 bootstrap.py --yes --prefix "$MATPLOT_PREFIX-bootstrap"
-
       # The documentation does not offer FetchContent, but it has to keep
       # working. It builds the library again, so only two entries do it
       - name: CMake FetchContent
@@ -301,6 +290,40 @@ jobs:
           codecov-token: ${{ secrets.CODECOV_TOKEN }}
           codecov-flags: cpp
           trace-commands: true
+
+  # The script of the root, then a project that uses what it installed. The
+  # Windows runner has no system image libraries for MSVC, so the script builds
+  # them from source there
+  bootstrap:
+    strategy:
+      fail-fast: false
+      matrix:
+        runs-on: [ubuntu-latest, macos-latest, windows-latest]
+
+    name: Bootstrap Script (${{ matrix.runs-on }})
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 60
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Clone matplot++
+        uses: actions/checkout@v7
+
+      - name: Run the script
+        run: |
+          python=python3
+          command -v "$python" || python=python
+          "$python" bootstrap.py --yes --prefix "${GITHUB_WORKSPACE//\\//}/.local"
+
+      # The test writes and reads image files, so the libraries are used
+      - name: Use the installation
+        run: |
+          cmake -S tests/integration -B build/integration -D CMAKE_BUILD_TYPE=Release -D matplot_ROOT="${GITHUB_WORKSPACE//\\//}/.local"
+          cmake --build build/integration --config Release --parallel 4
+          ctest --test-dir build/integration -C Release --output-on-failure
 
   changelog:
     runs-on: ubuntu-latest

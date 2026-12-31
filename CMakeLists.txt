@@ -67,6 +67,7 @@ option(MATPLOT_TRACE_GNUPLOT_COMMANDS "Show gnuplot commands used for drawing" O
 # Where to find dependencies
 option(MATPLOTPP_WITH_SYSTEM_CIMG "Use system-provided CImg.h instead of bundled" OFF)
 option(MATPLOTPP_WITH_SYSTEM_NODESOUP "Use system-provided nodesoup instead of bundled" OFF)
+set(MATPLOTPP_IMAGE_LIBRARIES_DIR "" CACHE PATH "Directory of the image libraries that bootstrap.py builds")
 
 #######################################################
 ### Apply global options                            ###
@@ -156,6 +157,19 @@ if (MATPLOTPP_BUILD_INSTALLER)
                         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
             endif ()
         endforeach ()
+    endif ()
+
+    # The image libraries that bootstrap.py built go with a static Matplot++, so
+    # that projects find them after the build directory is gone
+    set(MATPLOT_BUILT_THIRD_PARTY OFF)
+    if (NOT MATPLOTPP_BUILD_SHARED_LIBS AND MATPLOTPP_WITH_IMAGE_FILES
+            AND EXISTS "${MATPLOTPP_IMAGE_LIBRARIES_DIR}/matplot-image-libraries.txt")
+        install(DIRECTORY
+                "${MATPLOTPP_IMAGE_LIBRARIES_DIR}/include"
+                "${MATPLOTPP_IMAGE_LIBRARIES_DIR}/lib"
+                DESTINATION ${CMAKE_INSTALL_LIBDIR}/Matplot++/third-party
+                PATTERN "pkgconfig" EXCLUDE)
+        set(MATPLOT_BUILT_THIRD_PARTY ON)
     endif ()
 
     # Create Matplot++Config.cmake from Matplot++Config.cmake.in

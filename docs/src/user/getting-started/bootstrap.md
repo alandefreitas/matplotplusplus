@@ -1,12 +1,14 @@
 # Bootstrap Script
 
-`bootstrap.py`, in the root of the repository, does the steps of the [Installation](installation.md) page for you. It needs Python 3 and [CMake](installation.md#cmake-315) 3.21 or later. On a system with an older CMake, such as Ubuntu 20.04, install a newer one from [cmake.org](https://cmake.org/download/), or follow the commands for an older CMake in [Build](installation.md#build).
+`bootstrap.py`, in the root of the repository, does the steps of the [Installation](installation.md) page for you. It needs Python 3.8 or later.
 
 It:
 
-1. Looks for a C++ compiler, CMake, Gnuplot and the [optional libraries](installation.md#optional-dependencies), and says which are missing.
-2. Installs the missing ones with `apt` (Ubuntu), `brew` (macOS) or `winget` (Windows). It shows the commands and asks before it runs them. The optional libraries are a separate question. When it cannot install something, it gives you the link to the Installation page.
-3. Configures, builds and installs the library with the `dist` preset, into `/usr/local`, or `Program Files\Matplot++` on Windows.
+1. Looks for a C++ compiler, CMake 3.21 or later and Gnuplot.
+2. Installs the missing ones with `apt`, `dnf`, `pacman`, `brew` or `winget`. It lists the commands and asks once before it runs them. When there is no CMake that is new enough, it downloads the official release into `build/third-party`.
+3. Uses the JPEG, TIFF, ZLIB and PNG libraries of your system when CMake finds all four. Otherwise it downloads their official releases and builds them inside `build/third-party`, with no administrator rights.
+4. Writes a preset such as `release-macos-clang` into `CMakeUserPresets.json`.
+5. Configures, builds and installs the library with that preset.
 
 ## Run
 
@@ -36,22 +38,26 @@ To see the commands without running any of them:
 python3 bootstrap.py --dry-run
 ```
 
-If you may not write into the install directory, as with `/usr/local` on Ubuntu, the script builds the library, installs nothing, and prints the `sudo` command that installs it. On Windows, or when only some folders inside the install directory are protected, the installation stops at the first file it cannot write, and the script prints the command to run as administrator. Files copied before that stay there, and that command completes them.
+The script asks for the install directory:
 
-On Windows, open a new terminal after `winget` installs something. Gnuplot also has to be in the `PATH`, as in [Gnuplot](installation.md#gnuplot-526).
+* **The system directory**, the default: `/usr/local`, or `Program Files\Matplot++` on Windows. On Windows it needs a terminal opened as administrator, and without one the script installs into your user directory.
+* **The project**: `install/<preset>`.
+
+The build does not run with `sudo`. The package manager does, when tools are missing, and so does the install command when the system directory is protected, as `/usr/local` usually is on Ubuntu.
+
+If the library is not in the system directory, set `matplot_ROOT` to its directory, as in [Install](installation.md#install). On Windows, Gnuplot also has to be in the `PATH`, as in [Gnuplot](installation.md#gnuplot-526).
 
 ## Options
 
-| Option            | What it does                                                        |
-|-------------------|---------------------------------------------------------------------|
-| `--preset NAME`   | Uses another preset of `CMakePresets.json`: `debug`, `release`, `dist` |
-| `--prefix DIR`    | Installs into `DIR`                                                 |
-| `--yes`           | Installs the missing dependencies, optional ones too, without asking |
-| `--dry-run`       | Prints the commands and runs none                                   |
-
-The environment variable `MATPLOTPP_PRESET` changes the default preset. `--preset` comes before it. On Ubuntu and macOS, the variable `CXX` picks another compiler. It counts for the first configuration of a build directory, `build/dist` for instance. Visual Studio ignores it.
-
-If you use `--prefix`, set `matplot_ROOT` to the same directory, as in [Install](installation.md#install).
+| Option              | Effect                                                                  |
+|---------------------|-------------------------------------------------------------------------|
+| `--yes`             | Asks nothing. Installs into the system directory if you may write there, and into a user directory otherwise |
+| `--dry-run`         | Prints the commands and the preset, and changes nothing                 |
+| `--build-type TYPE` | `Release` (default), `Debug`, `RelWithDebInfo` or `MinSizeRel`          |
+| `--prefix DIR`      | Installs into `DIR`                                                     |
+| `--cc`, `--cxx`     | Pick the compilers, as the variables `CC` and `CXX` do                  |
+| `--skip-build`      | Stops after the dependencies and the preset                             |
+| `--tests`           | Also builds and runs the tests                                          |
 
 ## Where to Go Next
 

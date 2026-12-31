@@ -7,7 +7,7 @@
 
 # Recipes for contributors. MATPLOTPP_PRESET picks the preset of CMakePresets.json
 # to configure, build and test. The default is debug because it builds the tests. `install`
-# always uses dist.
+# runs bootstrap.py, which installs a Release build without tests.
 
 set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 
@@ -30,9 +30,9 @@ build: configure
 test: build
     ctest --preset {{preset}}
 
-# Install the dependencies, then build and install the library in Release
-install:
-    {{python}} bootstrap.py --preset dist
+# Install the dependencies, then build and install the library (see --help)
+install *args:
+    {{python}} bootstrap.py {{args}}
 
 # Build the website
 docs:

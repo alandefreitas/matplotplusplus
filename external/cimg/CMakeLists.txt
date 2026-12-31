@@ -26,7 +26,30 @@ endfunction()
 
 # Add plugins for CImg library
 
+# The libraries of the image files. When bootstrap.py builds them from source,
+# MATPLOTPP_IMAGE_LIBRARIES_DIR is the directory it installs them into
+set(image_cache_variables
+    ZLIB_DIR ZLIB_INCLUDE_DIR ZLIB_LIBRARY ZLIB_LIBRARY_RELEASE ZLIB_LIBRARY_DEBUG
+    PNG_DIR PNG_PNG_INCLUDE_DIR PNG_LIBRARY PNG_LIBRARY_RELEASE PNG_LIBRARY_DEBUG
+    JPEG_INCLUDE_DIR JPEG_LIBRARY JPEG_LIBRARY_RELEASE JPEG_LIBRARY_DEBUG
+    Tiff_DIR TIFF_INCLUDE_DIR TIFF_LIBRARY TIFF_LIBRARY_RELEASE TIFF_LIBRARY_DEBUG)
+# The libraries of an earlier configuration are cached, so they are searched
+# again when the directory changes
+if (NOT "${MATPLOTPP_IMAGE_LIBRARIES_DIR}" STREQUAL "${MATPLOTPP_IMAGE_LIBRARIES_DIR_USED}")
+  foreach (variable ${image_cache_variables})
+    unset(${variable} CACHE)
+  endforeach()
+  set(MATPLOTPP_IMAGE_LIBRARIES_DIR_USED "${MATPLOTPP_IMAGE_LIBRARIES_DIR}" CACHE INTERNAL "")
+endif()
+
 if (MATPLOTPP_WITH_IMAGE_FILES)
+  if (MATPLOTPP_IMAGE_LIBRARIES_DIR)
+    list(PREPEND CMAKE_PREFIX_PATH "${MATPLOTPP_IMAGE_LIBRARIES_DIR}")
+    foreach (package ZLIB PNG JPEG)
+      set(${package}_ROOT "${MATPLOTPP_IMAGE_LIBRARIES_DIR}")
+    endforeach()
+  endif()
+
   set(missing)
   foreach (package JPEG TIFF ZLIB PNG)
     find_package(${package})

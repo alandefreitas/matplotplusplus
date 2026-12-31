@@ -1,0 +1,124 @@
+{
+  "libraries": [
+    {
+      "name": "zlib",
+      "version": "1.3.2",
+      "url": "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.gz",
+      "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16",
+      "directory": "zlib-1.3.2",
+      "options": {"ZLIB_BUILD_SHARED": "OFF", "ZLIB_BUILD_TESTING": "OFF"},
+      "windows_aliases": {"zs.lib": "zlib.lib", "zsd.lib": "zlibd.lib", "libzs.a": "libz.a", "libzsd.a": "libzd.a"}
+    },
+    {
+      "name": "libpng",
+      "version": "1.6.59",
+      "url": "https://download.sourceforge.net/libpng/libpng-1.6.59.tar.gz",
+      "sha256": "86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad",
+      "directory": "libpng-1.6.59",
+      "options": {"PNG_SHARED": "OFF", "PNG_FRAMEWORK": "OFF", "PNG_TESTS": "OFF", "PNG_TOOLS": "OFF"}
+    },
+    {
+      "name": "libjpeg-turbo",
+      "version": "3.2.2",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz",
+      "sha256": "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a",
+      "directory": "libjpeg-turbo-3.2.2",
+      "options": {"ENABLE_SHARED": "OFF", "WITH_TURBOJPEG": "OFF", "WITH_TOOLS": "OFF", "WITH_TESTS": "OFF", "WITH_CRT_DLL": "ON"},
+      "windows_aliases": {"jpeg-static.lib": "jpeg.lib"}
+    },
+    {
+      "name": "libtiff",
+      "version": "4.7.2",
+      "url": "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz",
+      "sha256": "672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a",
+      "directory": "tiff-4.7.2",
+      "options": {
+        "BUILD_SHARED_LIBS": "OFF",
+        "tiff-tools": "OFF",
+        "tiff-tests": "OFF",
+        "tiff-contrib": "OFF",
+        "tiff-docs": "OFF",
+        "tiff-opengl": "OFF",
+        "tiff-cxx": "OFF",
+        "jbig": "OFF",
+        "lerc": "OFF",
+        "libdeflate": "OFF",
+        "lzma": "OFF",
+        "webp": "OFF",
+        "zstd": "OFF"
+      }
+    }
+  ],
+  "tools": {
+    "cmake": {
+      "version": "3.31.12",
+      "releases": {
+        "linux-x86_64": {
+          "url": "https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12-linux-x86_64.tar.gz",
+          "sha256": "0dc2e9a6860f06bf10bd8fadc03e35d9eeb4df46e33763a7e480e987758f385c",
+          "program": "cmake-3.31.12-linux-x86_64/bin/cmake"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12-linux-aarch64.tar.gz",
+          "sha256": "83f8fd91d2038a56556e1400390fcfe42f79602940c494f6c6f1cdae7f9e7f40",
+          "program": "cmake-3.31.12-linux-aarch64/bin/cmake"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12-macos-universal.tar.gz",
+          "sha256": "799af7fd545db9bf1b9cfe72f8095880e727a2d4e0df0e3dffc3bc7b95c2d3b0",
+          "program": "cmake-3.31.12-macos-universal/CMake.app/Contents/bin/cmake"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12-macos-universal.tar.gz",
+          "sha256": "799af7fd545db9bf1b9cfe72f8095880e727a2d4e0df0e3dffc3bc7b95c2d3b0",
+          "program": "cmake-3.31.12-macos-universal/CMake.app/Contents/bin/cmake"
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12-windows-x86_64.zip",
+          "sha256": "0c4baa40f28b3f8225eb3fdf6946c987b4fe901403b4eaf2fbbd9378100aaa0c",
+          "program": "cmake-3.31.12-windows-x86_64/bin/cmake.exe"
+        },
+        "windows-arm64": {
+          "url": "https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12-windows-arm64.zip",
+          "sha256": "e4160c1842dea858ad376ff2ec17587104515b51714eca5963b8bdd798105553",
+          "program": "cmake-3.31.12-windows-arm64/bin/cmake.exe"
+        }
+      }
+    },
+    "ninja": {
+      "version": "1.13.2",
+      "releases": {
+        "linux-x86_64": {
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip",
+          "sha256": "5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6",
+          "program": "ninja"
+        },
+        "linux-arm64": {
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux-aarch64.zip",
+          "sha256": "fd2cacc8050a7f12a16a2e48f9e06fca5c14fc4c2bee2babb67b58be17a607fc",
+          "program": "ninja"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip",
+          "sha256": "c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b",
+          "program": "ninja"
+        },
+        "macos-arm64": {
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-mac.zip",
+          "sha256": "c99048673aa765960a99cf10c6ddb9f1fad506099ff0a0e137ad8960a88f321b",
+          "program": "ninja"
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip",
+          "sha256": "07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65",
+          "program": "ninja.exe"
+        },
+        "windows-arm64": {
+          "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-winarm64.zip",
+          "sha256": "e52f0bdef9dfb1003229dbd6508a508c4073fd017247002adc66e5e806cb0391",
+          "program": "ninja.exe"
+        }
+      }
+    }
+  }
+}
