@@ -992,6 +992,10 @@ nav:
       - utils/: contributor/codebase-layout/utils.md
     - Concepts:
       - Architecture: contributor/concepts/architecture.md
+    - Documentation:
+      - Organization: contributor/documentation/organization.md
+      - Website: contributor/documentation/website.md
+      - Brand: contributor/documentation/brand.md
     - Project Invariants:
       - contributor/project-invariants/index.md
       - Documentation: contributor/project-invariants/documentation.md
@@ -1001,10 +1005,7 @@ nav:
       - Formatting: contributor/project-invariants/formatting.md
       - C++ Conventions: contributor/project-invariants/cpp.md
       - Git Repository: contributor/project-invariants/git.md
-    - Documentation:
-      - Organization: contributor/documentation/organization.md
-      - Website: contributor/documentation/website.md
-      - Brand: contributor/documentation/brand.md
+    - Pull Requests: contributor/pull-requests.md
   - Reference:
     # A section, or the theme takes this index.md as the page of Reference and hides it
     - API:

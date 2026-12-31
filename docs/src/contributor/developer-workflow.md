@@ -131,10 +131,6 @@ For changes to `docs/` or to the comments of the headers:
 * **Moved pages**: add the old address to `redirect_maps` in the same file.
 * **More**: [Website](documentation/website.md) has the preview and the links to the API reference.
 
-## Release Notes
-
-No changelog file needs an edit. CI writes the release notes from the commit messages.
-
 ## Commit
 
 The title is `type: subject`, with a noun first in the subject.
@@ -143,6 +139,8 @@ The title is `type: subject`, with a noun first in the subject.
 git add <files>
 git commit -m "fix: line breaks in titles"
 ```
+
+CI writes the release notes from these titles, so no changelog file needs an edit.
 
 | Type | Change |
 | --- | --- |
@@ -164,17 +162,4 @@ git push -u origin fix-title-line-breaks
 gh pr create --base master
 ```
 
-## CI Jobs
-
-`.github/workflows/ci.yml` runs on each push, and on each pull request to `master`.
-
-| Job | Work |
-| --- | --- |
-| `lint` | The linters, on the lines you changed |
-| `cpp-matrix` | The list of compilers for `build` |
-| `build` | Builds with pedantic warnings on GCC, Clang, Apple Clang, MSVC, MinGW and clang-cl. Then a project that uses the installed library. Tests run in the GCC coverage entry |
-| `bootstrap` | `bootstrap.py` on Ubuntu, macOS and Windows, then a project that uses what it installed |
-| `changelog` | A summary of the commits |
-| `docs` | The comments of the public headers, and the website with no warning |
-| `publish-docs` | On `master` and tags: publishes the website |
-| `releases` | On `master` and tags: release notes, and a GitHub release for a tag |
+[Pull Requests](pull-requests.md) has the rest of the way, from the checks of CI to the release.
