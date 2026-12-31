@@ -174,13 +174,20 @@ namespace matplot {
                     line_spec_.color(parent_->colormap_interpolation(
                         segment_z_level2, contour_min_level,
                         contour_max_level));
+                    // the region below the first level of the user is empty
+                    const bool is_empty = is_empty_region(line_index, is_ll2);
+                    if (is_empty) {
+                        line_spec_.color(parent_->color());
+                    }
                     std::string ls2 =
                         " '-' with filledcurve " +
                         line_spec_.plot_string(
                             line_spec::style_to_plot::plot_line_only, false);
-                    ls2 = std::regex_replace(
-                        ls2, std::regex(" linecolor rgb +[^ ]+ "),
-                        " linecolor palette ");
+                    if (!is_empty) {
+                        ls2 = std::regex_replace(
+                            ls2, std::regex(" linecolor rgb +[^ ]+ "),
+                            " linecolor palette ");
+                    }
                     ss << ls2;
                 }
                 line_spec_.color(previous_color);
@@ -545,6 +552,10 @@ namespace matplot {
         return ss.str();
     }
 
+    bool contours::is_empty_region(size_t line_index, bool is_lower) const {
+        return manual_levels_ && is_lower && line_index == 0;
+    }
+
     /** If a line is lower (true) or upper level (false)
         We have to know if it's lower or upper level
         to decide its color.
@@ -823,17 +834,17 @@ namespace matplot {
 
         auto [lower_levels, upper_levels] = get_lowers_and_uppers();
 
-        // The color of a filled polygon. When the first level is the minimum
-        // of the data, every band takes the color of its lower level.
-        // Otherwise, it is the level of the line around the polygon. The bands
-        // below the first level and above the last one have internal limits,
-        // so they take the color of the closest level.
+        // The color of a filled polygon. When the user sets the levels, or the
+        // first one is the minimum of the data, every band takes the color of
+        // its lower level. Otherwise, it is the level of the line around the
+        // polygon. The bands below the first level and above the last one have
+        // internal limits, so they take the color of the closest level.
         const auto [first_level, last_level] =
             std::minmax_element(levels_.begin(), levels_.end());
         auto z_level = [&, first = *first_level, last = *last_level,
                         &lowers = lower_levels, &uppers = upper_levels](
                            size_t i, bool is_ll, bool is_hole) {
-            if (_levels[0] != zmin_) {
+            if (!manual_levels_ && _levels[0] != zmin_) {
                 return std::clamp(is_ll ? lowers[i] : uppers[i], first, last);
             }
             if (is_hole) {
@@ -862,8 +873,9 @@ namespace matplot {
                 bool parent_is_lower_level =
                     is_lower_level(line_index, segment_begin, segment_end);
                 double background_z_level =
-                    _levels[0] == zmin_
-                        ? _levels[0]
+                    _levels[0] == zmin_ ? _levels[0]
+                    : manual_levels_
+                        ? z_level(line_index, parent_is_lower_level, true)
                         : z_level(level_index, parent_is_lower_level, false);
                 // Plot background polygon
                 ss << "    " << _xmin << "  " << _ymin << "  "
@@ -960,6 +972,13 @@ namespace matplot {
                     size_t child_line_index = std::get<0>(child_segment);
                     size_t child_begin_index = std::get<1>(child_segment);
                     size_t child_end_index = std::get<2>(child_segment);
+                    // an empty region has a fixed color and no palette value
+                    auto palette_value = [&](bool is_ll) {
+                        return is_empty_region(child_line_index, is_ll)
+                                   ? std::string()
+                                   : "  " + num2str(z_level(child_line_index,
+                                                            is_ll, true));
+                    };
                     for (size_t k = child_begin_index; k < child_end_index;
                          ++k) {
                         double x = filled_lines_[child_line_index].first[k];
@@ -967,10 +986,8 @@ namespace matplot {
                         bool is_ll =
                             is_lower_level(child_line_index, child_begin_index,
                                            child_end_index);
-                        double segment_z_level =
-                            z_level(child_line_index, is_ll, true);
-                        ss << "    " << x << "  " << y << "  "
-                           << segment_z_level << "\n";
+                        ss << "    " << x << "  " << y << palette_value(is_ll)
+                           << "\n";
                         if (k != child_end_index - 1) {
                             double next_x =
                                 filled_lines_[child_line_index].first[k + 1];
@@ -982,7 +999,7 @@ namespace matplot {
                                     _ymax, true);
                                 for (size_t l = 0; l < xs.size(); ++l) {
                                     ss << "    " << xs[l] << "  " << ys[l]
-                                       << "  " << segment_z_level << "\n";
+                                       << palette_value(is_ll) << "\n";
                                 }
                             }
                         }

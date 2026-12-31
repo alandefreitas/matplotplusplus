@@ -75,7 +75,7 @@ namespace matplot {
             an axes_type pointer
         */
         template <class... Args>
-        contours(const axes_handle &parent, Args &&... args)
+        contours(const axes_handle &parent, Args &&...args)
             : contours(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~contours() = default;
@@ -539,6 +539,19 @@ namespace matplot {
         */
         bool is_lower_level(size_t line_index, size_t segment_begin,
                             size_t segment_end);
+
+        /** Check whether a hole of a filled polygon stays empty
+
+            The region below the first level has no color when the user sets
+            the levels.
+
+            @param line_index Index into the filled contour lines
+            @param is_lower True when the values in the hole are lower than
+            the values around it
+
+            @return True when the hole has the color of the axes
+        */
+        bool is_empty_region(size_t line_index, bool is_lower) const;
 
         /** Generate border points to close a filled polygon across borders
 
