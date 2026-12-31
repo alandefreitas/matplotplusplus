@@ -56,6 +56,16 @@ The color shows in the window and in saved files.
 
 ![A figure with a light blue background and a title](../img/figures/window-color.svg)
 
+## Closed Figures
+
+A figure stays open until your program ends, with a Gnuplot process of its own. A program that draws many figures reaches the limit of open files of the system, with the error `Opening the gnuplot failed: pipe: Too many open files`. Close each figure when you no longer need it:
+
+```cpp
+--8<-- "tests/documentation/figure_window.cpp:close"
+```
+
+[`close`][matplot::close] waits for Gnuplot, so the file is complete when it returns. Without an argument, it closes the current figure.
+
 ## Properties by Output
 
 The default [backend](../backends.md) does not use every property in every output:

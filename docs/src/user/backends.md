@@ -57,7 +57,7 @@ In practice, of the plot types, only line plots, and the types built on them, se
     --8<-- "tests/documentation/backends.cpp:file"
     ```
 
-    `save` returns before Gnuplot writes the file. The figure waits for Gnuplot when it is destroyed. Figures from `figure()` are kept until your program ends, so this example creates its own figure.
+    `save` returns before Gnuplot writes the file. The figure waits for Gnuplot when it is destroyed. Figures from `figure()` are kept until your program ends or you [close them](figures/figure-window.md#closed-figures), so this example creates its own figure.
 
 To keep the objects of a plot and only change their data, see [Data of an Existing Plot](data/plot-updates.md#data-of-an-existing-plot).
 

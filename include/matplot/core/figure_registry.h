@@ -15,7 +15,7 @@ namespace matplot {
         figure(figure_handle) makes it the current figure. Copies of
         the handle refer to the same figure. The figure registry keeps
         a reference to each figure it creates, so the figure stays
-        alive until the program ends.
+        alive until close() or until the program ends.
     */
     using figure_handle = std::shared_ptr<figure_type>;
 
@@ -117,6 +117,39 @@ namespace matplot {
     */
     MATPLOT_EXPORTS
     figure_handle gcf(bool quiet);
+
+    /** Close the current figure
+
+        It does the same as close(gcf()), but it does not create a figure
+        when there is none.
+    */
+    MATPLOT_EXPORTS
+    void close();
+
+    /** Close a figure
+
+        The window closes, and the figure is no longer kept until the program
+        ends. The function waits for the backend, so the files of save() are
+        complete when it returns. If this was the current figure, the figure
+        with the highest number becomes the current one.
+
+        Close the figures you do not need in a program that creates many of
+        them, because each one keeps a gnuplot process open.
+
+        A handle to the figure is still valid. If you draw the figure again,
+        it opens a new window.
+
+        @code
+        auto f = figure(true);
+        f->current_axes()->plot({1, 3, 2});
+        f->save("plot.svg");
+        close(f);
+        @endcode
+
+        @param h Handle to the figure to close
+    */
+    MATPLOT_EXPORTS
+    void close(figure_handle h);
 
 } // namespace matplot
 

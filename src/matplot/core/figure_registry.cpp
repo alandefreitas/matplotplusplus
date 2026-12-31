@@ -2,6 +2,8 @@
 // Created by Alan Freitas on 03/09/20.
 //
 
+#include <algorithm>
+#include <iterator>
 #include <map>
 #include <matplot/core/figure_registry.h>
 
@@ -95,6 +97,28 @@ namespace matplot {
         figure_handle h = gcf();
         h->quiet_mode(quiet);
         return h;
+    }
+
+    void close() { close(detail::current_figure_handle()); }
+
+    void close(figure_handle h) {
+        if (!h) {
+            return;
+        }
+        auto &figures = detail::global_figure_handles();
+        for (auto it = figures.begin(); it != figures.end();) {
+            it = it->second == h ? figures.erase(it) : std::next(it);
+        }
+        if (detail::current_figure_handle() == h) {
+            detail::current_figure_handle() =
+                figures.empty() ? nullptr : figures.rbegin()->second;
+        }
+        // The handles of the user keep the figure, but not its window
+        if (h->backend_) {
+            const auto position = h->position();
+            h->backend(nullptr);
+            std::copy(position.begin(), position.end(), h->geometry_.begin());
+        }
     }
 
 } // namespace matplot

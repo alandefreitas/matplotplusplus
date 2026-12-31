@@ -497,6 +497,29 @@ void line_through_axes() {
     check(contains(drawn, "set clip two"), "line through the axes", drawn);
 }
 
+void closed_figures() {
+    const auto first = figure_no_backend(true);
+    auto second = figure_no_backend(true);
+    const auto r = std::make_shared<recorder>();
+    second->backend(r);
+    const std::weak_ptr<figure_type> life = second;
+    const auto position = second->position();
+    ::matplot::close(second);
+    check(r.use_count() == 1 && !second->backend(), "backend of closed figure");
+    check(gcf() == first, "current figure after another one closes");
+    check(second->position() == position, "position of a closed figure");
+    second.reset();
+    check(life.expired(), "a closed figure is not kept");
+
+    ::matplot::close(nullptr);
+    check(gcf() == first, "no figure to close");
+    ::matplot::close();
+    // a new figure gets the lowest number that is free
+    check(figure_no_backend(true)->number() == first->number(),
+          "the current figure closes");
+    ::matplot::close();
+}
+
 int main() {
     settings_that_draw();
     colors();
@@ -506,5 +529,6 @@ int main() {
     uneven_data();
     bar_labels();
     line_through_axes();
+    closed_figures();
     return failures;
 }

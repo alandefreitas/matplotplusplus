@@ -32,6 +32,7 @@ namespace matplot {
     class MATPLOT_EXPORTS figure_type {
       public:
         friend class axes_type;
+        friend MATPLOT_EXPORTS void close(std::shared_ptr<figure_type> h);
         /** Deleted copy constructor
 
             Figures cannot be copied because users refer to them with a

@@ -15,6 +15,7 @@ const written = {
     "matplot::cla": "Clear the axes",
     "matplot::colorbar": "Show or hide the color bar",
     "matplot::colororder": "Set the colors for successive objects",
+    "matplot::close": "Close a figure",
     "matplot::concat": "Vector with the elements of two or more vectors joined",
     "matplot::contour": "Draw contour lines",
     "matplot::contourf": "Draw filled contours",

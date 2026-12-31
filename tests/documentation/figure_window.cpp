@@ -37,6 +37,17 @@ void title_and_color() {
     // --8<-- [end:title]
 }
 
+void closed_figures() {
+    // --8<-- [start:close]
+    for (int i = 1; i <= 1000; ++i) {
+        auto f = figure(true);
+        f->current_axes()->plot(iota(1., i));
+        f->save("plot" + std::to_string(i) + ".svg");
+        close(f);
+    }
+    // --8<-- [end:close]
+}
+
 void background_color() {
     // --8<-- [start:color]
     auto f = gcf();

@@ -88,6 +88,12 @@ if (UNIX)
         set_tests_properties(gnuplot_warning PROPERTIES
                 ENVIRONMENT "GNUTERM=dumb;GNUPLOT_REAL=${GNUPLOT_REAL};PATH=${CMAKE_CURRENT_SOURCE_DIR}/gnuplot-warning:$ENV{PATH}")
 
+        add_executable(matplot_many_figures_test many_figures.cpp)
+        target_link_libraries(matplot_many_figures_test PRIVATE matplot)
+        maybe_target_pedantic_warnings(matplot_many_figures_test)
+        add_test(NAME many_figures COMMAND matplot_many_figures_test)
+        set_tests_properties(many_figures PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
         # The PATH has a shell without gnuplot
         add_executable(matplot_gnuplot_executable_test gnuplot_executable.cpp)
         target_link_libraries(matplot_gnuplot_executable_test PRIVATE matplot)
