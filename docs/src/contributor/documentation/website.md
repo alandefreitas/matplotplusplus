@@ -64,6 +64,21 @@ A member needs the name of its class, because many classes have a `line_width`. 
 
 The links come from `docs/extensions/reference_links.py`. The names of our reference are in `docs/src/reference/reference.tag.xml`, which MrDocs writes, and those of cppreference are in `docs/tagfiles`.
 
+## Animated Pictures
+
+The pages of the common scenarios show a GIF of a program while it runs. `utils/record_gif.py` makes it from the program as it is, with no window on the screen. It needs gnuplot and ffmpeg, on Linux or macOS.
+
+Build the examples with `-D MATPLOTPP_BUILD_EXAMPLES=ON`, then:
+
+```bash
+python3 utils/record_gif.py build/examples/scenarios/example_scenario_simulation docs/src/user/img/simulation/simulation.gif
+```
+
+* **Frames**: each `draw()` of one figure is one frame, and the figure must be quiet.
+* **Options**: `--help` lists the ones for the speed, size and colors.
+* **Pauses**: a program that pauses between frames skips the pause when the output format of its backend is `dumb`, as in the tests.
+* **Size**: keep each file under about 500 kB.
+
 ## Gallery
 
 Each plot of the gallery is a page in `docs/src/gallery`, by category and type. For example, `gallery/line-plots/line-plot/line-styles.md` shows the picture and the code of `examples/gallery/line_plot/plot/plot_4.cpp`.

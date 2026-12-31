@@ -1,6 +1,6 @@
 # Code in the Pages
 
-The C++ in the User Guide, the Contributor Guide and the pages of `docs/src/reference/design-rationale` and `docs/src/reference/research` lives in `tests/documentation`, where it is compiled and run as a test. Pages can also include whole examples from `examples/gallery`. The program of the installation page is in `tests/integration`, which CI builds against the installed library. A file marks each part a page shows:
+The C++ in the User Guide, the Contributor Guide and the pages of `docs/src/reference/design-rationale` and `docs/src/reference/research` lives in `tests/documentation`, where it is compiled and run as a test. Pages can also include whole examples from `examples/gallery`. The whole programs of the common scenarios live in `examples/scenarios`, which is built with the examples. The program of the installation page is in `tests/integration`, which CI builds against the installed library. A file marks each part a page shows:
 
 <!-- not tested: the marks around a section -->
 ```cpp

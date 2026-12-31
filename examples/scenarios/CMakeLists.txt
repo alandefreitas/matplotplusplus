@@ -1,0 +1,3 @@
+add_matplot_example(example_scenario_simulation simulation.cpp)
+add_matplot_example(example_scenario_benchmarks benchmarks.cpp)
+add_matplot_example(example_scenario_data_analysis data_analysis.cpp)

@@ -1,72 +1,64 @@
 # Simulation
 
-You integrate the equations of a physical system, here a pendulum with friction, and you get thousands of numbers. Does the system behave as it should? With friction, its energy can only go down. Does yours?
+A simulation can go wrong long before it ends. With a plot that moves while the C++ program runs, a wrong result shows up in the first seconds, and you can stop there.
 
-This is the motion, as an angle over time and as a path in the plane of angle and angular velocity:
+The problem here is a pendulum with friction:
 
-![The angle of a pendulum over time, and its path over the vector field of its equations](../img/simulation/simulation.svg)
+* **Program**: [`examples/scenarios/simulation.cpp`](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/scenarios/simulation.cpp)
+* **System**: 1 m long, let go from 160 degrees
+* **Methods**: Euler and Runge-Kutta, both with steps of 50 ms
+* **Expectation**: friction only takes energy away, so the energy can only go down
 
-The swings get smaller, and the path spirals into the rest position, where angle and velocity are zero.
+## Live Plot
 
-## What Does the Pendulum Do?
+![Two pendulums swing while their energy is plotted: the orange line of Euler goes up again and again, and the blue line of Runge-Kutta goes down to zero](../img/simulation/simulation.gif)
 
-The pendulum is 1 m long. You let it go from 160 degrees (2.8 rad), almost upright, and follow it for 20 s with a Runge-Kutta method. The first check is the formula that you know for small angles:
-
-![The simulated angle against the formula for small angles](../img/simulation/simulation-position.svg)
-
-The two curves disagree, and they should. The formula is only good for small angles. A large swing is slower: the first period of the simulation, from the release to the next return, is 2.93 s, and the last is 2.01 s, the period of the formula. So the simulation and the formula agree where the formula is valid.
+## Simulation Loop
 
 ```cpp
---8<-- "tests/documentation/scenarios/simulation.cpp:position"
+--8<-- "examples/scenarios/simulation.cpp:loop"
 ```
 
-??? note "The equations and the integrators"
+* **One call for the plot**: the rest of the loop is the simulation
+* **Early stop**: Ctrl+C in the terminal ends the program
+
+## Figure Update
+
+```cpp
+--8<-- "examples/scenarios/simulation.cpp:update"
+```
+
+* **One drawing per update**: a [quiet figure](../figures/drawing-modes.md) changes only at `draw()`
+* **New data**: `x_data` and `y_data` give each line its new points
+* **Pace**: the sleep slows down this small model, and a heavy simulation needs none
+* **Window**: it may flicker or take the focus at each update
+
+??? note "Figure setup"
 
     ```cpp
-    --8<-- "tests/documentation/scenarios/simulation.cpp:data"
+    --8<-- "examples/scenarios/simulation.cpp:figure"
     ```
 
-## Where Does the Motion Go?
+??? note "Pendulum model"
 
-In the plane of angle and velocity, each point is a state of the pendulum. The equations give the direction in which the state moves from that point, and `quiver` draws it as an arrow. Longer arrows mean a faster change.
+    ```cpp
+    --8<-- "examples/scenarios/simulation.cpp:model"
+    ```
 
-![Phase portrait: the path of the pendulum follows the arrows and spirals into the center](../img/simulation/simulation-phase.svg)
+## Energy Findings
 
-The path starts at the red point and follows the arrows. Each turn is closer to the center, so the friction takes energy from the motion, and the pendulum comes to rest at the bottom.
+| Time | Euler | Runge-Kutta |
+|---|---|---|
+| 0 s | 19.1 J/kg | 19.1 J/kg |
+| 5 s | 15.6 J/kg | 5.1 J/kg |
+| 20 s | 13.8 J/kg | 0.06 J/kg |
 
-```cpp
---8<-- "tests/documentation/scenarios/simulation.cpp:phase"
-```
-
-## Does the Energy Only Go Down?
-
-The energy has two parts: one from the speed (kinetic) and one from the height (potential). Plot it over time, and compare two integrators with the same steps of 50 ms: Runge-Kutta, and the simpler method of Euler.
-
-![The energy goes down with Runge-Kutta, and goes up again and again with Euler](../img/simulation/simulation-energy.svg)
-
-With Runge-Kutta, the energy goes down from 19.1 J/kg to 0.06 J/kg and never rises. It stays flat for a moment where the pendulum stops to turn around, because friction does nothing to a pendulum at rest. With Euler's method, the energy rises again and again, and after 20 s it is still 13.8 J/kg. That is an error of the method, not of the pendulum. The angle alone would not show it so clearly.
-
-```cpp
---8<-- "tests/documentation/scenarios/simulation.cpp:energy"
-```
-
-## Put the Motion in One Figure
-
-The figure at the top is the two plots, one above the other:
-
-```cpp
---8<-- "tests/documentation/scenarios/simulation.cpp:figure"
-```
-
-```cpp
---8<-- "tests/documentation/scenarios/simulation.cpp:save"
-```
-
-The whole program is in [`simulation.cpp`](https://github.com/alandefreitas/matplotplusplus/blob/master/tests/documentation/scenarios/simulation.cpp).
+* **Early warning**: between 1.6 s and 2.1 s, the energy of Euler goes up from 16.9 to 17.3 J/kg, which friction cannot do
+* **Method error**: the orange line keeps going up and down, and the orange pendulum still swings at the end
+* **Healthy run**: the energy of Runge-Kutta never goes up, and it stays flat only for a moment, where the pendulum turns around
 
 ## Next
 
-- [Subplot Grids](../subplots/subplot-grids.md)
-- [Lines and Markers](../appearance/lines-and-markers.md), to tell your curves apart
+- [Drawing Modes](../figures/drawing-modes.md), for quiet and reactive figures
+- [Plot Updates](../data/plot-updates.md), for new data in an existing plot
 - [Legends](../appearance/legends.md)
-- In the gallery: [quiver plots](../../gallery/vector-fields/quiver/index.md), [3D lines](../../gallery/line-plots/line-plot-3d/index.md) for an orbit, and [function plots](../../gallery/line-plots/function-plot/index.md) to draw a formula directly
