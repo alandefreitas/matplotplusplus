@@ -507,12 +507,11 @@ namespace matplot {
 
             @return True if the vectors are visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
 
         /** Set whether the vectors are visible
 
-            When false, data_string() writes no vectors, so the vectors
-            draw nothing. The figure is redrawn.
+            The figure is redrawn.
 
             @param visible True to show the vectors, false to hide them
             @return Reference to this object, so calls can be chained

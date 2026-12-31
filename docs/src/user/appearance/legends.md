@@ -52,6 +52,14 @@ Move the legend when it covers the data, or spread it over several columns:
 
 ![The default legend, and a legend at the bottom with three columns and no box](../img/appearance/legend-layout.svg)
 
+To place it next to the plot, which gets narrower:
+
+```cpp
+--8<-- "tests/documentation/legends.cpp:outside"
+```
+
+![A legend at the right of the plot, out of the axes](../img/appearance/legend-outside.svg)
+
 To hide it:
 
 ```cpp

@@ -328,6 +328,146 @@ namespace matplot {
         return count;
     }
 
+    double axes_type::room_above() const {
+        const double top = y_origin() + height();
+        double limit = 1.;
+        for (const auto &other : parent_->children_) {
+            const bool is_above =
+                other.get() != this && other->y_origin() + 1e-4 >= top &&
+                other->x_origin() < x_origin() + width() &&
+                x_origin() < other->x_origin() + other->width();
+            if (is_above) {
+                // its tick numbers and its label are below it
+                const double text =
+                    (other->x_axis_.visible() ? 1.5 * other->font_size() : 0.) +
+                    (other->x_axis_.label().empty()
+                         ? 0.
+                         : 1.5 * other->x_axis_.label_font_size());
+                limit = std::min(limit,
+                                 other->y_origin() - text / parent_->height());
+            }
+        }
+        return limit - top;
+    }
+
+    size_t axes_type::y_tick_characters() const {
+        size_t longest = 0;
+        if (!y_axis_.ticklabels().empty()) {
+            for (const std::string &label : y_axis_.ticklabels()) {
+                longest = std::max(longest, label.size());
+            }
+            return longest;
+        }
+        std::array<double, 2> limits = y_axis_.limits();
+        if (y_axis_.limits_mode_auto() || !std::isfinite(limits[0]) ||
+            !std::isfinite(limits[1])) {
+            const auto child = child_limits();
+            limits = {child[2], child[3]};
+        }
+        const double range = std::abs(limits[1] - limits[0]);
+        if (!std::isfinite(range) || range == 0.) {
+            return num2str(limits[0], "%g").size();
+        }
+        // numbers with the precision of the ticks that gnuplot chooses
+        const double step = std::pow(10., std::floor(std::log10(range / 2)));
+        constexpr int n = 10;
+        for (int i = 0; i <= n; ++i) {
+            const double value = limits[0] + range * i / n;
+            longest = std::max(
+                longest, num2str(std::round(value / step) * step, "%g").size());
+        }
+        return longest;
+    }
+
+    double axes_type::y_label_margin(double available) {
+        const bool has_ticks =
+            y_axis_.visible() && !y_axis_.tick_values().empty();
+        if (y_axis_.label().empty() || !has_ticks || is_polar() ||
+            (is_3d() && !is_3d_map())) {
+            return 0.;
+        }
+        constexpr double character_width = 0.6;
+        constexpr double line_height = 1.4;
+        const double needed =
+            (character_width * font_size() * (y_tick_characters() + 3.5) +
+             line_height * y_axis_.label_font_size() *
+                 (1.5 + count_line_breaks(y_axis_.label()))) /
+            parent_->width();
+        return std::max(needed - available, 0.);
+    }
+
+    bool axes_type::legend_is_at_side() const {
+        return legend_ != nullptr && !legend_->inside() &&
+               !legend_->manual_position() && legend_->vertical() &&
+               legend_->horizontal_location() !=
+                   legend::horizontal_alignment::center;
+    }
+
+    std::array<double, 4> axes_type::outside_legend_margins() const {
+        std::array<double, 4> margins{};
+        if (legend_ == nullptr || !legend_->visible() || legend_->inside() ||
+            legend_->manual_position()) {
+            return margins;
+        }
+        // the entries use the name of the object or else the next string
+        size_t rows = 0;
+        size_t longest = 0;
+        auto next = std::as_const(*legend_).begin();
+        const auto end = std::as_const(*legend_).end();
+        for (const auto &child : children_) {
+            std::string name = child->display_name();
+            if (name.empty() && next != end) {
+                name = *next++;
+            }
+            if (!name.empty()) {
+                ++rows;
+                // bytes that continue a UTF-8 character take no room
+                longest = std::max(
+                    longest, static_cast<size_t>(std::count_if(
+                                 name.begin(), name.end(), [](char c) {
+                                     return (static_cast<unsigned char>(c) &
+                                             0xC0u) != 0x80u;
+                                 })));
+            }
+        }
+        if (rows == 0) {
+            return margins;
+        }
+        size_t columns = legend_->vertical() ? 1 : rows;
+        if (legend_->num_columns() != 0) {
+            columns = std::min(legend_->num_columns(), rows);
+        }
+        if (legend_->num_rows() != 0) {
+            columns = (rows + legend_->num_rows() - 1) / legend_->num_rows();
+        }
+        rows = (rows + columns - 1) / columns;
+        if (!legend_->title().empty()) {
+            ++rows;
+        }
+
+        // sizes that gnuplot uses for its entries, in characters
+        constexpr double character_width = 0.62;
+        constexpr double line_height = 1.3;
+        constexpr double sample_and_gaps = 10.;
+        const double width = character_width * legend_->font_size() *
+                             (longest + sample_and_gaps) * columns /
+                             parent_->width();
+        const double height =
+            line_height * legend_->font_size() * (rows + 1) / parent_->height();
+
+        if (legend_is_at_side()) {
+            const bool at_left = legend_->horizontal_location() ==
+                                 legend::horizontal_alignment::left;
+            margins[at_left ? 0 : 1] = width;
+        } else if (legend_->vertical_location() ==
+                   legend::vertical_alignment::bottom) {
+            margins[2] = height;
+        } else {
+            margins[3] = height;
+        }
+        return margins;
+    }
+
     std::tuple<double, double, double, double, double, double>
     axes_type::calculate_margins() {
         // There are conditions on which the xlim are smaller than requested
@@ -398,6 +538,9 @@ namespace matplot {
             }
         }
 
+        const auto [legend_lmargin, legend_rmargin, legend_bmargin,
+                    legend_tmargin] = outside_legend_margins();
+
         // Open room for the other lines of a multi-line x label
         double xlabel_bmargin = 0.;
         if (!is_3d() || is_3d_map()) {
@@ -407,28 +550,62 @@ namespace matplot {
             xlabel_bmargin = line_height * count_line_breaks(x_axis_.label());
         }
 
-        const double lmargin =
-            x + width() * lmargin_multiplier + colorbar_lmargin;
-        const double rmargin =
-            x + width() - width() * rmargin_multiplier - colorbar_rmargin;
+        double lmargin = x + width() * lmargin_multiplier + colorbar_lmargin +
+                         legend_lmargin;
+        // the label of the y axis needs room beside long tick numbers
+        lmargin += y_label_margin(lmargin);
+        const double rmargin = x + width() - width() * rmargin_multiplier -
+                               colorbar_rmargin - legend_rmargin;
         const double bmargin = y + height() * bmargin_multiplier +
-                               colorbar_bmargin + xlabel_bmargin;
-        // The same for the title, unless the user moved the axes
+                               colorbar_bmargin + xlabel_bmargin +
+                               legend_bmargin;
+        // The same for the title. Axes in another position only lose the room
+        // that the title does not have above them.
         double title_tmargin = 0.;
         if ((!is_3d() || is_3d_map()) && title_visible_ &&
-            position_ == default_axes_position) {
+            count_line_breaks(title_) != 0) {
             constexpr double line_spacing = 1.5;
             const double line_height = line_spacing * font_size() *
                                        title_font_size_multiplier_ /
                                        parent_->height();
-            title_tmargin = line_height * count_line_breaks(title_);
+            const size_t line_breaks = count_line_breaks(title_);
+            title_tmargin = line_height * line_breaks;
+            if (position_ != default_axes_position) {
+                // one line more, for the space below the title
+                const double needed = line_height * (line_breaks + 2);
+                title_tmargin = std::clamp(needed - room_above(), 0., needed);
+            }
         }
 
         const double tmargin = y + height() - height() * tmargin_multiplier -
-                               colorbar_tmargin - title_tmargin;
+                               colorbar_tmargin - title_tmargin -
+                               legend_tmargin;
 
         return std::make_tuple(bg_width, bg_height, lmargin, rmargin, bmargin,
                                tmargin);
+    }
+
+    std::array<double, 2> axes_type::plot_area_size() {
+        const auto [w, h, lmargin, rmargin, bmargin, tmargin] =
+            calculate_margins();
+        (void)w;
+        (void)h;
+        return {(rmargin - lmargin) * parent_->width(),
+                (tmargin - bmargin) * parent_->height()};
+    }
+
+    void axes_type::fit_equal_axes() {
+        const auto [xmin, xmax, ymin, ymax] = *equal_axes_limits_;
+        const auto [w, h] = plot_area_size();
+        const double xrange = xmax - xmin;
+        const double yrange = ymax - ymin;
+        // the ranges that a unit of the other axis asks for
+        const double x_grow = std::max((w * yrange / h - xrange) / 2, 0.);
+        const double y_grow = std::max((h * xrange / w - yrange) / 2, 0.);
+        x_axis_.limits_ = {xmin - x_grow, xmax + x_grow};
+        y_axis_.limits_ = {ymin - y_grow, ymax + y_grow};
+        x_axis_.limits_mode_auto_ = y_axis_.limits_mode_auto_ = false;
+        fitted_limits_ = {x_axis_.limits_, y_axis_.limits_};
     }
 
     void axes_type::run_position_margin_command() {
@@ -464,18 +641,24 @@ namespace matplot {
             if (!x_user_minor_grid_) {
                 x_minor_grid_ = x_axis().scale() == axis_type::axis_scale::log;
             }
+        } else if (!x_grid_ && !x_user_minor_grid_) {
+            x_minor_grid_ = false;
         }
         if (!y_user_grid_) {
             y_grid_ = y_axis().scale() == axis_type::axis_scale::log || is_3d();
             if (!y_user_minor_grid_) {
                 y_minor_grid_ = y_axis().scale() == axis_type::axis_scale::log;
             }
+        } else if (!y_grid_ && !y_user_minor_grid_) {
+            y_minor_grid_ = false;
         }
         if (!z_user_grid_) {
             z_grid_ = z_axis().scale() == axis_type::axis_scale::log || is_3d();
             if (!z_user_minor_grid_) {
                 z_minor_grid_ = z_axis().scale() == axis_type::axis_scale::log;
             }
+        } else if (!z_grid_ && !z_user_minor_grid_) {
+            z_minor_grid_ = false;
         }
         if (!r_user_grid_) {
             r_grid_ =
@@ -483,6 +666,8 @@ namespace matplot {
             if (!r_user_minor_grid_) {
                 r_minor_grid_ = r_axis().scale() == axis_type::axis_scale::log;
             }
+        } else if (!r_grid_ && !r_user_minor_grid_) {
+            r_minor_grid_ = false;
         }
 
         // set grid xtics ytics mxtics mytics layerdefault linecolor 'blue'
@@ -763,20 +948,6 @@ namespace matplot {
                 run_command(ss.str());
             }
             set_or_unset_axis(cb_axis_, "cb", false);
-
-            /*
-             * if (color_box_) {
-                run_command("set colorbox");
-                if (color_box_log_scale_) {
-                    run_command("set logscale cb");
-                }
-            } else {
-                run_command("unset colorbox");
-                if (color_box_log_scale_) {
-                    run_command("unset logscale cb");
-                }
-            }
-             */
         }
 
         include_comment("Axes ranges");
@@ -789,7 +960,10 @@ namespace matplot {
         if (is_polar() && r_axis().limits_mode_manual()) {
             run_command("set rrange " + r_axis().range_string());
         }
-        if (cb_axis_.visible()) {
+        // the range of an image without a color bar comes from its values,
+        // unless the user sets another range
+        if (cb_axis_.visible() ||
+            (cb_axis_.limits_mode_manual() && !is_image_color_range_)) {
             run_command("set cbrange " + cb_axis_.range_string());
         }
 
@@ -804,6 +978,9 @@ namespace matplot {
             if (z_axis().scale() == axis_type::axis_scale::log) {
                 run_command("set logscale z");
             }
+        }
+        if (cb_axis_.scale() == axis_type::axis_scale::log) {
+            run_command("set logscale cb");
         }
 
         if (is_3d()) {
@@ -849,6 +1026,13 @@ namespace matplot {
         }
         if (!y_axis_.label().empty()) {
             std::string cmd = "set ylabel" + y_axis_.label_string();
+            // gnuplot leaves room for tick numbers with the font size of the
+            // figure
+            const double font_ratio = font_size() / parent_->font_size();
+            if (font_ratio > 1. && parent_->backend_->supports_fonts()) {
+                cmd += " offset character " +
+                       num2str(-(font_ratio - 1.) * y_tick_characters()) + ",0";
+            }
             run_command(cmd);
         }
         if (!y2_axis_.label().empty()) {
@@ -915,12 +1099,42 @@ namespace matplot {
                            to_string(legend_->text_color()) + "'";
                 }
                 // position
-                cmd += legend_->inside() ? " inside" : " outside";
                 if (legend_->manual_position()) {
+                    cmd += legend_->inside() ? " inside" : " outside";
                     cmd += " at " + num2str(legend_->position()[0]) + "," +
                            num2str(legend_->position()[1]);
+                } else if (legend_is_at_side()) {
+                    // the position of "outside" is over the tick numbers
+                    const auto [w, h, lmargin, rmargin, bmargin, tmargin] =
+                        calculate_margins();
+                    (void)w;
+                    (void)h;
+                    const bool at_left = legend_->horizontal_location() ==
+                                         legend::horizontal_alignment::left;
+                    const bool ticks_at_right =
+                        cb_axis_.visible() || y2_axis_.visible();
+                    double x = rmargin + 0.02 * width();
+                    if (at_left) {
+                        x = x_origin() - 0.12 * width();
+                    } else if (ticks_at_right) {
+                        x = rmargin + 0.14 * width();
+                    }
+                    double y = tmargin;
+                    if (legend_->vertical_location() ==
+                        legend::vertical_alignment::bottom) {
+                        y = bmargin;
+                    } else if (legend_->vertical_location() ==
+                               legend::vertical_alignment::center) {
+                        y = (tmargin + bmargin) / 2;
+                    }
+                    cmd += " at screen " + num2str(std::max(x, 0.01)) + "," +
+                           num2str(y);
+                } else {
+                    cmd += legend_->inside() ? " inside" : " outside";
                 }
-                switch (legend_->horizontal_location()) {
+                // a legend at the side starts at its position
+                switch (legend_is_at_side() ? legend::horizontal_alignment::left
+                                            : legend_->horizontal_location()) {
                 case legend::horizontal_alignment::left:
                     cmd += " left";
                     break;
@@ -1067,6 +1281,15 @@ namespace matplot {
             run_command("set yrange [0:1]");
         }
         run_command("set key off");
+        if (is_3d() && !is_3d_map()) {
+            if (z_axis().limits_mode_auto()) {
+                run_command("set zrange [0:1]");
+            }
+            // a plane out of the ranges, so there are only axes
+            run_command("unset hidden3d");
+            run_command("splot 2 with lines");
+            return;
+        }
         if (y_axis().limits_mode_auto() ||
             !std::isfinite(y_axis().limits()[1])) {
             run_command("plot 2 with lines");
@@ -1096,10 +1319,11 @@ namespace matplot {
             plot_strings.push_back(child->plot_string());
         }
         // An object without data has no plot string: it leaves the command and
-        // the legend to the objects that have data
+        // the legend to the objects that have data. A hidden object leaves the
+        // command too, but it has taken its color.
         std::vector<size_t> plotted;
         for (size_t i = 0; i < plot_strings.size(); ++i) {
-            if (!plot_strings[i].empty()) {
+            if (!plot_strings[i].empty() && children_[i]->visible()) {
                 plotted.emplace_back(i);
             }
         }
@@ -1230,6 +1454,14 @@ namespace matplot {
     }
 
     void axes_type::run_commands() {
+        // The room for the axes changes after axis(equal), for instance with
+        // a title of the figure. Limits that the user sets later stay.
+        const std::array<std::array<double, 2>, 2> limits = {x_axis_.limits_,
+                                                             y_axis_.limits_};
+        if (equal_axes_limits_ && limits == fitted_limits_ &&
+            !x_axis_.limits_mode_auto_ && !y_axis_.limits_mode_auto_) {
+            fit_equal_axes();
+        }
         run_colormap_command();
         run_position_margin_command();
         run_title_command();
@@ -1399,7 +1631,9 @@ namespace matplot {
 
     void axes_type::run_plot_objects_draw_commands() {
         for (const auto &child : children_) {
-            child->run_draw_commands();
+            if (child->visible()) {
+                child->run_draw_commands();
+            }
         }
     }
 
@@ -1759,7 +1993,7 @@ namespace matplot {
         touch();
     }
 
-    void axes_type::color(std::string_view c) { color(string_to_color(c)); }
+    void axes_type::color(std::string_view c) { color(to_array(c)); }
 
     void axes_type::color(const enum color &c) { color(to_array(c)); }
 
@@ -2060,10 +2294,13 @@ namespace matplot {
     void axes_type::minor_grid(bool minor_grid) {
         x_minor_grid_ = minor_grid;
         x_user_grid_ = true;
+        x_user_minor_grid_ = true;
         y_minor_grid_ = minor_grid;
         y_user_grid_ = true;
+        y_user_minor_grid_ = true;
         z_minor_grid_ = minor_grid;
         z_user_grid_ = true;
+        z_user_minor_grid_ = true;
         touch();
     }
 
@@ -2301,8 +2538,14 @@ namespace matplot {
     }
 
     void axes_type::color_box_range(const std::pair<double, double> &r) {
+        is_image_color_range_ = false;
         cb_axis_.limits({r.first, r.second});
         touch();
+    }
+
+    void axes_type::image_color_range() {
+        color_box_range(0, 255);
+        is_image_color_range_ = true;
     }
 
     void axes_type::color_box_range(double cb_min, double cb_max) {
@@ -2547,6 +2790,9 @@ namespace matplot {
     }
 
     void axes_type::clear() {
+        // one redraw for all the changes
+        const bool quiet_mode = parent_->quiet_mode();
+        parent_->quiet_mode(true);
         children_.clear();
         legend_.reset();
         colororder_index_ = 0;
@@ -2558,6 +2804,7 @@ namespace matplot {
         axes_type::y_axis().reverse(false);
         // not minor_grid(false), which would mean that the user chose the grid
         x_minor_grid_ = y_minor_grid_ = z_minor_grid_ = false;
+        parent_->quiet_mode(quiet_mode);
         touch();
     }
 
@@ -3275,7 +3522,6 @@ namespace matplot {
             this->colormap({alpha_100, alpha_0});
             s->marker_face(true);
             this->color_box(true);
-            this->color_box_log_scale(true);
             r = s;
             break;
         }
@@ -3298,7 +3544,6 @@ namespace matplot {
             s = this->scatter(bin_x, bin_y, std::vector<double>{}, colors);
             s->marker_face(true);
             this->color_box(true);
-            this->color_box_log_scale(true);
             r = s;
             break;
         case bin_scatter_style::jitter:
@@ -3787,7 +4032,6 @@ namespace matplot {
         wordcloud->absolute_size(false);
         wordcloud->rectangles(false);
         this->color_box(true);
-        this->color_box_log_scale(true);
         this->colormap(palette::default_colors_map());
         this->emplace_object(wordcloud);
 
@@ -4344,28 +4588,14 @@ namespace matplot {
 
     /** Make x/y-axis ratio = 1 by changing the axis limits */
     void axes_type::axis(keyword_equal_type) {
-        if (this->children().empty()) {
+        if (children_.empty()) {
             return;
         }
-        float w = this->width() * this->parent()->width();
-        float h = this->height() * this->parent()->height();
-        auto [xmin, xmax, ymin, ymax] = this->child_limits();
-        double xrange = xmax - xmin;
-        double yrange = ymax - ymin;
-        // new ranges that could make it proportional
-        // new xrange = w / factor that makes current xrange fit in there
-        // w / factor == xrange -> factor = w / xrange
-        double new_xrange = w * (yrange / h);
-        double new_yrange = h * (xrange / w);
-        if (new_xrange >= xrange) {
-            double size_increase = (new_xrange - xrange) / 2;
-            this->x_axis().limits({xmin - size_increase, xmax + size_increase});
-            this->y_axis().limits({ymin, ymax});
-        } else if (new_yrange >= yrange) {
-            double size_increase = (new_yrange - yrange) / 2;
-            this->x_axis().limits({xmin, xmax});
-            this->y_axis().limits({ymin - size_increase, ymax + size_increase});
-        }
+        equal_axes_limits_ = child_limits();
+        // two rounds, because the limits change the width of the tick numbers
+        fit_equal_axes();
+        fit_equal_axes();
+        touch();
     }
 
     /** Make x/y/z-axis limits tight from x/y/z-min to x/y/z-max */
@@ -5342,7 +5572,7 @@ namespace matplot {
         this->x_axis().visible(false);
         this->y_axis().visible(false);
         this->y_axis().reverse(true);
-        this->color_box_range(0, 255);
+        this->image_color_range();
 
         // plot if not quiet
         return img;
@@ -5370,7 +5600,7 @@ namespace matplot {
         this->x_axis().visible(false);
         this->y_axis().visible(false);
         this->y_axis().reverse(true);
-        this->color_box_range(0, 255);
+        this->image_color_range();
         return img;
     }
 
@@ -5413,7 +5643,7 @@ namespace matplot {
         }
         this->y_axis().reverse(true);
         if (!scaled_colorbar) {
-            this->color_box_range(0, 255);
+            this->image_color_range();
         }
 
         // plot if not quiet
@@ -5441,7 +5671,7 @@ namespace matplot {
             this->y_axis().limits({img->ymin(), img->ymax()});
         }
         if (!scaled_colorbar) {
-            this->color_box_range(0, 255);
+            this->image_color_range();
         }
 
         // plot if not quiet

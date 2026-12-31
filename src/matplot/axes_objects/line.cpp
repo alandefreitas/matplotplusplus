@@ -33,7 +33,7 @@ namespace matplot {
         // if it has a line...
         if (line_spec_.has_line()) {
             // ...and a marker
-            if (line_spec_.has_non_custom_marker()) {
+            if (line_spec_.has_marker()) {
                 if (line_spec_.line_and_marker_are_the_same_color()) {
                     if (marker_indices_.empty()) {
                         result.emplace_back(
@@ -62,7 +62,7 @@ namespace matplot {
             }
         } else {
             // ...only a marker
-            if (line_spec_.has_non_custom_marker()) {
+            if (line_spec_.has_marker()) {
                 result.emplace_back(line_spec::style_to_plot::plot_marker_only);
                 if (line_spec_.marker_face() &&
                     !line_spec_.marker_and_face_are_the_same_color()) {
@@ -139,7 +139,7 @@ namespace matplot {
     }
 
     std::string line::legend_string(std::string_view title) {
-        if (line_spec_.has_line() && line_spec_.has_non_custom_marker()) {
+        if (line_spec_.has_line() && line_spec_.has_marker()) {
             return " keyentry " +
                    line_spec_.plot_string(
                        line_spec::style_to_plot::plot_line_and_marker) +
@@ -159,13 +159,6 @@ namespace matplot {
 
     std::string line::data_string() {
         const bool markers_are_automatic = marker_indices_.empty();
-        // const bool has_line_and_marker = line_spec_.has_line() &&
-        // line_spec_.has_non_custom_marker(); const bool can_plot_together =
-        // markers_are_automatic &&
-        // line_spec_.can_plot_line_and_marker_together() &&
-        // has_line_and_marker; const bool needs_to_plot_twice =
-        // !can_plot_together && has_line_and_marker; size_t repetitions = 1 +
-        // needs_to_plot_twice;
         const bool x_is_manual = !x_data_.empty();
 
         // Sizes and colors have one value per data point or, when only some
@@ -253,8 +246,7 @@ namespace matplot {
             // if user didn't set the color, get color from xlim
             auto c = parent_->get_color_and_bump();
             line_spec_.color(c);
-        } else if (line_spec_.has_non_custom_marker() &&
-                   !line_spec_.user_color() &&
+        } else if (line_spec_.has_marker() && !line_spec_.user_color() &&
                    !line_spec_.marker_user_color()) {
             auto c = parent_->get_color_and_bump();
             line_spec_.marker_color(c);

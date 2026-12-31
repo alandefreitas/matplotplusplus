@@ -78,6 +78,7 @@ namespace matplot {
             }
             first = false;
             res += " '-' with boxes linewidth " + num2str(line_width_) +
+                   internal::edge_dashtype(edge_style_) +
                    " fillstyle transparent solid 1.0 border rgb '" +
                    to_string(edge_color_) + "'";
 
@@ -89,7 +90,9 @@ namespace matplot {
     std::string bars::legend_string(std::string_view title) {
         std::string res;
         for (size_t i = 0; i < ys_.size(); ++i) {
-            res += " keyentry with boxes fillstyle transparent solid 1.0 "
+            res += " keyentry with boxes" +
+                   internal::edge_dashtype(edge_style_) +
+                   " fillstyle transparent solid 1.0 "
                    "border rgb '" +
                    to_string(edge_color_) + "' fillcolor '" +
                    to_string(face_colors_[i]) + "' title \"" + escape(title) +

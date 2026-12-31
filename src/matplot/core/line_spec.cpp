@@ -3,11 +3,13 @@
 //
 
 #include <iostream>
+#include <matplot/backend/gnuplot.h>
 #include <matplot/core/line_spec.h>
 #include <matplot/util/colors.h>
 #include <matplot/util/common.h>
 #include <matplot/util/handle_types.h>
 #include <string>
+#include <tuple>
 
 namespace matplot {
     line_spec::line_spec() = default;
@@ -72,12 +74,10 @@ namespace matplot {
                 marker_style_ = marker_style::downward_pointing_triangle;
                 break;
             case '>':
-                marker_style_ = marker_style::custom;
-                custom_marker_ = "▶";
+                marker_style_ = marker_style::right_pointing_triangle;
                 break;
             case '<':
-                marker_style_ = marker_style::custom;
-                custom_marker_ = "◀";
+                marker_style_ = marker_style::left_pointing_triangle;
                 break;
             case 'p':
                 marker_style_ = marker_style::pentagram;
@@ -119,7 +119,7 @@ namespace matplot {
                 break;
             }
         }
-        if (!has_line() && !has_non_custom_marker()) {
+        if (!has_line() && !has_marker()) {
             line_style_ = line_style::solid_line;
         }
     }
@@ -203,6 +203,20 @@ namespace matplot {
             break;
         }
 
+        // gnuplot has no point type for these markers, but it can draw a
+        // character at each point. Its size is the size of a font.
+        const auto character = [&](const std::string &text, float scale) {
+            if (sty == style_to_plot::plot_line_only || text.empty()) {
+                return marker_type_key + " -1";
+            }
+            std::string marker = marker_type_key + " \"" + escape(text) + "\"";
+            if (backend::gnuplot::gnuplot_version() >=
+                std::make_tuple(6, 0, 0)) {
+                marker += " font \"," + num2str(scale * marker_size_) + "\"";
+            }
+            return marker;
+        };
+
         switch (marker_style_) {
         case marker_style::plus_sign:
             res += marker_type_key + " 1";
@@ -234,10 +248,19 @@ namespace matplot {
         case marker_style::pentagram:
             res += marker_type_key + (!marker_face_ ? " 14" : " 15");
             break;
-        default:
-            // if none or custom, we have to plot the markers as labels
-            // the labels should come before the plot command,
-            // so there is nothing to do here
+        case marker_style::hexagram:
+            res += character(!marker_face_ ? "✡" : "✶", 3.f);
+            break;
+        case marker_style::right_pointing_triangle:
+            res += character(!marker_face_ ? "▷" : "▶", 2.f);
+            break;
+        case marker_style::left_pointing_triangle:
+            res += character(!marker_face_ ? "◁" : "◀", 2.f);
+            break;
+        case marker_style::custom:
+            res += character(custom_marker_, 2.f);
+            break;
+        case marker_style::none:
             res += marker_type_key + " -1";
             break;
         }
@@ -245,7 +268,7 @@ namespace matplot {
     }
 
     bool line_spec::can_plot_line_and_marker_together() {
-        return has_line() && has_non_custom_marker() &&
+        return has_line() && has_marker() &&
                line_and_marker_are_the_same_color();
     }
 
@@ -256,9 +279,13 @@ namespace matplot {
                marker_style_ != marker_style::custom;
     }
 
-    bool line_spec::has_marker_face() {
-        return has_non_custom_marker() && marker_face_;
+    bool line_spec::has_marker() const {
+        return marker_style_ == marker_style::custom
+                   ? !custom_marker_.empty()
+                   : marker_style_ != marker_style::none;
     }
+
+    bool line_spec::has_marker_face() { return has_marker() && marker_face_; }
 
     bool line_spec::line_and_marker_are_the_same_color() const {
         return std::equal(color_.begin(), color_.end(),
@@ -272,8 +299,8 @@ namespace matplot {
     }
 
     void line_spec::touch() {
-        if (touch_function_) {
-            touch_function_();
+        if (owner_.touch) {
+            owner_.touch();
         }
     }
 
@@ -390,12 +417,10 @@ namespace matplot {
             marker_style_ = marker_style::downward_pointing_triangle;
             break;
         case '>':
-            marker_style_ = marker_style::custom;
-            custom_marker_ = "▶";
+            marker_style_ = marker_style::right_pointing_triangle;
             break;
         case '<':
-            marker_style_ = marker_style::custom;
-            custom_marker_ = "◀";
+            marker_style_ = marker_style::left_pointing_triangle;
             break;
         case 'P':
         case 'p':

@@ -29,6 +29,7 @@ namespace matplot {
             zmax_ = NaN;
             return;
         }
+        internal::require_equal_rows(Z_data_, "Z");
         zmin_ = Z_data_[0][0];
         zmax_ = Z_data_[0][0];
         for (size_t i = 0; i < Z_data_.size(); ++i) {
@@ -262,6 +263,8 @@ namespace matplot {
         return ss.str();
     }
 
+    bool surface::has_row_plots() const { return waterfall_ || fences_; }
+
     std::string surface::plot_string() {
         if (!internal::has_values(X_data_) || !internal::has_values(Y_data_) ||
             !internal::has_values(Z_data_)) {
@@ -272,8 +275,11 @@ namespace matplot {
         ss.precision(10);
         ss << std::fixed;
         // plot surface
-        bool is_solid_surface = palette_map_at_bottom_ ||
-                                palette_map_at_surface_ || palette_map_at_top_;
+        // a row of a waterfall is a line, without a surface to color
+        const bool is_solid_surface =
+            !waterfall_ && (palette_map_at_bottom_ || palette_map_at_surface_ ||
+                            palette_map_at_top_);
+        const bool contour = contour_base_ || contour_surface_;
 
         decltype(C_data_)::value_type::const_iterator min_it, max_it;
         if (fences_ && !C_data_.empty()) {
@@ -283,9 +289,9 @@ namespace matplot {
 
         // if we have a waterfall or fences, we create one command per row
         // if we have ribbons, we create one command per column
-        size_t n_plots = (waterfall_ || fences_) ? Z_data_.size()
-                         : ribbons_              ? Z_data_[0].size()
-                                                 : 1;
+        size_t n_plots = has_row_plots() ? Z_data_.size()
+                         : ribbons_      ? Z_data_[0].size()
+                                         : 1;
         for (size_t i = 0; i < n_plots; ++i) {
             if (i != 0) {
                 ss << ",\\\n        ";
@@ -348,10 +354,16 @@ namespace matplot {
                        << to_string(line_spec_.color()) << "'";
                 }
             }
+            if (contour && has_row_plots()) {
+                // gnuplot cannot find contours in a single row
+                ss << " nocontour";
+            }
         }
 
         // plot contour
-        const bool contour = (contour_base_ || contour_surface_);
+        if (contour && has_row_plots()) {
+            ss << ", '-' with lines nosurface";
+        }
         // ribbons send no data for the labels
         if (contour && contour_text_ && !ribbons_) {
             ss << ", '-' with labels ";
@@ -380,9 +392,13 @@ namespace matplot {
         const bool palette_map_3d = palette_map_at_bottom_ ||
                                     palette_map_at_surface_ ||
                                     palette_map_at_top_;
-        const bool repeat_data_for_contour_labels = contour && contour_text_;
+        // the lines of a waterfall or of fences have no contours, so the
+        // contours have an element of their own
+        const size_t replicates =
+            1 + (contour && has_row_plots()) + (contour && contour_text_);
         const bool manual_color = size(Z_data_) == size(C_data_);
-        const size_t replicates = 1 + repeat_data_for_contour_labels;
+        // fences go down to the bottom, as a curtain does
+        const bool curtain = curtain_ && !fences_;
 
         auto send_point = [](std::stringstream &ss, double x, double y,
                              double z, double c) {
@@ -424,8 +440,8 @@ namespace matplot {
             // Waterfalls and fences have one element per row, but one element
             // for the labels of the whole contour
             const bool one_block_per_row =
-                (waterfall_ || fences_) && data_replicate == 0;
-            if (curtain_) {
+                has_row_plots() && data_replicate == 0;
+            if (curtain) {
                 // open curtain - first line with zmin instead of z
                 size_t i = Y_data_.size() - 1;
                 send_point(ss, X_data_[i][0], Y_data_[i][0], zmin_,
@@ -443,7 +459,7 @@ namespace matplot {
             // each row is an isoline
             for (long i = static_cast<long>(Y_data_.size()) - 1; i >= 0; --i) {
                 // open row curtain or waterfall
-                if (curtain_ || waterfall_) {
+                if (curtain || (waterfall_ && one_block_per_row)) {
                     send_point(ss, X_data_[i][0], Y_data_[i][0], zmin_,
                                color_value(data_replicate, i, 0));
                 }
@@ -460,7 +476,7 @@ namespace matplot {
                     }
                 }
                 // close row curtain or waterfall
-                if (curtain_ || waterfall_) {
+                if (curtain || (waterfall_ && one_block_per_row)) {
                     send_point(
                         ss, X_data_[i][Y_data_[i].size() - 1],
                         Y_data_[i][Y_data_[i].size() - 1], zmin_,
@@ -476,7 +492,7 @@ namespace matplot {
                     ss << "e\n";
                 }
             }
-            if (curtain_ && !one_block_per_row) {
+            if (curtain && !one_block_per_row) {
                 // close curtain
                 size_t i = 0;
                 send_point(ss, X_data_[i][0], Y_data_[i][0], zmin_,
@@ -551,13 +567,7 @@ namespace matplot {
     }
 
     std::string surface::data_string() {
-        const std::string data =
-            !ribbons_ ? grid_data_string() : ribbon_data_string();
-        if (visible_) {
-            return data;
-        }
-        // the plot commands still expect their data blocks, so send them empty
-        return internal::empty_blocks(data);
+        return !ribbons_ ? grid_data_string() : ribbon_data_string();
     }
 
     bool surface::visible() const { return visible_; }

@@ -121,7 +121,7 @@ namespace matplot {
     }
 
     class axis_type &axis_type::color(std::string_view c) {
-        color(string_to_color(c));
+        color(to_array(c));
         return *this;
     }
 

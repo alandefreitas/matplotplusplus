@@ -152,6 +152,16 @@ namespace matplot {
         */
         virtual void tag(std::string_view tag_name);
 
+        /** Check whether the object is visible
+
+            The axes leaves a hidden object out of the plot. Its legend entry
+            stays. Objects that can be hidden override this function. This
+            implementation returns true.
+
+            @return True if the object is drawn
+        */
+        virtual bool visible() const;
+
         /** Check whether the object is drawn in 3D
 
             @return True when the category is three_dimensional or

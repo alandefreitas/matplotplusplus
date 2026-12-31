@@ -786,13 +786,12 @@ namespace matplot {
 
             @return True if the surface is visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
 
         /** Set whether the surface is visible
 
-            A hidden surface sends empty data, so its contours are not drawn
-            either. To hide only the surface, use surface_visible(). The figure
-            is redrawn.
+            The contours of a hidden surface are not drawn either. To hide only
+           the surface, use surface_visible(). The figure is redrawn.
 
             @param visible True to show the surface, false to hide it
             @return Reference to this object, so calls can be chained
@@ -929,6 +928,12 @@ namespace matplot {
         size_t create_line_index();
 
       protected:
+        /** Check if the plot has one element for each row
+
+            @return True for waterfalls and fences
+        */
+        bool has_row_plots() const;
+
         /** Set the z limits to the range of the Z data */
         void update_z_limits();
 

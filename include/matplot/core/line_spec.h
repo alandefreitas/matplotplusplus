@@ -68,15 +68,15 @@ namespace matplot {
             upward_pointing_triangle,
             /** Downward triangle, "v", gnuplot point type 10 */
             downward_pointing_triangle,
-            /** Right triangle, with no gnuplot point type */
+            /** Right triangle, ">" */
             right_pointing_triangle,
-            /** Left triangle, with no gnuplot point type */
+            /** Left triangle, "<" */
             left_pointing_triangle,
             /** Pentagram, "p" or "pentagram", gnuplot point type 14 */
             pentagram,
-            /** Hexagram, "h" or "hexagram", with no gnuplot point type */
+            /** Hexagram, "h" or "hexagram" */
             hexagram,
-            /** Custom marker, with no gnuplot point type */
+            /** Custom marker, the first character of `custom_marker` */
             custom,
         };
 
@@ -123,7 +123,7 @@ namespace matplot {
         template <class T>
         line_spec(Pointer<T> parent, std::string_view expr)
             : line_spec(expr) {
-            touch_function_ = [parent]() { parent->touch(); };
+            owner_.touch = [parent]() { parent->touch(); };
         }
 
       public:
@@ -131,13 +131,15 @@ namespace matplot {
 
             The result goes after the data in a gnuplot plot command, for
             example
-            `linecolor rgb "red" dashtype 1 linewidth 0.5 pointsize 1 pointtype 6`.
-            The "linecolor" option uses the line color, the marker color or the
-            marker face color, depending on `sty`. The dashtype and line width
-            are added for `sty` values with a line, and the point size for
+            `linecolor rgb "red" dashtype 1 linewidth 0.5 pointsize 1 pointtype
+           6`. The "linecolor" option uses the line color, the marker color or
+           the marker face color, depending on `sty`. The dashtype and line
+           width are added for `sty` values with a line, and the point size for
             `sty` values with markers. The point size is the marker size
-            divided by 6, or by 10 for the marker face. Markers without a
-            gnuplot point type, such as custom markers, get type -1.
+            divided by 6, or by 10 for the marker face. The hexagram, the
+            left and right triangles and custom markers use a character as the
+            point type. A style without
+            a marker has type -1.
 
             @param sty Parts of the style to write
             @param include_style True to start with the gnuplot style, such
@@ -153,19 +155,16 @@ namespace matplot {
             The characters are read from left to right:
             - "-", "--", ":" and "-." set the line style
             - "+", "o", "*", ".", "x", "s" or "square", "d" or "diamond",
-              "^", "v" or "V", "p" or "pentagram", "h" or "hexagram" set
-              the marker style
-            - ">" and "<" set a custom marker with the text "▶" and "◀"
-            - The backends do not draw the markers of ">", "<", "h" and
-              "hexagram" yet
+              "^", "v" or "V", ">", "<", "p" or "pentagram", "h" or
+              "hexagram" set the marker style
             - "f" or "filled" sets a marker face, and also sets a circle
               marker and a solid line when neither is set
             - "b", "k", "r", "g", "y", "c", "m" and "w" set the line, marker
               and marker face colors from `char_to_color`, and mark them as
               chosen by the user
 
-            A style with no line and no non-custom marker gets a solid
-            line. Other characters are ignored.
+            A style with no line and no marker gets a solid line. Other
+           characters are ignored.
 
             @param expr Style string in gnuplot/MATLAB format
         */
@@ -174,8 +173,8 @@ namespace matplot {
         /** True if the line and marker can be drawn by one plot command
 
             The line and marker can be drawn together with the gnuplot
-            "linespoints" style when the style has a line and a non-custom
-            marker, and the line color, marker color and marker face color
+            "linespoints" style when the style has a line and a marker, and
+            the line color, marker color and marker face color
             are the same.
 
             @return True if one "linespoints" command can draw line and marker
@@ -195,10 +194,16 @@ namespace matplot {
         */
         bool has_non_custom_marker();
 
+        /** True if the style includes a marker
+
+            @return True if the marker style is not `marker_style::none`. A
+            custom marker also needs a text.
+        */
+        [[nodiscard]] bool has_marker() const;
+
         /** True if the style includes a marker face
 
-            @return True if the style has a non-custom marker and a marker
-            face
+            @return True if the style has a marker and a marker face
         */
         bool has_marker_face();
 
@@ -363,11 +368,9 @@ namespace matplot {
             - "+" for plus signs, "o" or "O" for circles, "*" for asterisks,
               "." for points, "x" or "X" for crosses, "s" or "S" for
               squares, "d" or "D" for diamonds, "^" for upward triangles,
-              "v" or "V" for downward triangles, "p" or "P" for pentagrams
-              and "h" or "H" for hexagrams
-            - ">" and "<" for a custom marker with the text "▶" and "◀"
-            - The backends do not draw the markers of ">", "<", "h" and "H"
-              yet
+              "v" or "V" for downward triangles, ">" for right triangles, "<"
+              for left triangles, "p" or "P" for pentagrams and "h" or "H"
+              for hexagrams
 
             Other strings, and empty ones, leave the marker unchanged. Full
             words such as "square" are not read.
@@ -397,18 +400,16 @@ namespace matplot {
 
         /** Text of the custom marker
 
-            `parse_string` and `marker_style` set "▶" for ">" and "◀" for
-            "<". The text is not drawn in the plot yet.
-
             @return Text of the custom marker, empty by default
         */
         [[nodiscard]] const std::string &custom_marker() const;
 
         /** Set the text of the custom marker
 
-            It has no effect on the plot yet.
+            With `marker_style::custom`, the plot draws the first character of
+            the text at each point.
 
-            @param custom_marker Text to draw for a custom marker
+            @param custom_marker Character to draw for a custom marker
         */
         void custom_marker(std::string_view custom_marker);
 
@@ -637,13 +638,15 @@ namespace matplot {
         void marker_face(bool marker_face);
 
       private:
-        // use labels for non-custom markers:
-        // set label '▶︎' at 2,2
-        // set label '◀' at 3,3
-        // set label '✶' at 4,4
-        // plot cos(x) with linespoints linecolor rgb "#000000" dashtype 3
-        // linewidth 3 linetype 4 unset label
-      private:
+        // Function that redraws the owner of the line specification. A copy
+        // has no owner, and an assignment keeps the owner it has.
+        struct owner_callback {
+            owner_callback() = default;
+            owner_callback(const owner_callback &) {}
+            owner_callback &operator=(const owner_callback &) { return *this; }
+            std::function<void()> touch;
+        };
+
         // Line
         std::array<float, 4> color_{0, 0, 0.447f, 0.741f};
         // Did the user provide a color or is the color just a placeholder
@@ -664,7 +667,7 @@ namespace matplot {
         bool marker_face_ = false;
 
         // Function to touch the parent element
-        std::function<void()> touch_function_;
+        owner_callback owner_;
     };
 
 } // namespace matplot

@@ -407,12 +407,11 @@ namespace matplot {
 
             @return True if the line is visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
 
         /** Set whether the line is visible
 
-            When false, data_string() writes no points, so the line draws
-            nothing. The figure is redrawn.
+            The figure is redrawn.
 
             @param visible True to show the line, false to hide it
             @return Reference to this object, so calls can be chained

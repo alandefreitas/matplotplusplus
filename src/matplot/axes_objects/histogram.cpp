@@ -8,6 +8,9 @@
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
 #include <sstream>
+#include <stdexcept>
+
+#include "internal.h"
 
 namespace matplot {
 
@@ -75,11 +78,13 @@ namespace matplot {
         ss << std::fixed;
         if (!is_polar()) {
             if (!stairs_only_) {
-                ss << " '-' with boxes fillstyle transparent solid 1.0";
+                ss << " '-' with boxes" + internal::edge_dashtype(edge_style_) +
+                          " fillstyle transparent solid 1.0";
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             } else {
-                ss << " '-' with boxes fillstyle empty";
+                ss << " '-' with boxes" + internal::edge_dashtype(edge_style_) +
+                          " fillstyle empty";
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             }
@@ -97,7 +102,8 @@ namespace matplot {
     }
 
     std::string histogram::legend_string(std::string_view title) {
-        return " keyentry with boxes fillstyle transparent solid 1.0 border "
+        return " keyentry with boxes" + internal::edge_dashtype(edge_style_) +
+               " fillstyle transparent solid 1.0 border "
                "rgb '" +
                to_string(edge_color_) + "' fillcolor '" +
                to_string(face_color_) + "' title \"" + escape(title) + "\"";
@@ -228,6 +234,12 @@ namespace matplot {
 
     void histogram::make_sure_data_is_preprocessed() {
         const bool data_is_ok = !values_.empty();
+        if (data_is_ok && bin_edges_.size() != values_.size() + 1) {
+            throw std::invalid_argument(
+                "a histogram with " + std::to_string(values_.size()) +
+                " values needs " + std::to_string(values_.size() + 1) +
+                " bin edges, not " + std::to_string(bin_edges_.size()));
+        }
         if (!data_is_ok) {
             // Without data there is nothing to bin, and no error
             if (data_.empty() &&
@@ -575,6 +587,10 @@ namespace matplot {
     std::vector<size_t>
     histogram::histogram_count(const std::vector<double> &data,
                                const std::vector<double> &edges) {
+        if (edges.size() < 2) {
+            throw std::invalid_argument(
+                "a histogram needs at least two bin edges");
+        }
         std::vector<size_t> bin_counts(edges.size() - 1, 0);
         for (const double &v : data) {
             // find first edge that does not compare less than v

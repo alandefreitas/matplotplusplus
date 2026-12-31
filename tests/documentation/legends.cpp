@@ -53,6 +53,14 @@ void layout() {
     // --8<-- [end:layout]
 }
 
+void outside() {
+    three_plots();
+    // --8<-- [start:outside]
+    auto l = ::matplot::legend({"sin(x)", "cos(x)", "sin(x) / 2"});
+    l->inside(false);
+    // --8<-- [end:outside]
+}
+
 void hide() {
     // --8<-- [start:hide]
     ::matplot::legend(false);
@@ -73,6 +81,12 @@ void save_pictures(const std::string &dir) {
     title("Bottom, three columns, no box");
     page_pictures::readable();
     f->save(dir + "/legend-layout.svg");
+
+    auto g = figure(true);
+    g->size(700, 350);
+    outside();
+    page_pictures::readable();
+    g->save(dir + "/legend-outside.svg");
 }
 
 int main() {
@@ -83,5 +97,7 @@ int main() {
     chosen_plots();
     figure_no_backend(true);
     layout();
+    figure_no_backend(true);
+    outside();
     hide();
 }

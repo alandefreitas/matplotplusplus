@@ -584,11 +584,10 @@ namespace matplot {
 
             @return True if the network is visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
         /** Set whether the network is visible
 
-            The value is stored but has no effect on the plot yet. The
-            figure is redrawn.
+            The figure is redrawn.
 
             @param visible True to show the network, false to hide it
             @return Reference to this object, so calls can be chained

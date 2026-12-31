@@ -85,6 +85,8 @@ namespace matplot {
         return axes_category() == axes_category::two_dimensional;
     }
 
+    bool axes_object::visible() const { return true; }
+
     bool axes_object::is_3d() {
         return axes_category() == axes_category::three_dimensional ||
                axes_category() == axes_category::three_dimensional_map;

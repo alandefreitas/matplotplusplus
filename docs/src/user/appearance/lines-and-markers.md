@@ -36,7 +36,10 @@ Join at most one line style, one marker and one color, in any order:
     | `d` | Diamond |
     | `^` | Triangle up |
     | `v` | Triangle down |
+    | `>` | Triangle right |
+    | `<` | Triangle left |
     | `p` | Pentagon |
+    | `h` | Six-pointed star |
 
 === "Colors"
 

@@ -1885,9 +1885,8 @@ namespace matplot {
 
         /** Set whether the colorbar uses a log scale
 
-            The scale is stored in the colorbar axis but the gnuplot log
-            scale command is commented out, so it has no effect on the plot
-            yet.
+            With a log scale, each power of ten takes the same part of the
+            colormap, and values that are zero or negative have no color.
 
             @param color_box_log_scale True for a log scale
         */
@@ -2870,6 +2869,24 @@ namespace matplot {
         */
         circles_handle pie(const std::vector<double> &x,
                            const std::vector<std::string> &labels);
+
+        /** Create a pie chart with a list of slice labels in braces
+
+            Without this function, two labels in braces, such as
+            `{"x", "y"}`, are also read as a pair of iterators.
+
+            @param x Size of each slice
+            @param labels Text after each slice; missing labels show the
+            percentage of the slice
+            @return Handle to the circles object
+        */
+        template <class T,
+                  class = std::enable_if_t<std::is_same_v<T, const char *>>>
+        circles_handle pie(const std::vector<double> &x,
+                           std::initializer_list<T> labels) {
+            return pie(x,
+                       std::vector<std::string>(labels.begin(), labels.end()));
+        }
 
         /** Create a scatter plot from x and y values
 
@@ -6465,6 +6482,20 @@ namespace matplot {
         void run_position_margin_command();
         std::tuple<double, double, double, double, double, double>
         calculate_margins();
+        // width and height in pixels of the area where the objects are drawn
+        std::array<double, 2> plot_area_size();
+        // fraction of the figure between these axes and what is above them
+        double room_above() const;
+        // room that the y label needs besides the room it has
+        double y_label_margin(double available);
+        // length of the longest tick number of the y axis
+        size_t y_tick_characters() const;
+        // whether a legend out of the axes is at their left or right
+        bool legend_is_at_side() const;
+        // limits with the same length for a unit in both axes
+        void fit_equal_axes();
+        // left, right, bottom and top room of a legend out of the axes
+        std::array<double, 4> outside_legend_margins() const;
         void run_title_command();
         void run_box_command();
         void run_grid_command();
@@ -6553,6 +6584,14 @@ namespace matplot {
 
         // {x, y, width, height}
         std::array<float, 4> position_{default_axes_position};
+
+        // axis(equal): limits of the data, and the last limits it set
+        std::optional<std::array<double, 4>> equal_axes_limits_{};
+        std::array<std::array<double, 2>, 2> fitted_limits_{};
+
+        // Range from 0 to 255 for the colors of an image
+        void image_color_range();
+        bool is_image_color_range_{false};
         std::array<float, 4> margin_{0.0, 0.0, 0.0, 0.0};
 
         // 3d view

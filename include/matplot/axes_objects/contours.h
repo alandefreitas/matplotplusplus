@@ -381,12 +381,11 @@ namespace matplot {
 
             @return True if the contours are visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
 
         /** Set whether the contours are visible
 
-            A hidden contour plot sends empty data, so nothing is drawn. The
-            figure is redrawn.
+            The figure is redrawn.
 
             @param visible True to show the contours, false to hide them
             @return Reference to this object, so calls can be chained

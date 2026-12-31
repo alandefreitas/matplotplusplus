@@ -341,7 +341,8 @@ namespace matplot {
 
         /** Set the line style of the bar edges
 
-            It has no effect on the plot yet.
+            Dashed, dotted and dash-dot edges change the plot. The color and
+            the width of the edges have their own functions.
 
             @param edge_style Line style for the edges of the bars
             @return Reference to this object, so calls can be chained
@@ -383,7 +384,7 @@ namespace matplot {
 
             @return True if the bars are visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
 
         /** Set whether the bars are visible
 

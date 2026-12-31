@@ -71,12 +71,17 @@ int main() {
     ax->title("one\ntwo");
     check(top(draw()) < top_of_one_line, "room for two lines", r->commands);
 
-    // unless the user moved the axes
+    // but axes that the user moved keep their place when the title fits
     ax->position({.13f, .11f, .775f, .7f});
     ax->title("one");
     const double top_of_moved_axes = top(draw());
     ax->title("one\ntwo");
     check(top(draw()) == top_of_moved_axes, "moved axes", r->commands);
+    ax->position({.13f, .11f, .775f, .85f});
+    ax->title("one");
+    const double top_of_tall_axes = top(draw());
+    ax->title("one\ntwo");
+    check(top(draw()) < top_of_tall_axes, "axes near the top", r->commands);
 
     // Labels of the vertices and edges of a graph
     auto g = ax->graph({{0, 1}});

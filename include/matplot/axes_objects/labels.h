@@ -293,10 +293,8 @@ namespace matplot {
 
             @return True if the labels are visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
         /** Set whether the labels are visible
-
-            It has no effect on the plot yet.
 
             @param visible True to show the labels, false to hide them
             @return Reference to this object, so calls can be chained

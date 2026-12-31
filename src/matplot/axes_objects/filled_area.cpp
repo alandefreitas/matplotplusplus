@@ -125,9 +125,14 @@ namespace matplot {
             }
             // send data
             for (size_t i = 0; i < stacked_data.size(); ++i) {
-                double base_value = base_value_at(base_data_, i);
-                ss << "    " << x_data_[i] << " " << base_value << " "
-                   << stacked_data[i] << "\n";
+                if (std::isfinite(stacked_data[i])) {
+                    double base_value = base_value_at(base_data_, i);
+                    ss << "    " << x_data_[i] << " " << base_value << " "
+                       << stacked_data[i] << "\n";
+                } else {
+                    // the area has a gap at a missing value
+                    ss << "    \n";
+                }
             }
             ss << "    e\n";
         }

@@ -583,30 +583,7 @@ namespace matplot {
 
     void axis(keyword_equal_type) { axis(gca(), equal); }
 
-    void axis(axes_handle ax, keyword_equal_type) {
-        if (ax->children().empty()) {
-            return;
-        }
-        float w = ax->width() * ax->parent()->width();
-        float h = ax->height() * ax->parent()->height();
-        auto [xmin, xmax, ymin, ymax] = ax->child_limits();
-        double xrange = xmax - xmin;
-        double yrange = ymax - ymin;
-        // new ranges that could make it proportional
-        // new xrange = w / factor that makes current xrange fit in there
-        // w / factor == xrange -> factor = w / xrange
-        double new_xrange = w * (yrange / h);
-        double new_yrange = h * (xrange / w);
-        if (new_xrange >= xrange) {
-            double size_increase = (new_xrange - xrange) / 2;
-            ax->x_axis().limits({xmin - size_increase, xmax + size_increase});
-            ax->y_axis().limits({ymin, ymax});
-        } else if (new_yrange >= yrange) {
-            double size_increase = (new_yrange - yrange) / 2;
-            ax->x_axis().limits({xmin, xmax});
-            ax->y_axis().limits({ymin - size_increase, ymax + size_increase});
-        }
-    }
+    void axis(axes_handle ax, keyword_equal_type) { ax->axis(equal); }
 
     void axis(keyword_tight_type) { axis(gca(), tight); }
 

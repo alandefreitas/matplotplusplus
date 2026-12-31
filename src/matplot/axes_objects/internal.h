@@ -2,10 +2,10 @@
 #define MATPLOTPLUSPLUS_AXES_OBJECTS_INTERNAL_H
 
 #include <algorithm>
+#include <matplot/core/line_spec.h>
 #include <matplot/util/common.h>
-#include <sstream>
+#include <stdexcept>
 #include <string>
-#include <string_view>
 
 namespace matplot::internal {
     /** Whether the first row of a matrix has values to plot
@@ -74,25 +74,43 @@ namespace matplot::internal {
         return result;
     }
 
-    /** The lines that end a data block of a data string, and nothing else
+    /** The gnuplot dash type of the edges of a box
 
-        A hidden object still sends its data blocks, because the plot command
-        expects them, but the blocks are empty.
-
-        @param data Data string of the object
-        @return The `e` lines of the data string, and nothing else
+        @param style Line style of the edges
+        @return Dash type option, or an empty text for a solid line
     */
-    inline std::string empty_blocks(std::string_view data) {
-        std::istringstream lines{std::string(data)};
-        std::string line;
-        std::string blocks;
-        while (std::getline(lines, line)) {
-            const size_t first = line.find_first_not_of(' ');
-            if (first != std::string::npos && line.substr(first) == "e") {
-                blocks += "e\n";
+    inline std::string edge_dashtype(const line_spec &style) {
+        switch (style.line_style()) {
+        case line_spec::line_style::dashed_line:
+            return " dashtype '--'";
+        case line_spec::line_style::dotted_line:
+            return " dashtype '.'";
+        case line_spec::line_style::dash_dot_line:
+            return " dashtype '-.'";
+        default:
+            return "";
+        }
+    }
+
+    /** Check that all rows of a matrix have the same number of values
+
+        Throws std::invalid_argument when they do not.
+
+        @param m Matrix
+        @param name Name of the matrix in the message
+    */
+    inline void require_equal_rows(const vector_2d &m,
+                                   const std::string &name) {
+        for (size_t i = 1; i < m.size(); ++i) {
+            if (m[i].size() != m[0].size()) {
+                throw std::invalid_argument(
+                    "all rows of " + name +
+                    " need the same number of values: the first one has " +
+                    std::to_string(m[0].size()) + " and row " +
+                    std::to_string(i + 1) + " has " +
+                    std::to_string(m[i].size()));
             }
         }
-        return blocks;
     }
 } // namespace matplot::internal
 

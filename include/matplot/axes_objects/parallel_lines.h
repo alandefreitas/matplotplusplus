@@ -190,15 +190,11 @@ namespace matplot {
 
         /** Check whether the parallel lines are visible
 
-            It has no effect on the plot yet.
-
             @return True if the lines are visible (default true)
         */
-        bool visible() const;
+        bool visible() const override;
 
         /** Set whether the parallel lines are visible
-
-            It has no effect on the plot yet.
 
             @param visible True to show the lines, false to hide them
             @return Reference to this object, so calls can be chained

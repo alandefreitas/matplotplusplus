@@ -197,8 +197,7 @@ namespace matplot {
         if (!line_spec_.user_color() && c_data_.empty()) {
             auto c = parent_->get_color_and_bump();
             line_spec_.color(c);
-        } else if (line_spec_.has_non_custom_marker() &&
-                   !line_spec_.user_color() &&
+        } else if (line_spec_.has_marker() && !line_spec_.user_color() &&
                    !line_spec_.marker_user_color()) {
             auto c = parent_->get_color_and_bump();
             line_spec_.marker_color(c);

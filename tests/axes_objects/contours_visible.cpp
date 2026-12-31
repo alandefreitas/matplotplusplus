@@ -47,7 +47,7 @@ size_t blocks(const std::string &data) {
     return n;
 }
 
-// A hidden contour plot sends one empty data block per layer, and nothing else
+// A hidden contour plot has no layer in the plot command and sends no data
 void check_visible() {
     v2 X = {{0, 1, 2}, {0, 1, 2}, {0, 1, 2}};
     v2 Y = {{0, 0, 0}, {1, 1, 1}, {2, 2, 2}};
@@ -55,6 +55,8 @@ void check_visible() {
 
     auto f = matplot::figure(true);
     auto ax = f->current_axes();
+    auto r = std::make_shared<recorder>();
+    f->backend(r);
     auto c = ax->contour(X, Y, Z);
 
     check(c->visible(), "contours are visible by default", "");
@@ -70,17 +72,10 @@ void check_visible() {
 
     c->visible(false);
     check(!c->visible(), "the contours are hidden", "");
-    const std::string hidden_plot = c->plot_string();
-    const std::string hidden_data = c->data_string();
-    check(count(hidden_plot, "'-'") == layers, "the layers are still there",
-          std::to_string(count(hidden_plot, "'-'")) + " instead of " +
-              std::to_string(layers));
-    check(value_lines(hidden_data) == 0, "the hidden contours send no data",
-          std::to_string(value_lines(hidden_data)));
-    check(blocks(hidden_data) == blocks(shown_data),
-          "each layer still has its data block",
-          std::to_string(blocks(hidden_data)) + " instead of " +
-              std::to_string(blocks(shown_data)));
+    r->commands.clear();
+    f->draw();
+    check(!contains(r->commands, "$data_"), "the hidden contours send no data",
+          r->commands);
 
     c->visible(true);
     check(c->plot_string() == shown_plot && c->data_string() == shown_data,

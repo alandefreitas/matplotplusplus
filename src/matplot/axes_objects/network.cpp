@@ -116,7 +116,7 @@ namespace matplot {
     }
 
     std::string network::legend_string(std::string_view title) {
-        if (line_spec_.has_line() && line_spec_.has_non_custom_marker()) {
+        if (line_spec_.has_line() && line_spec_.has_marker()) {
             return " keyentry " +
                    line_spec_.plot_string(
                        line_spec::style_to_plot::plot_line_and_marker) +
@@ -278,8 +278,7 @@ namespace matplot {
             // if user didn't set the color, get color from xlim
             auto c = parent_->get_color_and_bump();
             line_spec_.color(c);
-        } else if (line_spec_.has_non_custom_marker() &&
-                   !line_spec_.user_color() &&
+        } else if (line_spec_.has_marker() && !line_spec_.user_color() &&
                    !line_spec_.marker_user_color()) {
             auto c = parent_->get_color_and_bump();
             line_spec_.marker_color(c);

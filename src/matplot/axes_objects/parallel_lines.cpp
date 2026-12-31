@@ -8,6 +8,8 @@
 #include <matplot/util/regex.h>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
     parallel_lines::parallel_lines(class axes_type *parent)
         : axes_object(parent) {}
@@ -82,6 +84,7 @@ namespace matplot {
             // there is no data to plot, and no error
             return {};
         }
+        internal::require_equal_rows(data_, "the data");
         maybe_update_line_spec();
         /*
          * The ideal would be to use "with parallel",

@@ -1264,7 +1264,7 @@ namespace matplot {
             }
         }
 
-        return visible_ ? ss.str() : internal::empty_blocks(ss.str());
+        return ss.str();
     }
 
     bool contours::visible() const { return visible_; }
@@ -1650,6 +1650,7 @@ namespace matplot {
             }
             return;
         }
+        internal::require_equal_rows(Z_data_, "Z");
         if (X_data_.empty() || Y_data_.empty()) {
             initialize_x_y();
         } else {

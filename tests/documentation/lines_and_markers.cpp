@@ -65,8 +65,9 @@ void save_pictures(const std::string &dir) {
     subplot(1, 3, 0);
     style_rows({"-", "--", ":", "-."}, "Lines");
     subplot(1, 3, 1);
-    style_rows({"+", "o", "*", ".", "x", "s", "d", "^", "v", "p", "of"},
-               "Markers");
+    style_rows(
+        {"+", "o", "*", ".", "x", "s", "d", "^", "v", ">", "<", "p", "h", "of"},
+        "Markers");
     subplot(1, 3, 2);
     style_rows({"k", "r", "g", "b", "c", "m", "y"}, "Colors");
     page_pictures::readable();
