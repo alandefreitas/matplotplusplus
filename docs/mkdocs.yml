@@ -911,7 +911,6 @@ nav:
       - user/getting-started/index.md
       - Demos: user/getting-started/demos.md
       - Installation: user/getting-started/installation.md
-      - Bootstrap Script: user/getting-started/bootstrap.md
       - Basic Usage: user/getting-started/basic-usage.md
       - Migration Notes: user/getting-started/migration-notes.md
     - Common Scenarios:
@@ -987,6 +986,8 @@ nav:
     # A section, or the theme takes this index.md as the page of Reference and hides it
     - API:
       - reference/index.md
+    - Utilities:
+      - Bootstrap Script: reference/utilities/bootstrap.md
     - Research:
       - reference/research/index.md
       - Plotting Libraries: reference/research/plotting-libraries.md
@@ -1161,6 +1162,7 @@ plugins:
         user/community/report-an-issue.md: user/community/issues.md
         user/exporting/saving-manually.md: user/figures/figure-files.md#manual-saving
         user/exporting/saving-programatically.md: user/figures/figure-files.md
+        user/getting-started/bootstrap.md: reference/utilities/bootstrap.md
         user/integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md
         user/integration/cmake/embed-with-automatic-download.md: user/getting-started/installation.md
         user/integration/cmake/embed-with-cpmcmake.md: user/getting-started/installation.md

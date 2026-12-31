@@ -431,7 +431,7 @@ def check(options, recipes):
 
     if not tools.compiler and not options.dry_run:
         raise Failure(STEP, "there is no C++ compiler",
-                      "install one, open a new terminal and run the script again: %s#c17" % core.PAGE)
+                      "install one, open a new terminal and run the script again: %s#dependencies" % core.PAGE)
     if not tools.cmake:
         condition = ("If there is still no CMake %d.%d or later" if options.dry_run else
                      "There is no CMake %d.%d or later") % CMAKE_MINIMUM

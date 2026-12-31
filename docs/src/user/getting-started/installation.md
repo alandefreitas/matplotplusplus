@@ -1,7 +1,5 @@
 # Installation
 
-The [Bootstrap Script](bootstrap.md) does the steps of this page for you.
-
 ## Download
 
 === "Release"
@@ -17,114 +15,198 @@ The [Bootstrap Script](bootstrap.md) does the steps of this page for you.
 
     If you do not have Git, [install it](https://git-scm.com/downloads) or download the release instead.
 
-## Dependencies
-
-### C++17
-
-Matplot++ needs a compiler with C++17 support. Install the current compiler of your system:
+## Bootstrap Script
 
 === "Ubuntu"
 
     ```bash
-    sudo apt update
-    sudo apt install build-essential
+    python3 bootstrap.py
     ```
 
 === "macOS"
 
     ```bash
-    xcode-select --install
+    python3 bootstrap.py
     ```
 
 === "Windows"
 
-    Install [Visual Studio](https://visualstudio.microsoft.com) with the **Desktop development with C++** workload.
-
-### CMake 3.15+
-
-Check your version with `cmake --version`. The presets need CMake 3.21 or later.
-
-=== "Ubuntu"
-
-    ```bash
-    sudo apt update
-    sudo apt install cmake
+    ```powershell
+    python bootstrap.py
     ```
 
-    Or download the latest version from [cmake.org](https://cmake.org/download/).
+The script gets the missing tools and libraries, asking before it installs a tool, then builds and installs Matplot++. It needs [Python](https://www.python.org/downloads/) 3.8 or later.
 
-=== "macOS"
+!!! note
 
-    ```bash
-    brew install cmake
-    ```
+    After the script, you do not need the manual steps. At its end, the script says if Gnuplot needs one more step. Continue with [Usage](#usage).
 
-    `brew` comes from [Homebrew](https://brew.sh).
+## Manual Installation
 
-=== "Windows"
+### Dependencies
 
-    Download the latest version from [cmake.org](https://cmake.org/download/).
+=== "C++17"
 
-### Gnuplot 5.2.6+
+    Compiler of the library and of your program, with C++17 support.
 
-Gnuplot is required at runtime.
+    === "Ubuntu"
 
-=== "Ubuntu"
+        ```bash
+        sudo apt update
+        sudo apt install build-essential
+        ```
 
-    ```bash
-    sudo apt update
-    sudo apt install gnuplot
-    ```
+    === "macOS"
 
-    Or download the latest version from [www.gnuplot.info](http://www.gnuplot.info).
+        ```bash
+        xcode-select --install
+        ```
 
-=== "macOS"
+    === "Windows"
 
-    ```bash
-    brew install gnuplot
-    ```
+        Install [Visual Studio](https://visualstudio.microsoft.com) with the **Desktop development with C++** workload, or only its Build Tools:
 
-    Or download the latest version from [www.gnuplot.info](http://www.gnuplot.info).
+        ```powershell
+        winget install -e --id Microsoft.VisualStudio.2022.BuildTools --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+        ```
 
-=== "Windows"
+=== "CMake"
 
-    Download Gnuplot from [www.gnuplot.info](http://www.gnuplot.info) and install it.
+    Build system of the library: version 3.15 or later, and 3.21 or later for the presets. Check yours with `cmake --version`.
 
-    If you're using the Gnuplot installer, make sure you mark the option "Add application directory to your PATH environment variable".
+    === "Ubuntu"
 
-    If the Matplot++ examples don't display without console errors and gnuplot running, try to re-install Gnuplot with the wxt terminal.
+        ```bash
+        sudo apt update
+        sudo apt install cmake
+        ```
 
-### Optional Dependencies
+        Or download the latest version from [cmake.org](https://cmake.org/download/).
 
-The build also looks for these libraries, which `imread`, `imwrite`, and `imshow` of a file use to read and write images. None of them is required, and Gnuplot writes the files of [`save`](../figures/figure-files.md) without them. You can see them in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
+    === "macOS"
 
-| Library      | Used for                                        | Ubuntu                        | macOS         | Windows                                             |
-|--------------|-------------------------------------------------|-------------------------------|---------------|-----------------------------------------------------|
-| JPEG         | `.jpg` images                                   | `libjpeg-dev`                 | `jpeg-turbo`  | [libjpeg-turbo](https://libjpeg-turbo.org)          |
-| TIFF         | `.tif` images                                   | `libtiff-dev`                 | `libtiff`     | [LibTIFF](https://libtiff.gitlab.io/libtiff/)       |
-| ZLIB         | Needed for PNG                                  | `zlib1g-dev`                  | Part of macOS | [zlib](https://zlib.net)                            |
-| PNG          | `.png` images                                   | `libpng-dev`                  | `libpng`      | [libpng](http://www.libpng.org/pub/png/libpng.html) |
-| LAPACK, BLAS | CImg functions that Matplot++ does not call     | `liblapack-dev` `libblas-dev` | Part of macOS | [LAPACK](https://www.netlib.org/lapack/)            |
-| FFTW         | CImg functions that Matplot++ does not call     | `libfftw3-dev`                | `fftw`        | [FFTW](https://www.fftw.org/install/windows.html)   |
+        ```bash
+        brew install cmake
+        ```
 
-To install all of them:
+        `brew` comes from [Homebrew](https://brew.sh).
 
-=== "Ubuntu"
+    === "Windows"
 
-    ```bash
-    sudo apt update
-    sudo apt install libjpeg-dev libtiff-dev zlib1g-dev libpng-dev liblapack-dev libblas-dev libfftw3-dev
-    ```
+        ```powershell
+        winget install -e --id Kitware.CMake
+        ```
 
-=== "macOS"
+        Then open a new terminal.
 
-    ```bash
-    brew install jpeg-turbo libtiff libpng fftw
-    ```
+        Or download the latest version from [cmake.org](https://cmake.org/download/).
 
-=== "Windows"
+=== "Gnuplot"
 
-    There is no single command. Use the links in the table. For the image formats, set the environment variable `CMAKE_PREFIX_PATH` to the directories of the libraries, separated by `;`. CMake needs it to build Matplot++ and also to build your project.
+    Program that draws the figures, required at runtime: version 5.2.6 or later.
+
+    === "Ubuntu"
+
+        ```bash
+        sudo apt update
+        sudo apt install gnuplot
+        ```
+
+        Or download the latest version from [www.gnuplot.info](http://www.gnuplot.info).
+
+    === "macOS"
+
+        ```bash
+        brew install gnuplot
+        ```
+
+        Or download the latest version from [www.gnuplot.info](http://www.gnuplot.info).
+
+    === "Windows"
+
+        ```powershell
+        winget install -e --id gnuplot.gnuplot
+        ```
+
+        Then add the directory of Gnuplot to the `PATH`, and open a new terminal:
+
+        ```powershell
+        [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";C:\Program Files\gnuplot\bin", "User")
+        ```
+
+        Or download Gnuplot from [www.gnuplot.info](http://www.gnuplot.info) and install it.
+
+        * **PATH**: in the installer of the download, mark the option "Add application directory to your PATH environment variable".
+        * **Terminal**: if the Matplot++ examples don't display without console errors and gnuplot running, try to re-install Gnuplot with the wxt terminal.
+
+=== "Image Files"
+
+    Libraries that `imread`, `imwrite`, and `imshow` of a file use for `.jpg`, `.png`, and `.tif` images. The build requires all four.
+
+    | Library | Used for       | Windows download                                    |
+    |---------|----------------|-----------------------------------------------------|
+    | JPEG    | `.jpg` images  | [libjpeg-turbo](https://libjpeg-turbo.org)          |
+    | TIFF    | `.tif` images  | [LibTIFF](https://libtiff.gitlab.io/libtiff/)       |
+    | ZLIB    | Needed for PNG | [zlib](https://zlib.net)                            |
+    | PNG     | `.png` images  | [libpng](http://www.libpng.org/pub/png/libpng.html) |
+
+    === "Ubuntu"
+
+        ```bash
+        sudo apt update
+        sudo apt install libjpeg-dev libtiff-dev zlib1g-dev libpng-dev
+        ```
+
+    === "macOS"
+
+        ```bash
+        brew install jpeg-turbo libtiff libpng
+        ```
+
+        ZLIB is part of macOS.
+
+    === "Windows"
+
+        The [Bootstrap Script](#bootstrap-script) is the way to get the four libraries on Windows: it downloads and builds them. The downloads of zlib and libpng in the table are source code.
+
+        The other way is a build without them. This command takes the place of the first command of [Build](#build):
+
+        ```powershell
+        cmake --preset dist -D MATPLOTPP_WITH_IMAGE_FILES=OFF
+        ```
+
+        If you have the four libraries already, list their directories in `CMAKE_PREFIX_PATH`, separated by `;`. CMake needs it to build Matplot++ and also to build your project.
+
+        ```powershell
+        [Environment]::SetEnvironmentVariable("CMAKE_PREFIX_PATH", "C:/path/to/jpeg;C:/path/to/tiff;C:/path/to/zlib;C:/path/to/png;" + [Environment]::GetEnvironmentVariable("CMAKE_PREFIX_PATH", "User"), "User")
+        ```
+
+        Then open a new terminal.
+
+    **Without image files**: the option `-D MATPLOTPP_WITH_IMAGE_FILES=OFF`, in the command that configures the build, leaves the four libraries out. Then `imread`, `imwrite`, and `imshow` of a file need the program [ImageMagick](https://imagemagick.org) for `.jpg`, `.png`, and `.tif` files. Without it, `imread` returns an empty image and `imwrite` throws an exception. `.bmp` files work without it, and Gnuplot still writes the files of [`save`](../figures/figure-files.md).
+
+=== "Optional"
+
+    Libraries for CImg functions that Matplot++ does not call. The build uses the ones it finds, as listed in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
+
+    === "Ubuntu"
+
+        ```bash
+        sudo apt update
+        sudo apt install liblapack-dev libblas-dev libfftw3-dev
+        ```
+
+    === "macOS"
+
+        ```bash
+        brew install fftw
+        ```
+
+        LAPACK and BLAS are part of macOS.
+
+    === "Windows"
+
+        There is no single command. Download [LAPACK](https://www.netlib.org/lapack/), which includes BLAS, and [FFTW](https://www.fftw.org/install/windows.html).
 
 ??? note "System versions of the bundled libraries"
 
@@ -161,7 +243,7 @@ To install all of them:
 
         Download GLFW3 from [https://www.glfw.org](https://www.glfw.org).
 
-## Build
+### Build
 
 === "CMake 3.21+"
 
@@ -187,7 +269,7 @@ The `debug` and `release` presets also build the tests and examples, for contrib
     cmake --preset dist -DCMAKE_CXX_COMPILER=g++
     ```
 
-## Install
+### Install
 
 === "Ubuntu"
 
@@ -211,7 +293,19 @@ The `debug` and `release` presets also build the tests and examples, for contrib
 
 If you built without presets, replace `build/dist` with `build`.
 
-Only if you installed the library outside the default directory, set the variable `matplot_ROOT` to that directory:
+## Usage
+
+In your project, find the package and link to the target `Matplot++::matplot`:
+
+```cmake title="CMakeLists.txt"
+--8<-- "tests/integration/CMakeLists.txt:project"
+```
+
+```cpp title="main.cpp"
+--8<-- "tests/integration/main.cpp:program"
+```
+
+If the library is not in the default directory of your system, set the variable `matplot_ROOT` to that directory:
 
 === "Ubuntu"
 
@@ -233,24 +327,12 @@ Only if you installed the library outside the default directory, set the variabl
 
 Then open a new terminal.
 
-## Usage
-
-In your project, find the package and link to the target `Matplot++::matplot`:
-
-```cmake title="CMakeLists.txt"
---8<-- "tests/integration/CMakeLists.txt:project"
-```
-
-```cpp title="main.cpp"
---8<-- "tests/integration/main.cpp:program"
-```
-
-## Where to Go Next
+### Next Steps
 
 * [Basic Usage](basic-usage.md): build this program, add to it, and save the plot.
 * [Demos](demos.md): see what else you can draw.
 
-## Give It a Star
+## Star
 
 If you like this project, give it a star.
 

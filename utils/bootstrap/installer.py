@@ -151,7 +151,8 @@ def steps(options):
     if core.THIRD_PARTY in Path(cmake).parents:
         say("", "The CMake of this run is %s." % cmake)
     if not (found.gnuplot or options.dry_run):
-        say("", "Warning: Gnuplot is missing. The library needs it to draw: %s#gnuplot-526" % core.PAGE)
+        say("", "Warning: Gnuplot is missing. The library needs it to draw: see the tab "
+                "Gnuplot of %s#dependencies" % core.PAGE)
     elif found.gnuplot and SYSTEM == "windows" and not shutil.which("gnuplot"):
         say("", "Add the directory of Gnuplot to the PATH: " + os.path.dirname(found.gnuplot))
 

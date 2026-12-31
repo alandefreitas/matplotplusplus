@@ -313,7 +313,7 @@ An image can have up to four matrices. If it has only one matrix, it is represen
 
     We use the CImg library [@tschumperle2020] to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries.
 
-    * **Linked libraries.** The build looks for the JPEG [@ijg2020], TIFF [@leffler2020], ZLIB [@gailly2020], PNG [@schalnat2020], LAPACK [@angerson1990], BLAS [@kagstrom2020], and FFTW [@frigo1998] libraries. It links the [optional libraries](../getting-started/installation.md#optional-dependencies) that it finds to **Matplot++**.
+    * **Linked libraries.** The build needs the JPEG [@ijg2020], TIFF [@leffler2020], ZLIB [@gailly2020], and PNG [@schalnat2020] [libraries](../getting-started/installation.md#dependencies), and also links LAPACK [@angerson1990], BLAS [@kagstrom2020], and FFTW [@frigo1998] to **Matplot++** if it finds them.
     * **Other libraries.** CImg can also use OpenCV [@intel2020], X11 [@xorg2020], OpenEXR [@kainz2003], and Magick++ [@imagemagick2020], but **Matplot++** does not link them today.
 
 **Matplot++** includes a few convenience functions to manipulate matrices with images: `imread`, `rgb2gray`, `gray2rgb`, `imresize`, and `imwrite`. All these functions work with lists of matrices.

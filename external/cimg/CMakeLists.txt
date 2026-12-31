@@ -63,8 +63,8 @@ if (MATPLOTPP_WITH_IMAGE_FILES)
         "Matplot++ needs JPEG, TIFF, ZLIB and PNG to read and write image files. "
         "Not found: ${missing}.\n"
         "Run `python3 bootstrap.py` in the root of Matplot++ to get them, or set "
-        "-DMATPLOTPP_WITH_IMAGE_FILES=OFF to build without imread, imwrite and "
-        "imshow of files.")
+        "-DMATPLOTPP_WITH_IMAGE_FILES=OFF to build without them. Then .jpg, .png "
+        "and .tif files need the program ImageMagick.")
   endif()
 
   target_compile_definitions(cimg INTERFACE

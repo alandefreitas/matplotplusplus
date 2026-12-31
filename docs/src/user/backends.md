@@ -20,7 +20,7 @@ flowchart TD
 
 The experimental OpenGL backend is not the default, and CI does not build it. To use it:
 
-1. Set the CMake option `MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND` to build the extra target `matplot_opengl`. See [the dependencies it needs](getting-started/installation.md#optional-dependencies).
+1. Set the CMake option `MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND` to build the extra target `matplot_opengl`. See [the dependencies it needs](getting-started/installation.md#dependencies).
 2. Link your program to that target.
 3. Create the figure with `figure<backend::opengl>(true)`.
 

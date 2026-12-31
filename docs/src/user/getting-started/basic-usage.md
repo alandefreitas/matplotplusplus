@@ -104,7 +104,7 @@ More in [Plot Updates](../data/plot-updates.md).
 
 | Symptom | Cause | Fix |
 |--------------|-----|------------|
-| The console says that `gnuplot` is not found, or `Opening the gnuplot failed` | Matplot++ draws with [Gnuplot](installation.md#gnuplot-526), and it is not installed or not in your `PATH` | Install it, then open a new terminal |
+| The console says that `gnuplot` is not found, or `Opening the gnuplot failed` | Matplot++ draws with Gnuplot, and it is not installed or not in your `PATH`. See the tab **Gnuplot** of [Dependencies](installation.md#dependencies) | Install it, then open a new terminal |
 | Nothing appears and the program waits, or the plot is drawn as text in the console | This Gnuplot cannot open windows: on a server, in a container, with the package `gnuplot-nox`, or because the variable `GNUTERM` names another terminal | [Save the plot to a file](#figure-file), or use a Gnuplot with the `qt` or `wxt` terminal |
 | The window closes right away | The program ended before you saw it | Call `matplot::show();` at the end |
 | `show()` does not wait | The program has no console input, as in the output panel of some editors | Run it in a terminal |
