@@ -7,7 +7,9 @@
 
 """Write the page Release Notes from the releases on GitHub. docs/build.py calls `write_page`.
 
-The notes are the HTML that GitHub renders, so they look as they do there.
+The notes are the HTML that GitHub renders, so they look as they do there. The page
+shows the paragraphs before the first heading. The rest, with each change, is in a box
+that the reader opens.
 
 The last download is kept in build/releases.json and used when GitHub cannot be
 reached. Without it, the page only links to the releases. When `CI` is set, a
@@ -66,6 +68,10 @@ def html_of(body, tag):
     ids = re.compile(r'( id="| href="#| aria-describedby=")(?:user-content-)?')
     body = TAG.sub(lambda element: ids.sub(lambda m: m[1] + tag + "-", element[0]), body)
     # MathJax would read `$$` in the notes as math
+    start = re.search(r"(?:<div[^>]*>\s*)?<h[1-6]\b", body)
+    if start:
+        body = '%s<details class="note"><summary>Changes in %s</summary>%s</details>' % (
+            body[:start.start()], tag, body[start.start():])
     return '<div class="release tex2jax_ignore">%s</div>' % body.strip().replace("\n", "&#10;")
 
 
