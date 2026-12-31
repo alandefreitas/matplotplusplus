@@ -79,7 +79,7 @@ namespace matplot {
             first = false;
             res += " '-' with boxes linewidth " + num2str(line_width_) +
                    internal::edge_dashtype(edge_style_) +
-                   " fillstyle transparent solid 1.0 border rgb '" +
+                   internal::fill_style(face_colors_[i]) + "border rgb '" +
                    to_string(edge_color_) + "'";
 
             res += " fillcolor '" + to_string(face_colors_[i]) + "'";
@@ -92,8 +92,7 @@ namespace matplot {
         for (size_t i = 0; i < ys_.size(); ++i) {
             res += " keyentry with boxes" +
                    internal::edge_dashtype(edge_style_) +
-                   " fillstyle transparent solid 1.0 "
-                   "border rgb '" +
+                   internal::fill_style(face_colors_[i]) + "border rgb '" +
                    to_string(edge_color_) + "' fillcolor '" +
                    to_string(face_colors_[i]) + "' title \"" + escape(title) +
                    "\"";

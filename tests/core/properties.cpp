@@ -178,6 +178,30 @@ void objects() {
                    "\"@\""),
           "custom marker");
 
+    // The band above the last level has the color of that level
+    check(!contains(commands([](axes_handle ax) {
+                        auto [X, Y] = meshgrid(linspace(-3, 3, 30));
+                        auto Z = transform(X, Y, [](double x1, double x2) {
+                            return x1 * x1 + x2 * x2;
+                        });
+                        ax->contourf(X, Y, Z, std::vector<double>{2, 4, 6});
+                    }),
+                    "e+250"),
+          "filled contour with values above the last level");
+
+    // The transparency of files other than SVG comes from the fill style
+    check(contains(commands([](axes_handle ax) {
+                       ax->bar(y)->face_color({0.25f, 1.f, 0.f, 0.f});
+                   }),
+                   "transparent solid 0.75"),
+          "transparent bars");
+    check(contains(commands([](axes_handle ax) { ax->hist(y); }),
+                   "transparent solid 0.6"),
+          "transparent histogram");
+    check(contains(commands([](axes_handle ax) { ax->bar(y); }),
+                   "transparent solid 1 "),
+          "opaque bars");
+
     check(contains(commands([](axes_handle ax) {
                        ax->bar(y)->edge_style(line_spec("--"));
                    }),

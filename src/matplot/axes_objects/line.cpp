@@ -10,6 +10,8 @@
 #include <numeric>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
     line::line(class axes_type *parent) : axes_object(parent) {}
 
@@ -112,7 +114,7 @@ namespace matplot {
                        style == line_spec::style_to_plot::plot_line_only) {
                 str = " '-' with filledcurves " +
                       line_spec_.plot_string(style, false) +
-                      " fillstyle transparent solid 1.0 noborder";
+                      internal::fill_style(line_spec_.color()) + "noborder";
             } else {
                 str = " '-' " + line_spec_.plot_string(style, true);
             }
@@ -165,10 +167,10 @@ namespace matplot {
         // points have markers, one value per marker. Missing values use the
         // first one.
         auto marker_value = [&](const auto &values, size_t i, size_t index) {
-            const size_t k = !markers_are_automatic &&
-                                     values.size() < y_data_.size()
-                                 ? i
-                                 : index;
+            const size_t k =
+                !markers_are_automatic && values.size() < y_data_.size()
+                    ? i
+                    : index;
             return k < values.size() ? values[k] : values[0];
         };
 

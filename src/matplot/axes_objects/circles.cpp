@@ -9,6 +9,8 @@
 #include <matplot/util/common.h>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
     namespace {
         double value_or_default(const std::vector<double> &v, size_t index,
@@ -59,8 +61,9 @@ namespace matplot {
         str += color_.empty() ? "\"" + to_string(face_color_) + "\""
                               : " variable ";
         str += " linewidth " + num2str(line_width_) +
-               " fillstyle transparent solid 1.0 border linecolor '" +
-               to_string(line_color_) + "'";
+               (color_.empty() ? internal::fill_style(face_color_)
+                               : " fillstyle transparent solid 1.0 ") +
+               "border linecolor '" + to_string(line_color_) + "'";
         if (labels_) {
             str += ", " + labels_->plot_string();
         }

@@ -7,6 +7,8 @@
 #include <matplot/core/axes_type.h>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
     namespace {
         // One base value applies to all points. Missing values are 0.
@@ -54,8 +56,8 @@ namespace matplot {
 
         // plot fill curve
         std::string res = "'-' with filledcurve linecolor rgb \"" +
-                          to_string(face_color_) +
-                          "\" fillstyle transparent solid 1.0 noborder";
+                          to_string(face_color_) + "\"" +
+                          internal::fill_style(face_color_) + "noborder";
 
         // plot base line
         if (plot_base_line_ && line_spec_.has_line()) {
@@ -78,7 +80,7 @@ namespace matplot {
             line_spec_.has_line()
                 ? "border rgb '" + to_string(line_spec_.color()) + "'"
                 : "noborder";
-        return " keyentry with boxes fillstyle transparent solid 1.0 " +
+        return " keyentry with boxes" + internal::fill_style(face_color_) +
                border + " fillcolor '" + to_string(face_color_) + "' title \"" +
                escape(title) + "\"";
     }

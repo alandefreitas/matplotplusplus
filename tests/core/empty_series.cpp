@@ -44,10 +44,9 @@ void check_empty_series_legend() {
     ax->plot(v1{1, 2, 3});
     ax->legend({"empty", "data"});
     f->draw();
-    const std::vector<std::string> entries =
-        legend_entries(backend->commands);
-    check(entries == std::vector<std::string>{"empty 0x000071BC",
-                                              "data 0x00D85218"},
+    const std::vector<std::string> entries = legend_entries(backend->commands);
+    check(entries ==
+              std::vector<std::string>{"empty 0x000071BC", "data 0x00D85218"},
           "legend of an empty series: the names and the colors",
           backend->commands);
     check(contains(backend->commands,
@@ -98,7 +97,7 @@ void check_area_legend() {
     ax->legend({"area"});
     f->draw();
     check(contains(backend->commands,
-                   "keyentry with boxes fillstyle transparent solid 1.0 "
+                   "keyentry with boxes fillstyle transparent solid 1 "
                    "border rgb 'black' fillcolor 'red' title \"area\""),
           "legend of an area: a box", backend->commands);
 
@@ -106,7 +105,7 @@ void check_area_legend() {
     a->line_spec(matplot::line_spec("o"));
     f->draw();
     check(contains(backend->commands,
-                   "solid 1.0 noborder fillcolor 'red' title \"area\""),
+                   "solid 1 noborder fillcolor 'red' title \"area\""),
           "legend of an area without a line: no border", backend->commands);
 }
 

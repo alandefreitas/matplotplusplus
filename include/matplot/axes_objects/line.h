@@ -5,13 +5,13 @@
 #ifndef MATPLOTPLUSPLUS_LINE_H
 #define MATPLOTPLUSPLUS_LINE_H
 
-#include <matplot/detail/config.h>
+#include <array>
 #include <matplot/core/axes_object.h>
 #include <matplot/core/figure_type.h>
 #include <matplot/core/line_spec.h>
+#include <matplot/detail/config.h>
 #include <matplot/util/concepts.h>
 #include <matplot/util/handle_types.h>
-#include <array>
 
 namespace matplot {
     class axes_type;
@@ -78,7 +78,7 @@ namespace matplot {
             an axes_type pointer
         */
         template <class... Args>
-        line(const axes_handle &parent, Args &&... args)
+        line(const axes_handle &parent, Args &&...args)
             : line(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~line() = default;
@@ -357,8 +357,8 @@ namespace matplot {
 
         /** Set whether the line is drawn as a filled area
 
-            The line element is drawn with filledcurves and the fillstyle
-            transparent solid 1.0 noborder. When the line and markers are
+            The line element is drawn with filledcurves, with the transparency
+            of the line color and no border. When the line and markers are
             otherwise drawn together, they become separate elements.
             impulse() takes precedence over this value. The figure is
             redrawn.

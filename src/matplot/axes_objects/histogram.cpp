@@ -17,10 +17,10 @@ namespace matplot {
     namespace {
         // round_polar_max() is undefined for an empty or null range
         double polar_max(const std::vector<double> &values) {
-            const double max_value = values.empty()
-                                         ? 0.
-                                         : *std::max_element(values.begin(),
-                                                             values.end());
+            const double max_value =
+                values.empty()
+                    ? 0.
+                    : *std::max_element(values.begin(), values.end());
             return max_value > 0. ? round_polar_max(max_value) : 1.;
         }
     } // namespace
@@ -46,8 +46,8 @@ namespace matplot {
                          const std::vector<double> &data,
                          const std::vector<double> &edges,
                          enum histogram::normalization normalization_alg)
-        : axes_object(parent), data_(data),
-          bin_edges_(edges), binning_mode_{binning_mode_type::use_fixed_edges},
+        : axes_object(parent), data_(data), bin_edges_(edges),
+          binning_mode_{binning_mode_type::use_fixed_edges},
           normalization_{normalization_alg} {
         if (parent_->y_axis().limits_mode_auto()) {
             parent_->y_axis().limits({0, inf});
@@ -79,7 +79,7 @@ namespace matplot {
         if (!is_polar()) {
             if (!stairs_only_) {
                 ss << " '-' with boxes" + internal::edge_dashtype(edge_style_) +
-                          " fillstyle transparent solid 1.0";
+                          internal::fill_style(face_color_);
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             } else {
@@ -90,7 +90,8 @@ namespace matplot {
             }
         } else {
             if (!stairs_only_) {
-                ss << " '-' with filledcurves fillstyle transparent solid 1.0";
+                ss << " '-' with filledcurves" +
+                          internal::fill_style(face_color_);
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             } else {
@@ -103,7 +104,8 @@ namespace matplot {
 
     std::string histogram::legend_string(std::string_view title) {
         return " keyentry with boxes" + internal::edge_dashtype(edge_style_) +
-               " fillstyle transparent solid 1.0 border "
+               internal::fill_style(face_color_) +
+               "border "
                "rgb '" +
                to_string(edge_color_) + "' fillcolor '" +
                to_string(face_color_) + "' title \"" + escape(title) + "\"";
@@ -127,7 +129,8 @@ namespace matplot {
             constexpr double points_per_circle = 360;
             const double n_histogram_bins = bin_edges_.size() - 1.;
             // ensure at least one line segment (2 points) per petal.
-            const size_t points_per_bin = static_cast<size_t>(max(2.0, points_per_circle / n_histogram_bins));
+            const size_t points_per_bin = static_cast<size_t>(
+                max(2.0, points_per_circle / n_histogram_bins));
             if (!stairs_only_) {
                 for (size_t i = 0; i < values_.size(); ++i) {
                     // make a petal for each value
@@ -136,8 +139,8 @@ namespace matplot {
                     // theta = edge_end             rho = bin_value
                     // theta = edge_end             rho = 0
                     ss << "    " << bin_edges_[i] << "  " << 0 << "\n";
-                    auto arc_between_edges =
-                        linspace(bin_edges_[i], bin_edges_[i + 1], points_per_bin);
+                    auto arc_between_edges = linspace(
+                        bin_edges_[i], bin_edges_[i + 1], points_per_bin);
                     for (size_t j = 0; j < arc_between_edges.size(); ++j) {
                         ss << "    " << arc_between_edges[j] << "  "
                            << values_[i] << "\n";
@@ -150,8 +153,8 @@ namespace matplot {
                     // theta = edge_begin           rho = bin_value
                     // theta = edge_end             rho = bin_value
                     // theta = edge_end             rho = next bin value
-                    auto arc_between_edges =
-                        linspace(bin_edges_[i], bin_edges_[i + 1], points_per_bin);
+                    auto arc_between_edges = linspace(
+                        bin_edges_[i], bin_edges_[i + 1], points_per_bin);
                     for (size_t j = 0; j < arc_between_edges.size(); ++j) {
                         ss << "    " << arc_between_edges[j] << "  "
                            << values_[i] << "\n";
@@ -491,8 +494,10 @@ namespace matplot {
                 return iota(floor(minx) - .5 * binwidth, binwidth,
                             ceil(maxx) + .5 * binwidth);
             } else {
-                double minxi = binwidth * ceil(minx / binwidth) + 0.5 * binwidth;
-                double maxxi = binwidth * floor(maxx / binwidth) - 0.5 * binwidth;
+                double minxi =
+                    binwidth * ceil(minx / binwidth) + 0.5 * binwidth;
+                double maxxi =
+                    binwidth * floor(maxx / binwidth) - 0.5 * binwidth;
                 std::vector<double> edges = {minx};
                 auto mid = iota(minxi, binwidth, maxxi);
                 edges.insert(edges.end(), mid.begin(), mid.end());
@@ -517,8 +522,7 @@ namespace matplot {
     std::vector<double> histogram::sqrt_rule(const std::vector<double> &x,
                                              double minx, double maxx,
                                              bool hard_limits) {
-        size_t nbins =
-            static_cast<size_t>(std::max(ceil(sqrt(x.size())), 1.));
+        size_t nbins = static_cast<size_t>(std::max(ceil(sqrt(x.size())), 1.));
         if (!hard_limits) {
             double binwidth = (maxx - minx) / nbins;
             if (std::isfinite(binwidth)) {

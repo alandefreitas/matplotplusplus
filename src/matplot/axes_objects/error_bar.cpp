@@ -7,6 +7,8 @@
 #include <matplot/util/common.h>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
     error_bar::error_bar(class axes_type *parent) : line(parent) {}
 
@@ -66,7 +68,7 @@ namespace matplot {
                 color_array c = bar_color;
                 c[0] = filled_curve_alpha_;
                 res += "'-' with filledcurve linecolor rgb \"" + to_string(c) +
-                       "\" fillstyle transparent solid 1.0 noborder";
+                       "\"" + internal::fill_style(c) + "noborder";
             }
         } else if (has_x_bar) {
             res += "'-' with xerrorbars linecolor rgb \"" +

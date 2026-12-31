@@ -2,6 +2,7 @@
 #define MATPLOTPLUSPLUS_AXES_OBJECTS_INTERNAL_H
 
 #include <algorithm>
+#include <cmath>
 #include <matplot/core/line_spec.h>
 #include <matplot/util/common.h>
 #include <stdexcept>
@@ -72,6 +73,21 @@ namespace matplot::internal {
             }
         }
         return result;
+    }
+
+    /** The gnuplot fill style of a shape with a color
+
+        gnuplot takes the transparency from the color in SVG files and from
+        the fill style in the other files, so the command has both.
+
+        @param color Fill color as {alpha, red, green, blue}
+        @return Fill style option
+    */
+    inline std::string fill_style(const color_array &color) {
+        return " fillstyle transparent solid " +
+               num2str(std::round(std::clamp(1. - color[0], 0., 1.) * 1000.) /
+                       1000.) +
+               " ";
     }
 
     /** The gnuplot dash type of the edges of a box

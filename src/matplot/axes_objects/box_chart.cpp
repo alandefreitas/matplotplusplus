@@ -8,6 +8,8 @@
 #include <matplot/core/axes_type.h>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
     box_chart::box_chart(class axes_type *parent) : axes_object(parent) {}
 
@@ -41,11 +43,10 @@ namespace matplot {
                 res += ", ";
             }
             if (box_style_ == box_chart::box_style_option::filled) {
-                res += " '-' with boxplot fillstyle transparent solid 1.0 "
-                       "border rgb '" +
-                       to_string(edge_color_) + "' fillcolor '" +
-                       to_string(face_color_) + "' linewidth " +
-                       num2str(edge_width_) + " pointsize " +
+                res += " '-' with boxplot" + internal::fill_style(face_color_) +
+                       "border rgb '" + to_string(edge_color_) +
+                       "' fillcolor '" + to_string(face_color_) +
+                       "' linewidth " + num2str(edge_width_) + " pointsize " +
                        num2str(whisker_size_);
             } else {
                 res += " '-' with boxplot fillstyle solid 0.0 border rgb '" +

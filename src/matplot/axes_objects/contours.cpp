@@ -9,8 +9,8 @@
 #include <matplot/core/axes_type.h>
 #include <matplot/freestanding/plot.h>
 #include <matplot/util/common.h>
-#include <numeric>
 #include <matplot/util/regex.h>
+#include <numeric>
 #include <sstream>
 #include <unordered_set>
 
@@ -825,12 +825,16 @@ namespace matplot {
 
         // The color of a filled polygon. When the first level is the minimum
         // of the data, every band takes the color of its lower level.
-        // Otherwise, it is the level of the line around the polygon.
-        auto z_level = [&, &lowers = lower_levels,
-                        &uppers = upper_levels](size_t i, bool is_ll,
-                                                bool is_hole) {
+        // Otherwise, it is the level of the line around the polygon. The bands
+        // below the first level and above the last one have internal limits,
+        // so they take the color of the closest level.
+        const auto [first_level, last_level] =
+            std::minmax_element(levels_.begin(), levels_.end());
+        auto z_level = [&, first = *first_level, last = *last_level,
+                        &lowers = lower_levels, &uppers = upper_levels](
+                           size_t i, bool is_ll, bool is_hole) {
             if (_levels[0] != zmin_) {
-                return is_ll ? lowers[i] : uppers[i];
+                return std::clamp(is_ll ? lowers[i] : uppers[i], first, last);
             }
             if (is_hole) {
                 // a hole belongs to the band below or above
