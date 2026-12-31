@@ -127,6 +127,20 @@ namespace matplot {
         return res;
     }
 
+    std::vector<double> bars::positions() const {
+        size_t n = 0;
+        for (const auto &y : ys_) {
+            n = std::max(n, y.size());
+        }
+        std::vector<double> values;
+        values.reserve(n);
+        for (size_t i = 0; i < n; ++i) {
+            values.emplace_back(i < x_.size() ? x_[i]
+                                              : static_cast<double>(i + 1));
+        }
+        return values;
+    }
+
     double bars::x_minimum_difference() {
         double min_x_diff = 1.;
         if (x_.size() > 1) {

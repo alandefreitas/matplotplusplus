@@ -853,7 +853,30 @@ namespace matplot {
         if (is_polar()) {
             run_command("set polar");
         }
-        auto set_or_unset_axis = [this](class axis_type &ax,
+        // The labels need tick values. A chart with many bars has automatic
+        // ones, so its labels go to the bars, one for each.
+        const auto with_bar_ticks = [this](const class axis_type &source,
+                                           bool vertical_bars) {
+            class axis_type copy = source;
+            if (source.tick_values_manual() || !source.ticklabels_mode() ||
+                source.ticklabels().empty()) {
+                return copy;
+            }
+            for (const auto &child : children_) {
+                const auto *chart =
+                    dynamic_cast<const class bars *>(child.get());
+                if (chart && chart->vertical_orientation() == vertical_bars) {
+                    std::vector<double> ticks = chart->positions();
+                    ticks.resize(
+                        std::min(ticks.size(), source.ticklabels().size()));
+                    copy.tick_values_ = ticks;
+                    copy.tick_values_automatic_ = false;
+                    break;
+                }
+            }
+            return copy;
+        };
+        auto set_or_unset_axis = [this](const class axis_type &ax,
                                         const std::string &axis_name,
                                         bool minor_ticks = false) {
             // cb is the only axis we don't unset if tics are empty
@@ -956,9 +979,11 @@ namespace matplot {
                 run_command("unset colorbox");
             }
         } else {
-            set_or_unset_axis(x_axis_, "x", x_minor_grid_);
+            set_or_unset_axis(with_bar_ticks(x_axis_, true), "x",
+                              x_minor_grid_);
             set_or_unset_axis(x2_axis_, "x2", x_minor_grid_);
-            set_or_unset_axis(y_axis_, "y", y_minor_grid_);
+            set_or_unset_axis(with_bar_ticks(y_axis_, false), "y",
+                              y_minor_grid_);
             set_or_unset_axis(y2_axis_, "y2", y_minor_grid_);
 
             const bool is_map = azimuth_ == 0 && elevation_ == 90;

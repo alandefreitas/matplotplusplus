@@ -420,6 +420,12 @@ namespace matplot {
 
       public /* getters and setters bypassing the bars_spec */:
       private:
+        // Reads the positions of the bars for their labels
+        friend class axes_type;
+
+        // Positions of the bars, or of the groups of bars
+        std::vector<double> positions() const;
+
         // Limits along the axis with the bars and along the axis with their
         // values, which are x and y when the bars are vertical
         double position_max();

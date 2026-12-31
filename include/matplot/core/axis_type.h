@@ -291,6 +291,10 @@ namespace matplot {
             An empty list also clears the tick values and switches the axis to
             manual tick values.
 
+            The labels go to the tick_values() in order. With automatic tick
+            values, a bar chart uses one label for each bar, and other plots
+            do not use the labels.
+
             @param ticklabels Text of each tick label
             @return Reference to this object, so calls can be chained
         */

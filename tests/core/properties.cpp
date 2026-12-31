@@ -446,6 +446,48 @@ void settings_that_draw() {
     check(shown && !ax->minor_grid(), "minor grid");
 }
 
+// A chart with many bars has automatic ticks, but its labels still show
+void bar_labels() {
+    const std::vector<double> y(16, 1.);
+    std::vector<std::string> names;
+    for (size_t i = 0; i < y.size(); ++i) {
+        names.emplace_back("bar " + std::to_string(i + 1));
+    }
+
+    const auto first = [&](const std::string &axis) {
+        return "set " + axis + "tics (\"bar 1\" 1";
+    };
+    const auto vertical = commands([&](axes_handle ax) {
+        ax->bar(y);
+        ax->xticklabels(names);
+    });
+    check(contains(vertical, first("x")) &&
+              contains(vertical, "\"bar 16\" 16)"),
+          "labels of vertical bars", vertical);
+    const auto horizontal = commands([&](axes_handle ax) {
+        ax->bar(y)->vertical_orientation(false);
+        ax->yticklabels(names);
+    });
+    check(contains(horizontal, first("y")) &&
+              contains(horizontal, "\"bar 16\" 16)"),
+          "labels of horizontal bars", horizontal);
+    const auto with_x = commands([&](axes_handle ax) {
+        ax->bar(iota(10., 10., 160.), {y, y});
+        ax->xticklabels({"a", "b"});
+    });
+    check(contains(with_x, "set xtics (\"a\" 10, \"b\" 20)"),
+          "labels of groups of bars", with_x);
+    const auto chosen = commands([&](axes_handle ax) {
+        ax->bar(y);
+        ax->xticks({4., 8.});
+        ax->xticklabels({"a", "b"});
+    });
+    check(contains(chosen, "set xtics (\"a\" 4, \"b\" 8)"),
+          "labels at chosen ticks", chosen);
+    const auto unlabeled = commands([&](axes_handle ax) { ax->bar(y); });
+    check(!contains(unlabeled, "set xtics ("), "automatic ticks", unlabeled);
+}
+
 int main() {
     settings_that_draw();
     colors();
@@ -453,5 +495,6 @@ int main() {
     axes_settings();
     objects();
     uneven_data();
+    bar_labels();
     return failures;
 }
