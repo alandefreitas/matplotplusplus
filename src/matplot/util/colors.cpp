@@ -3,11 +3,14 @@
 //
 
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <matplot/util/colors.h>
-#include <vector>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 namespace matplot {
 
@@ -56,9 +59,12 @@ namespace matplot {
             return color::white;
         } else if (s == "none") {
             return color::none;
-        } else {
-            return color::black;
         }
+        throw std::invalid_argument(
+            "unknown color \"" + std::string(s) +
+            "\": use blue, black, red, green, yellow, cyan, magenta, white, "
+            "none, their letters b, k, r, g, y, c, m, w, n, or a hex color "
+            "such as #FF8800");
     }
 
     matplot::color char_to_color(char c) {
@@ -82,7 +88,9 @@ namespace matplot {
         case 'n':
             return color::none;
         default:
-            return color::black;
+            throw std::invalid_argument("unknown color code '" +
+                                        std::string(1, c) +
+                                        "': use b, k, r, g, y, c, m, w or n");
         }
     }
 
@@ -127,130 +135,33 @@ namespace matplot {
         throw std::logic_error("colors::to_array: could not find an array for color");
     }
 
-    std::array<float, 4> to_array(std::string_view s) {
-        if (s.size() == 1) {
-            return to_array(char_to_color(s[0]));
-        } else if (s == "blue") {
-            return to_array(color::blue);
-        } else if (s == "black") {
-            return to_array(color::black);
-        } else if (s == "red") {
-            return to_array(color::red);
-        } else if (s == "green") {
-            return to_array(color::green);
-        } else if (s == "yellow") {
-            return to_array(color::yellow);
-        } else if (s == "cyan") {
-            return to_array(color::cyan);
-        } else if (s == "magenta") {
-            return to_array(color::magenta);
-        } else if (s == "white") {
-            return to_array(color::white);
-        } else if (s == "none") {
-            return to_array(color::none);
-        } else {
-            // look for a color in the string
-            size_t rgb_begin = 0;
-            bool string_might_have_color = false;
-            bool has_alpha = false;
-            if (s.empty()) {
-                return {0, 0, 0, 0};
-            }
-            if (s[0] == '0' && s.size() > 1 && s[1] == 'x') {
-                string_might_have_color = true;
-                if (s.size() == 8) {
-                    // e.g. "0x000000"
-                    rgb_begin = 2;
-                    has_alpha = false;
-                } else if (s.size() == 10) {
-                    // e.g. "0x00000000"
-                    rgb_begin = 2;
-                    has_alpha = true;
-                }
-            } else if (s[0] == '#') {
-                string_might_have_color = true;
-                if (s.size() == 7) {
-                    // e.g. "#000000"
-                    rgb_begin = 1;
-                    has_alpha = false;
-                } else if (s.size() == 9) {
-                    // e.g. "#00000000"
-                    rgb_begin = 1;
-                    has_alpha = true;
-                }
-            } else if (s.size() == 6) {
-                string_might_have_color = true;
-                has_alpha = false;
-                rgb_begin = 0;
-            } else if (s.size() == 8) {
-                string_might_have_color = true;
-                has_alpha = true;
-                rgb_begin = 0;
-            }
-            if (string_might_have_color) {
-                constexpr char digits[] = "0123456789ABCDEF";
-                std::array<float, 4> result = {0, 0, 0, 0};
-                // check if all chars are valid
-                size_t alpha_extra = (has_alpha ? 2 : 0);
-                size_t color_substring_size = 6 + alpha_extra;
-                for (size_t i = rgb_begin; i < rgb_begin + color_substring_size;
-                     ++i) {
-                    const bool is_valid_hex =
-                        std::find(digits, digits + 16, toupper(s[i])) !=
-                        digits + 16;
-                    if (!is_valid_hex) {
-                        return result;
-                    }
-                }
-                // convert chars to float
-                uint8_t a = 0;
-                if (has_alpha) {
-                    uint8_t a1 = static_cast<uint8_t>(
-                        std::find(digits, digits + 16,
-                                  static_cast<uint8_t>(toupper(
-                                      static_cast<int>(s[rgb_begin + 0])))) -
-                        digits);
-                    uint8_t a2 = static_cast<uint8_t>(
-                        std::find(digits, digits + 16,
-                                  toupper(s[rgb_begin + 1])) -
-                        digits);
-                    a = (a1 << 4u) | a2;
-                }
-                uint8_t r1 = static_cast<uint8_t>(
-                    std::find(digits, digits + 16,
-                              toupper(s[rgb_begin + 0 + alpha_extra])) -
-                    digits);
-                uint8_t r2 = static_cast<uint8_t>(
-                    std::find(digits, digits + 16,
-                              toupper(s[rgb_begin + 1 + alpha_extra])) -
-                    digits);
-                uint8_t r = (r1 << 4u) | r2;
-                uint8_t g1 = static_cast<uint8_t>(
-                    std::find(digits, digits + 16,
-                              toupper(s[rgb_begin + 2 + alpha_extra])) -
-                    digits);
-                uint8_t g2 = static_cast<uint8_t>(
-                    std::find(digits, digits + 16,
-                              toupper(s[rgb_begin + 3 + alpha_extra])) -
-                    digits);
-                uint8_t g = (g1 << 4u) | g2;
-                uint8_t b1 = static_cast<uint8_t>(
-                    std::find(digits, digits + 16,
-                              toupper(s[rgb_begin + 4 + alpha_extra])) -
-                    digits);
-                uint8_t b2 = static_cast<uint8_t>(
-                    std::find(digits, digits + 16,
-                              toupper(s[rgb_begin + 5 + alpha_extra])) -
-                    digits);
-                uint8_t b = (b1 << 4u) | b2;
-                result[0] = static_cast<float>(a) / 255;
-                result[1] = static_cast<float>(r) / 255;
-                result[2] = static_cast<float>(g) / 255;
-                result[3] = static_cast<float>(b) / 255;
-                return result;
-            }
+    // The hex digits of a color, without their "0x" or "#" prefix
+    static std::string_view hex_digits(std::string_view s) {
+        if (s.substr(0, 2) == "0x") {
+            return s.substr(2);
         }
-        return {0, 0, 0, 0};
+        if (s.substr(0, 1) == "#") {
+            return s.substr(1);
+        }
+        return s;
+    }
+
+    std::array<float, 4> to_array(std::string_view s) {
+        const std::string_view hex = hex_digits(s);
+        const bool is_hex =
+            (hex.size() == 6 || hex.size() == 8) &&
+            std::all_of(hex.begin(), hex.end(),
+                        [](unsigned char c) { return std::isxdigit(c) != 0; });
+        if (!is_hex) {
+            return to_array(string_to_color(s));
+        }
+        const unsigned long value =
+            std::strtoul(std::string(hex).c_str(), nullptr, 16);
+        const auto component = [value](unsigned shift) {
+            return static_cast<float>((value >> shift) & 0xFFu) / 255;
+        };
+        // the alpha of a color with six digits is zero
+        return {component(24), component(16), component(8), component(0)};
     }
 
     std::string to_string(const std::array<float, 4> &c) {

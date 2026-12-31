@@ -54,11 +54,11 @@ namespace matplot {
         A string with one character is converted with `char_to_color`, so
         "b" gives blue and "k" gives black. Other strings are compared with
         the lowercase names "blue", "black", "red", "green", "yellow",
-        "cyan", "magenta", "white" and "none". Any other string gives
-        black, including hex strings such as "0x0000FF".
+        "cyan", "magenta", "white" and "none". Any other string throws
+        `std::invalid_argument`, including hex strings such as "0x0000FF".
 
         @param s Color name or single-letter color code
-        @return Color with that name, or black when no name matches
+        @return Color with that name
     */
     MATPLOT_EXPORTS
     matplot::color string_to_color(std::string_view s);
@@ -67,10 +67,10 @@ namespace matplot {
 
         The codes are 'b' for blue, 'k' for black, 'r' for red, 'g' for
         green, 'y' for yellow, 'c' for cyan, 'm' for magenta, 'w' for white
-        and 'n' for none.
+        and 'n' for none. Any other character throws `std::invalid_argument`.
 
         @param c Color code
-        @return Color for the code, or black for any other character
+        @return Color for the code
     */
     MATPLOT_EXPORTS
     matplot::color char_to_color(char c);
@@ -135,8 +135,8 @@ namespace matplot {
         "blue", "black", "red", "green", "yellow", "cyan", "magenta", "white"
         and "none" are recognized. Any other string is read as a hex string:
         "0xRRGGBB", "0xAARRGGBB", "#RRGGBB", "#AARRGGBB", "RRGGBB" or
-        "AARRGGBB". Each hex component is divided by 255. An empty string, or
-        one that is not a valid hex string, gives `{0, 0, 0, 0}`.
+        "AARRGGBB". Each hex component is divided by 255. Any other string,
+        such as a name with a typo, throws `std::invalid_argument`.
 
         @param str_color Color name, color code or hex string
         @return Color as `{alpha, red, green, blue}` from 0 to 1, where

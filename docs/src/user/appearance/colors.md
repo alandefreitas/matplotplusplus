@@ -12,7 +12,7 @@ The `color` function of a plot takes a color in any of these ways:
 
 ![One wave for each way to give a color](../img/appearance/color-ways.svg)
 
-* The names are `black`, `red`, `green`, `blue`, `cyan`, `magenta`, `yellow` and `white`, or their [letters](lines-and-markers.md#the-style-string). Only these eight names are known. For any other color, use its hexadecimal or RGB form, such as `"#FF8800"` for orange.
+* The names are `black`, `red`, `green`, `blue`, `cyan`, `magenta`, `yellow` and `white`, or their [letters](lines-and-markers.md#the-style-string). Only these eight names are known, and any other name throws `std::invalid_argument`. For any other color, use its hexadecimal or RGB form, such as `"#FF8800"` for orange.
 * Hexadecimal colors are `#RRGGBB`. With eight digits, the first two are the alpha: `#AARRGGBB`.
 * In the arrays of numbers, the alpha comes first, and it is the transparency: 0 is opaque and 1 is invisible.
 
