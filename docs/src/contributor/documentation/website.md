@@ -1,6 +1,6 @@
 # Website
 
-One command generates the API reference, puts it together with the pages, and writes the HTML to `docs/site`. Run it from the root of the repository:
+One command generates the API reference, puts it together with the pages, and writes the HTML to `docs/site`. It needs Python 3.11 or later, because of Zensical, which writes the HTML. Run it from the root of the repository:
 
 ```bash
 python3 -m venv .venv
@@ -22,6 +22,7 @@ The first step takes most of the time. With `--keep-reference`, the command uses
 | API reference | The comments in `include/` | [MrDocs](https://www.mrdocs.com), with the settings in `docs/mrdocs.yml` |
 | Literature and Glossary | `docs/literature.bib` and `docs/glossary.yml` | `docs/build.py` |
 | Release Notes | The releases on GitHub | `docs/build.py` |
+| Contributors | The contributors of the repository on GitHub, with their names in `docs/contributors.yml` | `docs/build.py` |
 | HTML | All of them, with the settings in `docs/mkdocs.yml` | [Zensical](https://zensical.org) |
 
 MrDocs needs CMake and a C++ compiler. The command downloads the release we use to `build/mrdocs`. If you have that release, set `MRDOCS` to the path of the program and nothing is downloaded.

@@ -58,11 +58,16 @@ def _download(directory):
             sys.exit("%s does not have the expected SHA-256" % name)
         files = Path(temp) / "files"
         if name.endswith(".zip"):
-            with zipfile.ZipFile(archive) as opened:
-                opened.extractall(files)
+            with zipfile.ZipFile(str(archive)) as opened:
+                opened.extractall(str(files))
         else:
-            with tarfile.open(archive) as opened:
-                opened.extractall(files, filter="data")
+            with tarfile.open(str(archive)) as opened:
+                # The filter of the paths of the archive is only known to the
+                # Python versions that have it
+                if hasattr(tarfile, "data_filter"):
+                    opened.extractall(str(files), filter="data")
+                else:
+                    opened.extractall(str(files))
         files.rename(directory)
 
 

@@ -24,8 +24,12 @@ The place of each kind of content, and the decisions behind the shape of the web
 | One page holds the whole reason for a design, and a Guide shows a box with a part of it | Two copies of a reason drift apart, and one of them ends up wrong | `utils/lint/check_rationale.py` |
 | Research on other work stays out of the Design Rationale | Research is true of any library, and a decision is Matplot++'s own | Review |
 | Every page is in the menu | A page outside the menu is found only by a search | `utils/lint/check_menu.py` |
-| A fact has one home, and the other pages link to it | A copied fact goes stale in one of its two places | `utils/lint/check_markdown_links.py`, `utils/lint/check_literature.py` |
-| The API reference, the Literature, the Glossary and the Release Notes are written by the build from a source file | A list of symbols, citations, terms or releases kept by hand goes stale | `utils/lint/check_reference.py`, `utils/lint/check_literature.py`, the `docs` job |
+| A fact has one home, and the other pages link to it | A copied fact goes stale in one of its two places | Review |
+| The Installation page offers no package of Matplot++ from a package manager | We do not control those packages, and their commands age in our page | Review |
+| The Gallery keeps its order and its pages | Readers and other websites link to the examples | `utils/lint/check_gallery.py`, Review |
+| The Guides have no pages for what the library cannot do, such as saving an animated file | The features can come later, and a list of gaps goes stale | Review |
+| The Advanced Scenarios with the most readers come first, starting with Finance and Scientific Research | Most readers find their own field sooner | Review |
+| The API reference, the Literature, the Glossary, the Release Notes and the Contributors are written by the build from a source file | A list of symbols, citations, terms, releases or names kept by hand goes stale | `utils/lint/check_reference.py`, `utils/lint/check_literature.py`, the `docs` job |
 
 ## Pages with the Details
 

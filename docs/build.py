@@ -57,12 +57,14 @@ def main():
                 path.unlink(missing_ok=True)
         subprocess.run([program, "--config=%s" % mrdocs.CONFIG, "--log-level=warn"], check=True)
 
-    print("== Literature, glossary and release notes", flush=True)
-    # They need Zensical, which was checked above
+    print("== Literature, glossary, release notes and contributors", flush=True)
+    # They need Zensical, which was checked above. contributors needs the YAML
+    # that comes with it
+    import contributors
     import glossary
     import literature
     REFERENCE.mkdir(exist_ok=True)
-    for module in (literature, glossary, release_notes):
+    for module in (literature, glossary, release_notes, contributors):
         module.write_page(SOURCE)
 
     print("== Website", flush=True)

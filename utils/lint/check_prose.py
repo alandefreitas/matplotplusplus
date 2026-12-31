@@ -65,6 +65,7 @@ EXCLUDED = (
     ("docs/src/reference/literature.md", "docs/build.py generates it from docs/literature.bib"),
     ("docs/src/reference/glossary.md", "docs/build.py generates it from docs/glossary.yml, which is checked"),
     ("docs/src/reference/release-notes.md", "docs/build.py generates it from the releases"),
+    ("docs/src/reference/contributors.md", "docs/build.py generates it from the contributors on GitHub"),
 )
 EXCLUDED_MENU = "Gallery"
 

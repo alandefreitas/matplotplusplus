@@ -5,7 +5,7 @@ The C++ in the User Guide, the Contributor Guide and the pages of `docs/src/refe
 <!-- not tested: the marks around a section -->
 ```cpp
 // ;--8<-- [start:range]
-set<int> y = {6,3,8,2,5};
+deque<int> y = {6,3,8,2,5};
 plot(y);
 // ;--8<-- [end:range]
 ```

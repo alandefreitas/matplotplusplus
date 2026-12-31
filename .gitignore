@@ -90,6 +90,7 @@ htmlcov/
 /docs/src/reference/literature.md
 /docs/src/reference/glossary.md
 /docs/src/reference/release-notes.md
+/docs/src/reference/contributors.md
 
 # Node
 /node_modules

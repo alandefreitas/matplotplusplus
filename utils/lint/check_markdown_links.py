@@ -51,7 +51,7 @@ SNIPPET_DIRS = ("",)
 
 # Pages that docs/build.py writes, which git ignores
 GENERATED = {"docs/src/reference/" + name for name in
-             ("index.md", "literature.md", "glossary.md", "release-notes.md")}
+             ("index.md", "literature.md", "glossary.md", "release-notes.md", "contributors.md")}
 
 FENCE = re.compile(r"^[\s>]*(`{3,}|~{3,})(.*)$")
 CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)")

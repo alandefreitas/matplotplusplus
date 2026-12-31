@@ -42,7 +42,7 @@ Blue, orange and purple are default colors of the plots. The page stays white an
 ## Drawings
 
 - **Graph paper** goes behind the banner of the home page, the page titles and the footer. Don't put it behind paragraphs.
-- **Contour lines** go behind "Why Matplot++" on the home page. Keep them pale, and put any text over them on a solid card.
+- **Contour lines** go behind "Reasons to Use Matplot++" on the home page. Keep them pale, and put any text over them on a solid card.
 
 ## Text
 

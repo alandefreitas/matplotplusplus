@@ -73,7 +73,8 @@ Tools need these entries at the top level too:
 
 | Directory in `tests/` | Content |
 | --- | --- |
-| `core/` | Figures, drawing modes, ranges and utilities |
+| `core/` | Figures, drawing modes and ranges |
+| `util/` | Utility functions, such as images and iota |
 | `axes_objects/` | The commands and vertices of plot objects |
 | `layouts/` | The layouts of graphs |
 | `documentation/` | The [C++ of the pages](project-invariants/code-in-the-pages.md) |
@@ -85,6 +86,7 @@ Tools need these entries at the top level too:
 | Entry in `examples/` | Content |
 | --- | --- |
 | `gallery/` | One program for each page of the gallery, by plot category |
+| `scenarios/` | The programs of the [Common Scenarios](../user/common-scenarios/benchmarks.md) and the [Advanced Scenarios](../user/advanced-scenarios/finance.md) of the User Guide |
 | `backends/` | The programs of the OpenGL backends |
 | `utilities/` | Programs of utility functions |
 | `run_example.cmake` | The script that runs an example as a test |
@@ -97,6 +99,7 @@ Tools need these entries at the top level too:
 | `cmake/` | CMake functions and find modules of this build |
 | `generate_examples/` | The program that makes the pictures of the gallery |
 | `lint/` | The linters |
+| `record_gif.py` | The script that records the animated pictures of the scenarios |
 
 ## Documentation
 
@@ -104,11 +107,11 @@ Tools need these entries at the top level too:
 | --- | --- |
 | `src/` | The pages: `user/`, `contributor/`, `reference/` and `gallery/`, with images, scripts and styles |
 | `mkdocs.yml` | The settings and the menu of the website |
-| `build.py`, `release_notes.py` | The build of the website |
+| `build.py`, `release_notes.py`, `contributors.py`, `downloads.py` | The build of the website |
 | `mrdocs.yml`, `mrdocs/` | The settings and scripts of the API reference |
 | `extensions/`, `overrides/` | Our Markdown extensions and changes to the theme |
 | `tagfiles/` | The names of cppreference, for links |
-| `glossary.yml`, `literature.bib` | The terms and the references |
+| `glossary.yml`, `literature.bib`, `contributors.yml` | The terms, the references and the names of the contributors |
 | `requirements.txt` | The Python packages of the website |
 
 The section of each kind of page is in [Organization](documentation/organization.md).

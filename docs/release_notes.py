@@ -11,19 +11,19 @@ The notes are the HTML that GitHub renders, so they look as they do there.
 
 The last download is kept in build/releases.json and used when GitHub cannot be
 reached. Without it, the page only links to the releases. When `CI` is set, a
-download that fails is an error. `GITHUB_TOKEN` is used when it is set.
+download that fails is an error.
 """
 
-import json
 import os
 import re
-import sys
-import urllib.request
 from pathlib import Path
+
+import downloads
 
 REPOSITORY = "alandefreitas/matplotplusplus"
 WEBSITE = "https://github.com/%s" % REPOSITORY
 API = "https://api.github.com/repos/%s/releases?per_page=100&page=%%d" % REPOSITORY
+ACCEPT = "application/vnd.github.html+json"
 SAVED = Path(__file__).resolve().parents[1] / "build" / "releases.json"
 PAGE = "reference/release-notes.md"
 
@@ -34,43 +34,22 @@ PERMANENT = r"https://github.com/user-attachments/assets/\1"
 TAG = re.compile(r'<[a-zA-Z](?:[^<>"]|"[^"]*")*>')
 
 
-def download():
-    """Return the published releases, newest first."""
-    # This type gives the notes as the HTML that GitHub renders, in `body_html`
-    headers = {"Accept": "application/vnd.github.html+json"}
-    if os.environ.get("GITHUB_TOKEN"):
-        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
-    releases = []
-    page = 1
-    while True:
-        with urllib.request.urlopen(urllib.request.Request(API % page, headers=headers), timeout=30) as answer:
-            found = json.load(answer)
-        # A token with write access also gets the drafts
-        for release in found:
-            if not release["draft"]:
-                kept = {name: release.get(name) for name in ("tag_name", "published_at", "html_url")}
-                kept["body_html"] = SIGNED.sub(PERMANENT, release.get("body_html") or "")
-                releases.append(kept)
-        if len(found) < 100:
-            return sorted(releases, key=lambda release: release["published_at"], reverse=True)
-        page += 1
+def kept_release(release):
+    """Return the fields of one release, and none for a draft."""
+    # A token with write access also gets the drafts
+    if release["draft"]:
+        return []
+    fields = {name: release.get(name) for name in ("tag_name", "published_at", "html_url")}
+    fields["body_html"] = SIGNED.sub(PERMANENT, release.get("body_html") or "")
+    return [fields]
 
 
 def releases():
-    """Return the releases, or None when there is no way to know them."""
-    try:
-        found = download()
-    except Exception as error:
-        if os.environ.get("CI"):
-            sys.exit("error: cannot download the releases: %s" % error)
-        if SAVED.exists():
-            print("warning: cannot download the releases (%s); using %s" % (error, SAVED), file=sys.stderr)
-            return json.loads(SAVED.read_text(encoding="utf-8"))
-        print("warning: cannot download the releases (%s); the page only links to them" % error, file=sys.stderr)
+    """Return the releases, newest first, or None when there is no way to know them."""
+    found = downloads.saved_list(API, ACCEPT, kept_release, SAVED, "releases")
+    if found is None:
         return None
-    SAVED.parent.mkdir(exist_ok=True)
-    SAVED.write_text(json.dumps(found, indent=1), encoding="utf-8")
-    return found
+    return sorted(found, key=lambda release: release["published_at"], reverse=True)
 
 
 def html_of(body, tag):

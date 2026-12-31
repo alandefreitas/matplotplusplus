@@ -1,0 +1,50 @@
+# The names on the page Contributors. GitHub gives the login, the link and the
+# avatar of a contributor, and not the name the page shows, so the names are
+# here. docs/contributors.py reads this file. A login that is not here shows as
+# it is.
+#
+# The people in `missing` contributed, and GitHub does not list them. They go at
+# the end of the page.
+
+names:
+  alandefreitas: Alan De Freitas
+  mrexodia: Duncan Ogilvie
+  lacc97: Luis Cáceres
+  matthew-hennefarth: Matthew-hennefarth
+  aminya: Amin Yahyaabadi
+  j0hnnybash: J0hnnybash
+  leha-bot: Alex
+  xnorpx: Marcus Asteborg
+  mikucionisaau: Marius Mikučionis
+  edvinsmineikis: Edvins Mineikis
+  acxz: Akash Patel
+  sammi: Sammi
+  randyjonesworld: Randy Jones
+  gitplcc: Gitplcc
+  codeinred: Alecto Irene Perez
+  voldemoriarty: Saad
+  traversaro: Silvio Traversaro
+  solosuper: Solo Super
+  tretre91: Trévis Morvany
+  wwinslade: William Winslade
+  eagle-dai: Eagle Dai
+  shencike: shenci
+  aalbaali: Amro Al-Baali
+  double-fault: Ashish Ahuja
+  badshah400: Atri Bhattacharya
+  avocadoboi: Björn Sundin
+  blaiselcq: Blaise LCQ
+  csernib: Bálint Cserni
+  david-x64: David
+  dimztimz: Dimitrij Mijoski
+  FrancoisCarouge: François Carouge
+  NineKa: Hongji Chen
+  saxbophone: Joshua Saxby
+  globberwops: Martin Stump
+  masflam: Łukasz Drukała
+  Neko-Box-Coder: Neko Box Coder
+  kaffehalv: Niclas Wall Wennerdal
+  ankane: Andrew Kane
+
+missing:
+  - ankane

@@ -7,7 +7,7 @@ A checkout that builds and passes the tests, ready for your change. To only use 
 | Tool | Version | Installed by `bootstrap.py` |
 | --- | --- | --- |
 | [Git](https://git-scm.com/downloads) | Any | No |
-| [Python](https://www.python.org/downloads/) | 3.8 or later | No |
+| [Python](https://www.python.org/downloads/) | 3.8 or later, and 3.11 or later for the website | No |
 | [C++ compiler](../../user/getting-started/installation.md#dependencies) | C++17 | Yes |
 | [CMake](../../user/getting-started/installation.md#dependencies) | 3.21 or later | Yes |
 | [Gnuplot](../../user/getting-started/installation.md#dependencies) | 5.2.6 or later | Yes |
