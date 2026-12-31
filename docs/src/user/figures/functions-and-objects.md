@@ -16,6 +16,10 @@ Suppose another function, `my_function`, needs the subplot where you plot, an `a
     --8<-- "tests/documentation/functions_and_objects.cpp:object-oriented"
     ```
 
+Both examples draw the same line on the current subplot.
+
+![The red line of the four points, of double width](../img/figures/functions-and-objects.svg)
+
 The code of this guide assumes `using namespace matplot;`, and writes some names of `std` without `std::`. This is convenient here, but probably not recommendable in large projects, and surely not advisable in header files.
 
 --8<-- "docs/src/reference/design-rationale/functions-and-objects.md:axes-needed"

@@ -18,6 +18,8 @@ With only one range, the values go on the `y` axis, and `x` is 1, 2, 3, and so o
 --8<-- "tests/documentation/data_arguments.cpp:x-and-y"
 ```
 
+![A line of five values numbered 1 to 5, beside the same kind of line on the x values that were given](../img/data/values.svg)
+
 ## Several Lines
 
 These conversions also work on ranges of ranges:
@@ -25,6 +27,8 @@ These conversions also work on ranges of ranges:
 ```cpp
 --8<-- "tests/documentation/data_arguments.cpp:range-of-ranges"
 ```
+
+![Two lines, one for each of the two ranges, in the colors of the palette](../img/data/several-lines.svg)
 
 Each inner range is one line. A matrix, such as a `std::vector<std::vector<double>>`, draws one line for each row.
 
@@ -65,6 +69,8 @@ If your data comes from a formula, pass the function itself. The library chooses
 --8<-- "tests/documentation/data_arguments.cpp:functions"
 ```
 
+![A sine from a formula, beside the surface of a formula of two variables](../img/data/functions.png)
+
 ## Values on a Grid
 
 Surfaces and contours need one value for each point of a grid. `meshgrid` makes two matrices with the `x` and the `y` of each point, and `transform` calculates the values:
@@ -72,6 +78,8 @@ Surfaces and contours need one value for each point of a grid. `meshgrid` makes 
 ```cpp
 --8<-- "tests/documentation/data_arguments.cpp:grid"
 ```
+
+![A saddle, the product of the two values of each point of the grid](../img/data/grid.png)
 
 ## Missing Values
 

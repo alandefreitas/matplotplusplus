@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::vector;
 
@@ -66,7 +68,23 @@ void save_pictures(const std::string &dir) {
     subplot(2, 2, 3);
     log_both();
     title("loglog");
+    page_pictures::readable();
     f->save(dir + "/log-scales.svg");
+
+    // The same exponential, with a linear and with a logarithmic axis of y,
+    // which is what the call of the section of the axis scale changes
+    auto g = figure(true);
+    g->size(640, 420);
+    subplot(1, 2, 0);
+    plot(x, exponential);
+    title("Linear");
+    subplot(1, 2, 1);
+    plot(x, exponential);
+    gca()->y_axis().scale(axis_type::axis_scale::log);
+    title("Logarithmic");
+    page_pictures::readable();
+    page_pictures::axes_top();
+    g->save(dir + "/axis-scale.svg");
 }
 
 int main() {

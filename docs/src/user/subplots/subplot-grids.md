@@ -6,6 +6,8 @@ You want several plots side by side, each with its own ticks and labels. Cut the
 --8<-- "tests/documentation/subplot_grids.cpp:subplot"
 ```
 
+![A sine plot and a cosine plot side by side, below the title of the whole figure](../img/subplots/subplot-grid.svg)
+
 Unlike other libraries, subplots uses 0-based indices. Cells count from the left to the right, then from the top down:
 
 | 2 by 2 grid | Left column | Right column |
@@ -51,6 +53,8 @@ Each subplot picks its own limits. To compare them, give all of them the same on
 --8<-- "tests/documentation/subplot_grids.cpp:same-limits"
 ```
 
+![A sine and three times the same sine below it, both on a vertical scale from -3 to 3](../img/subplots/same-limits.svg)
+
 ## Tiled Layouts
 
 With [`tiledlayout`][matplot::tiledlayout] you say the size of the grid once, and then ask for the next tile:
@@ -70,6 +74,8 @@ Our tiling functions are convenience shortcuts for the subplot functions. If you
 ```cpp
 --8<-- "tests/documentation/subplot_grids.cpp:flow"
 ```
+
+![Three tiles, which made the grid grow to two rows and two columns](../img/subplots/tiledlayout-flow.svg)
 
 With a size, the next tile after the last one goes back to the first. `tiledlayout` also removes the subplots that were in the figure. Use `subplot` for more control over the subplots.
 

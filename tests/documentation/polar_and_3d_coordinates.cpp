@@ -1,20 +1,11 @@
 // The code of docs/src/user/data/polar-and-3d-coordinates.md
+#include "pictures.h"
+
 #include <matplot/matplot.h>
 #include <string>
 #include <vector>
 
 using namespace matplot;
-
-// A backend that draws nothing: polarplot asks for the size of the figure
-class silent_backend : public backend::backend_interface {
-  public:
-    bool consumes_gnuplot_commands() override { return true; }
-    void run_command(const std::string &) override {}
-    void include_comment(const std::string &) override {}
-    bool render_data() override { return true; }
-    unsigned int width() override { return 560; }
-    unsigned int height() override { return 420; }
-};
 
 void polar() {
     // --8<-- [start:polar]
@@ -43,9 +34,33 @@ void plot3_chaining() {
     // --8<-- [end:plot3-chaining]
 }
 
+// Not called by main: they need gnuplot
+void save_pictures(const std::string &dir) {
+    auto path = figure(true);
+    path->size(480, 420);
+    polar();
+    page_pictures::readable();
+    path->save(dir + "/polar.svg");
+
+    auto helix = figure(true);
+    helix->size(480, 420);
+    three_dimensions();
+    page_pictures::readable();
+    // Room for the corners of the box
+    gca()->position({0.13f, 0.11f, 0.74f, 0.78f});
+    helix->save(dir + "/plot3.svg");
+
+    auto chained = figure(true);
+    chained->size(480, 420);
+    plot3_chaining();
+    page_pictures::readable();
+    gca()->position({0.13f, 0.11f, 0.74f, 0.78f});
+    chained->save(dir + "/plot3-chaining.svg");
+}
+
 int main() {
     // A quiet figure with no backend opens no window and needs no gnuplot
-    figure_no_backend(true)->backend(std::make_shared<silent_backend>());
+    figure_no_backend(true)->backend(std::make_shared<page_pictures::silent_backend>());
     polar();
     three_dimensions();
     plot3_chaining();

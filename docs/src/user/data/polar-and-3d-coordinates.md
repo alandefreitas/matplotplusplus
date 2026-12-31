@@ -12,6 +12,7 @@ Give an angle, in radians, and a distance from the center for each point:
 --8<-- "tests/documentation/polar_and_3d_coordinates.cpp:polar"
 ```
 
+![A cardioid, the curve of a distance of one plus the cosine of the angle](../img/data/polar.svg)
 
 <div class="gallery" markdown>
 
@@ -47,6 +48,8 @@ Give three ranges, one for each axis:
 --8<-- "tests/documentation/polar_and_3d_coordinates.cpp:three-dimensions"
 ```
 
+![A helix, the path of a point that turns while it rises](../img/data/plot3.svg)
+
 To look at it from another side, [set the view](../appearance/3d-view-and-lighting.md).
 
 <div class="gallery" markdown>
@@ -64,6 +67,8 @@ To look at it from another side, [set the view](../appearance/3d-view-and-lighti
 ```cpp
 --8<-- "tests/documentation/polar_and_3d_coordinates.cpp:plot3-chaining"
 ```
+
+![The three points joined by a red line of double width](../img/data/plot3-chaining.svg)
 
 ## Surfaces
 

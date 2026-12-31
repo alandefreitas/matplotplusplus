@@ -2,6 +2,8 @@
 #include <matplot/matplot.h>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 
 static const std::vector<double> x = {1, 2, 3, 4};
@@ -23,6 +25,15 @@ void object_oriented_interface() {
     ax->plot(x, y)->color("red").line_width(2);
     my_function(ax);
     // --8<-- [end:object-oriented]
+}
+
+// Not called by main: it needs gnuplot
+void save_pictures(const std::string &dir) {
+    auto f = figure(true);
+    f->size(560, 420);
+    free_standing_functions();
+    page_pictures::readable();
+    f->save(dir + "/functions-and-objects.svg");
 }
 
 int main() {

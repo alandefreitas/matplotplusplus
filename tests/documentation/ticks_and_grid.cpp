@@ -1,5 +1,7 @@
 // The code of docs/src/user/subplots/ticks-and-grid.md
 #include <matplot/matplot.h>
+
+#include "pictures.h"
 #include <string>
 #include <vector>
 
@@ -64,6 +66,8 @@ void save_pictures(const std::string &dir) {
     tick_angle();
     grid(on);
     title("Ticks, labels, format, angle, grid");
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/ticks.svg");
 }
 

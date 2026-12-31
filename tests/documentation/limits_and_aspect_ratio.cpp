@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::vector;
 
@@ -64,6 +66,8 @@ void save_pictures(const std::string &dir) {
     subplot(1, 3, 2);
     set_limits();
     title("xlim and ylim");
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/limits.svg");
 
     auto circle = figure(true);
@@ -73,6 +77,22 @@ void save_pictures(const std::string &dir) {
     auto round = figure(true);
     equal_units();
     round->save(dir + "/axis-equal.svg");
+
+    // The limits that were set cut the new data, and axis(automatic) shows it
+    auto automatic = figure(true);
+    automatic->size(640, 420);
+    subplot(1, 2, 0);
+    set_limits();
+    plot(x, c);
+    title("The limits stay");
+    subplot(1, 2, 1);
+    set_limits();
+    plot(x, c);
+    back_to_automatic();
+    title("axis(automatic)");
+    page_pictures::readable();
+    page_pictures::axes_top();
+    automatic->save(dir + "/automatic-limits.svg");
 }
 
 int main() {

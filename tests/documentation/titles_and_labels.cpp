@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::vector;
 
@@ -69,7 +71,36 @@ void save_pictures(const std::string &dir) {
     gca()->title_enhanced(false);
     subplot(1, 2, 1);
     markup();
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/label-markup.svg");
+
+    // The title and the labels of the default size, and of the sizes and
+    // colors that the page sets
+    auto fonts_figure = figure(true);
+    fonts_figure->size(640, 460);
+    subplot(1, 2, 0);
+    plot(x, y);
+    title("Title");
+    xlabel("x");
+    subplot(1, 2, 1);
+    fonts();
+    // A title of this picture is 14 points tall, so it needs more room than the
+    // title of the other pictures
+    page_pictures::axes_top(.84f);
+    fonts_figure->save(dir + "/title-fonts.svg");
+
+    // The title over the two subplots of the figure
+    auto both = figure(true);
+    both->size(600, 420);
+    subplot(1, 2, 0);
+    plot(iota(1, 10))->line_width(2);
+    subplot(1, 2, 1);
+    plot(transform(iota(1, 10), [](double v) { return v * v; }))
+        ->line_width(2);
+    title_of_the_figure();
+    page_pictures::readable();
+    both->save(dir + "/sgtitle.svg");
 }
 
 int main() {

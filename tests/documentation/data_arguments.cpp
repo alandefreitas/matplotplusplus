@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::deque;
 using std::vector;
@@ -43,7 +45,10 @@ void make_data() {
 
 void functions() {
     // --8<-- [start:functions]
+    subplot(1, 2, 0);
     fplot([](double x) { return sin(x); }, std::array<double, 2>{0, 10});
+
+    subplot(1, 2, 1);
     fsurf([](double x, double y) { return sin(x) * cos(y); });
     // --8<-- [end:functions]
 }
@@ -69,6 +74,39 @@ void save_pictures(const std::string &dir) {
     f->size(600, 350);
     missing_values();
     f->save(dir + "/missing-values.svg");
+
+    // The two ways to pass the values of a line
+    auto values = figure(true);
+    values->size(640, 420);
+    subplot(1, 2, 0);
+    range();
+    title("One Range");
+    subplot(1, 2, 1);
+    x_and_y();
+    title("Two Ranges");
+    page_pictures::readable();
+    page_pictures::axes_top();
+    values->save(dir + "/values.svg");
+
+    auto lines = figure(true);
+    lines->size(560, 420);
+    range_of_ranges();
+    page_pictures::readable();
+    lines->save(dir + "/several-lines.svg");
+
+    // The SVG of a surface with many faces is too large, so these two go to
+    // PNG, as the pictures of surfaces elsewhere in the guide do
+    auto formulas = figure(true);
+    formulas->size(640, 420);
+    functions();
+    page_pictures::readable();
+    formulas->save(dir + "/functions.png");
+
+    auto grid = figure(true);
+    grid->size(450, 400);
+    grid_of_values();
+    gca()->position({0.13f, 0.11f, 0.74f, 0.78f});
+    grid->save(dir + "/grid.png");
 }
 
 int main() {

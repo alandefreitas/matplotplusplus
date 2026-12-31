@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::vector;
 
@@ -45,7 +47,16 @@ void save_pictures(const std::string &dir) {
     subplot(1, 2, 1);
     keep_the_plot();
     title("With hold(on)");
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/hold.svg");
+
+    // The two lines of the single call
+    auto g = figure(true);
+    g->size(640, 420);
+    one_call();
+    page_pictures::readable();
+    g->save(dir + "/one-call.svg");
 }
 
 int main() {

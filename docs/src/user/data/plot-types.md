@@ -72,6 +72,12 @@ The [`filled area`][matplot::filled_area] object creates a polygon filling the a
 
 Instead of storing data points, the objects [`function line`][matplot::function_line] and [`string function`][matplot::string_function] store a function as a lambda function or as a string with an expression. These objects use [lazy evaluation][glossary] to generate absolute data points. The data is generated only when the `draw` function is called.
 
+```cpp
+--8<-- "tests/documentation/plot_types.cpp:function-plot"
+```
+
+![A sine from a lambda function beside a cosine from a string expression](../img/data/function-plot.svg)
+
 ## Data Distribution
 
 Use `hist` for the shape of one variable, `boxplot` to compare groups, `scatter` for how two variables relate, `binscatter` when there are too many points for that, `plotmatrix` or `parallelplot` for more than two variables, `pie` for shares of a whole, `heatmap` for a table of values, and `wordcloud` for how often words appear.

@@ -44,6 +44,8 @@ Limits that you set stay when you plot again in the same subplot. `bar` and `his
 --8<-- "tests/documentation/limits_and_aspect_ratio.cpp:automatic"
 ```
 
+![A new line cut by the limits that were set, and the whole line after axis(automatic)](../img/subplots/automatic-limits.svg)
+
 ## Aspect Ratio
 
 A circle looks like an ellipse when one unit of `x` is not as long as one unit of `y`. Fix it with `axis(equal)`:

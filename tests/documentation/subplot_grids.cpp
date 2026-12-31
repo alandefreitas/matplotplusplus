@@ -2,6 +2,8 @@
 #include <matplot/matplot.h>
 #include <string>
 
+#include "pictures.h"
+
 using namespace matplot;
 
 void cells_of_a_grid() {
@@ -38,6 +40,27 @@ void tiles_that_grow() {
     nexttile();
     fplot("x");
     // --8<-- [end:flow]
+}
+
+// Not called by main: they need gnuplot
+void save_pictures(const std::string &dir) {
+    auto grid = figure(true);
+    grid->size(640, 420);
+    cells_of_a_grid();
+    page_pictures::readable();
+    grid->save(dir + "/subplot-grid.svg");
+
+    auto limits = figure(true);
+    limits->size(640, 440);
+    same_limits();
+    page_pictures::readable();
+    limits->save(dir + "/same-limits.svg");
+
+    auto flow = figure(true);
+    flow->size(640, 480);
+    tiles_that_grow();
+    page_pictures::readable();
+    flow->save(dir + "/tiledlayout-flow.svg");
 }
 
 int main() {

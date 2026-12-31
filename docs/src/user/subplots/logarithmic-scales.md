@@ -47,6 +47,8 @@ For other plots, set the scale of the axis:
 --8<-- "tests/documentation/logarithmic_scales.cpp:change"
 ```
 
+![The same exponential with a linear and a logarithmic scale of y](../img/subplots/axis-scale.svg)
+
 ## Grid Lines
 
 A log axis shows its grid and minor grid, so you can read values between the powers of 10. This changes if you call [`grid`](ticks-and-grid.md#grid) yourself.

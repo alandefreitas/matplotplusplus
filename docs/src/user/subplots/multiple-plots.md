@@ -28,6 +28,8 @@ If you have all the data at once, give `plot` each pair of `x` and `y`:
 --8<-- "tests/documentation/multiple_plots.cpp:one-call"
 ```
 
+![A sine and a cosine drawn in one call](../img/subplots/one-call.svg)
+
 ## Plots After `hold(off)`
 
 After `hold(off)`, the next plot replaces all the plots in the subplot. The title, labels and [limits](limits-and-aspect-ratio.md) you set stay. To remove the plots and the legend yourself, [clear the subplot](subplot-objects.md#the-cla-function).

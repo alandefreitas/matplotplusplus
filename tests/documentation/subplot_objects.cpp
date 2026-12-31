@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::vector;
 
@@ -42,7 +44,21 @@ void save_pictures(const std::string &dir) {
     subplot(1, 2, 1);
     box_off();
     title("box(off)");
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/box.svg");
+
+    // The same subplot, which keeps its title and labels after cla()
+    auto cleared = figure(true);
+    cleared->size(640, 420);
+    subplot(1, 2, 0);
+    change_the_axes();
+    subplot(1, 2, 1);
+    change_the_axes();
+    clear_the_axes();
+    page_pictures::readable();
+    page_pictures::axes_top();
+    cleared->save(dir + "/cla.svg");
 }
 
 int main() {

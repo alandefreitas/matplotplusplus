@@ -3,22 +3,13 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using namespace std;
 
 static const std::vector<double> x = {1, 2, 3, 4};
 static const std::vector<double> y = {1, 4, 9, 16};
-
-// A backend that draws nothing, so the test needs no gnuplot
-class silent_backend : public backend::backend_interface {
-  public:
-    bool consumes_gnuplot_commands() override { return true; }
-    void run_command(const std::string &) override {}
-    void include_comment(const std::string &) override {}
-    bool render_data() override { return true; }
-    unsigned int width() override { return 560; }
-    unsigned int height() override { return 420; }
-};
 
 void change_the_look() {
     // --8<-- [start:look]
@@ -169,7 +160,33 @@ void save_pictures(const std::string &dir) {
     subplot(1, 2, 1);
     change_the_look();
     title("After");
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/change-the-look.svg");
+
+    // The plot of the first section, which both snippets make
+    auto chained = figure(true);
+    chained->size(560, 420);
+    object_handle();
+    page_pictures::readable();
+    chained->save(dir + "/method-chaining.svg");
+
+    // The data of a plot after the first step of the loop and after the last
+    auto data = figure(true);
+    data->size(640, 420);
+    subplot(1, 2, 0);
+    plot(x, transform(y, [](double value) { return value + 1; }));
+    // The same limits on both sides: each subplot would otherwise pick its own,
+    // and the two steps would look the same
+    ylim({0, 25});
+    title("After One Step");
+    subplot(1, 2, 1);
+    plot(x, transform(y, [](double value) { return value + 6; }));
+    ylim({0, 25});
+    title("After Three Steps");
+    page_pictures::readable();
+    page_pictures::axes_top();
+    data->save(dir + "/change-data.svg");
 }
 
 int main() {
@@ -184,7 +201,7 @@ int main() {
     }
 
     figure_handle plain = figure_no_backend(true);
-    plain->backend(std::make_shared<silent_backend>());
+    plain->backend(std::make_shared<page_pictures::silent_backend>());
     change_data(plain);
     auto changed = std::dynamic_pointer_cast<class matplot::line>(
         plain->current_axes()->children().front());
@@ -194,7 +211,7 @@ int main() {
     }
 
     figure_handle f = figure_no_backend(true);
-    f->backend(std::make_shared<silent_backend>());
+    f->backend(std::make_shared<page_pictures::silent_backend>());
     americas_trip_solver s(lat, lon, names, f->current_axes());
     s.best_tour_ = {2, 0, 1};
     s.draw();

@@ -1,4 +1,6 @@
 // The code of docs/src/user/appearance/lines-and-markers.md
+#include "pictures.h"
+
 #include <iostream>
 #include <matplot/matplot.h>
 #include <string>
@@ -51,6 +53,13 @@ static void style_rows(const vector<std::string> &specs,
 
 // Not called by main: needs gnuplot
 void save_pictures(const std::string &dir) {
+    // The dashed red line with circles of the first example of the page
+    auto string_line = figure(true);
+    string_line->size(560, 420);
+    line_spec_string();
+    page_pictures::readable();
+    string_line->save(dir + "/line-spec-string.svg");
+
     auto f = figure(true);
     f->size(900, 420);
     subplot(1, 3, 0);
@@ -60,6 +69,8 @@ void save_pictures(const std::string &dir) {
                "Markers");
     subplot(1, 3, 2);
     style_rows({"k", "r", "g", "b", "c", "m", "y"}, "Colors");
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/line-specs.svg");
 
     auto g = figure(true);
@@ -70,6 +81,8 @@ void save_pictures(const std::string &dir) {
     subplot(1, 2, 1);
     properties();
     title("With properties");
+    page_pictures::readable();
+    page_pictures::axes_top();
     g->save(dir + "/line-properties.svg");
 }
 

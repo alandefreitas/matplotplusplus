@@ -1,6 +1,8 @@
 // The code of docs/src/user/appearance/legends.md
 #include <iostream>
 #include <matplot/matplot.h>
+
+#include "pictures.h"
 #include <string>
 #include <vector>
 
@@ -69,6 +71,7 @@ void save_pictures(const std::string &dir) {
     layout();
     ylim({-2, 1});
     title("Bottom, three columns, no box");
+    page_pictures::readable();
     f->save(dir + "/legend-layout.svg");
 }
 

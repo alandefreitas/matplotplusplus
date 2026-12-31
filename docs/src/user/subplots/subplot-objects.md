@@ -50,6 +50,8 @@ To draw something else in the same place, clear the subplot:
 --8<-- "tests/documentation/subplot_objects.cpp:cla"
 ```
 
+![The subplot with its line, and the same subplot empty but still titled and labelled](../img/subplots/cla.svg)
+
 It also sets the limits back to automatic. A [log scale](logarithmic-scales.md) stays.
 
 ## A New Subplot

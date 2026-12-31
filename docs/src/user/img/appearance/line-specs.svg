@@ -46,65 +46,65 @@
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M116.99,31.51 L116.99,373.81 L309.06,373.81 L309.06,31.51 L116.99,31.51 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M116.99,50.41 L116.99,373.81 L309.06,373.81 L309.06,50.41 L116.99,50.41 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
-	<g id="gnuplot_plot_1a" ><title>'-'</title>
+	<g id="gnuplot_plot_1a" ><title>$data_1_1</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0, 113, 188)'  d='M175.19,99.97 L233.40,99.97 L291.60,99.97  '/></g>
+	<path stroke='rgb(  0, 113, 188)'  d='M175.19,115.09 L233.40,115.09 L291.60,115.09  '/></g>
 	</g>
-	<g id="gnuplot_plot_2a" ><title>'-'</title>
+	<g id="gnuplot_plot_2a" ><title>$data_1_2</title>
 <g fill="none" color="white" stroke="rgb(  0, 113, 188)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(163.55,103.22)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(163.55,118.34)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"-"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_3a" ><title>'-'</title>
+	<g id="gnuplot_plot_3a" ><title>$data_1_3</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(216,  82,  24)' stroke-dasharray='10.0,10.0,10.0,10.0'  d='M175.19,168.43 L233.40,168.43 L291.60,168.43  '/></g>
+	<path stroke='rgb(216,  82,  24)' stroke-dasharray='10.0,10.0,10.0,10.0'  d='M175.19,179.77 L233.40,179.77 L291.60,179.77  '/></g>
 	</g>
-	<g id="gnuplot_plot_4a" ><title>'-'</title>
+	<g id="gnuplot_plot_4a" ><title>$data_1_4</title>
 <g fill="none" color="white" stroke="rgb(216,  82,  24)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(163.55,171.68)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(163.55,183.02)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"--"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_5a" ><title>'-'</title>
+	<g id="gnuplot_plot_5a" ><title>$data_1_5</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(236, 176,  31)' stroke-dasharray='2.0,5.0'  d='M175.19,236.89 L233.40,236.89 L291.60,236.89  '/></g>
+	<path stroke='rgb(236, 176,  31)' stroke-dasharray='2.0,5.0'  d='M175.19,244.45 L233.40,244.45 L291.60,244.45  '/></g>
 	</g>
-	<g id="gnuplot_plot_6a" ><title>'-'</title>
+	<g id="gnuplot_plot_6a" ><title>$data_1_6</title>
 <g fill="none" color="white" stroke="rgb(236, 176,  31)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(163.55,240.14)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(163.55,247.70)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >":"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_7a" ><title>'-'</title>
+	<g id="gnuplot_plot_7a" ><title>$data_1_7</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(125,  46, 141)' stroke-dasharray='10.0,10.0,2.0,5.0'  d='M175.19,305.35 L233.40,305.35 L291.60,305.35  '/></g>
+	<path stroke='rgb(125,  46, 141)' stroke-dasharray='10.0,10.0,2.0,5.0'  d='M175.19,309.13 L233.40,309.13 L291.60,309.13  '/></g>
 	</g>
-	<g id="gnuplot_plot_8a" ><title>'-'</title>
+	<g id="gnuplot_plot_8a" ><title>$data_1_8</title>
 <g fill="none" color="white" stroke="rgb(125,  46, 141)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(163.55,308.60)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(163.55,312.38)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"-."</tspan></text>
 	</g>
 </g>
@@ -116,9 +116,9 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M116.99,31.51 L116.99,373.81 L309.06,373.81 L309.06,31.51 L116.99,31.51 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M116.99,50.41 L116.99,373.81 L309.06,373.81 L309.06,50.41 L116.99,50.41 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(213.02,11.09)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+	<g transform="translate(213.02,26.46)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="14.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica"  font-weight="bold" >Lines</tspan></text>
 	</g>
 </g>
@@ -127,161 +127,161 @@
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M369.71,31.51 L369.71,373.81 L561.77,373.81 L561.77,31.51 L369.71,31.51 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M369.71,50.41 L369.71,373.81 L561.77,373.81 L561.77,50.41 L369.71,50.41 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
-	<g id="gnuplot_plot_1b" ><title>'-'</title>
+	<g id="gnuplot_plot_1b" ><title>$data_2_1</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt0' transform='translate(427.91,60.03) scale(5.62)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt0' transform='translate(486.11,60.03) scale(5.62)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt0' transform='translate(544.31,60.03) scale(5.62)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt0' transform='translate(427.91,77.36) scale(5.62)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt0' transform='translate(486.11,77.36) scale(5.62)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt0' transform='translate(544.31,77.36) scale(5.62)' color='rgb(  0, 113, 188)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_2b" ><title>'-'</title>
+	<g id="gnuplot_plot_2b" ><title>$data_2_2</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,63.28)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,80.61)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"+"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_3b" ><title>'-'</title>
+	<g id="gnuplot_plot_3b" ><title>$data_2_3</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt5' transform='translate(427.91,88.56) scale(5.62)' color='rgb(216,  82,  24)'/>
-	<use xlink:href='#gpPt5' transform='translate(486.11,88.56) scale(5.62)' color='rgb(216,  82,  24)'/>
-	<use xlink:href='#gpPt5' transform='translate(544.31,88.56) scale(5.62)' color='rgb(216,  82,  24)'/>
+	<use xlink:href='#gpPt5' transform='translate(427.91,104.31) scale(5.62)' color='rgb(216,  82,  24)'/>
+	<use xlink:href='#gpPt5' transform='translate(486.11,104.31) scale(5.62)' color='rgb(216,  82,  24)'/>
+	<use xlink:href='#gpPt5' transform='translate(544.31,104.31) scale(5.62)' color='rgb(216,  82,  24)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_4b" ><title>'-'</title>
+	<g id="gnuplot_plot_4b" ><title>$data_2_4</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,91.81)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,107.56)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"o"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_5b" ><title>'-'</title>
+	<g id="gnuplot_plot_5b" ><title>$data_2_5</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt2' transform='translate(427.91,117.08) scale(5.62)' color='rgb(236, 176,  31)'/>
-	<use xlink:href='#gpPt2' transform='translate(486.11,117.08) scale(5.62)' color='rgb(236, 176,  31)'/>
-	<use xlink:href='#gpPt2' transform='translate(544.31,117.08) scale(5.62)' color='rgb(236, 176,  31)'/>
+	<use xlink:href='#gpPt2' transform='translate(427.91,131.26) scale(5.62)' color='rgb(236, 176,  31)'/>
+	<use xlink:href='#gpPt2' transform='translate(486.11,131.26) scale(5.62)' color='rgb(236, 176,  31)'/>
+	<use xlink:href='#gpPt2' transform='translate(544.31,131.26) scale(5.62)' color='rgb(236, 176,  31)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_6b" ><title>'-'</title>
+	<g id="gnuplot_plot_6b" ><title>$data_2_6</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,120.33)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,134.51)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"*"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_7b" ><title>'-'</title>
+	<g id="gnuplot_plot_7b" ><title>$data_2_7</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt6' transform='translate(427.91,145.61) scale(5.62)' color='rgb(125,  46, 141)'/>
-	<use xlink:href='#gpPt6' transform='translate(486.11,145.61) scale(5.62)' color='rgb(125,  46, 141)'/>
-	<use xlink:href='#gpPt6' transform='translate(544.31,145.61) scale(5.62)' color='rgb(125,  46, 141)'/>
+	<use xlink:href='#gpPt6' transform='translate(427.91,158.21) scale(5.62)' color='rgb(125,  46, 141)'/>
+	<use xlink:href='#gpPt6' transform='translate(486.11,158.21) scale(5.62)' color='rgb(125,  46, 141)'/>
+	<use xlink:href='#gpPt6' transform='translate(544.31,158.21) scale(5.62)' color='rgb(125,  46, 141)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_8b" ><title>'-'</title>
+	<g id="gnuplot_plot_8b" ><title>$data_2_8</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,148.86)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,161.46)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"."</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_9b" ><title>'-'</title>
+	<g id="gnuplot_plot_9b" ><title>$data_2_9</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt1' transform='translate(427.91,174.13) scale(5.62)' color='rgb(118, 171,  47)'/>
-	<use xlink:href='#gpPt1' transform='translate(486.11,174.13) scale(5.62)' color='rgb(118, 171,  47)'/>
-	<use xlink:href='#gpPt1' transform='translate(544.31,174.13) scale(5.62)' color='rgb(118, 171,  47)'/>
+	<use xlink:href='#gpPt1' transform='translate(427.91,185.16) scale(5.62)' color='rgb(118, 171,  47)'/>
+	<use xlink:href='#gpPt1' transform='translate(486.11,185.16) scale(5.62)' color='rgb(118, 171,  47)'/>
+	<use xlink:href='#gpPt1' transform='translate(544.31,185.16) scale(5.62)' color='rgb(118, 171,  47)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_10b" ><title>'-'</title>
+	<g id="gnuplot_plot_10b" ><title>$data_2_10</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,177.38)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,188.41)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"x"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_11b" ><title>'-'</title>
+	<g id="gnuplot_plot_11b" ><title>$data_2_11</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt3' transform='translate(427.91,202.66) scale(5.62)' color='rgb( 76, 189, 237)'/>
-	<use xlink:href='#gpPt3' transform='translate(486.11,202.66) scale(5.62)' color='rgb( 76, 189, 237)'/>
-	<use xlink:href='#gpPt3' transform='translate(544.31,202.66) scale(5.62)' color='rgb( 76, 189, 237)'/>
+	<use xlink:href='#gpPt3' transform='translate(427.91,212.11) scale(5.62)' color='rgb( 76, 189, 237)'/>
+	<use xlink:href='#gpPt3' transform='translate(486.11,212.11) scale(5.62)' color='rgb( 76, 189, 237)'/>
+	<use xlink:href='#gpPt3' transform='translate(544.31,212.11) scale(5.62)' color='rgb( 76, 189, 237)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_12b" ><title>'-'</title>
+	<g id="gnuplot_plot_12b" ><title>$data_2_12</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,205.91)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,215.36)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"s"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_13b" ><title>'-'</title>
+	<g id="gnuplot_plot_13b" ><title>$data_2_13</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt11' transform='translate(427.91,231.18) scale(5.62)' color='rgb(161,  19,  46)'/>
-	<use xlink:href='#gpPt11' transform='translate(486.11,231.18) scale(5.62)' color='rgb(161,  19,  46)'/>
-	<use xlink:href='#gpPt11' transform='translate(544.31,231.18) scale(5.62)' color='rgb(161,  19,  46)'/>
+	<use xlink:href='#gpPt11' transform='translate(427.91,239.06) scale(5.62)' color='rgb(161,  19,  46)'/>
+	<use xlink:href='#gpPt11' transform='translate(486.11,239.06) scale(5.62)' color='rgb(161,  19,  46)'/>
+	<use xlink:href='#gpPt11' transform='translate(544.31,239.06) scale(5.62)' color='rgb(161,  19,  46)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_14b" ><title>'-'</title>
+	<g id="gnuplot_plot_14b" ><title>$data_2_14</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,234.43)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,242.31)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"d"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_15b" ><title>'-'</title>
+	<g id="gnuplot_plot_15b" ><title>$data_2_15</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt7' transform='translate(427.91,259.71) scale(5.62)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt7' transform='translate(486.11,259.71) scale(5.62)' color='rgb(  0, 113, 188)'/>
-	<use xlink:href='#gpPt7' transform='translate(544.31,259.71) scale(5.62)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt7' transform='translate(427.91,266.01) scale(5.62)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt7' transform='translate(486.11,266.01) scale(5.62)' color='rgb(  0, 113, 188)'/>
+	<use xlink:href='#gpPt7' transform='translate(544.31,266.01) scale(5.62)' color='rgb(  0, 113, 188)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_16b" ><title>'-'</title>
+	<g id="gnuplot_plot_16b" ><title>$data_2_16</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,262.96)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,269.26)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"^"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_17b" ><title>'-'</title>
+	<g id="gnuplot_plot_17b" ><title>$data_2_17</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt9' transform='translate(427.91,288.23) scale(5.62)' color='rgb(216,  82,  24)'/>
-	<use xlink:href='#gpPt9' transform='translate(486.11,288.23) scale(5.62)' color='rgb(216,  82,  24)'/>
-	<use xlink:href='#gpPt9' transform='translate(544.31,288.23) scale(5.62)' color='rgb(216,  82,  24)'/>
+	<use xlink:href='#gpPt9' transform='translate(427.91,292.96) scale(5.62)' color='rgb(216,  82,  24)'/>
+	<use xlink:href='#gpPt9' transform='translate(486.11,292.96) scale(5.62)' color='rgb(216,  82,  24)'/>
+	<use xlink:href='#gpPt9' transform='translate(544.31,292.96) scale(5.62)' color='rgb(216,  82,  24)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_18b" ><title>'-'</title>
+	<g id="gnuplot_plot_18b" ><title>$data_2_18</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,291.48)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,296.21)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"v"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_19b" ><title>'-'</title>
+	<g id="gnuplot_plot_19b" ><title>$data_2_19</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt13' transform='translate(427.91,316.76) scale(5.62)' color='rgb(236, 176,  31)'/>
-	<use xlink:href='#gpPt13' transform='translate(486.11,316.76) scale(5.62)' color='rgb(236, 176,  31)'/>
-	<use xlink:href='#gpPt13' transform='translate(544.31,316.76) scale(5.62)' color='rgb(236, 176,  31)'/>
+	<use xlink:href='#gpPt13' transform='translate(427.91,319.91) scale(5.62)' color='rgb(236, 176,  31)'/>
+	<use xlink:href='#gpPt13' transform='translate(486.11,319.91) scale(5.62)' color='rgb(236, 176,  31)'/>
+	<use xlink:href='#gpPt13' transform='translate(544.31,319.91) scale(5.62)' color='rgb(236, 176,  31)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_20b" ><title>'-'</title>
+	<g id="gnuplot_plot_20b" ><title>$data_2_20</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,320.01)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,323.16)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"p"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_21b" ><title>'-'</title>
+	<g id="gnuplot_plot_21b" ><title>$data_2_21</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<use xlink:href='#gpPt6' transform='translate(427.91,345.28) scale(5.62)' color='rgb(125,  46, 141)'/>
-	<use xlink:href='#gpPt6' transform='translate(486.11,345.28) scale(5.62)' color='rgb(125,  46, 141)'/>
-	<use xlink:href='#gpPt6' transform='translate(544.31,345.28) scale(5.62)' color='rgb(125,  46, 141)'/>
+	<use xlink:href='#gpPt6' transform='translate(427.91,346.86) scale(5.62)' color='rgb(125,  46, 141)'/>
+	<use xlink:href='#gpPt6' transform='translate(486.11,346.86) scale(5.62)' color='rgb(125,  46, 141)'/>
+	<use xlink:href='#gpPt6' transform='translate(544.31,346.86) scale(5.62)' color='rgb(125,  46, 141)'/>
 </g>
 	</g>
-	<g id="gnuplot_plot_22b" ><title>'-'</title>
+	<g id="gnuplot_plot_22b" ><title>$data_2_22</title>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(416.27,348.53)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(416.27,350.11)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"of"</tspan></text>
 	</g>
 </g>
@@ -293,9 +293,9 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M369.71,31.51 L369.71,373.81 L561.77,373.81 L561.77,31.51 L369.71,31.51 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M369.71,50.41 L369.71,373.81 L561.77,373.81 L561.77,50.41 L369.71,50.41 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(465.74,11.09)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+	<g transform="translate(465.74,26.46)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="14.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica"  font-weight="bold" >Markers</tspan></text>
 	</g>
 </g>
@@ -304,110 +304,110 @@
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M622.43,31.51 L622.43,373.81 L814.49,373.81 L814.49,31.51 L622.43,31.51 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M622.43,50.41 L622.43,373.81 L814.49,373.81 L814.49,50.41 L622.43,50.41 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
-	<g id="gnuplot_plot_1c" ><title>'-'</title>
+	<g id="gnuplot_plot_1c" ><title>$data_3_1</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M680.63,74.30 L738.83,74.30 L797.03,74.30  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M680.63,90.83 L738.83,90.83 L797.03,90.83  '/></g>
 	</g>
-	<g id="gnuplot_plot_2c" ><title>'-'</title>
+	<g id="gnuplot_plot_2c" ><title>$data_3_2</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(668.99,77.55)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(668.99,94.08)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"k"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_3c" ><title>'-'</title>
+	<g id="gnuplot_plot_3c" ><title>$data_3_3</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(255,   0,   0)'  d='M680.63,117.08 L738.83,117.08 L797.03,117.08  '/></g>
+	<path stroke='rgb(255,   0,   0)'  d='M680.63,131.26 L738.83,131.26 L797.03,131.26  '/></g>
 	</g>
-	<g id="gnuplot_plot_4c" ><title>'-'</title>
+	<g id="gnuplot_plot_4c" ><title>$data_3_4</title>
 <g fill="none" color="white" stroke="rgb(255,   0,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(668.99,120.33)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(668.99,134.51)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"r"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_5c" ><title>'-'</title>
+	<g id="gnuplot_plot_5c" ><title>$data_3_5</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0, 255,   0)'  d='M680.63,159.87 L738.83,159.87 L797.03,159.87  '/></g>
+	<path stroke='rgb(  0, 255,   0)'  d='M680.63,171.68 L738.83,171.68 L797.03,171.68  '/></g>
 	</g>
-	<g id="gnuplot_plot_6c" ><title>'-'</title>
+	<g id="gnuplot_plot_6c" ><title>$data_3_6</title>
 <g fill="none" color="white" stroke="rgb(  0, 255,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(668.99,163.12)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(668.99,174.93)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"g"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_7c" ><title>'-'</title>
+	<g id="gnuplot_plot_7c" ><title>$data_3_7</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0, 255)'  d='M680.63,202.66 L738.83,202.66 L797.03,202.66  '/></g>
+	<path stroke='rgb(  0,   0, 255)'  d='M680.63,212.11 L738.83,212.11 L797.03,212.11  '/></g>
 	</g>
-	<g id="gnuplot_plot_8c" ><title>'-'</title>
+	<g id="gnuplot_plot_8c" ><title>$data_3_8</title>
 <g fill="none" color="white" stroke="rgb(  0,   0, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(668.99,205.91)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(668.99,215.36)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"b"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_9c" ><title>'-'</title>
+	<g id="gnuplot_plot_9c" ><title>$data_3_9</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0, 255, 255)'  d='M680.63,245.45 L738.83,245.45 L797.03,245.45  '/></g>
+	<path stroke='rgb(  0, 255, 255)'  d='M680.63,252.53 L738.83,252.53 L797.03,252.53  '/></g>
 	</g>
-	<g id="gnuplot_plot_10c" ><title>'-'</title>
+	<g id="gnuplot_plot_10c" ><title>$data_3_10</title>
 <g fill="none" color="white" stroke="rgb(  0, 255, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(668.99,248.70)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(668.99,255.78)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"c"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_11c" ><title>'-'</title>
+	<g id="gnuplot_plot_11c" ><title>$data_3_11</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(255,   0, 255)'  d='M680.63,288.23 L738.83,288.23 L797.03,288.23  '/></g>
+	<path stroke='rgb(255,   0, 255)'  d='M680.63,292.96 L738.83,292.96 L797.03,292.96  '/></g>
 	</g>
-	<g id="gnuplot_plot_12c" ><title>'-'</title>
+	<g id="gnuplot_plot_12c" ><title>$data_3_12</title>
 <g fill="none" color="white" stroke="rgb(255,   0, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(668.99,291.48)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(668.99,296.21)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"m"</tspan></text>
 	</g>
 </g>
 	</g>
-	<g id="gnuplot_plot_13c" ><title>'-'</title>
+	<g id="gnuplot_plot_13c" ><title>$data_3_13</title>
 <g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(255, 255,   0)'  d='M680.63,331.02 L738.83,331.02 L797.03,331.02  '/></g>
+	<path stroke='rgb(255, 255,   0)'  d='M680.63,333.38 L738.83,333.38 L797.03,333.38  '/></g>
 	</g>
-	<g id="gnuplot_plot_14c" ><title>'-'</title>
+	<g id="gnuplot_plot_14c" ><title>$data_3_14</title>
 <g fill="none" color="white" stroke="rgb(255, 255,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(668.99,334.27)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+	<g transform="translate(668.99,336.63)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
 		<text><tspan font-family="Helvetica" >"y"</tspan></text>
 	</g>
 </g>
@@ -419,9 +419,9 @@
 <g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
 </g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<path stroke='rgb(  0,   0,   0)'  d='M622.43,31.51 L622.43,373.81 L814.49,373.81 L814.49,31.51 L622.43,31.51 Z  '/></g>
+	<path stroke='rgb(  0,   0,   0)'  d='M622.43,50.41 L622.43,373.81 L814.49,373.81 L814.49,50.41 L622.43,50.41 Z  '/></g>
 <g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
-	<g transform="translate(718.46,11.09)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+	<g transform="translate(718.46,26.46)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="14.00"  text-anchor="middle">
 		<text><tspan font-family="Helvetica"  font-weight="bold" >Colors</tspan></text>
 	</g>
 </g>

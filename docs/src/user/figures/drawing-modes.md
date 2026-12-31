@@ -21,6 +21,8 @@ A more complete example of the reactive mode is:
 --8<-- "tests/documentation/drawing_modes.cpp:reactive"
 ```
 
+![The same line plot twice, thin and blue in the first, red and thick in the second](../img/figures/drawing-modes.svg)
+
 For convenience, most examples of the gallery use the reactive mode.
 
 ## The `show` Function

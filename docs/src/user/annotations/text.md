@@ -24,11 +24,15 @@ The annotations category is meant to create individual objects on the plot rathe
 --8<-- "tests/documentation/text.cpp:several"
 ```
 
+![Three texts at their own positions above a curve](../img/annotations/text-several.svg)
+
 ## Color, Size and Alignment
 
 ```cpp
 --8<-- "tests/documentation/text.cpp:style"
 ```
+
+![A text in red and larger than the numbers of the axes](../img/annotations/text-style.svg)
 
 The alignment says which part of the text is at the position:
 
@@ -47,6 +51,8 @@ For powers, indices and several lines, see [the markup of titles and labels](../
 ```cpp
 --8<-- "tests/documentation/text.cpp:textbox"
 ```
+
+![A box of the width and height that were given, with the text in the middle](../img/annotations/text-textbox.svg)
 
 ## Common Mistakes
 

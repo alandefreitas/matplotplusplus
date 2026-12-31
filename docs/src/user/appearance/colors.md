@@ -10,6 +10,8 @@ The `color` function of a plot takes a color in any of these ways:
 --8<-- "tests/documentation/colors.cpp:ways"
 ```
 
+![One wave for each way to give a color](../img/appearance/color-ways.svg)
+
 * The names are `black`, `red`, `green`, `blue`, `cyan`, `magenta`, `yellow` and `white`, or their [letters](lines-and-markers.md#the-style-string). Only these eight names are known. For any other color, use its hexadecimal or RGB form, such as `"#FF8800"` for orange.
 * Hexadecimal colors are `#RRGGBB`. With eight digits, the first two are the alpha: `#AARRGGBB`.
 * In the arrays of numbers, the alpha comes first, and it is the transparency: 0 is opaque and 1 is invisible.
@@ -22,7 +24,7 @@ Each plot without a color of its own takes the next color of a list, so plots in
 --8<-- "tests/documentation/colors.cpp:order"
 ```
 
-![The default colors, own colors, and a transparent line](../img/appearance/colors.svg)
+![The default colors and own colors](../img/appearance/colors.svg)
 
 ===! "Plot"
 
@@ -42,11 +44,17 @@ A transparent line shows what is behind it:
 --8<-- "tests/documentation/colors.cpp:transparency"
 ```
 
+![A half-transparent line over an opaque one](../img/appearance/transparency.svg)
+
 For a surface, set how opaque its faces are, from 0 (invisible) to 1:
 
 ```cpp
 --8<-- "tests/documentation/colors.cpp:face-alpha"
 ```
+
+The same surface, with opaque faces on the left and `face_alpha(0.5)` on the right:
+
+![A surface with opaque faces on the left and half-transparent faces on the right](../img/appearance/face-alpha.png)
 
 ## Common Mistakes
 

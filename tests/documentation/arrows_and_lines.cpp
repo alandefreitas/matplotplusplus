@@ -1,5 +1,7 @@
 // The code of docs/src/user/annotations/arrows-and-lines.md
 #include <matplot/matplot.h>
+
+#include "pictures.h"
 #include <string>
 
 using namespace matplot;
@@ -42,6 +44,8 @@ void save_pictures(const std::string &dir) {
     subplot(1, 3, 2);
     text_with_arrow();
     title("textarrow");
+    page_pictures::readable();
+    page_pictures::axes_top();
     f->save(dir + "/arrows-and-lines.svg");
 }
 

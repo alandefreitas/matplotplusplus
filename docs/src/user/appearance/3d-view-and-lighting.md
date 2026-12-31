@@ -14,6 +14,10 @@ The `view` and `rotate` functions change the camera position of three-dimensiona
 --8<-- "tests/documentation/3d_view_and_lighting.cpp:rotate"
 ```
 
+The same surface after `rotate(20, 10)`:
+
+![The surface turned 20 degrees and raised 10](../img/appearance/rotate-20-10.png)
+
 To look straight down, as at a map:
 
 ```cpp

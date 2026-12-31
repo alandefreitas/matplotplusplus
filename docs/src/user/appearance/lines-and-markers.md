@@ -6,6 +6,8 @@ Change the style of lines and markers to tell plots apart, also when they are pr
 --8<-- "tests/documentation/lines_and_markers.cpp:spec"
 ```
 
+![A dashed red line with circles](../img/appearance/line-spec-string.svg)
+
 This draws a dashed line (`--`) with circles (`o`) in red (`r`).
 
 ## The Style String

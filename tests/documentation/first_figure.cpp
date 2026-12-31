@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::vector;
 
@@ -49,6 +51,28 @@ void save_pictures(const std::string &dir) {
     auto f = figure(true);
     plot({1, 2, 3, 4}, {1, 4, 9, 16});
     f->save(dir + "/first-figure.svg");
+
+    auto handles = figure(true);
+    handles->size(560, 420);
+    parts_of_a_figure();
+    // The width of the line of this snippet is part of what it changes
+    page_pictures::readable(3.f);
+    handles->save(dir + "/handles.svg");
+
+    // The two figures of the same process, saved one at a time. Both leave the
+    // room of the title of the first, so that the two plots are the same size
+    auto first = figure(true);
+    first->size(400, 320);
+    plot({1, 2, 3})->line_width(2);
+    gca()->title("Increasing");
+    page_pictures::axes_top();
+    first->save(dir + "/two-figures-1.svg");
+
+    auto second = figure(true);
+    second->size(400, 320);
+    plot({3, 2, 1})->line_width(2);
+    page_pictures::axes_top();
+    second->save(dir + "/two-figures-2.svg");
 }
 
 int main() {

@@ -6,6 +6,8 @@
 #include <utility>
 #include <vector>
 
+#include "pictures.h"
+
 using namespace matplot;
 using std::vector;
 
@@ -140,6 +142,61 @@ void save_pictures(const std::string &dir) {
               false, dir + "/colormaps-qualitative.svg");
     save_maps({{"hsv", hsv()}, {"jet", jet()}, {"turbo", turbo()}}, true,
               dir + "/colormaps-other.svg");
+
+    // A coarse mesh: the surfaces below are pictures of colors, not of a shape
+    const auto [X, Y, Z] = peaks(20);
+    const auto map = palette::viridis();
+
+    // The contour of the first example of the page, with the colormap that
+    // was picked and its color bar
+    auto picked = figure(true);
+    picked->size(560, 420);
+    pick_a_colormap();
+    page_pictures::readable();
+    picked->save(dir + "/colormap-pick.svg");
+
+    // The same surface with the colors of the low and the high values swapped
+    auto swapped = figure(true);
+    swapped->size(640, 420);
+    subplot(1, 2, 0);
+    surf(X, Y, Z);
+    colormap(map);
+    gca()->font_size(13);
+    subplot(1, 2, 1);
+    surf(X, Y, Z);
+    reversed();
+    gca()->font_size(13);
+    page_pictures::axes_top(.94f);
+    swapped->save(dir + "/colormap-reversed.png");
+
+    // The surface with the three colors that the page gives
+    auto own = figure(true);
+    own->size(560, 420);
+    surf(X, Y, Z);
+    own_colormap();
+    colorbar();
+    gca()->font_size(13);
+    own->save(dir + "/colormap-custom.png");
+
+    // The color bar of the whole range of the values, and of the range that
+    // was set
+    auto ranges = figure(true);
+    ranges->size(640, 420);
+    subplot(1, 2, 0);
+    surf(X, Y, Z);
+    colormap(map);
+    colorbar();
+    gca()->font_size(13);
+    subplot(1, 2, 1);
+    surf(X, Y, Z);
+    colormap(map);
+    // gnuplot draws the label of a color bar over its numbers, so the picture
+    // leaves the label out and the page keeps it
+    caxis({-4, 4});
+    colorbar();
+    gca()->font_size(13);
+    page_pictures::axes_top(.94f);
+    ranges->save(dir + "/color-range.png");
 }
 
 int main() {

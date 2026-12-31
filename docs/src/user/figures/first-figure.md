@@ -29,6 +29,8 @@ You rarely create these objects first. `plot` uses the current figure and its cu
 --8<-- "tests/documentation/first_figure.cpp:handles"
 ```
 
+![A thick line, with the title of the subplot above the plot and the title of the figure above that](../img/figures/handles.svg)
+
 ## Current Figure
 
 If you call a plotting command, it uses the current figure in the [figure registry][glossary]. The free-standing function [`gcf()`][matplot::gcf] returns a handle to the current figure. If there is no current figure, `gcf()` adds a new figure to the registry and returns its handle. The free-standing functions that create plots rely on `gcf()`, so the registry creates a figure for your first plot command. This lets you use the library to stream your data without thinking about figures.
@@ -44,6 +46,12 @@ Call [`figure()`][matplot::figure] to make a new figure, and `figure(handle)` to
 ```cpp
 --8<-- "tests/documentation/first_figure.cpp:two-figures"
 ```
+
+The two figures of the example, one at a time:
+
+| Figure 1, with its title | Figure 2 |
+|---|---|
+| ![A line that rises, with the title Increasing](../img/figures/two-figures-1.svg) | ![A line that falls](../img/figures/two-figures-2.svg) |
 
 A figure made with `figure()` draws each change as you make it. A [quiet figure](drawing-modes.md) waits for you to call `draw()`.
 

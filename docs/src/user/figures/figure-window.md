@@ -10,13 +10,29 @@ The name goes in the title bar, so you can tell your windows apart:
 --8<-- "tests/documentation/figure_window.cpp:name"
 ```
 
+![A drawing of the window, with the name in the title bar](../img/figures/window-name.svg)
+
+A real window draws its title bar in the style of your system, so the drawing shows only where the name goes.
+
 ## Size and Position
 
-Sizes and positions are in pixels. A new window is 560 by 420.
+Sizes and positions are in pixels. A new window is 560 by 420. This code makes it wide and low:
 
 ```cpp
 --8<-- "tests/documentation/figure_window.cpp:size"
 ```
+
+**560 by 420, the default window**
+
+![A line plot in the default window](../img/figures/window-size-default.svg)
+
+**800 by 300**
+
+![The same line plot in a wide window](../img/figures/window-size-wide.svg)
+
+The position counts from the top left corner of the screen. Only the `qt`, `wxt` and `windows` terminals of gnuplot use it.
+
+![A drawing of the window 100 pixels from the left and the top of the screen](../img/figures/window-position.svg)
 
 ## Title and Font
 
@@ -28,6 +44,8 @@ The title of a figure is above all its subplots. Each subplot can also have a [t
 
 Set the font before you plot: each subplot copies it when it is created.
 
+![The title in bold above the subplot, and larger text in it](../img/figures/window-title.svg)
+
 ## Background Color
 
 ```cpp
@@ -35,6 +53,8 @@ Set the font before you plot: each subplot copies it when it is created.
 ```
 
 The color shows in the window and in saved files.
+
+![A figure with a light blue background and a title](../img/figures/window-color.svg)
 
 ## Properties by Output
 

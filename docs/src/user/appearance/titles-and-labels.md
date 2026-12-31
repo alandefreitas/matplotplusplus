@@ -41,6 +41,8 @@ The font size of the subplot changes the title and the numbers of the ticks. Eac
 --8<-- "tests/documentation/titles_and_labels.cpp:fonts"
 ```
 
+![The default title and x label, beside the bigger red title and the blue label](../img/appearance/title-fonts.svg)
+
 ## One Title for Several Plots
 
 [`sgtitle`][matplot::sgtitle] writes over all the [subplots](../subplots/subplot-grids.md) of a figure:
@@ -48,6 +50,8 @@ The font size of the subplot changes the title and the numbers of the ticks. Eac
 ```cpp
 --8<-- "tests/documentation/titles_and_labels.cpp:sgtitle"
 ```
+
+![The title Both Plots over the two subplots](../img/appearance/sgtitle.svg)
 
 ## Common Mistakes
 

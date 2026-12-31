@@ -67,6 +67,9 @@ void save_pictures(const std::string &dir) {
     save_surface(dir + "/view-above.svg", false, 0.f, 90.f);
     save_surface(dir + "/view-side.svg", false, 0.f, 0.f);
     save_surface(dir + "/light-on.svg", true, -37.5f, 30.f);
+    // The default angles after rotate(20, 10), as a PNG: the mesh of an SVG
+    // of this surface has more bytes than a picture of the page needs
+    save_surface(dir + "/rotate-20-10.png", false, -17.5f, 40.f);
 }
 
 int main() {

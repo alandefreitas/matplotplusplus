@@ -18,6 +18,8 @@ To support a more compact syntax, the library allows method chaining on plot obj
 
 `plot` returns a `line_handle` to the object in the subplot. We can use this line [handle][glossary] to modify the line plot.
 
+![A dashed green line with blue square markers of gray inside](../img/data/method-chaining.svg)
+
 ??? design "Design rationale: method chaining"
 
     --8<-- "docs/src/reference/design-rationale/method-chaining.md:users"
@@ -45,9 +47,13 @@ To change the data of a plot that already exists, keep the handle that `plot` re
 --8<-- "tests/documentation/plot_updates.cpp:change-data"
 ```
 
+![The line of the four values after one step and after three steps](../img/data/change-data.svg)
+
 ### A Route on a Map
 
 The gallery program [Trip across the Americas](../../gallery/geography/geoplot/trip-across-the-americas.md) draws a route through many cities on a map, and draws it again when its search finds a better one. The [Logistics](../advanced-scenarios/logistics.md) scenario updates a route on a map in the same way.
+
+[![The route of the trip through the cities of the Americas](../examples/geography/geoplot/geoplot_7.png)](../../gallery/geography/geoplot/trip-across-the-americas.md)
 
 * A program that clears the subplot and creates the plots again every time it draws repeats work. For instance, it recalculates the same limits of the map every time.
 * If the program keeps a handle to a plot, and not only to the subplot, it can create the plots once and then only change their data.
