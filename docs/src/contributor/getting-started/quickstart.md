@@ -128,7 +128,7 @@ At its end, the script prints the commands to configure and build, with the full
 
 - :material-file-search: **You do not know which file to change**
 
-    Find its directory in the [Codebase Layout](../codebase-layout.md).
+    Find its directory in the [Codebase Layout](../codebase-layout/index.md).
 
 - :material-tools: **Your editor or build needs setup**
 

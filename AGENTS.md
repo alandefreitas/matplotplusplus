@@ -3,7 +3,7 @@
 Read these pages of the Contributor Guide before a change:
 
 - [Developer Workflow](docs/src/contributor/developer-workflow.md): the steps of a change
-- [Codebase Layout](docs/src/contributor/codebase-layout.md): the place of each file
+- [Codebase Layout](docs/src/contributor/codebase-layout/index.md): the place of each file
 - [Organization](docs/src/contributor/documentation/organization.md): the section of each kind of page
 - [Project Invariants](docs/src/contributor/project-invariants/index.md): the rules CI checks
 

@@ -12,21 +12,25 @@
 files and `TOLERATED` the tracked entries the project tolerates. A trailing
 slash marks a directory. The lists are the source of truth.
 
-The page docs/src/contributor/codebase-layout.md shows the same three lists as
-Markdown tables. Each table comes right after a comment with its name:
+The page `PAGE`, the index of the section `LAYOUT_DIR`, shows the same three
+lists as Markdown tables. Each table comes right after a comment with its name:
 `<!-- layout-allow-list -->`, `<!-- layout-allow-files -->` or
 `<!-- layout-tolerated -->`. The first cell of a row names the entry between
 backticks. The check fails when a table names an entry the lists lack, lacks one
 they have, names an entry twice or has a row without a code span. An entry in
 more than one list, or twice in one list, fails too.
 
+Each allowed directory has a page of its own in `LAYOUT_DIR`, named after the
+directory: `src/` has `src.md`, and so on. A missing page, and a page that names
+something other than an allowed directory, both fail.
+
 Every rule reads one file list: the tracked files plus the untracked files
 that are not ignored, minus the files deleted from the working tree. A new
 page counts before it is committed, and the local run agrees with CI.
 
 A `README.md` (any case) must not exist at `<dir>/` for an allowed directory, nor
-at `include/matplot/` or `src/matplot/`, because the page is the source of those
-rules.
+at `include/matplot/` or `src/matplot/`, because the page of the directory is
+the source of those rules.
 
 A C++ project uses the root layout: its top level holds only the directories of
 `ALLOWED_DIRS`, the files of `ALLOWED_FILES` and a `CMakeLists.txt`, and no
@@ -66,7 +70,8 @@ import changed_lines
 import sarif
 
 RULE = "layout"
-PAGE = "docs/src/contributor/codebase-layout.md"
+LAYOUT_DIR = "docs/src/contributor/codebase-layout"
+PAGE = LAYOUT_DIR + "/index.md"
 SELF = "utils/lint/check_layout.py"
 EXTRA_README_DIRS = ("include/matplot", "src/matplot")
 
@@ -279,7 +284,19 @@ def tree_problems(paths, lists=None):
     for path in paths:
         directory, _, filename = path.rpartition("/")
         if filename.lower() == "readme.md" and directory in readme_dirs:
-            problem(path, "%s: not allowed, the page %s is the source" % (path, PAGE))
+            page = "%s/%s.md" % (LAYOUT_DIR, directory.split("/")[0])
+            problem(path, "%s: not allowed, the page %s is the source" % (path, page))
+
+    prefix = LAYOUT_DIR + "/"
+    pages = {path[len(prefix):-len(".md")] for path in paths
+             if path.startswith(prefix) and path.endswith(".md")
+             and "/" not in path[len(prefix):] and path != PAGE}
+    for name in sorted(allowed_dirs - pages):
+        shown = "%s%s.md" % (prefix, name)
+        problem(shown, "%s: missing page for the allowed directory %s/" % (shown, name))
+    for name in sorted(pages - allowed_dirs):
+        shown = "%s%s.md" % (prefix, name)
+        problem(shown, "%s: page for a name that is not an allowed directory in %s" % (shown, SELF))
 
     check_projects(paths, "", list(allowed_dirs_list), list(allowed_files_list), problem)
     return found

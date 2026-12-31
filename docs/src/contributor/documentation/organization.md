@@ -41,5 +41,5 @@ The place of each kind of content, and the decisions behind the shape of the web
 | [Citations and Terms](../project-invariants/citations-and-terms.md) | The keys and the terms that a page links to |
 | [Menu](../project-invariants/menu.md) | The list that every page is in |
 | [Website](website.md) | The parts of the site, and the command that builds them |
-| [Codebase Layout](../codebase-layout.md) | The place of each file and directory |
+| [Codebase Layout](../codebase-layout/index.md) | The place of each file and directory |
 | [Project Invariants](../project-invariants/index.md) | Every rule that CI checks, with the check of each one |

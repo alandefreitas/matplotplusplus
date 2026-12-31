@@ -45,7 +45,7 @@ git switch -c fix-title-line-breaks upstream/master
 
 ## Code
 
-* **Files**: the [Codebase Layout](codebase-layout.md) has the place of each one.
+* **Files**: the [Codebase Layout](codebase-layout/index.md) has the place of each one.
 * **Rules**: the [Project Invariants](project-invariants/index.md) have the ones of each change.
 
 ## Formatting

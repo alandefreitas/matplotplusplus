@@ -4,7 +4,7 @@ The rules that each change keeps, and the check of each one.
 
 | Rule | Check | Page |
 | --- | --- | --- |
-| Only listed entries at the top level | `utils/lint/check_layout.py` | [Codebase Layout](../codebase-layout.md) |
+| Only listed entries at the top level | `utils/lint/check_layout.py` | [Codebase Layout](../codebase-layout/index.md) |
 | Links to files that exist | `utils/lint/check_markdown_links.py` | [Markdown Links](markdown-links.md) |
 | Every page in the menu | `utils/lint/check_menu.py` | [Menu](menu.md) |
 | A gallery page for every gallery example | `utils/lint/check_gallery.py` | [Gallery](../documentation/website.md#gallery) |

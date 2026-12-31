@@ -980,7 +980,16 @@ nav:
       - New Linter: contributor/how-to/new-linter.md
       - Bug Fix: contributor/how-to/bug-fix.md
     - Developer Workflow: contributor/developer-workflow.md
-    - Codebase Layout: contributor/codebase-layout.md
+    - Codebase Layout:
+      - contributor/codebase-layout/index.md
+      - src/: contributor/codebase-layout/src.md
+      - include/: contributor/codebase-layout/include.md
+      - external/: contributor/codebase-layout/external.md
+      - tests/: contributor/codebase-layout/tests.md
+      - examples/: contributor/codebase-layout/examples.md
+      - docs/: contributor/codebase-layout/docs.md
+      - tools/: contributor/codebase-layout/tools.md
+      - utils/: contributor/codebase-layout/utils.md
     - Concepts:
       - Architecture: contributor/concepts/architecture.md
     - Project Invariants:
@@ -1082,7 +1091,7 @@ plugins:
         community/contributors.md: user/community/contributing.md
         community/get-involved.md: user/community/index.md
         community/ideas-and-roadmap.md: contributor/getting-started/contribution-types.md
-        contribute/codebase-layout.md: contributor/codebase-layout.md
+        contribute/codebase-layout.md: contributor/codebase-layout/index.md
         contributor/brand.md: contributor/documentation/brand.md
         contributor/common-scenarios/add-a-plot-type.md: contributor/how-to/new-plot-type.md
         contributor/contributing-guidelines.md: contributor/getting-started/environment.md
