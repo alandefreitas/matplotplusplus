@@ -71,16 +71,11 @@ The default backend sends its commands to Gnuplot through a pipe. Since a pipe i
 * **Word clouds.** There is no straightforward way to query the exact word positions, so the algorithm that generates the cloud has to estimate where the words are. This makes word clouds very sensitive to the backend. For a word cloud, it is best to [save it from the window](figures/figure-files.md#manual-saving).
 * **Rotating subplots.** If a figure has more than one subplot, Matplot++ turns off the Gnuplot mouse, so you cannot rotate a three-dimensional plot with it. Set the angles with [`view`][matplot::axes_type::view], or plot it in a figure of its own.
 
-## Write a Backend
+## Your Own Backend
 
 The repository has a complete Gnuplot backend, in [`src/matplot/backend`](https://github.com/alandefreitas/matplotplusplus/blob/master/src/matplot/backend), and OpenGL backends that show how to integrate other technologies, with the examples [`opengl`](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/backends/opengl/main.cpp) and [`opengl_embed`](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/backends/opengl_embed/main.cpp).
 
-To write a new backend, see the [backend interface](https://github.com/alandefreitas/matplotplusplus/blob/master/include/matplot/backend/backend_interface.h) and [why it is separate from the objects](../reference/design-rationale/backend-interface.md). It is not a stable API, so it can change in any release. There are two kinds:
-
-| Kind | What it receives |
-| --- | --- |
-| Command backend: `consumes_gnuplot_commands` returns `true` | Every plot type, as the text of Gnuplot commands |
-| Drawing backend | Drawing calls for the background, box, and ticks of the axes, and for line plots |
+The [New Backend](../contributor/common-scenarios/new-backend.md) page of the Contributor Guide writes a small backend from the [backend interface](https://github.com/alandefreitas/matplotplusplus/blob/master/include/matplot/backend/backend_interface.h). It is not a stable API, so it can change in any release.
 
 ## Technologies We Looked At
 
