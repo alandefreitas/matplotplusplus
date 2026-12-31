@@ -4,12 +4,12 @@ Matplot++ is a native C++ library for data visualization, not a binding to a plo
 
 ## Why a Native Library
 
-C++ is [well suited to scientific computing](../research/cpp-for-scientific-computing.md), so programmers need accessible data visualization in C++ itself. The [other ways to plot in C++](../research/plotting-in-cpp.md) do not attend to the [design goals](design-goals.md) we expect from scientific libraries. Each one falls short:
+C++ is [well suited to scientific computing](../research/cpp-for-scientific-computing.md), so programmers need accessible data visualization in C++ itself. The [other ways to plot in C++](../research/plotting-alternatives.md) do not attend to the [design goals](design-goals.md) we expect from scientific libraries. Each one falls short:
 
-- [Bindings](../research/plotting-in-cpp.md#bindings) might need large extra dependencies, and are restricted by the features of the original library.
-- [Exporting data](../research/plotting-in-cpp.md#exporting-data) to another tool is unproductive in development cost, and by hand it is not interactive.
-- [Plotting widgets](../research/plotting-in-cpp.md#plotting-widgets) need a GUI library, and are usually not meant for publication quality.
-- [Gnuplot pipes](../research/plotting-in-cpp.md#gnuplot-pipes) make users write code in another language to create a plot.
+- [Bindings](../research/plotting-alternatives.md#bindings) might need large extra dependencies, and are restricted by the features of the original library.
+- [Exporting data](../research/plotting-alternatives.md#exporting-data) to another tool is unproductive in development cost, and by hand it is not interactive.
+- [Plotting widgets](../research/plotting-alternatives.md#plotting-widgets) need a GUI library, and are usually not meant for publication quality.
+- [Gnuplot pipes](../research/plotting-alternatives.md#gnuplot-pipes) make users write code in another language to create a plot.
 
 ## Matplotlib and Matlab
 

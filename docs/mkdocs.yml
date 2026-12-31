@@ -991,7 +991,7 @@ nav:
       - reference/research/index.md
       - Plotting Libraries: reference/research/plotting-libraries.md
       - C++ for Scientific Computing: reference/research/cpp-for-scientific-computing.md
-      - Ways to Plot in C++: reference/research/plotting-in-cpp.md
+      - Plotting Alternatives in C++: reference/research/plotting-alternatives.md
     - Design Rationale:
       - reference/design-rationale/index.md
       - Design Goals: reference/design-rationale/design-goals.md
@@ -1143,6 +1143,7 @@ plugins:
         plot-types/vector-fields/feather.md: gallery/vector-fields/feather/index.md
         plot-types/vector-fields/quiver-3d.md: gallery/vector-fields/quiver-3d/index.md
         plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
+        reference/research/plotting-in-cpp.md: reference/research/plotting-alternatives.md
         references.md: reference/literature.md
         user/coding-styles/backends.md: user/backends.md
         user/coding-styles/common-utilities.md: user/data/data-arguments.md#common-utilities
