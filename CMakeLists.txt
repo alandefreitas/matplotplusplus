@@ -147,6 +147,10 @@ if (MATPLOTPP_BUILD_INSTALLER)
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/Matplot++ConfigVersion.cmake
             DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
 
+    # Notices of the code of others that is part of the library or installed with it
+    install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/external/licenses
+            DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
+
     # Packages a static Matplot++ needs, and the modules to find them
     set(MATPLOT_CIMG_PACKAGES)
     if (NOT MATPLOTPP_BUILD_SHARED_LIBS)

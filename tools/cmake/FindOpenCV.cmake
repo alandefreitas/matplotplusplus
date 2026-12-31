@@ -1,3 +1,6 @@
+# From OpenCV. License: external/licenses/opencv.txt, installed in the folder
+# licenses next to this file
+
 # ===================================================================================
 #  The OpenCV CMake configuration file
 #

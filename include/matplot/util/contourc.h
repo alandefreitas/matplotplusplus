@@ -4,6 +4,15 @@
 //          and
 //          https://github.com/matplotlib/matplotlib/blob/master/lib/matplotlib/contour.py
 //
+// License of the original: external/licenses/matplotlib.txt
+//
+// Changes from the original:
+// - NumPy arrays and Python objects are replaced by C++ standard containers
+// - Unscoped enums are scoped, and the classes are exported in namespace matplot
+// - Masked data is not supported: the constructor takes no mask
+// - The functions contour_line, contourc and find_closest_point_on_path are
+//   declared here, the last one after a function of contour.py
+//
 
 #ifndef MATPLOTPLUSPLUS_CONTOURC_H
 #define MATPLOTPLUSPLUS_CONTOURC_H

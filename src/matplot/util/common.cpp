@@ -880,6 +880,8 @@ namespace matplot {
         return wordcount(tokens, black_list, max_cloud_size);
     }
 
+    // Ported from https://www.mathworks.com/matlabcentral/fileexchange/30671
+    // License of the original: external/licenses/calcticks.txt
     ticks_results calcticks(double limits_min, double limits_max,
                             bool horizontal, double text_size, bool separateExp,
                             bool log) {

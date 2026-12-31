@@ -10,7 +10,7 @@ The top level of the repository holds these directories:
 | --- | --- |
 | `src/` | The library sources |
 | `include/` | The public headers |
-| `external/` | The dependencies we bundle |
+| `external/` | The dependencies we bundle, and in `licenses/` the notices of the code of others |
 | `tests/` | The tests |
 | `examples/` | The examples: `gallery/` by plot category, and other topics, such as `backends/` |
 | `docs/` | The documentation |

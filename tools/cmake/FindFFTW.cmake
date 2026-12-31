@@ -6,6 +6,9 @@
 # Modifications:
 #   Copyright (c) 2017, Patrick Bos
 #
+# Licenses: external/licenses/layerlab.txt and external/licenses/findfftw.txt,
+# installed in the folder licenses next to this file
+#
 # Usage:
 #   find_package(FFTW [REQUIRED] [QUIET] [COMPONENTS component1 ... componentX] )
 #

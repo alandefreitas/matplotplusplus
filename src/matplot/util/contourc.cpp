@@ -2,6 +2,15 @@
 // Adapted from
 // https://github.com/matplotlib/matplotlib/blob/master/src/_contour.cpp
 //
+// License of the original: external/licenses/matplotlib.txt
+//
+// Changes from the original:
+// - NumPy arrays and Python objects are replaced by C++ standard containers
+// - Unscoped enums are scoped, and the code is in namespace matplot
+// - Masked data is not supported: every quad exists
+// - The functions contour_line, contourc and find_closest_point_on_path are
+//   added, the last one after a function of contour.py
+//
 
 // This file contains liberal use of asserts to assist code development and
 // debugging.  Standard matplotlib builds disable asserts so they cause no
