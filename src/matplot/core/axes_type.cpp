@@ -1160,6 +1160,7 @@ namespace matplot {
                         calculate_margins();
                     (void)w;
                     (void)h;
+                    (void)lmargin;
                     const bool at_left = legend_->horizontal_location() ==
                                          legend::horizontal_alignment::left;
                     const bool ticks_at_right =
