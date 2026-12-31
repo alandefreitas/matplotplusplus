@@ -1316,43 +1316,6 @@ namespace matplot {
         */
         void font_weight(std::string_view font_weight);
 
-        /** Check whether clipping is enabled
-
-            The function is declared but not implemented, so it has no effect
-            on the plot yet.
-
-            @return Whether clipping is enabled
-        */
-        bool clipping() const;
-
-        /** Set whether clipping is enabled
-
-            The function is declared but not implemented, so it has no effect
-            on the plot yet.
-
-            @param clipping Whether clipping is enabled
-        */
-        void clipping(bool clipping);
-
-        /** Get the label font size multiplier
-
-            The function is declared but not implemented, so it has no effect
-            on the plot yet.
-
-            @return Multiplier applied to the label font size
-        */
-        float label_font_size_multiplier() const;
-
-        /** Set the label font size multiplier
-
-            The function is declared but not implemented, so it has no effect
-            on the plot yet.
-
-            @param label_font_size_multiplier Multiplier applied to the label
-            font size
-        */
-        void label_font_size_multiplier(float label_font_size_multiplier);
-
         /** Get the multiplier of the title font size
 
             @return Multiplier applied to the font size to compute the title
@@ -1523,24 +1486,6 @@ namespace matplot {
             @param minor_grid_alpha Alpha from 0 (opaque) to 1 (transparent)
         */
         void minor_grid_alpha(float minor_grid_alpha);
-
-        /** Check whether minor grid alpha mode is enabled
-
-            The function is declared but not implemented, so it has no effect
-            on the plot yet.
-
-            @return Whether the minor grid alpha mode is enabled
-        */
-        bool minor_grid_alpha_mode() const;
-
-        /** Set whether minor grid alpha mode is enabled
-
-            The function is declared but not implemented, so it has no effect
-            on the plot yet.
-
-            @param minor_grid_alpha_mode Whether the mode is enabled
-        */
-        void minor_grid_alpha_mode(bool minor_grid_alpha_mode);
 
         /** Get the color of the minor grid lines
 
@@ -6535,7 +6480,6 @@ namespace matplot {
         bool is_map_view() const;
         // The figure forgets plot_command_ when it gets older than the subplot
         friend class figure_type;
-        void run_unset_objects_command();
         void run_empty_plot_command();
 
       private /* run draw commands */:

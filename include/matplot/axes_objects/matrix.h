@@ -404,10 +404,8 @@ namespace matplot {
 
       private:
         bool should_plot_labels();
-        void setup_axes();
         std::string matrix_data_string();
         std::string image_data_string();
-        std::string labels_data_string();
 
         /** True when there is at least one value to draw */
         bool has_values() const {
