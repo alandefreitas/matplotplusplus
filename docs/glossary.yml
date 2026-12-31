@@ -8,15 +8,11 @@
 # term with `[quiet mode][glossary]`. Definitions are plain text, taken from the
 # pages that explain the term.
 
-- term: axes
-  also: [axes object]
-  definition: The axes object is the object responsible for maintaining the plots.
-
 - term: backend
   definition: The figure object stores a shared pointer to a backend_interface that is responsible for ultimately drawing the plots.
 
 - term: figure
-  definition: The central object in Matplot++ is a figure, which describes a window or image on which we can plot one or more axes objects.
+  definition: The central object in Matplot++ is a figure, which describes a window or image on which we can plot one or more subplots.
 
 - term: figure registry
   also: [global figure registry]
@@ -29,7 +25,7 @@
   definition: The data is generated only when the draw function is called.
 
 - term: legend
-  definition: A legend object is responsible for storing a list of labels we can associate with each object in the axes, and the appearance of the box where we present these labels.
+  definition: A legend object is responsible for storing a list of labels we can associate with each object in the subplot, and the appearance of the box where we present these labels.
 
 - term: quiet mode
   also: [non-reactive mode]
@@ -42,3 +38,7 @@
 - term: reactive mode
   also: [interactive mode]
   definition: Figures in reactive mode are updated whenever any of their child objects change.
+
+- term: subplot
+  also: [axes, axes object]
+  definition: A subplot is the object responsible for maintaining the plots. In the code it is an axes object, a historical name that comes from Matlab, and it represents the whole subplot, not only its axes.

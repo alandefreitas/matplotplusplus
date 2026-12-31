@@ -18,4 +18,4 @@ The `fcontour` function draws contours straight from a function of x and y. The 
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#contour-plots)
+[How to use it in your code](../../../user/data/plot-types.md#contour-plots)

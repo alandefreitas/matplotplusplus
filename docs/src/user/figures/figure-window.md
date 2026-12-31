@@ -1,8 +1,8 @@
-# Set Up the Figure Window
+# Figure Window
 
-A new figure is a window with a number in its title bar. You can change its name, size and title, and some of these changes also show in the files you [save](save-a-figure.md).
+A new figure is a window with a number in its title bar. You can change its name, size and title, and some of these changes also show in the files you [save](figure-files.md).
 
-## Name the Window
+## Window Name
 
 The name goes in the title bar, so you can tell your windows apart:
 
@@ -10,7 +10,7 @@ The name goes in the title bar, so you can tell your windows apart:
 --8<-- "tests/documentation/figure_window.cpp:name"
 ```
 
-## Set the Size and Position
+## Size and Position
 
 Sizes and positions are in pixels. A new window is 560 by 420.
 
@@ -18,17 +18,17 @@ Sizes and positions are in pixels. A new window is 560 by 420.
 --8<-- "tests/documentation/figure_window.cpp:size"
 ```
 
-## Add a Title and Change the Font
+## Title and Font
 
-The title of a figure is above all its axes. Each axes can also have a [title of its own](../appearance/titles-and-labels.md).
+The title of a figure is above all its subplots. Each subplot can also have a [title of its own](../appearance/titles-and-labels.md).
 
 ```cpp
 --8<-- "tests/documentation/figure_window.cpp:title"
 ```
 
-Set the font before you plot: each axes copies it when it is created.
+Set the font before you plot: each subplot copies it when it is created.
 
-## Color the Background
+## Background Color
 
 ```cpp
 --8<-- "tests/documentation/figure_window.cpp:color"
@@ -36,7 +36,7 @@ Set the font before you plot: each axes copies it when it is created.
 
 The color shows only in the window of a figure with no title.
 
-## What Applies Where
+## Properties by Output
 
 The default [backend](../backends.md) does not use every property in every output:
 
@@ -57,4 +57,4 @@ The default [backend](../backends.md) does not use every property in every outpu
 
 </div>
 
-To open more than one window, see [Show Your First Figure](first-figure.md#open-more-than-one-figure). All the properties are in the reference of [`figure_type`][matplot::figure_type].
+To open more than one window, see [First Figure](first-figure.md#multiple-figures). All the properties are in the reference of [`figure_type`][matplot::figure_type].

@@ -14,7 +14,7 @@ The page includes the section by its name, and the indentation of the section is
 
 ````markdown
 ```cpp
-;--8<-- "tests/documentation/pass_data.cpp:range"
+;--8<-- "tests/documentation/data_arguments.cpp:range"
 ```
 ````
 

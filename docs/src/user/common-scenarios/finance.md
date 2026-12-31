@@ -173,8 +173,8 @@ The whole program is in [`finance.cpp`](https://github.com/alandefreitas/matplot
 
 ## Next
 
-- [Put Several Plots on the Same Axes](../axes-and-subplots/several-plots.md), with `hold`
-- [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Add a Legend](../appearance/legend.md)
-- [Set the Limits and Aspect](../axes-and-subplots/limits.md)
+- [Multiple Plots](../subplots/multiple-plots.md), with `hold`
+- [Subplot Grids](../subplots/subplot-grids.md)
+- [Legends](../appearance/legends.md)
+- [Limits and Aspect Ratio](../subplots/limits-and-aspect-ratio.md)
 - In the gallery: [scatter plots](../../gallery/data-distribution/scatter-plot/index.md), [filled areas](../../gallery/line-plots/area/index.md), and [bar charts](../../gallery/discrete-data/bar-plot/index.md)

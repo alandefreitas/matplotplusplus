@@ -11,4 +11,4 @@ The `pareto` function sorts values into bars and adds a line with their cumulati
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#discrete-data)
+[How to use it in your code](../../../user/data/plot-types.md#discrete-data)

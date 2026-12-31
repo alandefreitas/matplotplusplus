@@ -8,4 +8,4 @@ The `ellipse` function draws an ellipse to highlight a region of a plot, placed 
 
 </div>
 
-[How to use it in your code](../../../user/annotations/shapes.md#functions)
+[How to use it in your code](../../../user/annotations/shapes-and-boxes.md#functions)

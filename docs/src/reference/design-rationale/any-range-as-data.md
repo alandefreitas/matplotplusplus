@@ -4,7 +4,7 @@
 
 Our interface employs templates to enable the functions to operate on a range of data types and data structures. In most functions, any range of elements convertible to `double` works, and so do ranges of ranges.
 
-Unfortunately, [initializer lists are an exception](../../user/data-and-plots/pass-data.md), because of how templated functions work.
+Unfortunately, [initializer lists are an exception](../../user/data/data-arguments.md), because of how templated functions work.
 
 ## For contributors
 

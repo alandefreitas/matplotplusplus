@@ -1,8 +1,8 @@
-# Choose Colors
+# Colors
 
 Colors tell plots apart and draw the eye to what matters. The library picks them for you, and you can change one plot or all of them.
 
-## Give a Color
+## Color Values
 
 The `color` function of a plot takes a color in any of these ways:
 
@@ -16,7 +16,7 @@ The `color` function of a plot takes a color in any of these ways:
 
 ## Color Order
 
-Each plot without a color of its own takes the next color of a list, so plots in the same axes look different. Replace the list with [`colororder`][matplot::colororder]:
+Each plot without a color of its own takes the next color of a list, so plots in the same subplot look different. Replace the list with [`colororder`][matplot::colororder]:
 
 ```cpp
 --8<-- "tests/documentation/colors.cpp:order"
@@ -48,11 +48,11 @@ For a surface, set how opaque its faces are, from 0 (invisible) to 1:
 --8<-- "tests/documentation/colors.cpp:face-alpha"
 ```
 
-## What Can Go Wrong
+## Common Mistakes
 
 * **The plot disappears.** An alpha of 1 is fully transparent, the opposite of many other libraries.
 
-To color by a value, as in a surface, use a [colormap](colormaps.md).
+To color by a value, as in a surface, use a [colormap](colormaps-and-color-bars.md).
 
 ## Functions
 

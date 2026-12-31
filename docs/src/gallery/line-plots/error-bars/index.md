@@ -17,4 +17,4 @@ The `errorbar` function draws a line with the uncertainty of each point. Bars ca
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)
+[How to use it in your code](../../../user/data/plot-types.md#line-plots)

@@ -14,4 +14,4 @@ A second y axis lets data with different ranges share one plot. Send a plot to i
 
 </div>
 
-[How to use it in your code](../../../../user/axes-and-subplots/second-y-axis.md#functions)
+[How to use it in your code](../../../../user/subplots/secondary-y-axis.md#functions)

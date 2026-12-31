@@ -1,4 +1,4 @@
-# Style Lines and Markers
+# Lines and Markers
 
 Change the style of lines and markers to tell plots apart, also when they are printed in gray. A short string does the most common changes:
 
@@ -83,7 +83,7 @@ For what the string cannot say, set the properties of the handle that the plot f
 
 ![A plot with the default style, and with a wide line and large yellow markers](../img/appearance/line-properties.svg)
 
-## What Can Go Wrong
+## Common Mistakes
 
 * **A color name draws something else.** The string is read one letter at a time, so `"red"` is red (`r`) diamonds (`d`) with no line. Use the letter, or [`color("red")`](colors.md) on the handle.
 * **A white line is missing.** `w` is invisible on the white background.
@@ -100,7 +100,7 @@ For what the string cannot say, set the properties of the handle that the plot f
 
 All objects have numerous methods to control their appearance. This control is fundamental for high-quality publication images.
 
-* The `axes` object has functions to control the [labels](titles-and-labels.md) for each axis, the subplot title, and the [legends](legend.md) for child objects.
-* Each [`axis`][matplot::axis_type] object has functions to control its [limits](../axes-and-subplots/limits.md), manually adjust the [axis ticks](../axes-and-subplots/ticks-and-grid.md), define labels for manual ticks, and label formats for automatic ticks.
-* There are various functions that allow and facilitate multiplots in a figure. The `hold` and [`use_y2`](../axes-and-subplots/second-y-axis.md) functions allow [multiple plots](../axes-and-subplots/several-plots.md) on the same `axes` object. The `subplot` and `nexttile` functions allow a [layout](../axes-and-subplots/subplots.md) with many `axes` objects on the same `figure`, and you can [place axes](../axes-and-subplots/place-axes.md) anywhere in it. Another option is to create extra `figure` objects, which would open more plot windows.
-* [Colors](colors.md), [colormaps](colormaps.md), and the [camera and lighting](view-and-lighting.md) of 3D plots have their own pages.
+* Each subplot has functions to control the [labels](titles-and-labels.md) for each axis, the subplot title, and the [legends](legends.md) for child objects.
+* Each [`axis`][matplot::axis_type] object has functions to control its [limits](../subplots/limits-and-aspect-ratio.md), manually adjust the [axis ticks](../subplots/ticks-and-grid.md), define labels for manual ticks, and label formats for automatic ticks.
+* There are various functions that allow and facilitate multiplots in a figure. The `hold` and [`use_y2`](../subplots/secondary-y-axis.md) functions allow [multiple plots](../subplots/multiple-plots.md) on the same subplot. The `subplot` and `nexttile` functions allow a [layout](../subplots/subplot-grids.md) with many subplots on the same `figure`, and you can [place them](../subplots/free-placement.md) anywhere in it. Another option is to create extra `figure` objects, which would open more plot windows.
+* [Colors](colors.md), [colormaps](colormaps-and-color-bars.md), and the [camera and lighting](3d-view-and-lighting.md) of 3D plots have their own pages.

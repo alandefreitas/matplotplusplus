@@ -15,4 +15,4 @@ The `contour` function draws the level lines of values over a grid. You can choo
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#contour-plots)
+[How to use it in your code](../../../user/data/plot-types.md#contour-plots)

@@ -11,4 +11,4 @@ The `xticklabels` function sets the text shown at the x ticks. Use your own word
 
 </div>
 
-[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#tick-labels)
+[How to use it in your code](../../../../user/subplots/ticks-and-grid.md#tick-labels)

@@ -10,4 +10,4 @@ The `boxplot` function summarizes how values are spread. These examples go from 
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)
+[How to use it in your code](../../../user/data/plot-types.md#data-distribution)

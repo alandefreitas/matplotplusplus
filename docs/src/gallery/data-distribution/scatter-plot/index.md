@@ -15,4 +15,4 @@ The `scatter` function draws a marker at each point. Its examples set marker siz
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)
+[How to use it in your code](../../../user/data/plot-types.md#data-distribution)

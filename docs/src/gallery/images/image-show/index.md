@@ -18,4 +18,4 @@ The `imshow` function displays images, read with `imread` or named by file. The 
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#images)
+[How to use it in your code](../../../user/data/plot-types.md#images)

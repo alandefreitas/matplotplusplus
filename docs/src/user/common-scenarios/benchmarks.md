@@ -99,8 +99,8 @@ The whole program is in [`benchmarks.cpp`](https://github.com/alandefreitas/matp
 
 ## Next
 
-- [Control Ticks and Grid](../axes-and-subplots/ticks-and-grid.md)
-- [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Save a Figure](../figures/save-a-figure.md), to put it in a README
-- [Add a Legend](../appearance/legend.md)
+- [Ticks and Grid](../subplots/ticks-and-grid.md)
+- [Subplot Grids](../subplots/subplot-grids.md)
+- [Figure Files](../figures/figure-files.md), to put it in a README
+- [Legends](../appearance/legends.md)
 - In the gallery: [log-log plots](../../gallery/line-plots/loglog-plot/index.md), [box plots](../../gallery/data-distribution/boxplot/index.md), [error bars](../../gallery/line-plots/error-bars/index.md), and [bar charts](../../gallery/discrete-data/bar-plot/index.md)

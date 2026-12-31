@@ -13,4 +13,4 @@ The `zticks` function places the marks of the z axis in 3D plots. The examples c
 
 </div>
 
-[How to use it in your code](../../../../user/axes-and-subplots/ticks-and-grid.md#ticks)
+[How to use it in your code](../../../../user/subplots/ticks-and-grid.md#ticks)

@@ -13,4 +13,4 @@ Surfaces can be shaded with `lighting(true)`. The `primary` and `specular` setti
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/view-and-lighting.md#functions)
+[How to use it in your code](../../../../user/appearance/3d-view-and-lighting.md#functions)

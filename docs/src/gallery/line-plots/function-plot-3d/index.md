@@ -12,4 +12,4 @@ The `fplot3` function draws 3D curves from three functions of `t`. You can set t
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#3d-plots)
+[How to use it in your code](../../../user/data/polar-and-3d-coordinates.md#3d-plots)

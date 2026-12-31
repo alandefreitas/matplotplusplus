@@ -14,4 +14,4 @@ The `surf` function draws a 3D surface from values over a grid. The examples cha
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)
+[How to use it in your code](../../../user/data/polar-and-3d-coordinates.md#surfaces)

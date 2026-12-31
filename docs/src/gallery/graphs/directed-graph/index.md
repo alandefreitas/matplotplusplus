@@ -10,4 +10,4 @@ The `digraph` function draws directed graphs, with arrows from one node to anoth
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#graphs)
+[How to use it in your code](../../../user/data/plot-types.md#graphs)

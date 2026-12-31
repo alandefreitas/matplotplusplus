@@ -14,4 +14,4 @@ The `colorbar` function shows which value each color stands for. The bar can be 
 
 </div>
 
-[How to use it in your code](../../../../user/appearance/colormaps.md#functions)
+[How to use it in your code](../../../../user/appearance/colormaps-and-color-bars.md#functions)

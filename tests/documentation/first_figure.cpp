@@ -35,11 +35,11 @@ void two_figures() {
 void parts_of_a_figure() {
     // --8<-- [start:handles]
     auto f = gcf();             // the current figure
-    auto ax = f->current_axes(); // its current axes
-    auto p = ax->plot(vector<double>{1, 4, 9}); // a plot in the axes
+    auto ax = f->current_axes(); // its current subplot
+    auto p = ax->plot(vector<double>{1, 4, 9}); // a plot in the subplot
 
     p->line_width(3);      // changes the plot
-    ax->title("Squares");  // changes the axes
+    ax->title("Squares");  // changes the subplot
     f->title("My Figure"); // changes the figure
     // --8<-- [end:handles]
 }
@@ -56,7 +56,7 @@ int main() {
     figure_no_backend(true);
     parts_of_a_figure();
     if (gcf()->children().size() != 1 || gca()->children().size() != 1) {
-        std::cerr << "The figure should have one axes with one plot"
+        std::cerr << "The figure should have one subplot with one plot"
                   << std::endl;
         return 1;
     }

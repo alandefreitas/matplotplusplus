@@ -96,7 +96,7 @@ Gnuplot is required at runtime.
 
 ### Optional Dependencies
 
-The build also looks for these libraries, which `imread`, `imwrite`, and `imshow` of a file use to read and write images. None of them is required, and Gnuplot writes the files of [`save`](../figures/save-a-figure.md) without them. You can see them in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
+The build also looks for these libraries, which `imread`, `imwrite`, and `imshow` of a file use to read and write images. None of them is required, and Gnuplot writes the files of [`save`](../figures/figure-files.md) without them. You can see them in [`external/cimg/CMakeLists.txt`](https://github.com/alandefreitas/matplotplusplus/blob/master/external/cimg/CMakeLists.txt).
 
 | Library      | Used for                                        | Ubuntu                        | macOS         | Windows                                             |
 |--------------|-------------------------------------------------|-------------------------------|---------------|-----------------------------------------------------|

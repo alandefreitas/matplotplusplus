@@ -56,8 +56,8 @@ The whole program is in [`scientific_research.cpp`](https://github.com/alandefre
 
 ## Next
 
-- [Save a Figure](../figures/save-a-figure.md), with the other file formats
-- [Use Colormaps and Color Bars](../appearance/colormaps.md)
-- [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Control Ticks and Grid](../axes-and-subplots/ticks-and-grid.md)
+- [Figure Files](../figures/figure-files.md), with the other file formats
+- [Colormaps and Color Bars](../appearance/colormaps-and-color-bars.md)
+- [Subplot Grids](../subplots/subplot-grids.md)
+- [Ticks and Grid](../subplots/ticks-and-grid.md)
 - In the gallery: [filled contours](../../gallery/contour-plots/filled-contour/index.md), [surfaces](../../gallery/surfaces/surface/index.md), and [log plots](../../gallery/line-plots/loglog-plot/index.md)

@@ -117,8 +117,8 @@ The whole program is in [`embedded_systems.cpp`](https://github.com/alandefreita
 
 ## Next
 
-- [Pass Data to Plot Functions](../data-and-plots/pass-data.md), with the containers of your program
-- [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Control Ticks and Grid](../axes-and-subplots/ticks-and-grid.md), to name the ticks
-- [Style Lines and Markers](../appearance/lines-and-markers.md)
+- [Data Arguments](../data/data-arguments.md), with the containers of your program
+- [Subplot Grids](../subplots/subplot-grids.md)
+- [Ticks and Grid](../subplots/ticks-and-grid.md), to name the ticks
+- [Lines and Markers](../appearance/lines-and-markers.md)
 - In the gallery: [stairs](../../gallery/line-plots/stairs/index.md) and [line plots](../../gallery/line-plots/line-plot/index.md)

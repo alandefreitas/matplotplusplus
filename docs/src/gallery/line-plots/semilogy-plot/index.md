@@ -8,4 +8,4 @@ The `semilogy` function plots lines with a linear x axis and a logarithmic y axi
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)
+[How to use it in your code](../../../user/data/plot-types.md#line-plots)

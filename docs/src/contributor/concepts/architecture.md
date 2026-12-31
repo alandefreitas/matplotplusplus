@@ -14,7 +14,7 @@ classDiagram
     axes_type *-- "0..1" legend
 ```
 
-The [`figure_type`][matplot::figure_type] object is the object that ultimately connects to a backend. This might be a backend to render interactive plots or to export graphics to a file. A figure might have multiple plots represented by [`axes_type`][matplot::axes_type] objects. Each axes has eight [axis objects](../../user/axes-and-subplots/axes.md#axis-objects).
+The [`figure_type`][matplot::figure_type] object is the object that ultimately connects to a backend. This might be a backend to render interactive plots or to export graphics to a file. A figure might have multiple plots represented by [`axes_type`][matplot::axes_type] objects. Each axes has eight [axis objects](../../user/subplots/subplot-objects.md#axis-objects).
 
 An axes holds a collection of [`axes_object`][matplot::axes_object], the primitives that represent plots. Lastly, a `legend` object is responsible for storing a list of labels we can associate with each object in the axes, and the appearance of the box where we present these labels.
 
@@ -101,7 +101,7 @@ Both would generate this line plot:
 
 ## Handles and Lifetime
 
-Figures, axes, legends and plot objects are held by shared pointers, such as `figure_handle` and `axes_handle`: see [Axes Handles](../../user/axes-and-subplots/axes.md#axes-handles). The registry holds the figures, a figure holds its axes, and an axes holds its legend and plot objects. A child keeps a plain pointer back to its parent, so it does not keep the parent alive.
+Figures, subplots, legends and plot objects are held by shared pointers, such as `figure_handle` and `axes_handle`: see [Subplot Handles](../../user/subplots/subplot-objects.md#subplot-handles). The registry holds the figures, a figure holds its subplots, and a subplot holds its legend and plot objects. A child keeps a plain pointer back to its parent, so it does not keep the parent alive.
 
 ## Plot Objects
 

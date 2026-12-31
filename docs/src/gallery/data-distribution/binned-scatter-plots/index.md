@@ -14,4 +14,4 @@ The `binscatter` function groups many points into bins so dense data stays reada
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)
+[How to use it in your code](../../../user/data/plot-types.md#data-distribution)

@@ -10,4 +10,4 @@ The `parallelplot` function compares several variables by drawing each observati
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)
+[How to use it in your code](../../../user/data/plot-types.md#data-distribution)

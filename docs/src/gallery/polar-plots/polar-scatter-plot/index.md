@@ -13,4 +13,4 @@ The `polarscatter` function draws markers at angles and radius values. Markers c
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#polar-plots)
+[How to use it in your code](../../../user/data/polar-and-3d-coordinates.md#polar-plots)

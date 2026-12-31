@@ -11,4 +11,4 @@ The `fimplicit` function draws the curve where a function of x and y equals zero
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#line-plots)
+[How to use it in your code](../../../user/data/plot-types.md#line-plots)

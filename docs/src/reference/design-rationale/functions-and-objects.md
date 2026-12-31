@@ -6,7 +6,9 @@ For convenience, the interface of Matplot++ has a syntax similar to Matplotlib a
 
 ## Templates that Forward
 
-Most free-standing functions that create plots are templated functions that use meta-programming to call the main function on the current `axes` object. If the first parameter is not an `axes_handle`, it will get an `axes_handle` from the figure registry with `gca` (Section [Work with Axes](../../user/axes-and-subplots/axes.md)) and forward all parameters to the function in this `axes` object. If the first parameter is an `axes_handle`, the template function will forward all parameters, but the first one, to this `axes` object. This use of templates for the free-standing functions keeps both coding styles maintainable by the developers.
+Most free-standing functions that create plots are templated functions that use meta-programming to call the main function on the current `axes` object. If the first parameter is not an `axes_handle`, it will get an `axes_handle` from the figure registry with `gca` (Section [Subplot Objects](../../user/subplots/subplot-objects.md)) and forward all parameters to the function in this `axes` object. If the first parameter is an `axes_handle`, the template function will forward all parameters, but the first one, to this `axes` object.
+
+This use of templates for the free-standing functions keeps both coding styles maintainable by the developers.
 
 ## When a Function Needs the Axes
 
@@ -15,13 +17,13 @@ These two examples would generate the same plot:
 === "Free-standing functions"
 
     ```cpp
-    --8<-- "tests/documentation/functions_or_objects.cpp:free-standing"
+    --8<-- "tests/documentation/functions_and_objects.cpp:free-standing"
     ```
 
 === "Object-oriented interface"
 
     ```cpp
-    --8<-- "tests/documentation/functions_or_objects.cpp:object-oriented"
+    --8<-- "tests/documentation/functions_and_objects.cpp:object-oriented"
     ```
 
 <!-- --8<-- [start:axes-needed] -->
@@ -41,5 +43,5 @@ Write a function once, as a method of `axes_type` or `figure_type`. The free-sta
 ## For users
 
 <!-- --8<-- [start:users] -->
-Like Matplotlib, Matplot++ has two coding styles that generate the same plot. Free-standing functions, such as `plot(y)`, work on the current axes of the [global figure registry][glossary], and are less verbose for small projects and quick tests. The object-oriented interface, such as `ax->plot(y)`, gives better control in large projects where we need to pass these objects around.
+Like Matplotlib, Matplot++ has two coding styles that generate the same plot. Free-standing functions, such as `plot(y)`, work on the current subplot of the [global figure registry][glossary], and are less verbose for small projects and quick tests. The object-oriented interface, such as `ax->plot(y)`, gives better control in large projects where we need to pass these objects around.
 <!-- --8<-- [end:users] -->

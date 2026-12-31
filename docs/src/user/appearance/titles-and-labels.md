@@ -1,4 +1,4 @@
-# Add Titles and Labels
+# Titles and Labels
 
 A reader needs to know what a plot shows and what its numbers are. Give it a title, and name each axis with its unit.
 
@@ -35,7 +35,7 @@ Some characters of a text are markup:
 
 ## Fonts and Colors
 
-The font size of the axes changes the title and the numbers of the ticks. Each axis holds the size and the color of its own label:
+The font size of the subplot changes the title and the numbers of the ticks. Each axis holds the size and the color of its own label:
 
 ```cpp
 --8<-- "tests/documentation/titles_and_labels.cpp:fonts"
@@ -43,15 +43,15 @@ The font size of the axes changes the title and the numbers of the ticks. Each a
 
 ## One Title for Several Plots
 
-[`sgtitle`][matplot::sgtitle] writes over all the [subplots](../axes-and-subplots/subplots.md) of a figure:
+[`sgtitle`][matplot::sgtitle] writes over all the [subplots](../subplots/subplot-grids.md) of a figure:
 
 ```cpp
 --8<-- "tests/documentation/titles_and_labels.cpp:sgtitle"
 ```
 
-## What Can Go Wrong
+## Common Mistakes
 
-* **The first line of a title is cut.** Axes in their default place make room for a title of two lines. In a subplot, or after you move the axes, make the axes less tall with [`position`][matplot::axes_type::position].
+* **The first line of a title is cut.** A subplot in its default place makes room for a title of two lines. In a grid of subplots, or after you move a subplot, make it less tall with [`position`][matplot::axes_type::position].
 * **A name loses its underscore.** In a name such as `max_value`, the letter after the underscore becomes an index. Put backslashes before it:
 
 ```cpp

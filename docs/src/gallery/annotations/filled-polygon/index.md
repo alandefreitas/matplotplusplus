@@ -8,4 +8,4 @@ The `fill` function draws a filled polygon from the x and y coordinates of its c
 
 </div>
 
-[How to use it in your code](../../../user/annotations/shapes.md#functions)
+[How to use it in your code](../../../user/annotations/shapes-and-boxes.md#functions)

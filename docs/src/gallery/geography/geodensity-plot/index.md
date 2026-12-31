@@ -8,4 +8,4 @@ The `geodensityplot` function shows where points concentrate on a world map by c
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#geography)
+[How to use it in your code](../../../user/data/plot-types.md#geography)

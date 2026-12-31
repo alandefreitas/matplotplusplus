@@ -28,10 +28,10 @@ void title_and_color() {
     auto f = gcf();
     f->font("Arial");           // before you plot
     f->font_size(14);           // size of the figure title
-    f->title("My Experiment");  // drawn above all axes, like sgtitle()
+    f->title("My Experiment");  // drawn above all subplots, like sgtitle()
 
     plot({1, 4, 9});
-    gca()->font_size(14);       // size of the text of the axes
+    gca()->font_size(14);       // size of the text of the subplot
     // --8<-- [end:title]
 }
 

@@ -84,7 +84,7 @@ The whole program is in [`data_analysis.cpp`](https://github.com/alandefreitas/m
 
 ## Next
 
-- [Pass Data to Plot Functions](../data-and-plots/pass-data.md), with the containers of your program
-- [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Add a Legend](../appearance/legend.md)
+- [Data Arguments](../data/data-arguments.md), with the containers of your program
+- [Subplot Grids](../subplots/subplot-grids.md)
+- [Legends](../appearance/legends.md)
 - In the gallery: [histograms](../../gallery/data-distribution/histogram/index.md), [box plots](../../gallery/data-distribution/boxplot/index.md), [plot matrices](../../gallery/data-distribution/plot-matrix/index.md), [heatmaps](../../gallery/data-distribution/heatmap/index.md), and [parallel coordinates](../../gallery/data-distribution/parallel-coordinates/index.md)

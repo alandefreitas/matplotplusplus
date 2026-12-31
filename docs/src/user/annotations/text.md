@@ -1,4 +1,4 @@
-# Write Text on a Plot
+# Text
 
 Write on a plot to name a point, or to say what the reader should notice. Give the position in the units of the data:
 
@@ -6,7 +6,7 @@ Write on a plot to name a point, or to say what the reader should notice. Give t
 --8<-- "tests/documentation/text.cpp:text"
 ```
 
-The annotations category is meant to create individual objects on the plot rather than representations of data sets. It also has [arrows and lines](arrows-and-lines.md) and [shapes and boxes](shapes.md). These subcategories depend on the object types `labels`, [`line`][matplot::line], and `vectors`. An important difference between the annotations category and other categories is that, by default, the annotations do not replace the plot that already exists in the [`axes`][matplot::axes_type] object, even if the user does not call the `hold` function.
+The annotations category is meant to create individual objects on the plot rather than representations of data sets. It also has [arrows and lines](arrows-and-lines.md) and [shapes and boxes](shapes-and-boxes.md). These subcategories depend on the object types `labels`, [`line`][matplot::line], and `vectors`. An important difference between the annotations category and other categories is that, by default, the annotations do not replace the plot that already exists in the subplot, even if the user does not call the `hold` function.
 
 ===! "Plot"
 
@@ -48,10 +48,10 @@ For powers, indices and several lines, see [the markup of titles and labels](../
 --8<-- "tests/documentation/text.cpp:textbox"
 ```
 
-## What Can Go Wrong
+## Common Mistakes
 
-* **The text disappears.** The next plot replaces everything in the axes, text too. Write the text after the plot, or call `hold(on)`.
-* **The plot gets small.** A text far from the data makes the axes larger to include it.
+* **The text disappears.** The next plot replaces everything in the subplot, text too. Write the text after the plot, or call `hold(on)`.
+* **The plot gets small.** A text far from the data makes the axis limits larger to include it.
 
 ## Functions
 

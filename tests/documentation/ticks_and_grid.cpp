@@ -1,4 +1,4 @@
-// The code of docs/src/user/axes-and-subplots/ticks-and-grid.md
+// The code of docs/src/user/subplots/ticks-and-grid.md
 #include <matplot/matplot.h>
 #include <string>
 #include <vector>

@@ -87,8 +87,8 @@ The whole program is in [`machine_learning.cpp`](https://github.com/alandefreita
 
 ## Next
 
-- [Control Ticks and Grid](../axes-and-subplots/ticks-and-grid.md) of your log axes
-- [Use Colormaps and Color Bars](../appearance/colormaps.md), for the colors of the regions
-- [Arrange Subplots](../axes-and-subplots/subplots.md)
-- [Add a Legend](../appearance/legend.md)
+- [Ticks and Grid](../subplots/ticks-and-grid.md) of your log axes
+- [Colormaps and Color Bars](../appearance/colormaps-and-color-bars.md), for the colors of the regions
+- [Subplot Grids](../subplots/subplot-grids.md)
+- [Legends](../appearance/legends.md)
 - In the gallery: [log-log plots](../../gallery/line-plots/loglog-plot/index.md), [filled contours](../../gallery/contour-plots/filled-contour/index.md), and [scatter plots](../../gallery/data-distribution/scatter-plot/index.md)

@@ -11,4 +11,4 @@ The `wordcloud` function draws frequent words in larger sizes. It takes raw text
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#data-distribution)
+[How to use it in your code](../../../user/data/plot-types.md#data-distribution)

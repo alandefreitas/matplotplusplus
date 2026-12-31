@@ -12,4 +12,4 @@ The `rectangle` function adds boxes, rounded shapes and circles to the axes. The
 
 </div>
 
-[How to use it in your code](../../../user/annotations/shapes.md#functions)
+[How to use it in your code](../../../user/annotations/shapes-and-boxes.md#functions)

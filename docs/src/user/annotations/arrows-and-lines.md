@@ -1,4 +1,4 @@
-# Draw Arrows and Lines
+# Arrows and Lines
 
 An arrow points at the value you talk about. A line marks a level or connects two places.
 
@@ -36,10 +36,10 @@ Both are black. Change them with the handle they return:
 
 ![An arrow and a line, the same with a style, and a text with an arrow](../img/annotations/arrows-and-lines.svg)
 
-## What Can Go Wrong
+## Common Mistakes
 
 * **The arrow points the wrong way.** The head is at the second point.
-* **The arrow disappears.** As with [text](text.md#what-can-go-wrong), the next plot replaces it unless you call `hold(on)`.
+* **The arrow disappears.** As with [text](text.md#common-mistakes), the next plot replaces it unless you call `hold(on)`.
 
 ## Functions
 

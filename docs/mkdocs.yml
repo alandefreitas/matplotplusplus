@@ -925,36 +925,36 @@ nav:
       - Finance: user/common-scenarios/finance.md
       - Logistics: user/common-scenarios/logistics.md
     - Figures:
-      - Show Your First Figure: user/figures/first-figure.md
-      - Choose Functions or Objects: user/figures/functions-or-objects.md
-      - Control When a Figure Is Drawn: user/figures/when-a-figure-is-drawn.md
-      - Set Up the Figure Window: user/figures/figure-window.md
-      - Save a Figure: user/figures/save-a-figure.md
-    - Axes and Subplots:
-      - Work with Axes: user/axes-and-subplots/axes.md
-      - Put Several Plots on the Same Axes: user/axes-and-subplots/several-plots.md
-      - Arrange Subplots: user/axes-and-subplots/subplots.md
-      - Place Axes Freely: user/axes-and-subplots/place-axes.md
-      - Use a Second Y Axis: user/axes-and-subplots/second-y-axis.md
-      - Set the Limits and Aspect: user/axes-and-subplots/limits.md
-      - Use Logarithmic Scales: user/axes-and-subplots/log-scales.md
-      - Control Ticks and Grid: user/axes-and-subplots/ticks-and-grid.md
-    - Data and Plots:
-      - Pass Data to Plot Functions: user/data-and-plots/pass-data.md
-      - Change a Plot After Creating It: user/data-and-plots/change-a-plot.md
-      - Pick a Plot for Your Data: user/data-and-plots/pick-a-plot.md
-      - Plot in Polar and 3D Coordinates: user/data-and-plots/polar-and-3d.md
+      - First Figure: user/figures/first-figure.md
+      - Functions and Objects: user/figures/functions-and-objects.md
+      - Drawing Modes: user/figures/drawing-modes.md
+      - Figure Window: user/figures/figure-window.md
+      - Figure Files: user/figures/figure-files.md
+    - Subplots:
+      - Subplot Objects: user/subplots/subplot-objects.md
+      - Multiple Plots: user/subplots/multiple-plots.md
+      - Subplot Grids: user/subplots/subplot-grids.md
+      - Free Placement: user/subplots/free-placement.md
+      - Secondary Y-Axis: user/subplots/secondary-y-axis.md
+      - Limits and Aspect Ratio: user/subplots/limits-and-aspect-ratio.md
+      - Logarithmic Scales: user/subplots/logarithmic-scales.md
+      - Ticks and Grid: user/subplots/ticks-and-grid.md
+    - Data:
+      - Data Arguments: user/data/data-arguments.md
+      - Plot Updates: user/data/plot-updates.md
+      - Plot Types: user/data/plot-types.md
+      - Polar and 3D Coordinates: user/data/polar-and-3d-coordinates.md
     - Appearance:
-      - Style Lines and Markers: user/appearance/lines-and-markers.md
-      - Choose Colors: user/appearance/colors.md
-      - Use Colormaps and Color Bars: user/appearance/colormaps.md
-      - Add Titles and Labels: user/appearance/titles-and-labels.md
-      - Add a Legend: user/appearance/legend.md
-      - Set the 3D View and Lighting: user/appearance/view-and-lighting.md
+      - Lines and Markers: user/appearance/lines-and-markers.md
+      - Colors: user/appearance/colors.md
+      - Colormaps and Color Bars: user/appearance/colormaps-and-color-bars.md
+      - Titles and Labels: user/appearance/titles-and-labels.md
+      - Legends: user/appearance/legends.md
+      - 3D View and Lighting: user/appearance/3d-view-and-lighting.md
     - Annotations:
-      - Write Text on a Plot: user/annotations/text.md
-      - Draw Arrows and Lines: user/annotations/arrows-and-lines.md
-      - Draw Shapes and Boxes: user/annotations/shapes.md
+      - Text: user/annotations/text.md
+      - Arrows and Lines: user/annotations/arrows-and-lines.md
+      - Shapes and Boxes: user/annotations/shapes-and-boxes.md
     - Backends: user/backends.md
     - User Community:
       - user/community/index.md
@@ -1013,56 +1013,56 @@ plugins:
       redirect_maps:
         COMPLETE_GALLERY.md: gallery/index.md
         annotations/arrow.md: user/annotations/arrows-and-lines.md#functions
-        annotations/ellipse.md: user/annotations/shapes.md#functions
-        annotations/filled-polygon.md: user/annotations/shapes.md#functions
+        annotations/ellipse.md: user/annotations/shapes-and-boxes.md#functions
+        annotations/filled-polygon.md: user/annotations/shapes-and-boxes.md#functions
         annotations/line.md: user/annotations/arrows-and-lines.md#functions
-        annotations/rectangle.md: user/annotations/shapes.md#functions
+        annotations/rectangle.md: user/annotations/shapes-and-boxes.md#functions
         annotations/text-with-arrow.md: user/annotations/arrows-and-lines.md#functions
         annotations/text.md: user/annotations/text.md#functions
         annotations/textbox.md: user/annotations/text.md#functions
-        appearance/axes-object.md: user/axes-and-subplots/axes.md#functions
-        appearance/axis/adjust-axis.md: user/axes-and-subplots/limits.md#functions
-        appearance/axis/box.md: user/axes-and-subplots/axes.md#functions
-        appearance/axis/x-limits.md: user/axes-and-subplots/limits.md#functions
-        appearance/axis/y-limits.md: user/axes-and-subplots/limits.md#functions
-        appearance/axis/z-limits.md: user/axes-and-subplots/limits.md#functions
-        appearance/camera/lighting.md: user/appearance/view-and-lighting.md#functions
-        appearance/camera/view.md: user/appearance/view-and-lighting.md#functions
-        appearance/clear-axes.md: user/axes-and-subplots/axes.md#functions
-        appearance/colormaps/color-bar.md: user/appearance/colormaps.md#functions
-        appearance/colormaps/colormap.md: user/appearance/colormaps.md#functions
+        appearance/axes-object.md: user/subplots/subplot-objects.md#functions
+        appearance/axis/adjust-axis.md: user/subplots/limits-and-aspect-ratio.md#functions
+        appearance/axis/box.md: user/subplots/subplot-objects.md#functions
+        appearance/axis/x-limits.md: user/subplots/limits-and-aspect-ratio.md#functions
+        appearance/axis/y-limits.md: user/subplots/limits-and-aspect-ratio.md#functions
+        appearance/axis/z-limits.md: user/subplots/limits-and-aspect-ratio.md#functions
+        appearance/camera/lighting.md: user/appearance/3d-view-and-lighting.md#functions
+        appearance/camera/view.md: user/appearance/3d-view-and-lighting.md#functions
+        appearance/clear-axes.md: user/subplots/subplot-objects.md#functions
+        appearance/colormaps/color-bar.md: user/appearance/colormaps-and-color-bars.md#functions
+        appearance/colormaps/colormap.md: user/appearance/colormaps-and-color-bars.md#functions
         appearance/colormaps/rgb-plot.md: user/appearance/colors.md#functions
         appearance/figure-object.md: user/figures/figure-window.md#functions
-        appearance/grid/grid-background.md: user/axes-and-subplots/ticks-and-grid.md#grid
-        appearance/grid/x-tick-angle.md: user/axes-and-subplots/ticks-and-grid.md#tick-angle
-        appearance/grid/x-tick-format.md: user/axes-and-subplots/ticks-and-grid.md#tick-format
-        appearance/grid/x-tick-labels.md: user/axes-and-subplots/ticks-and-grid.md#tick-labels
-        appearance/grid/x-ticks.md: user/axes-and-subplots/ticks-and-grid.md#ticks
-        appearance/grid/y-tick-angle.md: user/axes-and-subplots/ticks-and-grid.md#tick-angle
-        appearance/grid/y-tick-format.md: user/axes-and-subplots/ticks-and-grid.md#tick-format
-        appearance/grid/y-tick-labels.md: user/axes-and-subplots/ticks-and-grid.md#tick-labels
-        appearance/grid/y-ticks.md: user/axes-and-subplots/ticks-and-grid.md#ticks
-        appearance/grid/z-tick-format.md: user/axes-and-subplots/ticks-and-grid.md#tick-format
-        appearance/grid/z-ticks.md: user/axes-and-subplots/ticks-and-grid.md#ticks
-        appearance/labels/legend.md: user/appearance/legend.md#functions
-        appearance/labels/subplot-title.md: user/axes-and-subplots/subplots.md#functions
+        appearance/grid/grid-background.md: user/subplots/ticks-and-grid.md#grid
+        appearance/grid/x-tick-angle.md: user/subplots/ticks-and-grid.md#tick-angle
+        appearance/grid/x-tick-format.md: user/subplots/ticks-and-grid.md#tick-format
+        appearance/grid/x-tick-labels.md: user/subplots/ticks-and-grid.md#tick-labels
+        appearance/grid/x-ticks.md: user/subplots/ticks-and-grid.md#ticks
+        appearance/grid/y-tick-angle.md: user/subplots/ticks-and-grid.md#tick-angle
+        appearance/grid/y-tick-format.md: user/subplots/ticks-and-grid.md#tick-format
+        appearance/grid/y-tick-labels.md: user/subplots/ticks-and-grid.md#tick-labels
+        appearance/grid/y-ticks.md: user/subplots/ticks-and-grid.md#ticks
+        appearance/grid/z-tick-format.md: user/subplots/ticks-and-grid.md#tick-format
+        appearance/grid/z-ticks.md: user/subplots/ticks-and-grid.md#ticks
+        appearance/labels/legend.md: user/appearance/legends.md#functions
+        appearance/labels/subplot-title.md: user/subplots/subplot-grids.md#functions
         appearance/labels/title.md: user/appearance/titles-and-labels.md#functions
         appearance/labels/x-label.md: user/appearance/titles-and-labels.md#functions
         appearance/labels/y-label.md: user/appearance/titles-and-labels.md#functions
         appearance/labels/z-label.md: user/appearance/titles-and-labels.md#functions
         appearance/line-specs.md: user/appearance/lines-and-markers.md#functions
         appearance/multiplot/color-order.md: user/appearance/colors.md#functions
-        appearance/multiplot/hold.md: user/axes-and-subplots/several-plots.md#functions
-        appearance/multiplot/subplots.md: user/axes-and-subplots/subplots.md#functions
-        appearance/multiplot/tiled-layout.md: user/axes-and-subplots/subplots.md#functions
-        appearance/multiplot/yy-axis.md: user/axes-and-subplots/second-y-axis.md#functions
+        appearance/multiplot/hold.md: user/subplots/multiple-plots.md#functions
+        appearance/multiplot/subplots.md: user/subplots/subplot-grids.md#functions
+        appearance/multiplot/tiled-layout.md: user/subplots/subplot-grids.md#functions
+        appearance/multiplot/yy-axis.md: user/subplots/secondary-y-axis.md#functions
         coding-styles/backends.md: user/backends.md
-        coding-styles/common-utilities.md: user/data-and-plots/pass-data.md#make-data
-        coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
-        coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
+        coding-styles/common-utilities.md: user/data/data-arguments.md#data-generation
+        coding-styles/member-vs-free-standing-functions.md: user/figures/functions-and-objects.md
+        coding-styles/method-chaining.md: user/data/plot-updates.md
         coding-styles/motivation-and-details.md: reference/research/index.md
-        coding-styles/ranges.md: user/data-and-plots/pass-data.md
-        coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
+        coding-styles/ranges.md: user/data/data-arguments.md
+        coding-styles/reactive-vs-quiet-figures.md: user/figures/drawing-modes.md
         community/contributing-guidelines.md: contributor/getting-started/environment.md
         community/contributors.md: user/community/contributors.md
         community/get-involved.md: user/community/index.md
@@ -1074,8 +1074,8 @@ plugins:
         contributor/markdown-links.md: contributor/project-invariants/markdown-links.md
         contributor/menu.md: contributor/project-invariants/menu.md
         contributor/website.md: contributor/documentation/website.md
-        exporting/saving-manually.md: user/figures/save-a-figure.md#saving-manually
-        exporting/saving-programatically.md: user/figures/save-a-figure.md
+        exporting/saving-manually.md: user/figures/figure-files.md#manual-saving
+        exporting/saving-programatically.md: user/figures/figure-files.md
         integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md
         integration/cmake/embed-with-automatic-download.md: user/getting-started/installation.md
         integration/cmake/embed-with-cpmcmake.md: user/getting-started/installation.md
@@ -1145,15 +1145,15 @@ plugins:
         plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
         references.md: reference/literature.md
         user/coding-styles/backends.md: user/backends.md
-        user/coding-styles/common-utilities.md: user/data-and-plots/pass-data.md#make-data
+        user/coding-styles/common-utilities.md: user/data/data-arguments.md#data-generation
         user/coding-styles/motivation-and-details.md: reference/research/index.md
-        user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-or-objects.md
-        user/coding-styles/method-chaining.md: user/data-and-plots/change-a-plot.md
-        user/coding-styles/ranges.md: user/data-and-plots/pass-data.md
-        user/coding-styles/reactive-vs-quiet-figures.md: user/figures/when-a-figure-is-drawn.md
+        user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-and-objects.md
+        user/coding-styles/method-chaining.md: user/data/plot-updates.md
+        user/coding-styles/ranges.md: user/data/data-arguments.md
+        user/coding-styles/reactive-vs-quiet-figures.md: user/figures/drawing-modes.md
         user/community/get-involved.md: user/community/index.md
-        user/exporting/saving-manually.md: user/figures/save-a-figure.md#saving-manually
-        user/exporting/saving-programatically.md: user/figures/save-a-figure.md
+        user/exporting/saving-manually.md: user/figures/figure-files.md#manual-saving
+        user/exporting/saving-programatically.md: user/figures/figure-files.md
         user/integration/cmake/embed-as-subdirectory.md: user/getting-started/installation.md
         user/integration/cmake/embed-with-automatic-download.md: user/getting-started/installation.md
         user/integration/cmake/embed-with-cpmcmake.md: user/getting-started/installation.md
@@ -1225,45 +1225,64 @@ plugins:
         user/white-paper.md: reference/research/index.md
         white-paper.md: reference/research/index.md
         user/appearance/figure-object.md: user/figures/figure-window.md#functions
-        user/appearance/axes-object.md: user/axes-and-subplots/axes.md#functions
-        user/appearance/clear-axes.md: user/axes-and-subplots/axes.md#functions
-        user/appearance/axis/box.md: user/axes-and-subplots/axes.md#functions
-        user/appearance/multiplot/hold.md: user/axes-and-subplots/several-plots.md#functions
-        user/appearance/multiplot/subplots.md: user/axes-and-subplots/subplots.md#functions
-        user/appearance/multiplot/tiled-layout.md: user/axes-and-subplots/subplots.md#functions
-        user/appearance/labels/subplot-title.md: user/axes-and-subplots/subplots.md#functions
-        user/appearance/multiplot/yy-axis.md: user/axes-and-subplots/second-y-axis.md#functions
-        user/appearance/axis/x-limits.md: user/axes-and-subplots/limits.md#functions
-        user/appearance/axis/y-limits.md: user/axes-and-subplots/limits.md#functions
-        user/appearance/axis/z-limits.md: user/axes-and-subplots/limits.md#functions
-        user/appearance/axis/adjust-axis.md: user/axes-and-subplots/limits.md#functions
-        user/appearance/grid/grid-background.md: user/axes-and-subplots/ticks-and-grid.md#grid
-        user/appearance/grid/x-ticks.md: user/axes-and-subplots/ticks-and-grid.md#ticks
-        user/appearance/grid/y-ticks.md: user/axes-and-subplots/ticks-and-grid.md#ticks
-        user/appearance/grid/z-ticks.md: user/axes-and-subplots/ticks-and-grid.md#ticks
-        user/appearance/grid/x-tick-labels.md: user/axes-and-subplots/ticks-and-grid.md#tick-labels
-        user/appearance/grid/y-tick-labels.md: user/axes-and-subplots/ticks-and-grid.md#tick-labels
-        user/appearance/grid/x-tick-format.md: user/axes-and-subplots/ticks-and-grid.md#tick-format
-        user/appearance/grid/y-tick-format.md: user/axes-and-subplots/ticks-and-grid.md#tick-format
-        user/appearance/grid/z-tick-format.md: user/axes-and-subplots/ticks-and-grid.md#tick-format
-        user/appearance/grid/x-tick-angle.md: user/axes-and-subplots/ticks-and-grid.md#tick-angle
-        user/appearance/grid/y-tick-angle.md: user/axes-and-subplots/ticks-and-grid.md#tick-angle
+        user/appearance/axes-object.md: user/subplots/subplot-objects.md#functions
+        user/appearance/clear-axes.md: user/subplots/subplot-objects.md#functions
+        user/appearance/axis/box.md: user/subplots/subplot-objects.md#functions
+        user/appearance/multiplot/hold.md: user/subplots/multiple-plots.md#functions
+        user/appearance/multiplot/subplots.md: user/subplots/subplot-grids.md#functions
+        user/appearance/multiplot/tiled-layout.md: user/subplots/subplot-grids.md#functions
+        user/appearance/labels/subplot-title.md: user/subplots/subplot-grids.md#functions
+        user/appearance/multiplot/yy-axis.md: user/subplots/secondary-y-axis.md#functions
+        user/appearance/axis/x-limits.md: user/subplots/limits-and-aspect-ratio.md#functions
+        user/appearance/axis/y-limits.md: user/subplots/limits-and-aspect-ratio.md#functions
+        user/appearance/axis/z-limits.md: user/subplots/limits-and-aspect-ratio.md#functions
+        user/appearance/axis/adjust-axis.md: user/subplots/limits-and-aspect-ratio.md#functions
+        user/appearance/grid/grid-background.md: user/subplots/ticks-and-grid.md#grid
+        user/appearance/grid/x-ticks.md: user/subplots/ticks-and-grid.md#ticks
+        user/appearance/grid/y-ticks.md: user/subplots/ticks-and-grid.md#ticks
+        user/appearance/grid/z-ticks.md: user/subplots/ticks-and-grid.md#ticks
+        user/appearance/grid/x-tick-labels.md: user/subplots/ticks-and-grid.md#tick-labels
+        user/appearance/grid/y-tick-labels.md: user/subplots/ticks-and-grid.md#tick-labels
+        user/appearance/grid/x-tick-format.md: user/subplots/ticks-and-grid.md#tick-format
+        user/appearance/grid/y-tick-format.md: user/subplots/ticks-and-grid.md#tick-format
+        user/appearance/grid/z-tick-format.md: user/subplots/ticks-and-grid.md#tick-format
+        user/appearance/grid/x-tick-angle.md: user/subplots/ticks-and-grid.md#tick-angle
+        user/appearance/grid/y-tick-angle.md: user/subplots/ticks-and-grid.md#tick-angle
         user/appearance/line-specs.md: user/appearance/lines-and-markers.md#functions
         user/appearance/multiplot/color-order.md: user/appearance/colors.md#functions
         user/appearance/colormaps/rgb-plot.md: user/appearance/colors.md#functions
-        user/appearance/colormaps/colormap.md: user/appearance/colormaps.md#functions
-        user/appearance/colormaps/color-bar.md: user/appearance/colormaps.md#functions
+        user/appearance/colormaps/colormap.md: user/appearance/colormaps-and-color-bars.md#functions
+        user/appearance/colormaps/color-bar.md: user/appearance/colormaps-and-color-bars.md#functions
         user/appearance/labels/title.md: user/appearance/titles-and-labels.md#functions
         user/appearance/labels/x-label.md: user/appearance/titles-and-labels.md#functions
         user/appearance/labels/y-label.md: user/appearance/titles-and-labels.md#functions
         user/appearance/labels/z-label.md: user/appearance/titles-and-labels.md#functions
-        user/appearance/labels/legend.md: user/appearance/legend.md#functions
-        user/appearance/camera/view.md: user/appearance/view-and-lighting.md#functions
-        user/appearance/camera/lighting.md: user/appearance/view-and-lighting.md#functions
+        user/appearance/labels/legend.md: user/appearance/legends.md#functions
+        user/appearance/camera/view.md: user/appearance/3d-view-and-lighting.md#functions
+        user/appearance/camera/lighting.md: user/appearance/3d-view-and-lighting.md#functions
         user/annotations/textbox.md: user/annotations/text.md#functions
         user/annotations/arrow.md: user/annotations/arrows-and-lines.md#functions
         user/annotations/line.md: user/annotations/arrows-and-lines.md#functions
         user/annotations/text-with-arrow.md: user/annotations/arrows-and-lines.md#functions
-        user/annotations/rectangle.md: user/annotations/shapes.md#functions
-        user/annotations/ellipse.md: user/annotations/shapes.md#functions
-        user/annotations/filled-polygon.md: user/annotations/shapes.md#functions
+        user/annotations/rectangle.md: user/annotations/shapes-and-boxes.md#functions
+        user/annotations/ellipse.md: user/annotations/shapes-and-boxes.md#functions
+        user/annotations/filled-polygon.md: user/annotations/shapes-and-boxes.md#functions
+        user/figures/functions-or-objects.md: user/figures/functions-and-objects.md
+        user/figures/when-a-figure-is-drawn.md: user/figures/drawing-modes.md
+        user/figures/save-a-figure.md: user/figures/figure-files.md
+        user/axes-and-subplots/axes.md: user/subplots/subplot-objects.md
+        user/axes-and-subplots/several-plots.md: user/subplots/multiple-plots.md
+        user/axes-and-subplots/subplots.md: user/subplots/subplot-grids.md
+        user/axes-and-subplots/place-axes.md: user/subplots/free-placement.md
+        user/axes-and-subplots/second-y-axis.md: user/subplots/secondary-y-axis.md
+        user/axes-and-subplots/limits.md: user/subplots/limits-and-aspect-ratio.md
+        user/axes-and-subplots/log-scales.md: user/subplots/logarithmic-scales.md
+        user/axes-and-subplots/ticks-and-grid.md: user/subplots/ticks-and-grid.md
+        user/data-and-plots/pass-data.md: user/data/data-arguments.md
+        user/data-and-plots/change-a-plot.md: user/data/plot-updates.md
+        user/data-and-plots/pick-a-plot.md: user/data/plot-types.md
+        user/data-and-plots/polar-and-3d.md: user/data/polar-and-3d-coordinates.md
+        user/appearance/colormaps.md: user/appearance/colormaps-and-color-bars.md
+        user/appearance/legend.md: user/appearance/legends.md
+        user/appearance/view-and-lighting.md: user/appearance/3d-view-and-lighting.md
+        user/annotations/shapes.md: user/annotations/shapes-and-boxes.md

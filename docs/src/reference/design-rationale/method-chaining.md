@@ -7,13 +7,13 @@ To support a more compact syntax, the library allows method chaining on plot obj
 === "Object Handle"
 
     ```cpp
-    --8<-- "tests/documentation/change_a_plot.cpp:object-handle"
+    --8<-- "tests/documentation/plot_updates.cpp:object-handle"
     ```
 
 === "Method Chaining"
 
     ```cpp
-    --8<-- "tests/documentation/change_a_plot.cpp:method-chaining"
+    --8<-- "tests/documentation/plot_updates.cpp:method-chaining"
     ```
 
 The first code snippet works because `plot` returns a `line_handle` to the object in the [`axes`][matplot::axes_type]. Whenever we modify a property, the setter function calls [`touch`][matplot::axes_object::touch], which will [`draw`][matplot::figure_type::draw] the figure again if it is in reactive mode. The second option works because setters return a reference to `*this` rather than void.

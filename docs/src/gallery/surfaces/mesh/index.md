@@ -11,4 +11,4 @@ The `mesh` function draws a surface as a wireframe over a grid of points. The ex
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)
+[How to use it in your code](../../../user/data/polar-and-3d-coordinates.md#surfaces)

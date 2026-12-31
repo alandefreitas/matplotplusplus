@@ -8,7 +8,7 @@ You have [installed the library](installation.md) and want to see a plot from yo
 --8<-- "tests/integration/main.cpp:program"
 ```
 
-`plot` draws a line through the numbers, and `show` keeps the window open. [Show Your First Figure](../figures/first-figure.md) explains what these calls create, and [Control When a Figure Is Drawn](../figures/when-a-figure-is-drawn.md) says more about `show`.
+`plot` draws a line through the numbers, and `show` keeps the window open. [First Figure](../figures/first-figure.md) explains what these calls create, and [Drawing Modes](../figures/drawing-modes.md) says more about `show`.
 
 ## Build It
 
@@ -58,7 +58,7 @@ Put these lines before `matplot::show();`. Without `hold`, the second `plot` wou
 
 ![The first line and a second one in another color](../img/getting-started/second-line.svg)
 
-More in [Put Several Plots on the Same Axes](../axes-and-subplots/several-plots.md).
+More in [Multiple Plots](../subplots/multiple-plots.md).
 
 ## Add a Title and Labels
 
@@ -70,7 +70,7 @@ Next, say what the reader of the plot is looking at:
 
 ![The two lines with a title and a label on each axis](../img/getting-started/title-and-labels.svg)
 
-More in [Add Titles and Labels](../appearance/titles-and-labels.md).
+More in [Titles and Labels](../appearance/titles-and-labels.md).
 
 ## Save It to a File
 
@@ -80,7 +80,7 @@ To put the plot in a report, save it. The extension picks the format:
 --8<-- "tests/documentation/basic_usage.cpp:save"
 ```
 
-The file `my-plot.svg` holds the picture above. It is written in the directory where you run the program. More in [Save a Figure](../figures/save-a-figure.md).
+The file `my-plot.svg` holds the picture above. It is written in the directory where you run the program. More in [Figure Files](../figures/figure-files.md).
 
 ## Change the Plot After It Is Made
 
@@ -98,7 +98,7 @@ Then, before `matplot::show();`, make that line thicker and give it new values:
 
 ![The first line is thicker and now curves up to 16](../img/getting-started/changed-plot.svg)
 
-More in [Change a Plot After Creating It](../data-and-plots/change-a-plot.md).
+More in [Plot Updates](../data/plot-updates.md).
 
 ## No Window Opens?
 
@@ -111,6 +111,6 @@ More in [Change a Plot After Creating It](../data-and-plots/change-a-plot.md).
 
 ## Where to Go Next
 
-* Choose how to call the library, and when it draws: [Choose Functions or Objects](../figures/functions-or-objects.md) and [Control When a Figure Is Drawn](../figures/when-a-figure-is-drawn.md).
-* Find the plot for your data: [Pick a Plot for Your Data](../data-and-plots/pick-a-plot.md) or the [gallery](../../gallery/index.md).
+* Choose how to call the library, and when it draws: [Functions and Objects](../figures/functions-and-objects.md) and [Drawing Modes](../figures/drawing-modes.md).
+* Find the plot for your data: [Plot Types](../data/plot-types.md) or the [gallery](../../gallery/index.md).
 * See it solve a problem like yours: [Robotics](../common-scenarios/robotics.md), [Data Analysis](../common-scenarios/data-analysis.md), [Finance](../common-scenarios/finance.md), or [another scenario](index.md).

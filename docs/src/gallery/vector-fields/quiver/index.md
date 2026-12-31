@@ -13,4 +13,4 @@ The `quiver` function draws a field of arrows at points in the plane. Arrows can
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#vector-fields)
+[How to use it in your code](../../../user/data/plot-types.md#vector-fields)

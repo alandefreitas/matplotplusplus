@@ -91,15 +91,15 @@ The C++ graphics library for data visualization
 
 - :material-code-braces: **Familiar syntax**
 
-    Short names consistent with similar libraries, with [free functions or objects](user/figures/functions-or-objects.md).
+    Short names consistent with similar libraries, with [free functions or objects](user/figures/functions-and-objects.md).
 
 - :material-file-export: **Ready for publication**
 
-    [Save plots](user/figures/save-a-figure.md) as SVG, PDF, PNG, LaTeX and other formats.
+    [Save plots](user/figures/figure-files.md) as SVG, PDF, PNG, LaTeX and other formats.
 
 - :material-cursor-default-click: **Interactive**
 
-    Rotate and zoom in a window, or [update the plot](user/figures/when-a-figure-is-drawn.md) while the program runs.
+    Rotate and zoom in a window, or [update the plot](user/figures/drawing-modes.md) while the program runs.
 
 </div>
 
@@ -123,7 +123,7 @@ The C++ graphics library for data visualization
 
 - :material-palette: **Have a plot, but want it to look better?**
 
-    Change [titles](user/appearance/titles-and-labels.md), [colors](user/appearance/colors.md) and [axes](user/axes-and-subplots/axes.md), or [save it](user/figures/save-a-figure.md) for a paper.
+    Change [titles](user/appearance/titles-and-labels.md), [colors](user/appearance/colors.md) and [subplots](user/subplots/subplot-objects.md), or [save it](user/figures/figure-files.md) for a paper.
 
 - :material-source-pull: **Want to help?**
 

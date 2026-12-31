@@ -8,4 +8,4 @@ The `feather` function draws vectors as arrows that start at evenly spaced point
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/pick-a-plot.md#vector-fields)
+[How to use it in your code](../../../user/data/plot-types.md#vector-fields)

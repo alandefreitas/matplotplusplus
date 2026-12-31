@@ -1,5 +1,5 @@
 // The code of docs/src/user/common-scenarios/logistics.md, also shown in
-// docs/src/user/figures/when-a-figure-is-drawn.md
+// docs/src/user/figures/drawing-modes.md
 #include <matplot/matplot.h>
 #include <random>
 #include <string>

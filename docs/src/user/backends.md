@@ -41,7 +41,7 @@ In practice, of the plot types, only line plots, and the types built on them, se
 | You want | What to do today |
 | --- | --- |
 | A plot inside your window (Qt, MFC, wxWidgets, a game engine) | There is no backend for that. Save to a file and load it once it is written, or use the plotting library of your GUI toolkit |
-| Live plots | Use [quiet mode][glossary] and [call `draw` less often](figures/when-a-figure-is-drawn.md#limit-how-often-the-figure-is-drawn). Gnuplot is not made for many frames per second, so the window can flicker |
+| Live plots | Use [quiet mode][glossary] and [call `draw` less often](figures/drawing-modes.md#drawing-rate-limit). Gnuplot is not made for many frames per second, so the window can flicker |
 | A plot inside your own OpenGL window | Try the [`opengl_embed`](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/backends/opengl_embed/main.cpp) example, with the limits of the OpenGL backend |
 | Plots without Gnuplot | There is no way today: the only other backend, OpenGL, is experimental and cannot save |
 
@@ -59,15 +59,15 @@ In practice, of the plot types, only line plots, and the types built on them, se
 
     `save` returns before Gnuplot writes the file. When the figure ends, it waits for Gnuplot. Figures from `figure()` are kept until your program ends, so this one is created on its own.
 
-To keep the objects of a plot and only change their data, see [Change the Data of a Plot](data-and-plots/change-a-plot.md#change-the-data-of-a-plot).
+To keep the objects of a plot and only change their data, see [Data of an Existing Plot](data/plot-updates.md#data-of-an-existing-plot).
 
 ## Limits of Gnuplot
 
 The default backend sends its commands to Gnuplot through a pipe. Since a pipe is by definition unidirectional, this constrains some features we could have in interactive plots:
 
 * **Moving and resizing the window.** Parameters come from the `figure` object and not from the interactive window. This means plots are not as responsive as they could be when moving and resizing windows. It is best to set the window size on the figure object, with [`size`][matplot::figure_type::size], rather than changing it by hand, especially when you intend to save the image programmatically. The size applies to the window and to formats such as PNG, JPEG, GIF and SVG, but not to PDF, EPS, LaTeX or text files.
-* **Word clouds.** There is no straightforward way to query the exact word positions, so the algorithm that generates the cloud has to estimate where the words are. This makes word clouds very sensitive to the backend. When saving a word cloud, it is best to [save it from the window](figures/save-a-figure.md#saving-manually).
-* **Rotating subplots.** When a figure has more than one axes object, Matplot++ turns off the Gnuplot mouse, so you cannot rotate a three-dimensional plot with it. Set the angles with [`view`][matplot::axes_type::view], or plot it in a figure of its own.
+* **Word clouds.** There is no straightforward way to query the exact word positions, so the algorithm that generates the cloud has to estimate where the words are. This makes word clouds very sensitive to the backend. When saving a word cloud, it is best to [save it from the window](figures/figure-files.md#manual-saving).
+* **Rotating subplots.** If a figure has more than one subplot, Matplot++ turns off the Gnuplot mouse, so you cannot rotate a three-dimensional plot with it. Set the angles with [`view`][matplot::axes_type::view], or plot it in a figure of its own.
 
 ## Write a Backend
 

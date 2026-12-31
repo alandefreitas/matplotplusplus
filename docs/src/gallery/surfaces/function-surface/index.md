@@ -15,4 +15,4 @@ The `fsurf` function draws surfaces straight from functions, with no grid to bui
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#surfaces)
+[How to use it in your code](../../../user/data/polar-and-3d-coordinates.md#surfaces)

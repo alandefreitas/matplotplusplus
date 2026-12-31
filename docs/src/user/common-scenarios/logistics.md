@@ -43,9 +43,9 @@ These are its members:
 * `curr_tour_` is the route the search is improving now, and `curr_dist_` is its distance. A tour is the list of the cities, as indexes, in the order of the visit.
 * `best_tour_` is the best route found so far, and `min_dist_` is its distance. This is the route on the map.
 
-Because we are moving the handles around, we use the [object-oriented coding style](../figures/functions-or-objects.md).
+Because we are moving the handles around, we use the [object-oriented coding style](../figures/functions-and-objects.md).
 
-The object draws on the axes of a figure in [quiet mode](../figures/when-a-figure-is-drawn.md), which is only drawn when we ask for it. We create the figure, pass its only `axes` object to the solver, and start the search:
+The object draws on the subplot of a figure in [quiet mode](../figures/drawing-modes.md), which is only drawn when we ask for it. We create the figure, pass its only subplot to the solver, and start the search:
 
 ```cpp
 --8<-- "tests/documentation/scenarios/logistics.cpp:quiet-figure"
@@ -98,7 +98,7 @@ The `geolimits` function will adjust the map limits around Europe. The `geoplot`
 
 ## Print the Map
 
-Besides interactively showing intermediary results during the algorithm execution, the `run` function also [saves the figure](../figures/save-a-figure.md) as vector graphics, which are appropriate for printing the results at any size.
+Besides interactively showing intermediary results during the algorithm execution, the `run` function also [saves the figure](../figures/figure-files.md) as vector graphics, which are appropriate for printing the results at any size.
 
 ## Plan a Trip Across the Americas
 
@@ -116,10 +116,10 @@ A trip around the Americas is the same problem in another place:
 
 The example is also in the gallery, as [Trip across the Americas](../../gallery/geography/geoplot/trip-across-the-americas.md).
 
-This program creates the plots once, and then only [changes the data](../data-and-plots/change-a-plot.md#change-the-data-of-a-plot) of the line of the route. The rest of the `americas_trip_solver` class remains the same as `eurotrip_solver`, except that the constructor calls `setup_axes` and the figure is saved to `americastrip.svg`.
+This program creates the plots once, and then only [changes the data](../data/plot-updates.md#data-of-an-existing-plot) of the line of the route. The rest of the `americas_trip_solver` class remains the same as `eurotrip_solver`, except that the constructor calls `setup_axes` and the figure is saved to `americastrip.svg`.
 
 ## Next
 
-- [Pick a Plot for Your Data](../data-and-plots/pick-a-plot.md#geography), for the other geography plots
-- [Change a Plot After Creating It](../data-and-plots/change-a-plot.md)
-- [Control When a Figure Is Drawn](../figures/when-a-figure-is-drawn.md)
+- [Plot Types](../data/plot-types.md#geography), for the other geography plots
+- [Plot Updates](../data/plot-updates.md)
+- [Drawing Modes](../figures/drawing-modes.md)

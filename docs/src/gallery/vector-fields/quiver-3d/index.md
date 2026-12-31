@@ -9,4 +9,4 @@ The `quiver3` function draws arrows in 3D. They can start at heights on a surfac
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#3d-plots)
+[How to use it in your code](../../../user/data/polar-and-3d-coordinates.md#3d-plots)

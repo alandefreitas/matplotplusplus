@@ -248,10 +248,15 @@
   }
 }
 
-/* The picture of a plot page */
-.md-typeset p > img[src*="examples/"] {
+/* A picture alone in its paragraph, and a diagram, are centered. Cards of pictures and tables are not paragraphs. */
+.md-typeset p > img:only-child,
+.md-typeset p > a:only-child > img:only-child {
   display: block;
   margin-inline: auto;
+}
+.md-typeset .mermaid {
+  display: flex;
+  justify-content: center;
 }
 
 /* Pictures of the gallery */

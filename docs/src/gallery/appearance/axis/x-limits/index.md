@@ -13,4 +13,4 @@ The `xlim` function controls the range of the x axis. The examples set, open, fr
 
 </div>
 
-[How to use it in your code](../../../../user/axes-and-subplots/limits.md#functions)
+[How to use it in your code](../../../../user/subplots/limits-and-aspect-ratio.md#functions)

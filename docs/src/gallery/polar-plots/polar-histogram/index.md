@@ -12,4 +12,4 @@ The `polarhistogram` function counts angles in bins and draws the counts around 
 
 </div>
 
-[How to use it in your code](../../../user/data-and-plots/polar-and-3d.md#polar-plots)
+[How to use it in your code](../../../user/data/polar-and-3d-coordinates.md#polar-plots)
