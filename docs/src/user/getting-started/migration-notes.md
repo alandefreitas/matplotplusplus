@@ -1,12 +1,5 @@
 # Migration Notes
 
-A new design of the library is in progress, over time. A symbol that is going to change is marked as [deprecated](https://en.cppreference.com/w/cpp/language/attributes/deprecated) first, so your compiler can tell you. No symbol is marked as deprecated today.
-
-When you update to a new version:
-
-1. Read the [Release Notes](../../reference/release-notes.md).
-2. Build with compiler warnings on. A deprecated symbol gives a warning on the line that uses it.
-
 ## Coming from Matplotlib or Matlab
 
 The names are close to both. Here are the same calls side by side, after `using namespace matplot;`:
@@ -34,3 +27,10 @@ Watch out for these:
 * `show()` waits until you press Enter in the console.
 
 [Basic Usage](basic-usage.md) builds a first program with these calls.
+
+## Next Version
+
+A new design of the library is in progress. Until the next version:
+
+* **The API does not break.**
+* **A few symbols are going to be marked as [deprecated](https://en.cppreference.com/w/cpp/language/attributes/deprecated).** They are not going to be available in the next version, and the mark lets you know how to change your code.

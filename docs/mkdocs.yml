@@ -1057,7 +1057,7 @@ plugins:
         appearance/multiplot/tiled-layout.md: user/subplots/subplot-grids.md#functions
         appearance/multiplot/yy-axis.md: user/subplots/secondary-y-axis.md#functions
         coding-styles/backends.md: user/backends.md
-        coding-styles/common-utilities.md: user/data/data-arguments.md#data-generation
+        coding-styles/common-utilities.md: user/data/data-arguments.md#common-utilities
         coding-styles/member-vs-free-standing-functions.md: user/figures/functions-and-objects.md
         coding-styles/method-chaining.md: user/data/plot-updates.md
         coding-styles/motivation-and-details.md: reference/research/index.md
@@ -1145,7 +1145,7 @@ plugins:
         plot-types/vector-fields/quiver.md: gallery/vector-fields/quiver/index.md
         references.md: reference/literature.md
         user/coding-styles/backends.md: user/backends.md
-        user/coding-styles/common-utilities.md: user/data/data-arguments.md#data-generation
+        user/coding-styles/common-utilities.md: user/data/data-arguments.md#common-utilities
         user/coding-styles/motivation-and-details.md: reference/research/index.md
         user/coding-styles/member-vs-free-standing-functions.md: user/figures/functions-and-objects.md
         user/coding-styles/method-chaining.md: user/data/plot-updates.md

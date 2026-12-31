@@ -45,7 +45,17 @@ The library has a few functions to create the values to plot:
 --8<-- "tests/documentation/data_arguments.cpp:make-data"
 ```
 
-These and the other functions of `common.h` are small helpers for vectors, not a library of utilities.
+## Common Utilities
+
+The headers `common.h` and `colors.h` have more small functions, which the examples use. They are not a library of utilities, and most of the numeric ones only work on `std::vector<double>`.
+
+* **Vectors and strings:** `linspace`, `iota`, `transform`, `num2str`
+* **Colors:** `to_array`, from a name to alpha, red, green, and blue
+* **Polar coordinates:** `pol2cart`, `vector_radians`, `vector_magnitude`
+* **Files:** `fileread`, from a file to a string
+* **Gradients:** `gradient`
+* **Images:** `imread`, `imwrite`, `rgb2gray`
+* **Random numbers:** `rand`, `randn`, `randi`
 
 ## Functions Instead of Data
 
