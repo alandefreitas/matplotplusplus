@@ -1,0 +1,37 @@
+name: Improvement Proposal
+description: A formal proposal. For new ideas, please use the "Matplot++ Ideas" link below.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please be civil: this is an environment for collaboration.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Build system
+        - Backends
+        - Documentation
+        - Plot categories
+        - Other
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: The thing you cannot do today.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution You Would Like
+      description: An example of the code you want to write helps.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives You Considered
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context

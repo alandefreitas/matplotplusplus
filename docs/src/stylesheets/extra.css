@@ -436,3 +436,38 @@
   background: none;
   filter: none;
 }
+
+/* The contributors, whose table wraps to the width of the page */
+.md-typeset .contributors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 0.4rem;
+}
+.md-typeset .contributors .md-typeset__scrollwrap,
+.md-typeset .contributors .md-typeset__table,
+.md-typeset .contributors table:not([class]),
+.md-typeset .contributors tbody,
+.md-typeset .contributors tr {
+  display: contents;
+}
+.md-typeset .contributors table:not([class]) td {
+  display: block;
+  width: 7rem;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.md-typeset .contributors img {
+  border-radius: 50%;
+}
+/* Only the pictures */
+.md-typeset .contributors--short {
+  gap: 0.4rem;
+}
+.md-typeset .contributors--short table:not([class]) td {
+  width: 2.4rem;
+}
+.md-typeset .contributors--short :is(br, sub) {
+  display: none;
+}

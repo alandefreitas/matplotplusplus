@@ -1,0 +1,61 @@
+name: Usage Experience
+description: Tell us about your use of Matplot++
+title: "Usage: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your answers help us decide where the library goes next. Only the paragraph about your use is required. Issues are public.
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field of Work
+      options:
+        - Finance
+        - Scientific Research
+        - Robotics
+        - Machine Learning
+        - Embedded Systems
+        - Games
+        - Signal Processing
+        - Logistics
+        - Other
+  - type: dropdown
+    id: organization
+    attributes:
+      label: Kind of Organization
+      options:
+        - Company
+        - University or research institute
+        - Government or public institution
+        - Open source project
+        - Personal project
+        - Other
+  - type: textarea
+    id: use
+    attributes:
+      label: Your Use of the Library
+      description: One paragraph is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: strengths
+    attributes:
+      label: Strengths
+      description: The things the library does well for you.
+  - type: textarea
+    id: missing
+    attributes:
+      label: Missing Features
+      description: The things you miss in the library.
+  - type: textarea
+    id: link
+    attributes:
+      label: Link or Picture
+      description: A project, a paper, or a plot. You can drag a picture here.
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: The documentation of Matplot++ may mention this use, with my name or the name of my organization.

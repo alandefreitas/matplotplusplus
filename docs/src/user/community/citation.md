@@ -1,4 +1,4 @@
-# Cite Matplot++
+# Citation
 
 Matplot++ has no paper, DOI, or citation file. You can cite the repository, with the [release](https://github.com/alandefreitas/matplotplusplus/releases) you used:
 
@@ -14,4 +14,4 @@ Matplot++ has no paper, DOI, or citation file. You can cite the repository, with
 
 Change `version` and `year` to the ones of your release.
 
-Academic collaboration is more than welcome. It'd be great to see this library help people write lots and lots of academic papers. To talk about it, use the [discussions](https://github.com/alandefreitas/matplotplusplus/discussions).
+Academic collaboration is welcome, and you can talk about it in the [discussions](https://github.com/alandefreitas/matplotplusplus/discussions).

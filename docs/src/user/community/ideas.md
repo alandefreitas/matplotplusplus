@@ -1,13 +1,13 @@
-# Propose an Idea
+# Ideas
 
 If you are a programmer with good ideas, please share these ideas with us.
 
 1. Start an [idea in the discussions](https://github.com/alandefreitas/matplotplusplus/discussions/new?category=ideas). This is the place to discuss informal proposals before you create an issue.
-2. For a formal proposal, open an [improvement proposal](https://github.com/alandefreitas/matplotplusplus/issues/new?template=feature-request.md).
+2. For a formal proposal, open an [improvement proposal](https://github.com/alandefreitas/matplotplusplus/issues/new?template=feature-request.yml).
 
 The proposal asks for:
 
-* **The problem.** What you cannot do today.
+* **The problem.** The thing you cannot do today.
 * **The solution you would like.** An example of the code you want to write helps.
 * **Alternatives you considered.**
 

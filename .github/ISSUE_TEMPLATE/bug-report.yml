@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in the library does not work
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the [open and closed issues](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aissue) first, and check that the problem still happens with the latest code of the `master` branch. Please be civil: this is an environment for collaboration.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: The result you got and the result you expected, with the error messages.
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: Small Program
+      description: The shortest code that shows the problem.
+      render: cpp
+  - type: textarea
+    id: picture
+    attributes:
+      label: Picture
+      description: For a problem in a plot, drag here the picture you got and the one you expected.
+  - type: input
+    id: version
+    attributes:
+      label: Matplot++ Version
+      placeholder: A release, such as 1.2.2, or a commit
+    validations:
+      required: true
+  - type: input
+    id: gnuplot
+    attributes:
+      label: Gnuplot Version
+      placeholder: The output of gnuplot --version
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Such as Ubuntu 24.04, Windows 11, or macOS 15
+  - type: input
+    id: compiler
+    attributes:
+      label: Compiler
+      placeholder: Such as GCC 14.2 or MSVC 19.40
+  - type: textarea
+    id: installation
+    attributes:
+      label: Installation
+      description: The bootstrap script, a manual build, or something else. For a build that fails, add the commands you ran, with their options.

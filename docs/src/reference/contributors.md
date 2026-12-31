@@ -1,6 +1,8 @@
 # Contributors
 
-<!-- readme: collaborators,contributors,ankane -start -->
+<div class="contributors">
+<!-- --8<-- [start:list] -->
+<!-- This list is edited by hand. Add each new contributor to it. -->
 <table>
 	<tbody>
 		<tr>
@@ -373,6 +375,7 @@
 		</tr>
 	<tbody>
 </table>
-<!-- readme: collaborators,contributors,ankane -end -->
+<!-- --8<-- [end:list] -->
+</div>
 
 We would also like to thank [The Icculus Microgrant](https://icculus.org/microgrant2020).
