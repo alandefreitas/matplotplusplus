@@ -8,6 +8,7 @@
 #include <array>
 #include <matplot/core/line_spec.h>
 #include <matplot/util/handle_types.h>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -459,7 +460,8 @@ namespace matplot {
             Only backends that support fonts use the font size. The title
             font size is truncated to a whole number.
 
-            @return Font size in points; 11 by default
+            @return Font size in points; by default, 1.1 times the font size
+            of the axes, which is 11
         */
         float font_size() const;
         /** Set the font size of the legend text and title
@@ -555,7 +557,7 @@ namespace matplot {
 
         // Font
         std::string font_name_{"Helvetica"};
-        float font_size_{11};
+        std::optional<float> font_size_{};
         std::string font_angle_{"normal"};
         std::string font_weight_{"bold"};
         color_array text_color_{0., 0, 0, 0};
@@ -574,6 +576,7 @@ namespace matplot {
         size_t num_rows_{0};
 
         // Parent xlim
+        friend class axes_type;
         class axes_type *parent_{nullptr};
     };
 } // namespace matplot

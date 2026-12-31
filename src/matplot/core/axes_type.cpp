@@ -126,7 +126,8 @@ namespace matplot {
             }
             std::vector<double> differences(x.size());
             std::adjacent_difference(x.begin(), x.end(), differences.begin());
-            return *std::min_element(differences.begin() + 1, differences.end());
+            return *std::min_element(differences.begin() + 1,
+                                     differences.end());
         }
 
         // The values of each series of a stacked bar chart: each series goes
@@ -165,6 +166,14 @@ namespace matplot {
         if (next_plot_replace_) {
             children_.clear();
             colororder_index_ = 0;
+            // a new plot does not inherit the log scale of the previous one
+            const bool quiet_mode = parent_->quiet_mode();
+            parent_->quiet_mode(true);
+            for (class axis_type *axis :
+                 {&x_axis_, &y_axis_, &y2_axis_, &z_axis_, &r_axis_}) {
+                axis->scale(axis_type::axis_scale::linear);
+            }
+            parent_->quiet_mode(quiet_mode);
         }
         children_.push_back(obj);
         touch();
@@ -226,7 +235,7 @@ namespace matplot {
             } else {
                 cmd += text;
             }
-             cmd += "\"";
+            cmd += "\"";
             if (parent_->backend_->supports_fonts()) {
                 cmd += " font \"" + escape(font()) + "," +
                        std::to_string(unsigned(font_size() *
@@ -541,6 +550,36 @@ namespace matplot {
         const auto [legend_lmargin, legend_rmargin, legend_bmargin,
                     legend_tmargin] = outside_legend_margins();
 
+        // gnuplot places the labels and the title with the font size of the
+        // figure, and the default margins have room for the default size.
+        double font_lmargin = 0.;
+        double font_rmargin = 0.;
+        double font_bmargin = 0.;
+        double font_tmargin = 0.;
+        constexpr float default_font_size = 10.f;
+        const double extra_size =
+            std::max(parent_->font_size() - default_font_size, 0.f);
+        if (extra_size > 0. && (!is_3d() || is_3d_map())) {
+            constexpr double character_width = 0.6;
+            if (y_axis_.visible() && y_axis_.label().empty()) {
+                const double needed = character_width * font_size() *
+                                      (y_tick_characters() + 3.) /
+                                      parent_->width();
+                font_lmargin = std::max(needed - x, 0.);
+            }
+            if (cb_axis_.visible() && !cb_inside_ && cb_vertical_) {
+                font_rmargin =
+                    4. * character_width * extra_size / parent_->width();
+            }
+            const double lines_below = x_axis_.label().empty() ? 1.5 : 4.4;
+            font_bmargin = lines_below * extra_size / parent_->height();
+            if (title_visible_ && !title_.empty()) {
+                font_tmargin = 3. * extra_size / parent_->height();
+            } else if (!parent_->title().empty()) {
+                font_tmargin = extra_size / parent_->height();
+            }
+        }
+
         // Open room for the other lines of a multi-line x label
         double xlabel_bmargin = 0.;
         if (!is_3d() || is_3d_map()) {
@@ -551,14 +590,14 @@ namespace matplot {
         }
 
         double lmargin = x + width() * lmargin_multiplier + colorbar_lmargin +
-                         legend_lmargin;
+                         legend_lmargin + font_lmargin;
         // the label of the y axis needs room beside long tick numbers
         lmargin += y_label_margin(lmargin);
         const double rmargin = x + width() - width() * rmargin_multiplier -
-                               colorbar_rmargin - legend_rmargin;
+                               colorbar_rmargin - legend_rmargin - font_rmargin;
         const double bmargin = y + height() * bmargin_multiplier +
                                colorbar_bmargin + xlabel_bmargin +
-                               legend_bmargin;
+                               legend_bmargin + font_bmargin;
         // The same for the title. Axes in another position only lose the room
         // that the title does not have above them.
         double title_tmargin = 0.;
@@ -579,7 +618,7 @@ namespace matplot {
 
         const double tmargin = y + height() - height() * tmargin_multiplier -
                                colorbar_tmargin - title_tmargin -
-                               legend_tmargin;
+                               legend_tmargin - font_tmargin;
 
         return std::make_tuple(bg_width, bg_height, lmargin, rmargin, bmargin,
                                tmargin);
@@ -808,8 +847,10 @@ namespace matplot {
                                         const std::string &axis_name,
                                         bool minor_ticks = false) {
             // cb is the only axis we don't unset if tics are empty
-            // r-axis labels should still be handled even if axis is invisible since we use the grid
-            if ((ax.visible() || axis_name == "r") && !ax.tick_values().empty()) {
+            // r-axis labels should still be handled even if axis is invisible
+            // since we use the grid
+            if ((ax.visible() || axis_name == "r") &&
+                !ax.tick_values().empty()) {
                 if (axis_name == "r" && !ax.visible()) {
                     // Hide the r-axis but not the grid.
                     // We can't completely unset the tics or the grid does not
@@ -1197,8 +1238,8 @@ namespace matplot {
                         n_names += !child->display_name().empty();
                     }
                     const size_t n_strings =
-                        n_names + std::min(legend_->size(),
-                                           children_.size() - n_names);
+                        n_names +
+                        std::min(legend_->size(), children_.size() - n_names);
                     cmd += " maxrows " +
                            num2str(ceil(static_cast<double>(n_strings) /
                                         legend_->num_columns()));
@@ -1664,6 +1705,17 @@ namespace matplot {
     axes_handle axes_type::copy(figure_handle parent) {
         axes_handle new_axes = std::make_shared<class axes_type>(*this);
         new_axes->parent_ = parent.get();
+        // the axes and the legend of the copy belong to the copy
+        for (class axis_type *axis :
+             {&new_axes->x_axis_, &new_axes->x2_axis_, &new_axes->y_axis_,
+              &new_axes->y2_axis_, &new_axes->z_axis_, &new_axes->r_axis_,
+              &new_axes->t_axis_, &new_axes->cb_axis_}) {
+            axis->parent_ = new_axes.get();
+        }
+        if (legend_ != nullptr) {
+            new_axes->legend_ = std::make_shared<class legend>(*legend_);
+            new_axes->legend_->parent_ = new_axes.get();
+        }
         new_axes->parent_->add_axes(new_axes, false, false);
         return new_axes;
     }
@@ -1757,15 +1809,11 @@ namespace matplot {
 
     const class axis_type &axes_type::x_axis() const { return x_axis_; }
 
-    class axis_type &axes_type::x_axis() {
-        return x_axis_;
-    }
+    class axis_type &axes_type::x_axis() { return x_axis_; }
 
     const class axis_type &axes_type::x2_axis() const { return x2_axis_; }
 
-    class axis_type &axes_type::x2_axis() {
-        return x2_axis_;
-    }
+    class axis_type &axes_type::x2_axis() { return x2_axis_; }
 
     const class axis_type &axes_type::y_axis() const { return y_axis_; }
 
@@ -1907,27 +1955,19 @@ namespace matplot {
         r_axis_.tick_values(ticks);
     }
 
-    class axis_type &axes_type::y_axis() {
-        return y_axis_;
-    }
+    class axis_type &axes_type::y_axis() { return y_axis_; }
 
     const class axis_type &axes_type::y2_axis() const { return y2_axis_; }
 
-    class axis_type &axes_type::y2_axis() {
-        return y2_axis_;
-    }
+    class axis_type &axes_type::y2_axis() { return y2_axis_; }
 
     const class axis_type &axes_type::z_axis() const { return z_axis_; }
 
-    class axis_type &axes_type::z_axis() {
-        return z_axis_;
-    }
+    class axis_type &axes_type::z_axis() { return z_axis_; }
 
     const class axis_type &axes_type::r_axis() const { return r_axis_; }
 
-    class axis_type &axes_type::r_axis() {
-        return r_axis_;
-    }
+    class axis_type &axes_type::r_axis() { return r_axis_; }
 
     const std::string &axes_type::font() const {
         if (font_) {
@@ -2145,9 +2185,7 @@ namespace matplot {
 
     const class figure_type *axes_type::parent() const { return parent_; }
 
-    class figure_type *axes_type::parent() {
-        return parent_;
-    }
+    class figure_type *axes_type::parent() { return parent_; }
 
     void axes_type::parent(class figure_type *p) {
         parent_ = p;
@@ -2516,9 +2554,7 @@ namespace matplot {
 
     const class axis_type &axes_type::t_axis() const { return t_axis_; }
 
-    class axis_type &axes_type::t_axis() {
-        return t_axis_;
-    }
+    class axis_type &axes_type::t_axis() { return t_axis_; }
 
     void axes_type::t_axis(const class axis_type &t_axis) {
         t_axis_ = t_axis;
@@ -2810,9 +2846,7 @@ namespace matplot {
 
     const class axis_type &axes_type::cb_axis() const { return cb_axis_; }
 
-    class axis_type &axes_type::cb_axis() {
-        return cb_axis_;
-    }
+    class axis_type &axes_type::cb_axis() { return cb_axis_; }
 
     std::array<double, 2> axes_type::cblim() const { return cb_axis_.limits(); }
 
@@ -3160,6 +3194,8 @@ namespace matplot {
             this->next_plot_replace(false);
         }
         this->next_plot_replace(previous_state);
+        // the handles have the order of the rows
+        std::reverse(hs.begin(), hs.end());
         return hs;
     }
 
@@ -3302,9 +3338,9 @@ namespace matplot {
     }
 
     std::vector<function_line_handle>
-    axes_type::fplot(const std::vector<function_line::function_type>& equations,
-                     const std::vector<double>& x_range,
-                     const std::vector<std::string>& line_specs) {
+    axes_type::fplot(const std::vector<function_line::function_type> &equations,
+                     const std::vector<double> &x_range,
+                     const std::vector<std::string> &line_specs) {
         return this->fplot(equations, to_array<2>(x_range), line_specs);
     }
 
@@ -4927,7 +4963,7 @@ namespace matplot {
     }
 
     /** Contour - Manual number of levels (or 0 for automatic number of levels)
-    */
+     */
     contours_handle
     axes_type::contour(const std::vector<std::vector<double>> &X,
                        const std::vector<std::vector<double>> &Y,
@@ -5065,16 +5101,18 @@ namespace matplot {
         }
         double val_max = std::min(x_max, y_max);
 
-        auto u_scaled =
-            (scale != 0.)
-                ? transform(
-                      u, [&](double u) { return (u / mag_max) * scale * val_max; })
-                : u;
-        auto v_scaled =
-            (scale != 0.)
-                ? transform(
-                      v, [&](double v) { return (v / mag_max) * scale * val_max; })
-                : v;
+        auto u_scaled = (scale != 0.) ? transform(u,
+                                                  [&](double u) {
+                                                      return (u / mag_max) *
+                                                             scale * val_max;
+                                                  })
+                                      : u;
+        auto v_scaled = (scale != 0.) ? transform(v,
+                                                  [&](double v) {
+                                                      return (v / mag_max) *
+                                                             scale * val_max;
+                                                  })
+                                      : v;
 
         vectors_handle l = std::make_shared<class vectors>(
             this, x, y, u_scaled, v_scaled, c, line_spec);
@@ -5136,21 +5174,24 @@ namespace matplot {
         }
         double val_max = std::min(std::min(x_max, y_max), z_max);
 
-        auto u_scaled =
-            (scale != 0.)
-                ? transform(
-                      u, [&](double u) { return (u / mag_max) * scale * val_max; })
-                : u;
-        auto v_scaled =
-            (scale != 0.)
-                ? transform(
-                      v, [&](double v) { return (v / mag_max) * scale * val_max; })
-                : v;
-        auto w_scaled =
-            (scale != 0.)
-                ? transform(
-                      w, [&](double w) { return (w / mag_max) * scale * val_max; })
-                : w;
+        auto u_scaled = (scale != 0.) ? transform(u,
+                                                  [&](double u) {
+                                                      return (u / mag_max) *
+                                                             scale * val_max;
+                                                  })
+                                      : u;
+        auto v_scaled = (scale != 0.) ? transform(v,
+                                                  [&](double v) {
+                                                      return (v / mag_max) *
+                                                             scale * val_max;
+                                                  })
+                                      : v;
+        auto w_scaled = (scale != 0.) ? transform(w,
+                                                  [&](double w) {
+                                                      return (w / mag_max) *
+                                                             scale * val_max;
+                                                  })
+                                      : w;
 
         vectors_handle l = std::make_shared<class vectors>(
             this, x, y, z, u_scaled, v_scaled, w_scaled, c, line_spec);

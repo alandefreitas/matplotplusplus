@@ -151,7 +151,7 @@ namespace matplot {
         if (parent_->parent()->backend() &&
             parent_->parent()->backend()->supports_fonts()) {
             cmd += " font \"" + escape(parent_->font()) + "," +
-                   num2str(unsigned(label_font_size_)) + "\"";
+                   num2str(unsigned(label_font_size())) + "\"";
             cmd += " textcolor \"" + to_string(label_color_) + "\"";
         }
         return cmd;
@@ -359,7 +359,9 @@ namespace matplot {
         return *this;
     }
 
-    float axis_type::label_font_size() const { return label_font_size_; }
+    float axis_type::label_font_size() const {
+        return label_font_size_.value_or(parent_->font_size() * 1.1f);
+    }
 
     class axis_type &axis_type::label_font_size(float label_font_size) {
         label_font_size_ = label_font_size;

@@ -22,8 +22,6 @@
 
 #include <optional>
 
-
-
 namespace matplot {
     /** Axes in a figure that holds and draws plot objects
 
@@ -34,7 +32,8 @@ namespace matplot {
         @note An axes is one subplot: a plot area with its own set of x, y
         and z axes. The name is historical and comes from Matlab.
     */
-    class MATPLOT_EXPORTS axes_type : public std::enable_shared_from_this<class axes_type> {
+    class MATPLOT_EXPORTS axes_type
+        : public std::enable_shared_from_this<class axes_type> {
       public:
         /** Default insets of a subplot cell in `{left, bottom, right, top}`
 
@@ -2017,9 +2016,9 @@ namespace matplot {
             @return Handles to the lines created by every plot call
         */
         template <class... Args>
-        std::vector<line_handle>
-        plot(const std::vector<double> &y, std::string_view line_spec,
-             Args &&...args) {
+        std::vector<line_handle> plot(const std::vector<double> &y,
+                                      std::string_view line_spec,
+                                      Args &&...args) {
             std::vector<line_handle> result;
             std::vector<line_handle> result_a =
                 vectorize(this->plot(y, line_spec));
@@ -2299,9 +2298,9 @@ namespace matplot {
             @return Handles to the stairs plots from every call
         */
         template <class... Args>
-        std::vector<stair_handle>
-        stairs(const std::vector<double> &y, std::string_view line_spec,
-               Args &&...args) {
+        std::vector<stair_handle> stairs(const std::vector<double> &y,
+                                         std::string_view line_spec,
+                                         Args &&...args) {
             std::vector<stair_handle> result;
             std::vector<stair_handle> result_a =
                 vectorize(this->stairs(y, line_spec));
@@ -3515,7 +3514,7 @@ namespace matplot {
                                  std::string_view line_spec);
 
         /** Function `z = f(x, y)` that evaluates the values of a contour plot
-        */
+         */
         using fcontour_function_type = std::function<double(double, double)>;
 
         /** Create a contour plot of a function on a grid over a region
@@ -4002,7 +4001,7 @@ namespace matplot {
                              mesh_density);
             }
             throw std::invalid_argument(
-                    "fsurf: xy_range needs to have size 2 or 4");
+                "fsurf: xy_range needs to have size 2 or 4");
         }
 
         /** Create a parametric surface plot from an initializer list
@@ -4033,7 +4032,7 @@ namespace matplot {
                              mesh_density);
             }
             throw std::invalid_argument(
-                    "fsurf: uv_range needs to have size 2 or 4");
+                "fsurf: uv_range needs to have size 2 or 4");
         }
 
         /** Create a mesh plot from a grid of x, y and z values
@@ -6476,7 +6475,6 @@ namespace matplot {
       public /* templates converting to vector<double> and
                 vector<vector<double>> */
           :
-
       private /* run gnuplot commands */:
         void run_colormap_command();
         void run_position_margin_command();
@@ -6546,37 +6544,21 @@ namespace matplot {
 
       private /* members */:
         // axes
-        class axis_type x_axis_ {
-            this, true
-        };
+        class axis_type x_axis_{this, true};
 
-        class axis_type x2_axis_ {
-            this, false
-        };
+        class axis_type x2_axis_{this, false};
 
-        class axis_type y_axis_ {
-            this, true
-        };
+        class axis_type y_axis_{this, true};
 
-        class axis_type y2_axis_ {
-            this, false
-        };
+        class axis_type y2_axis_{this, false};
 
-        class axis_type z_axis_ {
-            this, true
-        };
+        class axis_type z_axis_{this, true};
 
-        class axis_type r_axis_ {
-            this, false
-        };
+        class axis_type r_axis_{this, false};
 
-        class axis_type t_axis_ {
-            this, false
-        };
+        class axis_type t_axis_{this, false};
 
-        class axis_type cb_axis_ {
-            this, false
-        };
+        class axis_type cb_axis_{this, false};
 
         bool cb_vertical_{true};
         bool cb_inside_{false};
@@ -6603,7 +6585,7 @@ namespace matplot {
         bool axes_aspect_ratio_auto_{true};
 
         // text
-        std::optional<float> font_size_{10.f};
+        std::optional<float> font_size_{};
         std::optional<std::string> font_{"Helvetica"};
         std::string font_weight_{"normal"};
 

@@ -57,8 +57,8 @@ void save_pictures(const std::string &dir) {
     subplot(2, 2, 0);
     linear_scales();
     title("plot");
-    ::matplot::legend({"x^2", "e^{x/10}"})->location(
-        legend::general_alignment::topleft);
+    ::matplot::legend({"x^2", "e^{x/10}"})
+        ->location(legend::general_alignment::topleft);
     subplot(2, 2, 1);
     log_x();
     title("semilogx");
@@ -95,10 +95,19 @@ int main() {
     log_y();
     log_both();
     change_the_scale();
-    // The page says that a new plot keeps the scale
+    // The page says that a new plot goes back to a linear scale, unless you
+    // hold the plot
+    log_both();
+    hold(on);
     plot(x, power);
     if (gca()->x_axis().scale() != axis_type::axis_scale::log) {
-        std::cerr << "A new plot should keep the log scale" << std::endl;
+        std::cerr << "A held plot should keep the log scale" << std::endl;
+        return 1;
+    }
+    hold(off);
+    plot(x, power);
+    if (gca()->x_axis().scale() != axis_type::axis_scale::linear) {
+        std::cerr << "A new plot should have a linear scale" << std::endl;
         return 1;
     }
 }

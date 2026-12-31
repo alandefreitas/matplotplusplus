@@ -55,7 +55,7 @@ A log axis shows its grid and minor grid, so you can read values between the pow
 
 ## Common Mistakes
 
-* **The next plot is still logarithmic.** The scale belongs to the subplot, so it stays when you plot again, and after `cla()`. Set it back to `linear`, as above, or use a new figure.
+* **The log scale is gone.** A new plot starts with linear scales. Set the scale after the plot, or call `hold(on)` before you add another plot to the same axes.
 * **Points are missing.** Zero and negative numbers have no logarithm, so a log axis does not draw them.
 
 ## Functions

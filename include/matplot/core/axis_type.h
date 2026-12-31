@@ -5,10 +5,11 @@
 #ifndef MATPLOTPLUSPLUS_AXIS_TYPE_H
 #define MATPLOTPLUSPLUS_AXIS_TYPE_H
 
+#include <array>
 #include <matplot/detail/config.h>
 #include <matplot/util/handle_types.h>
 #include <matplot/util/keywords.h>
-#include <array>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -432,7 +433,8 @@ namespace matplot {
             whole number, and only backends that support fonts draw the label
             at this size.
 
-            @return Font size in points; 11 by default
+            @return Font size in points; by default, 1.1 times the font size
+            of the axes, which is 11
         */
         float label_font_size() const;
         /** Set the font size of the axis label
@@ -574,7 +576,7 @@ namespace matplot {
         // label
         std::string label_{""};
         std::string label_weight_{"normal"};
-        float label_font_size_{11};
+        std::optional<float> label_font_size_{};
         color_array label_color_{0, 0, 0, 0};
 
         bool is_timestamp_{false};
@@ -591,6 +593,7 @@ namespace matplot {
         bool visible_{true};
 
         // parent xlim
+        friend class axes_type;
         class axes_type *parent_;
     };
 

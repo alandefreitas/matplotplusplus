@@ -40,18 +40,24 @@ namespace matplot {
 
     figure_type::figure_type(size_t index, bool quiet_mode)
         : quiet_mode_(quiet_mode), number_(index) {
-#if defined(_WIN32) || defined(_WIN64) || defined(__MINGW32__) || defined(__CYGWIN__)
+#if defined(_WIN32) || defined(_WIN64) || defined(__MINGW32__) ||              \
+    defined(__CYGWIN__)
         // On windows, Helvetica will fallback to Sans anyway
         // So we avoid this warning by setting it to Sans already
         font_ = "Sans";
 #endif
     }
 
+    figure_type::~figure_type() {
 #ifdef MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES
-    figure_type::~figure_type() { save("example.svg", "svg"); }
-#else
-    figure_type::~figure_type() = default;
+        save("example.svg", "svg");
 #endif
+        // Axes can live longer than the figure, for example to be copied. They
+        // keep the font size they had here.
+        for (const auto &child : children_) {
+            child->font_size_ = child->font_size();
+        }
+    }
 
     void figure_type::include_comment(const std::string &text) {
         if (backend_) {
@@ -770,7 +776,8 @@ namespace matplot {
     void figure_type::run_window_color_command() {
         // In gnuplot 5.5 we have the wall function to set the axes color
         // with a rectangle workaround, which does not work well for 3d.
-        const bool has_wall_option = backend::gnuplot::gnuplot_has_wall_option();
+        const bool has_wall_option =
+            backend::gnuplot::gnuplot_has_wall_option();
         // So we only plot the default background if it's not 3d or version is
         // higher than 5.5. Otherwise, gnuplot won't be able to set the axes
         // colors.

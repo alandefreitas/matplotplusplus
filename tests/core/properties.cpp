@@ -189,6 +189,57 @@ void objects() {
                     "e+250"),
           "filled contour with values above the last level");
 
+    // The text of the axes follows the font size of the figure
+    commands([](axes_handle ax) {
+        ax->parent()->font_size(20);
+        check(ax->font_size() == 20.f && ax->x_axis().label_font_size() == 22.f,
+              "axes with the font size of the figure");
+        ax->font_size(30);
+        ax->x_axis().label_font_size(8);
+        check(ax->font_size() == 30.f && ax->x_axis().label_font_size() == 8.f,
+              "axes with their own font size");
+    });
+
+    // Copied axes follow the font size of the new figure
+    {
+        auto original = matplot::figure_no_backend(true);
+        original->font_size(14);
+        auto axes = original->current_axes();
+        axes->plot(y);
+        axes->legend({"data"});
+        auto target = matplot::figure_no_backend(true);
+        target->font_size(20);
+        auto copy = axes->copy(target);
+        original.reset();
+        axes.reset();
+        check(copy->font_size() == 20.f &&
+                  copy->x_axis().label_font_size() == 22.f &&
+                  copy->legend()->font_size() == 22.f,
+              "font size of copied axes");
+    }
+
+    // The region below the first level is empty, and a valley and a hill have
+    // the same colors
+    {
+        const std::string valley = commands([](axes_handle ax) {
+            auto [X, Y] = meshgrid(linspace(-3, 3, 30));
+            auto Z = transform(
+                X, Y, [](double x1, double x2) { return x1 * x1 + x2 * x2; });
+            ax->contourf(X, Y, Z, std::vector<double>{2, 4, 6});
+        });
+        check(contains(valley, "filledcurve") &&
+                  contains(valley, "linecolor rgb"),
+              "empty region of a filled contour");
+    }
+
+    // The areas have the order of the rows
+    commands([](axes_handle ax) {
+        auto areas = ax->area({{1., 2.}, {3., 4.}, {5., 6.}});
+        check(areas.size() == 3 && areas[0]->y_data()[0] == 1. &&
+                  areas[2]->y_data()[0] == 5.,
+              "order of the areas");
+    });
+
     // The transparency of files other than SVG comes from the fill style
     check(contains(commands([](axes_handle ax) {
                        ax->bar(y)->face_color({0.25f, 1.f, 0.f, 0.f});

@@ -140,7 +140,8 @@ namespace matplot {
             }
             break;
         }
-        throw std::logic_error("legend::location: could not find the legend location");
+        throw std::logic_error(
+            "legend::location: could not find the legend location");
     }
 
     void legend::location(general_alignment alignment) {
@@ -255,7 +256,9 @@ namespace matplot {
         touch();
     }
 
-    float legend::font_size() const { return font_size_; }
+    float legend::font_size() const {
+        return font_size_.value_or(parent_->font_size() * 1.1f);
+    }
 
     void legend::font_size(float font_size) {
         font_size_ = font_size;
