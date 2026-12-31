@@ -1264,7 +1264,15 @@ namespace matplot {
             }
         }
 
-        return ss.str();
+        return visible_ ? ss.str() : internal::empty_blocks(ss.str());
+    }
+
+    bool contours::visible() const { return visible_; }
+
+    class contours &contours::visible(bool visible) {
+        visible_ = visible;
+        touch();
+        return *this;
     }
 
     bool contours::requires_colormap() { return true; }

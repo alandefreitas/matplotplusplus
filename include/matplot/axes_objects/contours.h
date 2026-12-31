@@ -385,7 +385,8 @@ namespace matplot {
 
         /** Set whether the contours are visible
 
-            It has no effect on the plot yet.
+            A hidden contour plot sends empty data, so nothing is drawn. The
+            figure is redrawn.
 
             @param visible True to show the contours, false to hide them
             @return Reference to this object, so calls can be chained

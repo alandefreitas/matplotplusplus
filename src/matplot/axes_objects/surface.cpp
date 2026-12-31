@@ -557,16 +557,7 @@ namespace matplot {
             return data;
         }
         // the plot commands still expect their data blocks, so send them empty
-        std::istringstream lines(data);
-        std::string line;
-        std::string empty_blocks;
-        while (std::getline(lines, line)) {
-            const size_t first = line.find_first_not_of(' ');
-            if (first != std::string::npos && line.substr(first) == "e") {
-                empty_blocks += "e\n";
-            }
-        }
-        return empty_blocks;
+        return internal::empty_blocks(data);
     }
 
     bool surface::visible() const { return visible_; }

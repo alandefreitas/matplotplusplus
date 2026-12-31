@@ -3,6 +3,9 @@
 
 #include <algorithm>
 #include <matplot/util/common.h>
+#include <sstream>
+#include <string>
+#include <string_view>
 
 namespace matplot::internal {
     /** Whether the first row of a matrix has values to plot
@@ -69,6 +72,27 @@ namespace matplot::internal {
             }
         }
         return result;
+    }
+
+    /** The lines that end a data block of a data string, and nothing else
+
+        A hidden object still sends its data blocks, because the plot command
+        expects them, but the blocks are empty.
+
+        @param data Data string of the object
+        @return The `e` lines of the data string, and nothing else
+    */
+    inline std::string empty_blocks(std::string_view data) {
+        std::istringstream lines{std::string(data)};
+        std::string line;
+        std::string blocks;
+        while (std::getline(lines, line)) {
+            const size_t first = line.find_first_not_of(' ');
+            if (first != std::string::npos && line.substr(first) == "e") {
+                blocks += "e\n";
+            }
+        }
+        return blocks;
     }
 } // namespace matplot::internal
 

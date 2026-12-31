@@ -27,6 +27,14 @@ add_test(NAME constant_column COMMAND matplot_constant_column_test)
 set_tests_properties(constant_column PROPERTIES ENVIRONMENT "GNUTERM=dumb"
                                                            TIMEOUT 60)
 
+add_executable(matplot_contours_visible_test contours_visible.cpp)
+target_link_libraries(matplot_contours_visible_test PRIVATE matplot)
+target_include_directories(matplot_contours_visible_test
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../core)
+maybe_target_pedantic_warnings(matplot_contours_visible_test)
+add_test(NAME contours_visible COMMAND matplot_contours_visible_test)
+set_tests_properties(contours_visible PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
 add_executable(matplot_bar_values_test bar_values.cpp)
 target_link_libraries(matplot_bar_values_test PRIVATE matplot)
 target_include_directories(matplot_bar_values_test
