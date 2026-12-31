@@ -67,7 +67,7 @@ The default backend sends its commands to Gnuplot through a pipe. Since a pipe i
 
 * **Moving and resizing the window.** Parameters come from the `figure` object and not from the interactive window, so plots are not as responsive as they could be.
     * Set the window size on the figure object, with [`size`][matplot::figure_type::size], rather than changing it by hand, especially when you intend to save the image programmatically.
-    * The size applies to the window and to formats such as PNG, JPEG, GIF and SVG, but not to PDF, EPS, LaTeX or text files.
+    * The size applies to the window and to formats such as PNG, JPEG, GIF, SVG, PDF and EPS, but not to LaTeX or text files.
 * **Word clouds.** There is no straightforward way to query the exact word positions, so the algorithm that generates the cloud has to estimate where the words are. This makes word clouds very sensitive to the backend. For a word cloud, it is best to [save it from the window](figures/figure-files.md#manual-saving).
 * **Rotating subplots.** If a figure has more than one subplot, Matplot++ turns off the Gnuplot mouse, so you cannot rotate a three-dimensional plot with it. Set the angles with [`view`][matplot::axes_type::view], or plot it in a figure of its own.
 

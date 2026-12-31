@@ -366,7 +366,8 @@ namespace matplot {
             @param filename Path of the file to write
             @param format Output format, as a gnuplot terminal name such as
             pngcairo or svg
-            @return True if the backend accepted the file and the format
+            @return False if the backend does not accept the format, cannot
+            write the file or cannot draw, such as without gnuplot
         */
         bool save(const std::string &filename, const std::string &format);
         /** Save the figure to a file, choosing the format from the extension
@@ -377,7 +378,8 @@ namespace matplot {
             extension. An unknown extension is an error, so nothing is drawn.
 
             @param filename Path of the file to write
-            @return True if the backend accepted the file and its extension
+            @return False if the backend does not accept the extension,
+            cannot write the file or cannot draw, such as without gnuplot
         */
         bool save(const std::string &filename);
 
@@ -493,10 +495,11 @@ namespace matplot {
         void color(const std::array<float, 3> &c);
         /** Set the figure background color from a color name or code
 
-            Marks the color as custom. A one-letter code such as "b" or a
-            name such as "blue" is accepted; unknown strings give black.
+            Marks the color as custom. A one-letter code such as "b", a name
+            such as "blue" and a code such as "#FF8800" are accepted.
 
-            @param c Color name or single-letter color code
+            @param c Color name, single-letter color code or hexadecimal code
+            @throws std::invalid_argument If the text is not a color
         */
         void color(std::string_view c);
         /** Set the figure background color from a named color

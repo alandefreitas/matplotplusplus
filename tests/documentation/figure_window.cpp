@@ -41,7 +41,7 @@ void background_color() {
     // --8<-- [start:color]
     auto f = gcf();
     // A light blue: alpha first, then red, green and blue
-    f->color({0.f, 0.86f, 0.91f, 0.95f}); // background of the window
+    f->color({0.f, 0.86f, 0.91f, 0.95f}); // background of the figure
     // --8<-- [end:color]
 }
 

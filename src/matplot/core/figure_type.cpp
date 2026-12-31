@@ -3,6 +3,8 @@
 //
 
 #include <algorithm>
+#include <exception>
+#include <iostream>
 #include <map>
 #include <matplot/backend/backend_registry.h>
 #include <matplot/core/axes_type.h>
@@ -15,11 +17,18 @@ namespace matplot {
     namespace {
         // Gnuplot only completes some files, such as PDF, when the output
         // closes
-        void close_output(backend::backend_interface &backend) {
+        bool close_output(backend::backend_interface &backend) {
             if (backend.consumes_gnuplot_commands()) {
                 backend.run_command("unset output");
-                backend.render_data();
+                return backend.render_data();
             }
+            return true;
+        }
+
+        // Terminals whose size is in inches instead of pixels
+        bool has_size_in_inches(const std::string &terminal) {
+            return terminal == "pdf" || terminal == "pdfcairo" ||
+                   terminal == "epscairo";
         }
     } // namespace
 
@@ -244,13 +253,18 @@ namespace matplot {
             return false;
         }
         try {
-            const bool ok = backend_->output(filename, format);
+            bool ok = backend_->output(filename, format);
             if (ok) {
                 draw();
-                close_output(*backend_);
+                ok = close_output(*backend_);
             }
             restore_output(*backend_, poutput, pformat);
             return ok;
+        } catch (const std::exception &error) {
+            std::cerr << "Could not save " << filename << ": " << error.what()
+                      << std::endl;
+            restore_output(*backend_, poutput, pformat);
+            return false;
         } catch (...) {
             restore_output(*backend_, poutput, pformat);
             return false;
@@ -268,13 +282,18 @@ namespace matplot {
             return false;
         }
         try {
-            const bool ok = backend_->output(filename);
+            bool ok = backend_->output(filename);
             if (ok) {
                 draw();
-                close_output(*backend_);
+                ok = close_output(*backend_);
             }
             restore_output(*backend_, pout, pformat);
             return ok;
+        } catch (const std::exception &error) {
+            std::cerr << "Could not save " << filename << ": " << error.what()
+                      << std::endl;
+            restore_output(*backend_, pout, pformat);
+            return false;
         } catch (...) {
             restore_output(*backend_, pout, pformat);
             return false;
@@ -308,9 +327,7 @@ namespace matplot {
         touch();
     }
 
-    void figure_type::color(std::string_view c) {
-        color(to_array(string_to_color(c)));
-    }
+    void figure_type::color(std::string_view c) { color(to_array(c)); }
 
     void figure_type::color(const enum color &c) { color(to_array(c)); }
 
@@ -722,6 +739,12 @@ namespace matplot {
 
         if (backend::gnuplot::terminal_has_size_option(terminal)) {
             ss << " size " << num2str(width()) << "," << num2str(height());
+        } else if (has_size_in_inches(terminal)) {
+            // These files have 72 points in an inch, so a pixel is a point.
+            // Their default font scale is 0.5, for much smaller pages.
+            constexpr double points_per_inch = 72.;
+            ss << " size " << num2str(width() / points_per_inch) << ","
+               << num2str(height() / points_per_inch) << " fontscale 1";
         }
 
         if (backend::gnuplot::terminal_has_enhanced_option(terminal)) {
@@ -874,7 +897,7 @@ namespace matplot {
     void figure_type::children(
         const std::vector<std::shared_ptr<class axes_type>> &children) {
         children_ = children;
-        forget_plot_commands();
+        touch();
     }
 
     std::tuple<std::vector<std::vector<scatter_handle>>,

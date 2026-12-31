@@ -4,12 +4,15 @@
 
 #include <matplot/backend/gnuplot.h>
 
+#include <algorithm>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <functional>
+#include <iostream>
 #include <matplot/util/common.h>
 #include <matplot/util/popen.h>
-#include <iostream>
 #include <thread>
-#include <cstring>
-#include <cstdlib>
 
 #ifdef __has_include
 #if __has_include(<filesystem>)
@@ -74,6 +77,20 @@ static bool gnuplot_can_run() {
 #else
     // The output, because a program that ignores SIGCHLD gets no exit status
     return !gnuplot_version_text().empty();
+#endif
+}
+
+// The extension of a file, such as ".png", or an empty text
+static std::string extension_of(const std::string &filename) {
+#ifndef CXX_NO_FILESYSTEM
+    return std::filesystem::path{filename}.extension().string();
+#else
+    const size_t name = filename.find_last_of("/\\");
+    const size_t dot = filename.find_last_of('.');
+    const bool has_extension =
+        dot != std::string::npos &&
+        (name == std::string::npos ? dot != 0 : dot > name + 1);
+    return has_extension ? filename.substr(dot) : std::string{};
 #endif
 }
 
@@ -162,13 +179,7 @@ namespace matplot::backend {
         }
 
         // look at the extension
-#ifndef CXX_NO_FILESYSTEM
-        namespace fs = std::filesystem;
-        fs::path p{filename};
-        std::string ext = p.extension().string();
-#else
-        std::string ext = filename.substr(filename.find_last_of('.'));
-#endif
+        const std::string ext = extension_of(filename);
 
         // check terminal for that extension
         SV_CONSTEXPR auto exts = extension_terminal();
@@ -178,8 +189,7 @@ namespace matplot::backend {
         // if there is a terminal
         if (it != exts.end()) {
             // terminal name is the file format
-            output(filename, std::string(it->second));
-            return true;
+            return output(filename, std::string(it->second));
         } else {
             // set file format to dumb
             std::cerr << "No gnuplot terminal for " << ext << " files"
@@ -213,12 +223,18 @@ namespace matplot::backend {
             return false;
         }
 
-        // Create file if it does not exist
+        if (!pipe_.opened()) {
+            // the constructor has already said that gnuplot is missing
+            return false;
+        }
+
+        // Create the directory if it does not exist
 #ifndef CXX_NO_FILESYSTEM
         namespace fs = std::filesystem;
         fs::path p{filename};
         if (!p.parent_path().empty() && !fs::exists(p.parent_path())) {
-            fs::create_directory(p.parent_path());
+            std::error_code ec;
+            fs::create_directories(p.parent_path(), ec);
             if (!fs::exists(p.parent_path())) {
                 std::cerr << "Could not find or create " << p.parent_path()
                           << std::endl;
@@ -227,18 +243,22 @@ namespace matplot::backend {
         }
 #endif
 
-        output_ = filename;
-        terminal_ = format;
-
         // Append extension if needed
-#ifndef CXX_NO_FILESYSTEM
-        std::string ext = p.extension().string();
-#else
-        std::string ext = filename.substr(filename.find_last_of('.'));
-#endif
-        if (ext.empty()) {
-            output_ += it->first;
+        std::string path = filename;
+        if (extension_of(filename).empty()) {
+            path += it->first;
         }
+
+        // Gnuplot only reports that it cannot write a file in its own output,
+        // so open the file here. This does not change the content of a file
+        // that exists.
+        if (!std::ofstream(path, std::ios::app)) {
+            std::cerr << "Could not write to " << path << std::endl;
+            return false;
+        }
+
+        output_ = path;
+        terminal_ = format;
         return true;
     }
 
@@ -326,15 +346,36 @@ namespace matplot::backend {
         if constexpr (trace_commands) {
             std::cout << "\n\n\n\n" << std::endl;
         }
-        return true;
+        return pipe_.opened();
     }
 
     bool gnuplot::supports_fonts() {
         return terminal_has_font_option(terminal_);
     }
 
+    bool gnuplot::has_datablock(std::string_view command) {
+        command.remove_prefix(
+            std::min(command.find_first_not_of(' '), command.size()));
+        const size_t name_end = command.find(" << ");
+        if (command.empty() || command.front() != '$' ||
+            name_end == std::string_view::npos ||
+            command.substr(0, name_end).find('\n') != std::string_view::npos) {
+            return false;
+        }
+        // gnuplot keeps its datablocks, so the same data goes only once
+        const std::pair<size_t, size_t> content = {
+            command.size(), std::hash<std::string_view>{}(command)};
+        const auto [block, is_new] = datablocks_.try_emplace(
+            std::string(command.substr(0, name_end)), content);
+        if (!is_new && block->second == content) {
+            return true;
+        }
+        block->second = content;
+        return false;
+    }
+
     void gnuplot::run_command(const std::string &command) {
-        if (!pipe_.opened()) {
+        if (!pipe_.opened() || has_datablock(command)) {
             return;
         }
         size_t pipe_capacity = gnuplot_pipe_capacity(pipe_.file());
@@ -392,9 +433,14 @@ namespace matplot::backend {
     }
 
     bool gnuplot::terminal_is_available(std::string_view term) {
-        std::string msg = run_and_get_output("gnuplot -e \"set terminal " +
-                std::string{term} + "\" 2>&1");
-        return msg.empty();
+        // Other output, such as a warning of the shell, does not matter. The
+        // text to find is in two parts because the output of an error repeats
+        // the commands.
+        const std::string msg = run_and_get_output(
+            "gnuplot -e \"set terminal " + std::string{term} +
+            "; print 'terminal_is_'.'available'\" 2>&1");
+        return msg.find("terminal_is_available") != std::string::npos &&
+               msg.find("unknown or ambiguous terminal") == std::string::npos;
     }
 
     template <typename T>
@@ -487,18 +533,18 @@ namespace matplot::backend {
         // We prefer a blacklist because it's better to get a warning
         // in a false positive than remove the fonts in a false negative.
         SV_CONSTEXPR std::string_view blacklist[] = {
-            "dxf",      "eepic",   "emtex",   "hpgl",    "latex",
-            "mf",       "pcl5",    "pslatex", "pstex",   "pstricks",
-            "qms",      "tek40xx", "tek410x", "texdraw", "tkcanvas",
-            "vttek",    "xterm",   "jpeg",    "dumb",    "tpic",
-            "sixelgd",  "png",     "lua",     "jpeg",    "epscairo",
-            "epslatex", "canvas",  "dumb",    "dxy800a", "emxvga",
-            "pdfcairo", "cgi",     "gif",     "gpic",    "grass",
-            "hp2623a",  "hp2648",  "hp500c",  "hpgl",    "pcl5",
-            "hpljii",   "hppj",    "imagen",  "linux",   "lua",
-            "lua tikz", "mf",      "mif",     "mp",      "pbm",
-            "pm",       "qms",     "regis",   "svga",    "texdraw",
-            "tikz",     "tpic",    "vgagl",   "vws",     "pdf"};
+            "dxf",     "eepic",   "emtex",   "hpgl",     "latex",
+            "mf",      "pcl5",    "pslatex", "pstex",    "pstricks",
+            "qms",     "tek40xx", "tek410x", "texdraw",  "tkcanvas",
+            "vttek",   "xterm",   "jpeg",    "dumb",     "tpic",
+            "sixelgd", "png",     "lua",     "jpeg",     "epslatex",
+            "canvas",  "dumb",    "dxy800a", "emxvga",   "cgi",
+            "gif",     "gpic",    "grass",   "hp2623a",  "hp2648",
+            "hp500c",  "hpgl",    "pcl5",    "hpljii",   "hppj",
+            "imagen",  "linux",   "lua",     "lua tikz", "mf",
+            "mif",     "mp",      "pbm",     "pm",       "qms",
+            "regis",   "svga",    "texdraw", "tikz",     "tpic",
+            "vgagl",   "vws"};
         return std::find(std::begin(blacklist), std::end(blacklist), t) ==
                std::end(blacklist);
     }

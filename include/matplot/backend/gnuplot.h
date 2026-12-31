@@ -5,12 +5,16 @@
 #ifndef MATPLOTPLUSPLUS_BACKEND_GNUPLOT_H
 #define MATPLOTPLUSPLUS_BACKEND_GNUPLOT_H
 
-#include <matplot/detail/config.h>
-#include <matplot/backend/backend_interface.h>
-#include <matplot/util/popen.h>
 #include <array>
 #include <chrono>
+#include <map>
+#include <matplot/backend/backend_interface.h>
+#include <matplot/detail/config.h>
+#include <matplot/util/popen.h>
+#include <string>
+#include <string_view>
 #include <tuple>
+#include <utility>
 
 namespace matplot::backend {
     /** Backend that draws figures with gnuplot commands sent through a pipe
@@ -57,8 +61,8 @@ namespace matplot::backend {
             format to dumb.
 
             @param filename Path of the output file
-            @return True if filename is empty or its extension has a
-            terminal, false otherwise
+            @return True if filename is empty, or if its extension has a
+            terminal, gnuplot is running and the file can be written
         */
         bool output(const std::string &filename) override;
         /** Set the output file and its gnuplot terminal
@@ -66,15 +70,15 @@ namespace matplot::backend {
             An empty filename makes the backend interactive and uses
             file_format as the terminal. Otherwise, the format must
             appear in extension_terminal(). It creates the parent
-            directory of the file when the directory does not exist and
-            returns false when it cannot be created. When the filename has
-            no extension, it appends the extension of the format.
+            directories of the file when they do not exist. When the
+            filename has no extension, it appends the extension of the
+            format.
 
             @param filename Path of the output file
             @param file_format Name of the gnuplot terminal, such as
             pngcairo
-            @return True if the format exists or the filename is empty,
-            false otherwise
+            @return True if the filename is empty, or if the format exists,
+            gnuplot is running and the file can be written
         */
         bool output(const std::string &filename,
                     const std::string &file_format) override;
@@ -145,7 +149,8 @@ namespace matplot::backend {
 
             Flushes the commands to the gnuplot process.
 
-            @return The result of flush_commands(), which is always true
+            @return The result of flush_commands(), which is
+            false when gnuplot is not running
         */
         bool render_data() override;
         /** True if the current terminal supports fonts
@@ -189,7 +194,7 @@ namespace matplot::backend {
             of the flush. When trace_commands is true, it prints blank
             lines to std::cout.
 
-            @return Always true
+            @return True if gnuplot is running
         */
         bool flush_commands();
 
@@ -308,7 +313,7 @@ namespace matplot::backend {
 
             Uses a blacklist of terminals that have no font option or
             should use only the default fonts, such as dumb, png and
-            pdfcairo. Terminals not in the list receive the font option.
+            epslatex. Terminals not in the list receive the font option.
 
             @param t Name of the gnuplot terminal
             @return True if the terminal can receive a font option, false
@@ -390,7 +395,7 @@ namespace matplot::backend {
                 std::pair{".txt", "dumb"}, std::pair{".md", "dumb"},
                 std::pair{".dxf", "dxf"}, std::pair{".emf", "emf"},
                 // std::pair{".emtex", "emtex"},
-                std::pair{".eps", "postscript"}, std::pair{".eps", "epscairo"},
+                std::pair{".eps", "epscairo"}, std::pair{".eps", "postscript"},
                 std::pair{".eps", "epslatex"}, std::pair{".gif", "gif"},
                 std::pair{".hpgl", "hpgl"}, std::pair{".jpeg", "jpeg"},
                 std::pair{".jpg", "jpeg"}, std::pair{".tex", "epslatex"},
@@ -415,6 +420,10 @@ namespace matplot::backend {
         }
 
       private:
+        // Whether the command defines a datablock that gnuplot already has. A
+        // new datablock is remembered for the next time.
+        bool has_datablock(std::string_view command);
+
         // Process pipe to gnuplot
         opipe pipe_;
 
@@ -435,6 +444,9 @@ namespace matplot::backend {
 
         // Whether we should include comments in the commands
         bool include_comments_ = trace_commands;
+
+        // Size and hash of the last command that defined each datablock
+        std::map<std::string, std::pair<size_t, size_t>> datablocks_{};
     };
 } // namespace matplot::backend
 

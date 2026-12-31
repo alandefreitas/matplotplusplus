@@ -15,7 +15,7 @@ The `save` function writes the figure to a file, and the extension picks the for
 | `.jpg`, `.jpeg` | `jpeg` | Places that ask for JPEG |
 | `.gif` | `gif` | Places that ask for GIF |
 | `.pdf` | `pdf`, `pdfcairo` | Papers and printing |
-| `.eps` | `postscript`, `epscairo`, `epslatex` | Publishers that ask for EPS |
+| `.eps` | `epscairo`, `postscript`, `epslatex` | Publishers that ask for EPS |
 | `.tex` | `epslatex` | LaTeX documents. It writes a `.tex` and an `.eps` file |
 | `.html` | `canvas` | A plot in a web page |
 | `.emf` | `emf` | Office documents on Windows |
@@ -49,7 +49,12 @@ The first option (`save(filename)`) infers the appropriate file format from the 
 2. Draws the figure.
 3. Restores the previous output.
 
-It returns `false`, and writes no plot, if it does not know the extension or the format. For instance, `save("plot.eps", "eps")` returns `false`, because no format has the name `eps`.
+It creates the directories of the file when they do not exist. It returns `false` in these cases:
+
+* **Unknown format.** `save("plot.eps", "eps")` returns `false`, because no format has the name `eps`.
+* **No Gnuplot.** The program cannot run it.
+* **A file that cannot be written.** For instance, its directory is read-only.
+* **Data that cannot be drawn.** The error explains the problem, as with one bin edge in `hist({1, 2}, {1})`.
 
 ## Differences Between File and Window
 
