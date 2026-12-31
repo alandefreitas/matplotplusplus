@@ -124,17 +124,20 @@ jobs:
         uses: alandefreitas/cpp-actions/container-bootstrap@v1.9.7
 
       # Before checkout so containers have git and get a real clone
-      # The coverage entry runs the examples as tests, which need gnuplot and, to
-      # read the images of the imshow examples, libtiff. The optional libraries
-      # are the ones external/cimg/CMakeLists.txt looks for, without OpenCV, which
-      # tools/cmake/FindOpenCV.cmake only finds on Windows. macOS has ZLIB,
-      # BLAS and LAPACK in its SDK
+      # The build needs JPEG, TIFF, ZLIB and PNG, so the Linux and macOS
+      # entries install them. The Windows entries, MSVC, MinGW and clang-cl,
+      # have no simple package for them and build with
+      # MATPLOTPP_WITH_IMAGE_FILES=OFF. The coverage entry runs the examples as tests, which need
+      # gnuplot. The main GCC and Apple-Clang entries also install the optional
+      # libraries that external/cimg/CMakeLists.txt looks for, without OpenCV,
+      # which tools/cmake/FindOpenCV.cmake only finds on Windows. macOS has
+      # ZLIB, BLAS and LAPACK in its SDK
       - name: Install packages
-        if: matrix.install != '' || matrix.optional-libraries
+        if: matrix.install != '' || runner.os != 'Windows'
         uses: alandefreitas/cpp-actions/package-install@v1.9.7
         with:
-          apt-get: ${{ matrix.install }} ${{ (matrix.coverage && 'gnuplot libtiff-dev') || '' }} ${{ (matrix.optional-libraries && 'libjpeg-dev libtiff-dev zlib1g-dev libpng-dev liblapack-dev libblas-dev libfftw3-dev') || '' }}
-          brew: ${{ (matrix.optional-libraries && runner.os == 'macOS' && 'jpeg-turbo libtiff libpng fftw') || '' }}
+          apt-get: ${{ matrix.install }} ${{ (matrix.coverage && 'gnuplot') || '' }} ${{ (runner.os == 'Linux' && 'libjpeg-dev libtiff-dev zlib1g-dev libpng-dev') || '' }} ${{ (matrix.optional-libraries && 'liblapack-dev libblas-dev libfftw3-dev') || '' }}
+          brew: ${{ (runner.os == 'macOS' && 'jpeg-turbo libtiff libpng') || '' }} ${{ (matrix.optional-libraries && runner.os == 'macOS' && 'fftw') || '' }}
 
       - name: Clone matplot++
         uses: actions/checkout@v7
@@ -195,8 +198,7 @@ jobs:
           install-prefix: ${{ env.MATPLOT_PREFIX }}
           export-compile-commands: ${{ matrix.time-trace }}
           # There are cases where the environment cannot store all examples, and we need to disable them.
-          # The image libraries of Strawberry Perl on Windows runners are 64-bit, so x86 ignores them.
-          extra-args: -D MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS=ON ${{ format('-D MATPLOTPP_BUILD_EXAMPLES={0}', (!matrix.asan && !matrix.ubsan && !matrix.x86 && 'ON') || 'OFF' ) }} ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }} ${{ env.MATPLOT_REQUIRE_ARGS }}
+          extra-args: -D MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS=ON ${{ format('-D MATPLOTPP_BUILD_EXAMPLES={0}', (!matrix.asan && !matrix.ubsan && !matrix.x86 && 'ON') || 'OFF' ) }} ${{ (runner.os == 'Windows' && '-D MATPLOTPP_WITH_IMAGE_FILES=OFF') || '' }} ${{ env.MATPLOT_REQUIRE_ARGS }}
           trace-commands: true
 
       - name: CMake Integration
@@ -220,7 +222,6 @@ jobs:
           ldflags: ${{ matrix.ldflags }}
           shared: ${{ matrix.shared || matrix.coverage }}
           install: false
-          extra-args: ${{ (matrix.x86 && '-D CMAKE_IGNORE_PREFIX_PATH=C:/Strawberry/c') || '' }}
           export-compile-commands: ${{ matrix.time-trace }}
           trace-commands: true
 
@@ -267,6 +268,7 @@ jobs:
           ldflags: ${{ matrix.ldflags }}
           shared: ${{ matrix.shared || matrix.coverage }}
           install: false
+          extra-args: ${{ (runner.os == 'Windows' && '-D MATPLOTPP_WITH_IMAGE_FILES=OFF') || '' }}
           trace-commands: true
 
       - name: FlameGraph
@@ -331,6 +333,13 @@ jobs:
 
       - name: Install Zensical
         run: pip install -r docs/requirements.txt
+
+      # The generator of the API reference configures the project, which needs
+      # the image libraries
+      - name: Install the image libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libjpeg-dev libtiff-dev zlib1g-dev libpng-dev
 
       - name: Check the comments of the public headers
         run: python3 -I utils/lint/check_reference.py

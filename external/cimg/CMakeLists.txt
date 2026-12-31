@@ -25,33 +25,32 @@ function(cimg_use_package package)
 endfunction()
 
 # Add plugins for CImg library
-# Future work: download some of these libraries with CPM instead of trying to find them
-#              OR just move them to a subdirectory.
-# Rationale: Some libraries, such as the JPG library, are very small (cost almost zero) and
-#            too important to not have here by default.
-#            Lots of optional packages are not a good idea in general.
-#            It makes the library much less "packagable" (https://youtu.be/sBP17HQAQjk)
-#            and much more difficult to make sure it works on multiple OSs
-find_package(JPEG)
-if(JPEG_FOUND)
-  target_compile_definitions(cimg INTERFACE cimg_use_jpeg)
-  cimg_use_package(JPEG)
-endif()
 
-find_package(TIFF)
-if(TIFF_FOUND)
-  target_compile_definitions(cimg INTERFACE cimg_use_tiff)
+if (MATPLOTPP_WITH_IMAGE_FILES)
+  set(missing)
+  foreach (package JPEG TIFF ZLIB PNG)
+    find_package(${package})
+    if (NOT ${package}_FOUND)
+      list(APPEND missing ${package})
+    endif()
+  endforeach()
+  if (missing)
+    list(JOIN missing ", " missing)
+    message(FATAL_ERROR
+        "Matplot++ needs JPEG, TIFF, ZLIB and PNG to read and write image files. "
+        "Not found: ${missing}.\n"
+        "Run `python3 bootstrap.py` in the root of Matplot++ to get them, or set "
+        "-DMATPLOTPP_WITH_IMAGE_FILES=OFF to build without imread, imwrite and "
+        "imshow of files.")
+  endif()
+
+  target_compile_definitions(cimg INTERFACE
+      cimg_use_jpeg cimg_use_tiff cimg_use_zlib cimg_use_png)
+  # A static library comes before the ones it uses
   cimg_use_package(TIFF)
-endif()
-
-find_package(ZLIB)
-if(ZLIB_FOUND)
-  find_package(PNG)
-  if (PNG_FOUND)
-    target_compile_definitions(cimg INTERFACE cimg_use_zlib cimg_use_png)
-    cimg_use_package(PNG)
-    cimg_use_package(ZLIB)
-  endif ()
+  cimg_use_package(JPEG)
+  cimg_use_package(PNG)
+  cimg_use_package(ZLIB)
 endif()
 
 find_package(LAPACK)
