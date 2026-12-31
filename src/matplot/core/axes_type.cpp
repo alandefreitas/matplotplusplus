@@ -165,9 +165,9 @@ namespace matplot {
     void axes_type::touch() { parent_->touch(); }
 
     void axes_type::emplace_object(axes_object_handle obj) {
-        if (legend_ && !detail::is_text_annotation(obj)) {
+        if (legend_ && !detail::is_annotation(obj)) {
             // Check before replacing children. Only a shorter list needs a
-            // count to distinguish omitted titles from text annotations.
+            // count to distinguish omitted titles from annotations.
             const auto n = legend_->size() >= children_.size()
                                ? children_.size()
                                : detail::legend_title_count(children_);
@@ -436,7 +436,7 @@ namespace matplot {
         // True if the object has a row in the legend
         bool has_legend_entry(const axes_object_handle &child, bool has_title) {
             return !child->display_name().empty() ||
-                   (has_title && !detail::is_text_annotation(child));
+                   (has_title && !detail::is_annotation(child));
         }
     } // namespace
 
@@ -5899,9 +5899,9 @@ namespace matplot {
 
         double u = x2 - x1;
         double v = y2 - y1;
-        vectors_handle q =
-            std::make_shared<class vectors>(this, vector_1d{x1}, vector_1d{y1},
-                                            vector_1d{u}, vector_1d{v}, "-k");
+        vectors_handle q = std::make_shared<detail::annotation_arrow>(
+            this, vector_1d{x1}, vector_1d{y1}, vector_1d{u}, vector_1d{v},
+            "-k");
         q->line_width(1.5);
         this->emplace_object(q);
 

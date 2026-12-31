@@ -178,6 +178,8 @@ void check_annotation_legends() {
     key->num_columns(2);
     auto box = ax->textbox(1., 1., 1., 1., "boxed");
     auto text = ax->text(1., 2., "note");
+    ax->arrow(1., 1., 2., 2.);
+    ax->textarrow(1., 1., 2., 2., "pointed");
 
     const auto &cmd = log->commands;
     ax->run_commands();
@@ -187,8 +189,8 @@ void check_annotation_legends() {
               count(cmd, "title \"second\"") == 1 &&
               count(cmd, "maxrows 1") == 1,
           "only the named lines in the legend", cmd);
-    check(count(cmd, "with labels") == 2 && count(cmd, "<< EOD") == 5,
-          "draw both annotations and the frame", cmd);
+    check(count(cmd, "with labels") == 3 && count(cmd, "<< EOD") == 8,
+          "draw the annotations", cmd);
 
     log->commands.clear();
     text->tag("note");
