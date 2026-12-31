@@ -16,10 +16,16 @@ namespace matplot {
 
         Plot functions return an axes_handle to refer to an axes, and
         handles can be passed to functions that need an axes.
+
+        @note An axes is one subplot. The name comes from Matlab.
     */
     using axes_handle = std::shared_ptr<class axes_type>;
 
-    /** Abstract class for the objects we put in the xlim */
+    /** Abstract class for the objects we put in the xlim
+
+        @note Each object is drawn in an axes, which is one subplot. The name
+        comes from Matlab.
+    */
     class MATPLOT_EXPORTS axes_object {
       public:
         /** Category of axes where an object is drawn

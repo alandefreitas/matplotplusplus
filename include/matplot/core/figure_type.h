@@ -84,6 +84,8 @@ namespace matplot {
             @param replace_if_overlap True to remove axes that overlap the new
             axes, including axes in the same position
             @return Handle to the new or existing axes
+
+            @note An axes is one subplot. The name comes from Matlab.
         */
         axes_handle add_axes(bool replace_if_overlap = false);
 
@@ -227,6 +229,8 @@ namespace matplot {
         /** Get the current axes, creating new axes if it does not exist
 
             @return Handle to the current axes
+
+            @note An axes is one subplot. The name comes from Matlab.
         */
         std::shared_ptr<class axes_type> current_axes();
 

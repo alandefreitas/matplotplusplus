@@ -15,7 +15,11 @@
 namespace matplot {
     class axes_type;
 
-    /** A two dimensional axis */
+    /** A two dimensional axis
+
+        An axis is one line with ticks and labels, such as the x axis. An
+        axes is a whole subplot, see axes_type.
+    */
     class MATPLOT_EXPORTS axis_type {
       public:
         /** Scale of the axis values

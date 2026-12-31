@@ -18,6 +18,8 @@ namespace matplot {
         axes becomes the current one and is returned instead.
 
         @return Handle to the new or existing axes
+
+        @note An axes is one subplot. The name comes from Matlab.
     */
     MATPLOT_EXPORTS
     axes_handle axes();
@@ -1183,7 +1185,10 @@ namespace matplot {
     MATPLOT_EXPORTS
     void grid(bool v);
 
-    /** Get the current axes */
+    /** Get the current axes
+
+        @note An axes is one subplot. The name comes from Matlab.
+    */
     MATPLOT_EXPORTS
     axes_handle gca();
 

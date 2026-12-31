@@ -29,8 +29,14 @@ namespace matplot {
     std::string run_and_get_output(const std::string &command);
     MATPLOT_EXPORTS
     std::string escape(std::string_view label);
-    /** Put each line of an escaped text in its own group, such as
-        "{/:Bold text}". gnuplot ends a group at a line break.
+    /** Put each line of an escaped text in its own group
+
+        gnuplot ends a group at a line break, so each line has a group of its
+        own, such as "{/:Bold text}".
+
+        @param style Style of the groups, such as "Bold"
+        @param text Escaped text, with line breaks written as backslash and n
+        @return The groups of the lines, in the same order
     */
     std::string enhanced_group(std::string_view style, std::string_view text);
 

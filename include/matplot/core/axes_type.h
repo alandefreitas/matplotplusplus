@@ -30,6 +30,9 @@ namespace matplot {
         The axes owns the plot objects in the figure, its axis settings,
         title, legend, grid and colormap. The `plot`, `bar`, `surf` and other
         member functions create plot objects and add them to the axes.
+
+        @note An axes is one subplot: a plot area with its own set of x, y
+        and z axes. The name is historical and comes from Matlab.
     */
     class MATPLOT_EXPORTS axes_type : public std::enable_shared_from_this<class axes_type> {
       public:
