@@ -109,8 +109,28 @@ More in [Plot Updates](../data/plot-updates.md).
 | The window closes right away | The program ended before you saw it | Call `matplot::show();` at the end |
 | `show()` does not wait | The program has no console input, as in the output panel of some editors | Run it in a terminal |
 
+<div class="next-steps" markdown>
+
 ## Next Steps
 
-* Choose how to call the library, and when it draws: [Functions and Objects](../figures/functions-and-objects.md) and [Drawing Modes](../figures/drawing-modes.md).
-* Find the plot for your data: [Plot Types](../data/plot-types.md) or the [gallery](../../gallery/index.md).
-* See it solve a problem like yours: [Finance](../advanced-scenarios/finance.md), [Data Analysis](../common-scenarios/data-analysis.md), [Robotics](../advanced-scenarios/robotics.md), or [another scenario](index.md).
+<div class="grid cards" markdown>
+
+- :material-chart-scatter-plot: **You have data and no plot in mind**
+
+    Match it in [Plot Types](../data/plot-types.md), or pick a picture in the [gallery](../../gallery/index.md).
+
+- :material-format-paint: **Your plot needs another look**
+
+    Change its [colors](../appearance/colors.md), [lines and markers](../appearance/lines-and-markers.md), or [legend](../appearance/legends.md).
+
+- :material-sitemap: **Your program is getting larger**
+
+    Pass [objects](../figures/functions-and-objects.md) to your functions, and choose [when the figure draws](../figures/drawing-modes.md).
+
+- :material-briefcase-search: **You want to see a whole program**
+
+    Read one that plots while it runs: [data analysis](../common-scenarios/data-analysis.md), [finance](../advanced-scenarios/finance.md), or [robotics](../advanced-scenarios/robotics.md).
+
+</div>
+
+</div>

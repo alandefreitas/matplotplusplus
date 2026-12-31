@@ -62,6 +62,4 @@ The problem here is a choice between two sorting algorithms:
 
 ## Next
 
-- [Drawing Modes](../figures/drawing-modes.md), for quiet and reactive figures
 - [Ticks and Grid](../subplots/ticks-and-grid.md), for log axes
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot

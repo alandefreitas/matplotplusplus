@@ -129,9 +129,3 @@ The rule under test picks the diamond of the front, the mix with the best ratio,
 * **Early answer**: from 20 histories on, the orange line stays more than 2 points above the blue one
 * **Large promises**: most dots on the right are far below the line, and of the 43 histories above 12% in years 1 to 5, 35 returned less later
 * **No sure thing**: 148 dots are on or above the line, so one good history says little about the rule
-
-## Next
-
-- [Drawing Modes](../figures/drawing-modes.md), for quiet and reactive figures
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot
-- [Legends](../appearance/legends.md)

@@ -98,11 +98,3 @@ For what the string cannot say, set the properties of the handle that the plot f
 
 </div>
 
-## Other Appearance Settings
-
-All objects have numerous methods to control their appearance. This control is fundamental for high-quality publication images.
-
-* Each subplot has functions to control the [labels](titles-and-labels.md) for each axis, the subplot title, and the [legends](legends.md) for child objects.
-* Each [`axis`][matplot::axis_type] object has functions to control its [limits](../subplots/limits-and-aspect-ratio.md), manually adjust the [axis ticks](../subplots/ticks-and-grid.md), define labels for manual ticks, and label formats for automatic ticks.
-* There are various functions that allow and facilitate multiplots in a figure. The `hold` and [`use_y2`](../subplots/secondary-y-axis.md) functions allow [multiple plots](../subplots/multiple-plots.md) on the same subplot. The `subplot` and `nexttile` functions allow a [layout](../subplots/subplot-grids.md) with many subplots on the same `figure`, and you can [place them](../subplots/free-placement.md) anywhere in it. Another option is to create extra `figure` objects, which would open more plot windows.
-* [Colors](colors.md), [colormaps](colormaps-and-color-bars.md), and the [camera and lighting](3d-view-and-lighting.md) of 3D plots have their own pages.

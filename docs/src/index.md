@@ -105,33 +105,37 @@ The C++ graphics library for data visualization
 
 </div>
 
+<div class="next-steps" markdown>
+
 ## Next Steps
 
 <div class="grid cards home-cards" markdown>
 
-- :material-rocket-launch: **New to Matplot++**
+- :material-rocket-launch: **You are new to Matplot++**
 
     [Install the library](user/getting-started/installation.md), then draw your [first plot](user/getting-started/basic-usage.md).
 
-- :material-lightbulb-on: **See it solve a problem like yours**
+- :material-briefcase-search: **You have a problem in your field**
 
-    Follow an example in [finance](user/advanced-scenarios/finance.md), [data analysis](user/common-scenarios/data-analysis.md), [robotics](user/advanced-scenarios/robotics.md), or [another field](user/getting-started/index.md).
+    Follow an example in [finance](user/advanced-scenarios/finance.md), [data analysis](user/common-scenarios/data-analysis.md), or [robotics](user/advanced-scenarios/robotics.md).
 
-- :material-image-search: **Plots by Picture**
+- :material-image-search: **You know the picture you want**
 
-    Find it in the [gallery](gallery/index.md) and copy the code.
+    Find it in the [gallery](gallery/index.md) and copy its code.
 
-- :material-palette: **Better-Looking Plots**
+- :material-palette: **You are preparing a plot for a paper**
 
-    Change [titles](user/appearance/titles-and-labels.md), [colors](user/appearance/colors.md) and [subplots](user/subplots/subplot-objects.md), or [save it](user/figures/figure-files.md) for a paper.
+    Set the [titles](user/appearance/titles-and-labels.md) and [colors](user/appearance/colors.md), then [save the file](user/figures/figure-files.md).
 
-- :material-source-pull: **Ways to Contribute**
+- :material-source-pull: **You want to change the library**
 
-    See the [types of contribution](contributor/getting-started/contribution-types.md) and [start with the Quickstart](contributor/getting-started/quickstart.md).
+    Pick a [type of contribution](contributor/getting-started/contribution-types.md), then follow the [Quickstart](contributor/getting-started/quickstart.md).
 
-- :material-message-text: **Your Use of Matplot++**
+- :material-message-text: **You already use Matplot++**
 
     Tell us about it in a short [usage experience form](https://github.com/alandefreitas/matplotplusplus/issues/new?template=usage-experience.yml).
+
+</div>
 
 </div>
 

@@ -112,11 +112,28 @@ At its end, the script prints the commands to configure and build, with the full
     ctest --preset debug-windows-msvc
     ```
 
-## Next Pages
+<div class="next-steps" markdown>
 
-| Goal | Page |
-| --- | --- |
-| Make a change and send it | [Developer Workflow](../developer-workflow.md) |
-| Find the file to change | [Codebase Layout](../codebase-layout.md) |
-| Set up your editor and the build options | [Environment](environment.md) |
-| Pick something to work on | [Contribution Types](contribution-types.md) |
+## Next Steps
+
+<div class="grid cards" markdown>
+
+- :material-source-pull: **You have a change in mind**
+
+    Follow the [Developer Workflow](../developer-workflow.md) from a branch to a pull request.
+
+- :material-lightbulb-on: **You are looking for something to do**
+
+    Pick one of the [types of contribution](contribution-types.md).
+
+- :material-file-search: **You do not know which file to change**
+
+    Find its directory in the [Codebase Layout](../codebase-layout.md).
+
+- :material-tools: **Your editor or build needs setup**
+
+    Set up the editor and the build options in [Environment](environment.md).
+
+</div>
+
+</div>

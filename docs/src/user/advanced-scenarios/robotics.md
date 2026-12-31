@@ -75,7 +75,5 @@ The problem here is the tuning of a filter for a position sensor:
 
 ## Next
 
-- [Multiple Plots](../subplots/multiple-plots.md), with `hold`
 - [Free Placement](../subplots/free-placement.md), for a map with panels under it
 - [Limits and Aspect Ratio](../subplots/limits-and-aspect-ratio.md), so that 1 m is as long in x as in y
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot

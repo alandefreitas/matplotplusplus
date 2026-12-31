@@ -79,6 +79,4 @@ The problem here is a moving average of 6 samples, used to remove a whistle from
 
 ## Next
 
-- [Lines and Markers](../appearance/lines-and-markers.md)
 - [Subplot Grids](../subplots/subplot-grids.md), for more views of a signal
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot

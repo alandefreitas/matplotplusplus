@@ -56,9 +56,3 @@ The problem here is a pendulum with friction:
 * **Early warning**: between 1.6 s and 2.1 s, the energy of Euler goes up from 16.9 to 17.3 J/kg, which friction cannot do
 * **Method error**: the orange line keeps going up and down, and the orange pendulum still swings at the end
 * **Healthy run**: the energy of Runge-Kutta never goes up, and it stays flat only for a moment, where the pendulum turns around
-
-## Next
-
-- [Drawing Modes](../figures/drawing-modes.md), for quiet and reactive figures
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot
-- [Legends](../appearance/legends.md)

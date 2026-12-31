@@ -63,9 +63,3 @@ The problem here is the trend of rent against area:
 * **Settled trend**: the slopes barely move from record 300 to record 1200
 * **Bad data**: after record 1200, a row of rents at 0 appears, where the file has no rent
 * **Damage**: within 100 records, the slopes of all three neighborhoods drop, while the line for all together moves down with the same slope
-
-## Next
-
-- [Drawing Modes](../figures/drawing-modes.md), for quiet and reactive figures
-- [Data Arguments](../data/data-arguments.md), with the containers of your program
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot

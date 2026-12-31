@@ -135,4 +135,3 @@ The problem is the steady temperature of a square plate. Each finer grid costs m
 
 - [Logarithmic Scales](../subplots/logarithmic-scales.md), for errors that span many powers of ten
 - [Figure Files](../figures/figure-files.md), to put the last figure in a paper
-- [Legends](../appearance/legends.md)

@@ -79,5 +79,3 @@ The problem here is a classifier for two classes of points:
 ## Next
 
 - [Logarithmic Scales](../subplots/logarithmic-scales.md), for early and late epochs on one axis
-- [Subplot Grids](../subplots/subplot-grids.md)
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot

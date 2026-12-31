@@ -68,4 +68,3 @@ The problem here is a game that runs at 60 frames per second and stutters now an
 
 - [Logarithmic Scales](../subplots/logarithmic-scales.md), for counts that differ by orders of magnitude
 - [Plot Types](../data/plot-types.md), for other views of your times
-- [Legends](../appearance/legends.md)

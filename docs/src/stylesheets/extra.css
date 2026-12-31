@@ -471,3 +471,87 @@
 .md-typeset .contributors--short :is(br, sub) {
   display: none;
 }
+/* Next Steps: the end of a page. A sheet of contour lines with one solid card for each case. */
+.md-typeset .next-steps {
+  position: relative;
+  isolation: isolate;
+  margin: 3.2rem 0 1rem;
+  padding: 0 0.8rem 0.8rem;
+  border: 1px solid var(--brand-line);
+  border-top: 0.2rem solid var(--md-typeset-a-color);
+}
+.md-typeset .next-steps::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: url(../img/contour.svg) center / cover;
+  opacity: 0.17;
+}
+.md-typeset .next-steps > h2 {
+  margin: 1rem 0 0;
+  font-size: 1.4rem;
+}
+.md-typeset .next-steps .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin: 0.8rem 0 0;
+}
+.md-typeset .next-steps .grid.cards > ul > li {
+  position: relative;
+  padding: 0.8rem 0.8rem 0.8rem 3rem;
+  border: 1px solid var(--brand-line);
+  border-radius: 0.2rem;
+  background-color: var(--md-default-bg-color);
+  box-shadow: none;
+}
+.md-typeset .next-steps .grid.cards > ul > li:is(:hover, :focus-within) {
+  border-color: var(--md-typeset-a-color);
+}
+.md-typeset .next-steps li > p {
+  margin: 0;
+}
+.md-typeset .next-steps li > p + p {
+  margin-top: 0.3rem;
+}
+.md-typeset .next-steps li > p > strong {
+  color: var(--brand-ink);
+  line-height: 1.35;
+}
+.md-typeset .next-steps li .twemoji {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--md-typeset-a-color);
+}
+.md-typeset .next-steps li .twemoji svg {
+  width: 100%;
+  height: 100%;
+}
+.md-typeset .next-steps a:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 2px;
+}
+/* A guide page has two cards per row at most, so a last card alone takes the whole row */
+.md-typeset:not(:has(.home-intro)) .next-steps .grid.cards > ul > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.md-typeset .next-steps:not(:has(> h2)) {
+  margin-top: 1.6rem;
+}
+/* The home page has no sidebar, so there the sheet spans the window, as its other bands do */
+.md-typeset:has(.home-intro) .next-steps {
+  padding: 0 0 0.8rem;
+  border: 0;
+}
+.md-typeset:has(.home-intro) .next-steps::before {
+  inset: 0 calc(50% - 50vw);
+}
+.md-typeset:has(.home-intro) .next-steps::after {
+  position: absolute;
+  inset: 0 calc(50% - 50vw) auto;
+  height: 0.2rem;
+  content: "";
+  background-color: var(--md-typeset-a-color);
+}

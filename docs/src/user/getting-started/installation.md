@@ -327,11 +327,6 @@ If the library is not in the default directory of your system, set the variable 
 
 Then open a new terminal.
 
-### Next Steps
-
-* [Basic Usage](basic-usage.md): build this program, add to it, and save the plot.
-* [Demos](demos.md): see what else you can draw.
-
 ## Star
 
 If you like this project, give it a star.
@@ -347,3 +342,37 @@ If you like this project, give it a star.
 === "Website"
 
     Open the [repository](https://github.com/alandefreitas/matplotplusplus), sign in, and click **Star** at the top of the page.
+
+<div class="next-steps" markdown>
+
+## Next Steps
+
+<div class="grid cards" markdown>
+
+- :material-chart-line: **You want a plot on your screen**
+
+    Build a [first program](basic-usage.md#program) with the library you just installed.
+
+- :material-image-search: **You want to see the results first**
+
+    Pick a picture in the [demos](demos.md) or the [gallery](../../gallery/index.md), and copy its code.
+
+- :material-swap-horizontal: **You come from Matplotlib or Matlab**
+
+    Compare the [same calls side by side](migration-notes.md#coming-from-matplotlib-or-matlab).
+
+- :material-briefcase-search: **You have a problem in your field**
+
+    Follow a search for [portfolios](../advanced-scenarios/finance.md), a [robot filter](../advanced-scenarios/robotics.md), or a [study with many runs](../advanced-scenarios/scientific-research.md).
+
+- :material-application-cog: **Your program needs the plot inside it**
+
+    Update [figures inside an application](../figures/drawing-modes.md#figures-inside-an-application), or check the [limits for your own window](../backends.md#what-people-ask-for).
+
+- :material-monitor-off: **Your plot window does not open**
+
+    Find your symptom under [Missing Window](basic-usage.md#missing-window).
+
+</div>
+
+</div>

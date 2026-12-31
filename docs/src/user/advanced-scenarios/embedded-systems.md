@@ -70,7 +70,4 @@ The problem here is a battery device with a motor and a radio, and an unexplaine
 
 ## Next
 
-- [Data Arguments](../data/data-arguments.md), for the containers of your program
-- [Subplot Grids](../subplots/subplot-grids.md)
 - [Ticks and Grid](../subplots/ticks-and-grid.md), for names on the ticks
-- [Stairs](../../gallery/line-plots/stairs/index.md), in the gallery

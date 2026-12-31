@@ -74,6 +74,4 @@ The problem here is one round trip through 44 European capitals, the travelling 
 
 ## Next
 
-- [Plot Types](../data/plot-types.md#geography), for the other geography plots
-- [Plot Updates](../data/plot-updates.md), for new data in an existing plot
 - [Trip across the Americas](../../gallery/geography/geoplot/trip-across-the-americas.md), a route on another map, in the gallery

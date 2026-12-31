@@ -1,9 +1,6 @@
 # Contributing
 
-Anyone can become a contributor. The Contributor Guide has the instructions:
-
-- **[Contribution Types](../../contributor/getting-started/contribution-types.md):** ideas for a change
-- **[Quickstart](../../contributor/getting-started/quickstart.md):** the tools and the first build
+Anyone can become a contributor. Set up a build with the [Quickstart](../../contributor/getting-started/quickstart.md), or look for something to do in the [types of contribution](../../contributor/getting-started/contribution-types.md).
 
 ## Contributors
 

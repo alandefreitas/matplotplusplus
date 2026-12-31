@@ -42,7 +42,37 @@ Blue, orange and purple are default colors of the plots. The page stays white an
 ## Drawings
 
 - **Graph paper** goes behind the banner of the home page, the page titles and the footer. Don't put it behind paragraphs.
-- **Contour lines** go behind "Reasons to Use Matplot++" on the home page. Keep them pale, and put any text over them on a solid card.
+- **Contour lines** go behind "Reasons to Use Matplot++" on the home page and behind [Next Steps](#end-of-a-page). Keep them pale, and put any text over them on a solid card.
+
+## End of a Page
+
+The `next-steps` element closes a guide page. A reader who sees its blue rule and contour lines knows that the page is over, and picks a way by their own case. The [end of this page](#next-steps) is a real one.
+
+```markdown
+<div class="next-steps" markdown>
+
+## Next Steps
+
+<div class="grid cards" markdown>
+
+- :material-image-search: **You know the picture you want**
+
+    Find it in the [gallery](../../gallery/index.md) and copy its code.
+
+</div>
+
+</div>
+```
+
+| Part | Rule |
+| --- | --- |
+| Heading | `Next Steps`, a level 2 section at the very end of the page |
+| Bold text | The situation of the reader, not the title of a page |
+| Sentence | One short sentence, with 1 to 3 links |
+| Icon | One `:material-...:` icon that fits the situation |
+
+- Add one only where a reader has different ways to go. A list of the pages near this one is not a reason.
+- A router page, such as [Getting Started](../../user/getting-started/index.md), uses the same cards without the heading.
 
 ## Text
 
@@ -55,3 +85,21 @@ Write short facts, and don't sell. Only the tagline makes a big claim.
 | Use `plot` to draw y against x. | The `plot` function is a function that can be used to plot data. |
 
 The styles are in `docs/src/stylesheets/extra.css`.
+
+<div class="next-steps" markdown>
+
+## Next Steps
+
+<div class="grid cards" markdown>
+
+- :material-web: **You are changing the website**
+
+    See the parts of the site and the command that builds them in [Website](website.md).
+
+- :material-file-document-edit: **You are writing a page**
+
+    Find the section for your content in [Organization](organization.md).
+
+</div>
+
+</div>

@@ -55,9 +55,28 @@ The two figures of the example, one at a time:
 
 A figure made with `figure()` draws each change as you make it. A [quiet figure](drawing-modes.md) waits for you to call `draw()`.
 
+<div class="next-steps" markdown>
+
 ## Next Steps
 
-* Pass the figure around in a larger program: [Functions and Objects](functions-and-objects.md).
-* Change the size, title or colors of the window: [Figure Window](figure-window.md).
-* Put more than one subplot in a figure: [Subplot Grids](../subplots/subplot-grids.md).
-* Keep the result in a file: [Figure Files](figure-files.md).
+<div class="grid cards" markdown>
+
+- :material-function-variant: **You have functions of your own that plot**
+
+    Give them the figure or the subplot, with [functions or objects](functions-and-objects.md).
+
+- :material-window-maximize: **Your window needs another size or name**
+
+    Set them in [Figure Window](figure-window.md).
+
+- :material-view-grid: **One plot is not enough**
+
+    Draw them side by side in [a grid](../subplots/subplot-grids.md), or on [the same axes](../subplots/multiple-plots.md).
+
+- :material-file-export: **You need the picture as a file**
+
+    Pick a format and save it with [Figure Files](figure-files.md).
+
+</div>
+
+</div>
