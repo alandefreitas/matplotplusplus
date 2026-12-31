@@ -10,7 +10,8 @@
 
 namespace matplot {
     namespace {
-        /** Channel of the image, or an empty matrix if it has no such channel */
+        /** Channel of the image, or an empty matrix if it has no such channel
+         */
         const std::vector<std::vector<double>> &
         channel(const std::vector<std::vector<std::vector<double>>> &matrices,
                 size_t index) {
@@ -117,6 +118,14 @@ namespace matplot {
             // 4 components for each point
             // even if matrices_.size() == 1
             res += " rgbalpha";
+        }
+
+        // An image inside an SVG file has one pixel per cell, and viewers
+        // smooth it. A small image has one rectangle per cell instead.
+        constexpr size_t max_rectangles = 10000;
+        if (parent_->parent()->backend()->output_format() == "svg" &&
+            matrices_[0].size() * matrices_[0][0].size() <= max_rectangles) {
+            res += " pixels";
         }
 
         if (should_plot_labels()) {
