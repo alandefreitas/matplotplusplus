@@ -632,13 +632,12 @@ namespace matplot {
     }
 
     cimg_library::CImg<unsigned char> channels2cimg(const image_channels_t &A) {
+        // CImg takes the width first, and A[channel] is a list of rows
         cimg_library::CImg<unsigned char> cimg_image(
-            static_cast<unsigned int>(A[0].size()),
-            static_cast<unsigned int>(A[0][0].size()), 1U,
+            static_cast<unsigned int>(A[0][0].size()),
+            static_cast<unsigned int>(A[0].size()), 1U,
             static_cast<unsigned int>(A.size()));
         const int n_channels = static_cast<int>(A.size());
-        // const size_t height = A[0].size();
-        // const size_t width = A[0][0].size();
         for (int channel = 0; channel < n_channels; ++channel) {
             for (int i = 0; i < cimg_image.height(); ++i) {
                 for (int j = 0; j < cimg_image.width(); ++j) {
