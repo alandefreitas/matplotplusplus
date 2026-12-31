@@ -132,6 +132,12 @@ namespace matplot {
 
     legend_handle legend(bool visible) { return legend(gca(), visible); }
 
+    legend_handle legend(axes_handle ax, int visible) {
+        return legend(ax, visible != 0);
+    }
+
+    legend_handle legend(int visible) { return legend(gca(), visible); }
+
     legend_handle legend(std::vector<axes_object_handle> objs,
                          const std::vector<std::string> &names) {
         size_t n = min(objs.size(), names.size());

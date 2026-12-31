@@ -83,6 +83,12 @@ void legends() {
     check(::matplot::legend("two")->strings().size() == 1, "current name");
     check(::matplot::legend({})->strings().empty(), "no names");
     check(!::matplot::legend(false)->visible(), "hidden legend");
+    // 0 is also a null pointer to a name
+    check(::matplot::legend(1)->visible() && !::matplot::legend(0)->visible(),
+          "legend(0)");
+    check(::matplot::legend(ax, 1)->visible() &&
+              !::matplot::legend(ax, 0)->visible(),
+          "legend(ax, 0)");
 }
 
 void axes_settings() {

@@ -1292,6 +1292,26 @@ namespace matplot {
     MATPLOT_EXPORTS
     legend_handle legend(bool visible = true);
 
+    /** Show or hide the legend of given axes
+
+        Without this function, `legend(ax, 0)` is ambiguous, because 0 is
+        also a null pointer to a name.
+
+        @param ax Axes that own the legend
+        @param visible 0 to hide the legend, another value to show it
+        @return Handle to the legend
+    */
+    MATPLOT_EXPORTS
+    legend_handle legend(axes_handle ax, int visible);
+
+    /** Show or hide the legend of the current axes
+
+        @param visible 0 to hide the legend, another value to show it
+        @return Handle to the legend
+    */
+    MATPLOT_EXPORTS
+    legend_handle legend(int visible);
+
     /** Set the display names of objects and create a legend
 
         Only the first pairs of objects and names are used. The legend is
