@@ -75,7 +75,7 @@ The default backend sends its commands to Gnuplot through a pipe. Since a pipe i
 
 The repository has a complete Gnuplot backend, in [`src/matplot/backend`](https://github.com/alandefreitas/matplotplusplus/blob/master/src/matplot/backend), and OpenGL backends that show how to integrate other technologies, with the examples [`opengl`](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/backends/opengl/main.cpp) and [`opengl_embed`](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/backends/opengl_embed/main.cpp).
 
-The [New Backend](../contributor/common-scenarios/new-backend.md) page of the Contributor Guide writes a small backend from the [backend interface](https://github.com/alandefreitas/matplotplusplus/blob/master/include/matplot/backend/backend_interface.h). It is not a stable API, so it can change in any release.
+The [New Backend](../contributor/how-to/new-backend.md) page of the Contributor Guide writes a small backend from the [backend interface](https://github.com/alandefreitas/matplotplusplus/blob/master/include/matplot/backend/backend_interface.h). It is not a stable API, so it can change in any release.
 
 ## Technologies We Looked At
 

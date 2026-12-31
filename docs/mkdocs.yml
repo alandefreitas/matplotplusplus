@@ -971,11 +971,14 @@ nav:
       - Quickstart: contributor/getting-started/quickstart.md
       - Contribution Types: contributor/getting-started/contribution-types.md
       - Environment: contributor/getting-started/environment.md
-    - Common Scenarios:
-      - New Plot Type: contributor/common-scenarios/new-plot-type.md
-      - New Backend: contributor/common-scenarios/new-backend.md
-      - New Gallery Example: contributor/common-scenarios/new-gallery-example.md
-      - Bug Fix: contributor/common-scenarios/bug-fix.md
+    - How To:
+      - New Plot Type: contributor/how-to/new-plot-type.md
+      - New Property: contributor/how-to/new-property.md
+      - New Colormap: contributor/how-to/new-colormap.md
+      - New Backend: contributor/how-to/new-backend.md
+      - New Gallery Example: contributor/how-to/new-gallery-example.md
+      - New Linter: contributor/how-to/new-linter.md
+      - Bug Fix: contributor/how-to/bug-fix.md
     - Developer Workflow: contributor/developer-workflow.md
     - Codebase Layout: contributor/codebase-layout.md
     - Concepts:
@@ -1081,7 +1084,7 @@ plugins:
         community/ideas-and-roadmap.md: contributor/getting-started/contribution-types.md
         contribute/codebase-layout.md: contributor/codebase-layout.md
         contributor/brand.md: contributor/documentation/brand.md
-        contributor/common-scenarios/add-a-plot-type.md: contributor/common-scenarios/new-plot-type.md
+        contributor/common-scenarios/add-a-plot-type.md: contributor/how-to/new-plot-type.md
         contributor/contributing-guidelines.md: contributor/getting-started/environment.md
         contributor/ideas-and-roadmap.md: contributor/getting-started/contribution-types.md
         contributor/markdown-links.md: contributor/project-invariants/markdown-links.md

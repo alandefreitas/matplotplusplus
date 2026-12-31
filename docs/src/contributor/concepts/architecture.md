@@ -130,4 +130,4 @@ flowchart RL
 
 These objects represent primitives that can compose a plot. A plot category might depend on more than one `axes_object`. For instance, a text box is made of a `line` and a `labels` object. The same class can also serve a number of plot categories. For instance, a `matrix` can represent heatmaps and images.
 
-See [New Plot Type](../common-scenarios/new-plot-type.md) to make new ones.
+See [New Plot Type](../how-to/new-plot-type.md) to make new ones.

@@ -59,6 +59,10 @@ A heading has no plain word in parentheses. Code, such as `cla()`, and acronyms 
 
 No line can be silenced. A real case that a rule gets wrong needs a new narrow rule in the code of the linter.
 
+One exception is in place:
+
+* The name of the "How To" section of the Contributor Guide, as a whole title, table cell or link.
+
 To check your branch against `master`:
 
 ```bash

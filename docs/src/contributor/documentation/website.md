@@ -84,7 +84,7 @@ python3 utils/record_gif.py build/examples/scenarios/example_scenario_simulation
 
 Each plot of the gallery is a page in `docs/src/gallery`, by category and type. For example, `gallery/line-plots/line-plot/line-styles.md` shows the picture and the code of `examples/gallery/line_plot/plot/plot_4.cpp`.
 
-CI checks that every example in `examples/gallery/` has a page. [New Gallery Example](../common-scenarios/new-gallery-example.md) goes through the program, the picture and the page of one, and the linters of the repository check the rest:
+CI checks that every example in `examples/gallery/` has a page. [New Gallery Example](../how-to/new-gallery-example.md) goes through the program, the picture and the page of one, and the linters of the repository check the rest:
 
 ```bash
 python3 -I utils/lint/lint.py

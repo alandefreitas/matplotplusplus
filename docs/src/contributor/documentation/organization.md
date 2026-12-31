@@ -12,7 +12,7 @@ The place of each kind of content, and the decisions behind the shape of the web
 | One plot type with its code | [Gallery](../../gallery/line-plots/line-plot/index.md) | [Line Plot](../../gallery/line-plots/line-plot/index.md) |
 | A fact to look up | [Reference](../../reference/design-rationale/index.md) | The API, the decisions, the research, the terms, the release notes |
 | A rule of a change | [Project Invariants](../project-invariants/index.md) | [Menu](../project-invariants/menu.md), [Text of the Pages](../project-invariants/prose.md) |
-| A feature added to the library | [Common Scenarios](../common-scenarios/new-plot-type.md) | [New Plot Type](../common-scenarios/new-plot-type.md) |
+| A feature added to the library | [How To](../how-to/new-plot-type.md) | [New Plot Type](../how-to/new-plot-type.md) |
 
 ## Decisions and Their Checks
 

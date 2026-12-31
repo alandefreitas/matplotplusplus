@@ -70,6 +70,8 @@ EXCLUDED = (
 EXCLUDED_MENU = "Gallery"
 
 QUESTION_WORDS = ("what", "how", "why", "which", "who", "whose", "where")
+# The name of a section of the Contributor Guide, chosen by the owner: allowed as a whole title, cell or link
+SECTION_NAMES = ("How To",)
 START = r"^[\s\"'\u201c\u2018(\[]*(?:\d+\.\s+)?"
 QUESTION_WORD = re.compile(START + r"(%s|when)(?:['\u2019](?:s|re|d|ll|ve))?(?![\w'\u2019-])"
                            % "|".join(QUESTION_WORDS), re.IGNORECASE)
@@ -149,6 +151,8 @@ def question_words(page):
     """The rule `question-word`."""
     for kind, sentence, lead in texts(page):
         plain = sentence.plain
+        if plain in SECTION_NAMES:
+            continue
         fragment = kind == "title" or (kind in ("cell", "item") and not FULL_STOP.search(plain))
         starts = [(0, fragment)]
         starts += [(match.end(), True) for match in COLON.finditer(plain)]
