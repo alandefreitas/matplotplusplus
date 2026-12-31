@@ -79,7 +79,6 @@ namespace matplot {
 
         // We used to create a line style for the surface
         // We now create the line style directly in the plot command
-        // size_t line_index = create_line_index();
         // Line style for the surface
         //        if (line_spec_.user_color()) {
         //            ss << "    set style line " << line_index << " " <<
@@ -142,18 +141,6 @@ namespace matplot {
         } else {
             // unset the global hidden3d
             ss << "    unset hidden3d\n";
-        }
-
-        // set dgrid3d
-        constexpr bool use_gnuplots_grid3d = false;
-        if (use_gnuplots_grid3d) {
-            bool manual_color = size(C_data_) == size(Z_data_);
-            if (!manual_color) {
-                // dgrid ensures non-grid data is converted to grids
-                // dgrid3d does not work with the forth color column
-                ss << "    set dgrid3d " << Y_data_.size() << ","
-                   << Y_data_[0].size() << " qnorm " << norm_ << "\n";
-            }
         }
 
         // include contour
@@ -297,7 +284,6 @@ namespace matplot {
                 ss << ",\\\n        ";
             }
             if (is_solid_surface) {
-                // size_t line_index = create_line_index();
                 ss << " '-' with";
                 if (!fences_) {
                     ss << " pm3d at ";
@@ -897,9 +883,7 @@ namespace matplot {
         return contour_line_spec_;
     }
 
-    class line_spec &surface::contour_line_spec() {
-        return contour_line_spec_;
-    }
+    class line_spec &surface::contour_line_spec() { return contour_line_spec_; }
 
     class surface &
     surface::contour_line_spec(const class line_spec &contour_line_spec) {

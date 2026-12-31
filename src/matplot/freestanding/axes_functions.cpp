@@ -175,7 +175,8 @@ namespace matplot {
         float unit_y = y / norm;
         float unit_z = z / norm;
         float az = std::atan2(unit_x, -unit_y) * 180.f / static_cast<float>(pi);
-        float el = std::atan2(unit_z, sqrt(std::pow(unit_x, 2.f) + std::pow(unit_y, 2.f))) *
+        float el = std::atan2(unit_z, sqrt(std::pow(unit_x, 2.f) +
+                                           std::pow(unit_y, 2.f))) *
                    180.f / static_cast<float>(pi);
         view(ax, az, el);
         return std::make_pair(az, el);
@@ -481,6 +482,12 @@ namespace matplot {
 
     void grid(bool v) { grid(gca(), v); }
 
+    void grid(axes_handle ax, keyword_minor_type) {
+        ax->minor_grid(!ax->minor_grid());
+    }
+
+    void grid(keyword_minor_type minor) { grid(gca(), minor); }
+
     void colormap(axes_handle ax, const std::vector<std::vector<double>> &map) {
         ax->colormap(map);
     }
@@ -540,18 +547,14 @@ namespace matplot {
         ah->touch();
     }
 
-    class axis_type &colorbar() {
-        return colorbar(gca());
-    }
+    class axis_type &colorbar() { return colorbar(gca()); }
 
     class axis_type &colorbar(axes_handle ah) {
         ah->color_box(true);
         return ah->cb_axis();
     }
 
-    class axis_type &colorbar(bool v) {
-        return colorbar(gca(), v);
-    }
+    class axis_type &colorbar(bool v) { return colorbar(gca(), v); }
 
     class axis_type &colorbar(axes_handle ah, bool v) {
         ah->color_box(v);

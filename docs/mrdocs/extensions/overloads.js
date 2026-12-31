@@ -28,6 +28,7 @@ const written = {
     "matplot::geoplot": "Draw a line plot on a world map",
     "matplot::gradient": "Numerical gradient of a vector or a matrix",
     "matplot::gray2rgb": "Color image from a grayscale image",
+    "matplot::grid": "Show or hide the grid lines or the minor grid lines",
     "matplot::histcounts": "Number of values in each bin of a histogram",
     "matplot::hold": "Keep or remove plotted objects when a new object is added",
     "matplot::imresize": "Resize an image by a scale factor or to a given size",

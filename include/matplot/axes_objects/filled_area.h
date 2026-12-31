@@ -5,8 +5,8 @@
 #ifndef MATPLOTPLUSPLUS_FILLED_AREA_H
 #define MATPLOTPLUSPLUS_FILLED_AREA_H
 
-#include <matplot/detail/config.h>
 #include <matplot/axes_objects/line.h>
+#include <matplot/detail/config.h>
 
 namespace matplot {
     class axes_type;
@@ -22,9 +22,9 @@ namespace matplot {
       public:
         /** Kind of filled area
 
-            The values are not used by the plot yet.
+            @deprecated No function takes these values.
         */
-        enum class type {
+        enum class [[deprecated("no function uses it")]] type {
             /** Vertical direction */
             vertical,
             /** Horizontal direction */
@@ -70,7 +70,7 @@ namespace matplot {
             an axes_type pointer
         */
         template <class... Args>
-        filled_area(const axes_handle &parent, Args&&... args)
+        filled_area(const axes_handle &parent, Args &&...args)
             : filled_area(parent.get(), std::forward<Args>(args)...) {}
 
       public /* override the plotting function for filled_area */:

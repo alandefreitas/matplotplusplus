@@ -24,9 +24,7 @@ namespace matplot {
 
     const class axes_type *axes_object::parent() const { return parent_; }
 
-    class axes_type *&axes_object::parent() {
-        return parent_;
-    }
+    class axes_type *&axes_object::parent() { return parent_; }
 
     void axes_object::touch() { parent_->touch(); }
 
@@ -43,14 +41,20 @@ namespace matplot {
     std::string
     axes_object::legend_string(std::vector<std::string>::iterator &titles_begin,
                                std::vector<std::string>::iterator &titles_end) {
+        const legend_handle l = parent_->legend();
+        const auto styled = [&](const std::string &title) {
+            return l && iequals(l->font_angle(), "italic")
+                       ? enhanced_group("Italic", escape(title))
+                       : title;
+        };
         if (!display_name_.empty()) {
             // if this object has its own display name
-            return legend_string(display_name_);
+            return legend_string(styled(display_name_));
         } else {
             // by default, take just one title
             std::string res;
             if (titles_begin != titles_end) {
-                res += legend_string(*titles_begin);
+                res += legend_string(styled(*titles_begin));
             }
             ++titles_begin;
             return res;

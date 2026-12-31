@@ -121,8 +121,7 @@ namespace matplot {
             @param expr Style string in gnuplot/MATLAB format
         */
         template <class T>
-        line_spec(Pointer<T> parent, std::string_view expr)
-            : line_spec(expr) {
+        line_spec(Pointer<T> parent, std::string_view expr) : line_spec(expr) {
             owner_.touch = [parent]() { parent->touch(); };
         }
 
@@ -652,6 +651,12 @@ namespace matplot {
         // Did the user provide a color or is the color just a placeholder
         bool user_color_{false};
         enum line_style line_style_ { line_style::none };
+        // Did the user provide a line style or is it the default
+        bool user_line_style_{false};
+
+        // The axes give a style to the lines without a style of their own
+        friend class axes_type;
+        void use_default_style(std::string_view expr);
         float line_width_{0.5000};
 
         // Marker

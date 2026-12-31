@@ -5,16 +5,16 @@
 #ifndef MATPLOTPLUSPLUS_HISTOGRAM_H
 #define MATPLOTPLUSPLUS_HISTOGRAM_H
 
-#include <matplot/detail/config.h>
-#include <matplot/core/axes_object.h>
-#include <matplot/core/figure_type.h>
-#include <matplot/core/line_spec.h>
-#include <matplot/util/common.h>
-#include <matplot/util/concepts.h>
-#include <matplot/util/handle_types.h>
 #include <array>
 #include <cmath>
 #include <map>
+#include <matplot/core/axes_object.h>
+#include <matplot/core/figure_type.h>
+#include <matplot/core/line_spec.h>
+#include <matplot/detail/config.h>
+#include <matplot/util/common.h>
+#include <matplot/util/concepts.h>
+#include <matplot/util/handle_types.h>
 
 namespace matplot {
     class axes_type;
@@ -143,10 +143,11 @@ namespace matplot {
             an axes_type pointer
         */
         template <class... Args>
-        histogram(const axes_handle &parent, Args&&... args)
+        histogram(const axes_handle &parent, Args &&...args)
             : histogram(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~histogram() = default;
+
       public /* xlim object virtual functions */:
         // std::string set_variables_string() override;
         /** Create the gnuplot command to draw the histogram
@@ -358,8 +359,12 @@ namespace matplot {
 
         /** Set the number of values in each bin directly
 
-            It has no effect on the plot yet: the bin counts are computed
-            again from the data before the histogram is drawn.
+            The bars show these counts, with normalization(), instead of the
+            counts of data(). The bins come from bin_edges(), which needs one
+            edge more than there are counts: any other number throws
+            std::invalid_argument when the figure is drawn. New data or new
+            bins, other than bin_edges(), replace the counts. The figure is
+            redrawn.
 
             @param bin_counts Number of values in each bin
             @return Reference to this object, so calls can be chained
@@ -636,9 +641,9 @@ namespace matplot {
 
         /** Set the line width of the bin edges
 
-            It has no effect on the plot yet.
+            The figure is redrawn.
 
-            @param line_width Line width of the bin edges
+            @param line_width Line width of the bin edges (default 1)
             @return Reference to this object, so calls can be chained
         */
         class histogram &line_width(float line_width);
@@ -651,7 +656,10 @@ namespace matplot {
 
         /** Set whether the bins are drawn vertically
 
-            It has no effect on the plot yet.
+            Horizontal bins grow along the x axis. The limits, the tick
+            values and the zero line of the x and y axes change places, so
+            set the ones of your own after this function. It has no effect
+            on polar axes. The figure is redrawn.
 
             @param vertical_orientation True for vertical bins
             @return Reference to this object, so calls can be chained
@@ -861,6 +869,7 @@ namespace matplot {
 
         // number of elements in each bin
         std::vector<size_t> bin_counts_;
+        bool manual_bin_counts_{false};
 
         // target num of bins (0 indicates no target: the algorithm should
         // decide)
@@ -910,7 +919,7 @@ namespace matplot {
         color_array edge_color_{0, 0, 0, 0};
         bool manual_edge_color_{false};
         line_spec edge_style_{"-"};
-        float line_width_{0.5};
+        float line_width_{1.0};
         bool vertical_orientation_{true};
         float bar_width_{1.0};
         bool polar_{false};

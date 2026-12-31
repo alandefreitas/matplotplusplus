@@ -5,14 +5,14 @@
 #ifndef MATPLOTPLUSPLUS_NETWORK_H
 #define MATPLOTPLUSPLUS_NETWORK_H
 
-#include <matplot/detail/config.h>
+#include <array>
+#include <matplot/core/axes_object.h>
 #include <matplot/core/figure_type.h>
+#include <matplot/core/line_spec.h>
+#include <matplot/detail/config.h>
+#include <matplot/util/common.h>
 #include <matplot/util/concepts.h>
 #include <matplot/util/handle_types.h>
-#include <matplot/core/axes_object.h>
-#include <matplot/core/line_spec.h>
-#include <matplot/util/common.h>
-#include <array>
 
 namespace matplot {
     class axes_type;
@@ -60,8 +60,7 @@ namespace matplot {
 
             @param parent Axes where the network will be drawn
             @param edges Pair of zero-based vertex indices for each edge
-            @param weights Weight of each edge; it has no effect on the
-            plot yet
+            @param weights Weight of each edge
             @param n_vertices Number of vertices, or 0 to use the highest
             vertex index in edges plus one
             @param line_spec Gnuplot line style; empty gives a solid line
@@ -86,6 +85,7 @@ namespace matplot {
             : network(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~network() = default;
+
       public /* mandatory virtual functions */:
         /** Create the gnuplot plot elements for edges, vertices and labels
 
@@ -374,8 +374,7 @@ namespace matplot {
             @param e_labels Values to write as edge labels, one per edge
             @return Reference to this object, so calls can be chained
         */
-        template <class C>
-        network &edge_labels(const Iterable<C> &e_labels) {
+        template <class C> network &edge_labels(const Iterable<C> &e_labels) {
             std::vector<std::string> str_labels;
             std::stringstream ss;
             for (const auto &edge_label : e_labels) {
@@ -413,8 +412,7 @@ namespace matplot {
             vertex
             @return Reference to this object, so calls can be chained
         */
-        template <class C>
-        network &node_labels(const Iterable<C> &e_labels) {
+        template <class C> network &node_labels(const Iterable<C> &e_labels) {
             std::vector<std::string> str_labels;
             std::stringstream ss;
             for (const auto &edge_label : e_labels) {
@@ -478,8 +476,8 @@ namespace matplot {
         const vector_1d &weights() const;
         /** Set the weight of each edge
 
-            The values are stored but have no effect on the plot yet. The
-            figure is redrawn.
+            The weights do not change the picture. Use line_widths() or
+            edge_labels() to show them. The figure is redrawn.
 
             @param weights Weight of each edge
             @return Reference to this object, so calls can be chained

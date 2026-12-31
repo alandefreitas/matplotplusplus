@@ -90,7 +90,7 @@ namespace matplot {
             an axes_type pointer
         */
         template <class... Args>
-        bars(const axes_handle &parent, Args &&... args)
+        bars(const axes_handle &parent, Args &&...args)
             : bars(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~bars() = default;
@@ -370,12 +370,13 @@ namespace matplot {
 
         /** Set whether the bars are drawn vertically
 
-            Horizontal bars are not supported by gnuplot yet. Setting this
-            to false prints an error and keeps the bars vertical.
+            Horizontal bars grow along the x axis. The limits, the tick
+            values and the zero line of the x and y axes change places, so
+            set the ones of your own after this function. The figure is
+            redrawn.
 
-            @param vertical_orientation True for vertical bars, false to
-            keep the bars vertical
-
+            @param vertical_orientation True for vertical bars, false for
+            horizontal bars
             @return Reference to this object, so calls can be chained
         */
         class bars &vertical_orientation(bool vertical_orientation);
@@ -419,6 +420,13 @@ namespace matplot {
 
       public /* getters and setters bypassing the bars_spec */:
       private:
+        // Limits along the axis with the bars and along the axis with their
+        // values, which are x and y when the bars are vertical
+        double position_max();
+        double position_min();
+        double value_max();
+        double value_min();
+
         /** If the user has not set the face color,
             we get a color from the xlim
         */

@@ -166,6 +166,7 @@ namespace matplot {
         if (next_plot_replace_) {
             children_.clear();
             colororder_index_ = 0;
+            line_style_order_index_ = 0;
             // a new plot does not inherit the log scale of the previous one
             const bool quiet_mode = parent_->quiet_mode();
             parent_->quiet_mode(true);
@@ -327,6 +328,13 @@ namespace matplot {
         }
     }
 
+    /** Style that follows the name of a font, such as ":Bold" */
+    static std::string font_style(const std::string &weight) {
+        return iequals(weight, "bold")     ? ":Bold"
+               : iequals(weight, "italic") ? ":Italic"
+                                           : "";
+    }
+
     /** Count the line breaks in a label, written as "\n" or as "\\n" */
     static size_t count_line_breaks(const std::string &label) {
         size_t count = std::count(label.begin(), label.end(), '\n');
@@ -421,6 +429,7 @@ namespace matplot {
         // the entries use the name of the object or else the next string
         size_t rows = 0;
         size_t longest = 0;
+        size_t line_breaks = 0;
         auto next = std::as_const(*legend_).begin();
         const auto end = std::as_const(*legend_).end();
         for (const auto &child : children_) {
@@ -430,6 +439,7 @@ namespace matplot {
             }
             if (!name.empty()) {
                 ++rows;
+                line_breaks = std::max(line_breaks, count_line_breaks(name));
                 // bytes that continue a UTF-8 character take no room
                 longest = std::max(
                     longest, static_cast<size_t>(std::count_if(
@@ -449,7 +459,7 @@ namespace matplot {
         if (legend_->num_rows() != 0) {
             columns = (rows + legend_->num_rows() - 1) / legend_->num_rows();
         }
-        rows = (rows + columns - 1) / columns;
+        rows = (rows + columns - 1) / columns * (1 + line_breaks);
         if (!legend_->title().empty()) {
             ++rows;
         }
@@ -870,8 +880,8 @@ namespace matplot {
                                        "tics textcolor \"" +
                                        to_string(ax.color()) + "\"";
                 if (parent_->backend_->supports_fonts()) {
-                    tics_str += " font \"" + font() + "," +
-                                num2str(unsigned(font_size())) + "\"";
+                    tics_str += " font \"" + font() + font_style(font_weight_) +
+                                "," + num2str(unsigned(font_size())) + "\"";
                 }
                 tics_str +=
                     " nomirror in scale " + num2str(ax.tick_length()) + " ";
@@ -1206,6 +1216,19 @@ namespace matplot {
                 cmd += legend_->invert() ? " invert" : " noinvert";
                 // increase the width to make labels fit
                 cmd += " width 1";
+                // an entry has the height of one line unless there is spacing
+                size_t line_breaks = 0;
+                for (const auto &child : children_) {
+                    line_breaks = std::max(
+                        line_breaks, count_line_breaks(child->display_name()));
+                }
+                for (const std::string &name : std::as_const(*legend_)) {
+                    line_breaks =
+                        std::max(line_breaks, count_line_breaks(name));
+                }
+                if (line_breaks != 0) {
+                    cmd += " spacing " + std::to_string(1 + line_breaks);
+                }
                 // forbid automatic labels
                 // we are going to generate them explicitly for our xlim objects
                 cmd += " noautotitle";
@@ -1213,9 +1236,14 @@ namespace matplot {
                 if (!legend_->title().empty()) {
                     cmd += " title \"";
                     const std::string text = escape(legend_->title());
-                    cmd += iequals(legend_->font_weight(), "bold")
-                               ? enhanced_group("Bold", text)
-                               : text;
+                    const bool italic =
+                        iequals(legend_->font_angle(), "italic");
+                    if (iequals(legend_->font_weight(), "bold")) {
+                        cmd += enhanced_group(italic ? "Bold:Italic" : "Bold",
+                                              text);
+                    } else {
+                        cmd += italic ? enhanced_group("Italic", text) : text;
+                    }
                     cmd += "\"";
                     if (parent_->backend_->supports_fonts()) {
                         cmd += " font \"" + escape(legend_->font_name()) + "," +
@@ -2054,6 +2082,25 @@ namespace matplot {
 
     void axes_type::bump_colororder_index() {
         colororder_index_ = (colororder_index_ + 1) % colororder_.size();
+        if (colororder_index_ == 0) {
+            // all the colors were used, so the next line has the next style
+            const size_t n_styles =
+                1 + std::count(line_style_order_.begin(),
+                               line_style_order_.end(), '|');
+            line_style_order_index_ = (line_style_order_index_ + 1) % n_styles;
+        }
+    }
+
+    void axes_type::apply_line_style_order(class line_spec &spec) const {
+        const size_t n_styles = 1 + std::count(line_style_order_.begin(),
+                                               line_style_order_.end(), '|');
+        size_t begin = 0;
+        for (size_t i = 0; i < line_style_order_index_ % n_styles; ++i) {
+            begin = line_style_order_.find('|', begin) + 1;
+        }
+        const size_t end = line_style_order_.find('|', begin);
+        spec.use_default_style(line_style_order_.substr(
+            begin, end == std::string::npos ? end : end - begin));
     }
 
     color_array axes_type::get_color_and_bump() {

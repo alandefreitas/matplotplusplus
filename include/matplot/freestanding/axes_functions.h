@@ -5,8 +5,8 @@
 #ifndef MATPLOTPLUSPLUS_AXES_FUNCTIONS_H
 #define MATPLOTPLUSPLUS_AXES_FUNCTIONS_H
 
-#include <matplot/detail/config.h>
 #include <matplot/core/axes_type.h>
+#include <matplot/detail/config.h>
 
 namespace matplot {
     using axes_handle = std::shared_ptr<class axes_type>;
@@ -256,8 +256,8 @@ namespace matplot {
         @return Handle to the axes in the cell
     */
     MATPLOT_EXPORTS
-    axes_handle subplot(figure_handle f, size_t rows, size_t cols, size_t plot_id,
-                        bool replace_if_same_position = false);
+    axes_handle subplot(figure_handle f, size_t rows, size_t cols,
+                        size_t plot_id, bool replace_if_same_position = false);
 
     /** Move existing axes to a cell of a subplot grid in the current
         figure
@@ -415,8 +415,7 @@ namespace matplot {
         vector of three (red, green, blue) or four (alpha, red, green,
         blue) values from 0 to 1
     */
-    template <class COLOR_TYPE>
-    void title(std::string_view str, COLOR_TYPE c) {
+    template <class COLOR_TYPE> void title(std::string_view str, COLOR_TYPE c) {
         title(str, to_array(c));
     }
 
@@ -1184,6 +1183,20 @@ namespace matplot {
     */
     MATPLOT_EXPORTS
     void grid(bool v);
+    /** Show the minor grid lines of given axes, or hide them if they are shown
+
+        @param ax Axes to change
+        @param minor The `minor` keyword
+    */
+    MATPLOT_EXPORTS
+    void grid(axes_handle ax, keyword_minor_type minor);
+    /** Show the minor grid lines of the current axes, or hide them if they
+        are shown
+
+        @param minor The `minor` keyword
+    */
+    MATPLOT_EXPORTS
+    void grid(keyword_minor_type minor);
 
     /** Get the current axes
 
@@ -1352,8 +1365,9 @@ namespace matplot {
         */
         template <typename... Args>
         legend_handle legend(axes_handle ax, std::string_view name,
-                             Args const &... next_name) {
-            std::vector<std::string> legends = {std::string(name), std::string(next_name)...};
+                             Args const &...next_name) {
+            std::vector<std::string> legends = {std::string(name),
+                                                std::string(next_name)...};
             return ::matplot::legend(ax, legends);
         }
 
@@ -1364,8 +1378,7 @@ namespace matplot {
             @return Handle to the legend
         */
         template <typename... Args>
-        legend_handle legend(std::string_view name,
-                             Args const &... next_name) {
+        legend_handle legend(std::string_view name, Args const &...next_name) {
             return legend(gca(), name, next_name...);
         }
     } // namespace

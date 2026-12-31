@@ -84,13 +84,14 @@ namespace matplot {
 
     /** Empty type for the `minor` keyword
 
-        No function in the library has an overload that takes it yet.
+        `grid` has overloads that take it.
     */
     class keyword_minor_type {};
-    /** Keyword for minor ticks or grid lines
+    /** Keyword for minor grid lines
 
-        No function in the library has an overload that takes it yet. It has
-        no effect on the plot yet.
+        `grid(matplot::minor)` shows the minor grid lines, or hides them if
+        they are shown. The headers of some systems have another `minor`, so
+        the name needs its namespace.
     */
     constexpr keyword_minor_type minor;
 

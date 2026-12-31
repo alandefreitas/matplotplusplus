@@ -13,6 +13,28 @@
 
 namespace matplot {
 
+    void internal::swap_x_y_axes(axes_type &ax) {
+        class axis_type &x = ax.x_axis();
+        class axis_type &y = ax.y_axis();
+        // one redraw at the end is enough
+        const bool quiet_mode = ax.parent()->quiet_mode();
+        ax.parent()->quiet_mode(true);
+        const class axis_type old_x = x;
+        const auto copy = [](const class axis_type &from, class axis_type &to) {
+            to.limits(from.limits());
+            to.limits_mode_auto(from.limits_mode_auto());
+            // an empty list of labels also removes the tick values
+            to.ticklabels(from.ticklabels());
+            to.tick_values(from.tick_values());
+            to.tick_values_automatic(from.tick_values_automatic());
+            to.ticklabels_mode(from.ticklabels_mode());
+            to.zero_axis(from.zero_axis());
+        };
+        copy(y, x);
+        copy(old_x, y);
+        ax.parent()->quiet_mode(quiet_mode);
+    }
+
     bars::bars(class axes_type *parent) : axes_object(parent) {}
 
     bars::bars(class axes_type *parent, const std::vector<double> &y)
@@ -30,7 +52,7 @@ namespace matplot {
         }
         if (parent_->y_axis().limits_mode_auto()) {
             if (internal::matrix_min(ys_, 0.) > 0) {
-                parent_->y_axis().limits({ymin(), inf});
+                parent_->y_axis().limits({value_min(), inf});
             }
         }
         parent_->x_axis().zero_axis(true);
@@ -54,7 +76,7 @@ namespace matplot {
         }
         if (parent_->y_axis().limits_mode_auto()) {
             if (internal::matrix_min(ys_, 0.) > 0) {
-                parent_->y_axis().limits({ymin(), inf});
+                parent_->y_axis().limits({value_min(), inf});
             }
         }
         parent_->x_axis().zero_axis(true);
@@ -77,7 +99,9 @@ namespace matplot {
                 res += ", ";
             }
             first = false;
-            res += " '-' with boxes linewidth " + num2str(line_width_) +
+            res += vertical_orientation_ ? " '-' with boxes"
+                                         : " '-' with boxxyerror";
+            res += " linewidth " + num2str(line_width_) +
                    internal::edge_dashtype(edge_style_) +
                    internal::fill_style(face_colors_[i]) + "border rgb '" +
                    to_string(edge_color_) + "'";
@@ -151,6 +175,19 @@ namespace matplot {
                 // a series without values sends no data block
                 continue;
             }
+            if (!vertical_orientation_) {
+                const double base =
+                    internal::horizontal_base(*parent_, ys_[bar_group]);
+                for (size_t i = 0; i < ys_[bar_group].size(); ++i) {
+                    if (std::isfinite(ys_[bar_group][i])) {
+                        ss << internal::horizontal_box(
+                            x_end_point(bar_group, i), ys_[bar_group][i],
+                            m * cw, base);
+                    }
+                }
+                ss << "e\n";
+                continue;
+            }
             for (size_t i = 0; i < ys_[bar_group].size(); ++i) {
                 // <box center>    <box height>    <box width>
                 ss << "    " << x_end_point(bar_group, i) << " "
@@ -164,6 +201,22 @@ namespace matplot {
     bool bars::requires_colormap() { return false; }
 
     double bars::xmax() {
+        return vertical_orientation_ ? position_max() : value_max();
+    }
+
+    double bars::xmin() {
+        return vertical_orientation_ ? position_min() : value_min();
+    }
+
+    double bars::ymax() {
+        return vertical_orientation_ ? value_max() : position_max();
+    }
+
+    double bars::ymin() {
+        return vertical_orientation_ ? value_min() : position_min();
+    }
+
+    double bars::position_max() {
         if (!x_.empty()) {
             return *std::max_element(x_.begin(), x_.end());
         }
@@ -174,7 +227,7 @@ namespace matplot {
                                 : axes_object::xmax();
     }
 
-    double bars::xmin() {
+    double bars::position_min() {
         if (!x_.empty()) {
             return *std::min_element(x_.begin(), x_.end());
         } else {
@@ -182,11 +235,11 @@ namespace matplot {
         }
     }
 
-    double bars::ymax() {
+    double bars::value_max() {
         return internal::matrix_max(ys_, axes_object::ymax());
     }
 
-    double bars::ymin() {
+    double bars::value_min() {
         return std::min(internal::matrix_min(ys_, axes_object::ymin()), 0.);
     }
 
@@ -291,11 +344,20 @@ namespace matplot {
     bool bars::vertical_orientation() const { return vertical_orientation_; }
 
     class bars &bars::vertical_orientation(bool vertical_orientation) {
-        vertical_orientation_ = vertical_orientation;
-        if (!vertical_orientation_) {
-            std::cerr << "Cannot set horizontal orientation in gnuplot yet"
-                      << std::endl;
-            vertical_orientation_ = true;
+        if (vertical_orientation != vertical_orientation_) {
+            vertical_orientation_ = vertical_orientation;
+            const auto &children = parent_->children();
+            const bool axes_have_the_orientation = std::any_of(
+                children.begin(), children.end(), [this](const auto &c) {
+                    const auto *other = dynamic_cast<const bars *>(c.get());
+                    return other != nullptr && other != this &&
+                           other->vertical_orientation_ ==
+                               vertical_orientation_;
+                });
+            if (!axes_have_the_orientation) {
+                internal::swap_x_y_axes(*parent_);
+            }
+            touch();
         }
         return *this;
     }

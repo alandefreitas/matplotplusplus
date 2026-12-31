@@ -7,6 +7,7 @@
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
 #include <matplot/util/regex.h>
+#include <regex>
 #include <sstream>
 
 namespace matplot {
@@ -79,6 +80,11 @@ namespace matplot {
         ss.precision(10);
         ss << std::fixed;
         ss << " '-' with vectors";
+        if (impulse_) {
+            ss << " nohead";
+        } else if (fill_) {
+            ss << " filled";
+        }
         if (!c_data_.empty()) {
             ss << " linecolor palette";
             ss << " linewidth " << line_spec_.line_width();
@@ -104,9 +110,74 @@ namespace matplot {
                 line_spec::style_to_plot::plot_line_only, false);
         }
 
-        if (use_y2_) {
-            ss << " axes x1y2";
+        const std::string axes = use_y2_ ? " axes x1y2" : "";
+        ss << axes;
+        for (const auto &style : marker_styles()) {
+            std::string str = line_spec_.plot_string(style, true);
+            if (!marker_sizes_.empty()) {
+                str = std::regex_replace(str,
+                                         std::regex(" pointsize \\d*\\.?\\d* "),
+                                         " pointsize variable ");
+            }
+            if (!marker_colors_.empty()) {
+                str = std::regex_replace(str,
+                                         std::regex(" linecolor rgb +[^ ]+ "),
+                                         " linecolor palette ");
+            }
+            ss << ", '-' " << str << axes;
         }
+        return ss.str();
+    }
+
+    std::vector<line_spec::style_to_plot> vectors::marker_styles() const {
+        if (!line_spec_.has_marker()) {
+            return {};
+        }
+        if (line_spec_.marker_face() &&
+            !line_spec_.marker_and_face_are_the_same_color()) {
+            return {line_spec::style_to_plot::plot_marker_only,
+                    line_spec::style_to_plot::plot_marker_face_only};
+        }
+        return {line_spec::style_to_plot::plot_marker_only};
+    }
+
+    std::string vectors::marker_data_string(double size_denominator) {
+        std::stringstream ss;
+        ss.precision(15);
+        const size_t n =
+            marker_indices_.empty() ? v_data_.size() : marker_indices_.size();
+        for (size_t m = 0; visible_ && m < n; ++m) {
+            const size_t i = marker_indices_.empty() ? m : marker_indices_[m];
+            if (i >= v_data_.size()) {
+                continue;
+            }
+            // Sizes and colors have one value per vector or, when only some
+            // vectors have markers, one value per marker. Missing values use
+            // the first one.
+            const auto value = [&](const auto &values) {
+                const size_t k = values.size() < v_data_.size() ? m : i;
+                return k < values.size() ? values[k] : values[0];
+            };
+            const double x = i < x_data_.size() ? x_data_[i]
+                             : is_polar()       ? 0
+                                                : static_cast<double>(i + 1);
+            const double y = i < y_data_.size() ? y_data_[i] : 0;
+            if (!std::isfinite(x) || !std::isfinite(y)) {
+                continue;
+            }
+            ss << "    " << x << "  " << y;
+            if (is_3d() || parent_->is_3d()) {
+                ss << "  " << (i < z_data_.size() ? z_data_[i] : 0);
+            }
+            if (!marker_sizes_.empty()) {
+                ss << "  " << value(marker_sizes_) / size_denominator;
+            }
+            if (!marker_colors_.empty()) {
+                ss << "  " << value(marker_colors_);
+            }
+            ss << "\n";
+        }
+        ss << "    e\n";
         return ss.str();
     }
 
@@ -190,6 +261,11 @@ namespace matplot {
         }
         ss << "    "
            << "e\n";
+        for (const auto &style : marker_styles()) {
+            ss << marker_data_string(
+                style == line_spec::style_to_plot::plot_marker_face_only ? 10
+                                                                         : 6);
+        }
         return ss.str();
     }
 

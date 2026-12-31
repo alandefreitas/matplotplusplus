@@ -7,6 +7,7 @@
 #include <matplot/axes_objects/histogram.h>
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
+#include <numeric>
 #include <sstream>
 #include <stdexcept>
 
@@ -76,26 +77,31 @@ namespace matplot {
         std::stringstream ss;
         ss.precision(10);
         ss << std::fixed;
+        const std::string line_width = " linewidth " + num2str(line_width_);
         if (!is_polar()) {
             if (!stairs_only_) {
-                ss << " '-' with boxes" + internal::edge_dashtype(edge_style_) +
+                ss << (vertical_orientation_ ? " '-' with boxes"
+                                             : " '-' with boxxyerror")
+                   << line_width + internal::edge_dashtype(edge_style_) +
                           internal::fill_style(face_color_);
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             } else {
-                ss << " '-' with boxes" + internal::edge_dashtype(edge_style_) +
+                ss << (vertical_orientation_ ? " '-' with boxes"
+                                             : " '-' with boxxyerror")
+                   << line_width + internal::edge_dashtype(edge_style_) +
                           " fillstyle empty";
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             }
         } else {
             if (!stairs_only_) {
-                ss << " '-' with filledcurves" +
+                ss << " '-' with filledcurves" + line_width +
                           internal::fill_style(face_color_);
                 ss << " border rgb '" + to_string(edge_color_) + "'";
                 ss << " fillcolor '" + to_string(face_color_) + "'";
             } else {
-                ss << " '-' with lines linecolor rgb '" +
+                ss << " '-' with lines" + line_width + " linecolor rgb '" +
                           to_string(edge_color_) + "'";
             }
         }
@@ -116,6 +122,17 @@ namespace matplot {
         std::stringstream ss;
         ss.precision(15);
         if (!is_polar()) {
+            if (!vertical_orientation_) {
+                const double base =
+                    internal::horizontal_base(*parent_, values_);
+                for (size_t i = 0; i < values_.size(); ++i) {
+                    ss << internal::horizontal_box(
+                        (bin_edges_[i] + bin_edges_[i + 1]) * 0.5, values_[i],
+                        (bin_edges_[i + 1] - bin_edges_[i]) * bar_width_, base);
+                }
+                ss << "e\n";
+                return ss.str();
+            }
             for (size_t i = 0; i < values_.size(); ++i) {
                 // <box center>    <box height>    <box width>
                 ss << "    " << (bin_edges_[i] + bin_edges_[i + 1]) * 0.5 << " "
@@ -174,10 +191,11 @@ namespace matplot {
         if (is_polar()) {
             return polar_max(values_);
         }
-        if (bin_edges_.empty()) {
+        const auto &limits = vertical_orientation_ ? bin_edges_ : values_;
+        if (limits.empty()) {
             return axes_object::xmax();
         }
-        return *std::max_element(bin_edges_.begin(), bin_edges_.end());
+        return *std::max_element(limits.begin(), limits.end());
     }
 
     double histogram::xmin() {
@@ -185,10 +203,11 @@ namespace matplot {
         if (is_polar()) {
             return -polar_max(values_);
         }
-        if (bin_edges_.empty()) {
+        const auto &limits = vertical_orientation_ ? bin_edges_ : values_;
+        if (limits.empty()) {
             return axes_object::xmin();
         }
-        return *std::min_element(bin_edges_.begin(), bin_edges_.end());
+        return *std::min_element(limits.begin(), limits.end());
     }
 
     double histogram::ymax() {
@@ -196,10 +215,11 @@ namespace matplot {
         if (is_polar()) {
             return polar_max(values_);
         }
-        if (values_.empty()) {
+        const auto &limits = vertical_orientation_ ? values_ : bin_edges_;
+        if (limits.empty()) {
             return axes_object::ymax();
         }
-        return *std::max_element(values_.begin(), values_.end());
+        return *std::max_element(limits.begin(), limits.end());
     }
 
     double histogram::ymin() {
@@ -207,10 +227,11 @@ namespace matplot {
         if (is_polar()) {
             return -polar_max(values_);
         }
-        if (values_.empty()) {
+        const auto &limits = vertical_orientation_ ? values_ : bin_edges_;
+        if (limits.empty()) {
             return axes_object::ymin();
         }
-        return *std::min_element(values_.begin(), values_.end());
+        return *std::min_element(limits.begin(), limits.end());
     }
 
     enum axes_object::axes_category histogram::axes_category() {
@@ -318,8 +339,20 @@ namespace matplot {
                 break;
             }
             }
-            bin_counts_ = histogram_count(data_, bin_edges_);
-            values_ = histogram_normalize(bin_counts_, bin_edges_, data_.size(),
+            size_t total = data_.size();
+            if (!manual_bin_counts_) {
+                bin_counts_ = histogram_count(data_, bin_edges_);
+            } else if (bin_counts_.size() + 1 != bin_edges_.size()) {
+                throw std::invalid_argument(
+                    "a histogram with " + std::to_string(bin_counts_.size()) +
+                    " bin counts needs " +
+                    std::to_string(bin_counts_.size() + 1) +
+                    " bin edges, not " + std::to_string(bin_edges_.size()));
+            } else {
+                total = std::accumulate(bin_counts_.begin(), bin_counts_.end(),
+                                        size_t{0});
+            }
+            values_ = histogram_normalize(bin_counts_, bin_edges_, total,
                                           normalization_);
         }
     }
@@ -672,6 +705,7 @@ namespace matplot {
 
     class histogram &histogram::data(const std::vector<double> &data) {
         data_ = data;
+        manual_bin_counts_ = false;
         values_.clear();
         touch();
         return *this;
@@ -692,12 +726,15 @@ namespace matplot {
     class histogram &
     histogram::bin_counts(const std::vector<size_t> &bin_counts) {
         bin_counts_ = bin_counts;
+        manual_bin_counts_ = true;
+        values_.clear();
         touch();
         return *this;
     }
 
     class histogram &histogram::num_bins(size_t num_bins) {
         num_bins_ = num_bins;
+        manual_bin_counts_ = false;
         values_.clear();
         binning_mode_ = binning_mode_type::use_fixed_num_bins;
         touch();
@@ -711,6 +748,7 @@ namespace matplot {
     class histogram &
     histogram::algorithm(matplot::histogram::binning_algorithm algorithm) {
         algorithm_ = algorithm;
+        manual_bin_counts_ = false;
         // explicit bins, widths and edges do not depend on the algorithm
         values_.clear();
         touch();
@@ -736,6 +774,7 @@ namespace matplot {
     class histogram &histogram::bin_width(double bin_width) {
         if (bin_width != bin_width_) {
             bin_width_ = bin_width;
+            manual_bin_counts_ = false;
             binning_mode_ = binning_mode_type::use_fixed_bin_width;
             values_.clear();
             touch();
@@ -750,6 +789,7 @@ namespace matplot {
         // explicit edges already have their limits
         if (binning_mode_ != binning_mode_type::use_fixed_edges) {
             values_.clear();
+            manual_bin_counts_ = false;
             binning_mode_ = binning_mode_type::use_bin_limits;
         }
         touch();
@@ -763,6 +803,7 @@ namespace matplot {
         // explicit edges already have their limits
         if (binning_mode_ != binning_mode_type::use_fixed_edges) {
             values_.clear();
+            manual_bin_counts_ = false;
             binning_mode_ = binning_mode_type::use_bin_limits;
         }
         touch();
@@ -869,8 +910,22 @@ namespace matplot {
 
     class histogram &
     histogram::vertical_orientation(bool vertical_orientation) {
-        vertical_orientation_ = vertical_orientation;
-        touch();
+        if (vertical_orientation != vertical_orientation_) {
+            vertical_orientation_ = vertical_orientation;
+            const auto &children = parent_->children();
+            const bool axes_have_the_orientation = std::any_of(
+                children.begin(), children.end(), [this](const auto &c) {
+                    const auto *other =
+                        dynamic_cast<const histogram *>(c.get());
+                    return other != nullptr && other != this &&
+                           other->vertical_orientation_ ==
+                               vertical_orientation_;
+                });
+            if (!is_polar() && !axes_have_the_orientation) {
+                internal::swap_x_y_axes(*parent_);
+            }
+            touch();
+        }
         return *this;
     }
 

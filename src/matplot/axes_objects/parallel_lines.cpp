@@ -2,6 +2,7 @@
 // Created by Alan Freitas on 15/07/20.
 //
 
+#include <map>
 #include <matplot/axes_objects/parallel_lines.h>
 #include <matplot/core/axes_type.h>
 #include <matplot/util/common.h>
@@ -98,12 +99,20 @@ namespace matplot {
 
         // The parallel lines representing points
         const bool color_is_variable = !line_colors_.empty();
-        std::string res =
-            " '-' " + line_spec_.plot_string(
-                          line_spec::style_to_plot::plot_line_only, true);
-        if (color_is_variable) {
-            res = std::regex_replace(res, std::regex(" linecolor rgb +[^ ]+ "),
-                                     " linecolor palette ");
+        std::string res;
+        // gnuplot has no variable width, so each width is one element
+        for (const float width : distinct_line_widths()) {
+            class line_spec spec = line_spec_;
+            spec.line_width(width);
+            std::string element =
+                " '-' " + spec.plot_string(
+                              line_spec::style_to_plot::plot_line_only, true);
+            if (color_is_variable) {
+                element = std::regex_replace(
+                    element, std::regex(" linecolor rgb +[^ ]+ "),
+                    " linecolor palette ");
+            }
+            res += (res.empty() ? "" : ",") + element;
         }
 
         // The fake axes with their fake ticks
@@ -118,6 +127,19 @@ namespace matplot {
         res += ", '-' with labels left";
 
         return res;
+    }
+
+    float parallel_lines::line_width_at(size_t i) const {
+        return i < line_widths_.size() ? line_widths_[i]
+                                       : line_spec_.line_width();
+    }
+
+    std::set<float> parallel_lines::distinct_line_widths() const {
+        std::set<float> widths;
+        for (size_t i = 0; i < data_[0].size(); ++i) {
+            widths.insert(line_width_at(i));
+        }
+        return widths;
     }
 
     void parallel_lines::maybe_update_line_spec() {
@@ -189,6 +211,7 @@ namespace matplot {
         std::stringstream ss;
         ss.precision(15);
         // for each point
+        std::map<float, std::string> lines_with_width;
         for (size_t i = 0; i < data_[0].size(); ++i) {
             // for each dimension
             for (size_t dimension = 0; dimension < data_.size(); ++dimension) {
@@ -202,15 +225,20 @@ namespace matplot {
                 }
                 if (color_is_variable) {
                     ss << (i < line_colors_.size() ? line_colors_[i]
-                                                    : line_colors_[0])
+                                                   : line_colors_[0])
                        << "  ";
                 }
                 // new line
                 ss << "\n";
             }
             ss << "\n";
+            lines_with_width[line_width_at(i)] += ss.str();
+            ss.str("");
         }
-        ss << "e\n";
+        for (const auto &[width, lines] : lines_with_width) {
+            (void)width;
+            ss << lines << "e\n";
+        }
 
         // Calculate tics for the multidimensional axes
         std::vector<ticks_results> ticks(data_.size());
@@ -261,8 +289,8 @@ namespace matplot {
                    << dimension + 1 +
                           (!is_last_dimension ? -tick_size - 0.01
                                               : +tick_size + 0.01)
-                   << "  " << y << "  "
-                   << '"' << escape(ticks[dimension].tickLabels[i]) << "\"\n\n";
+                   << "  " << y << "  " << '"'
+                   << escape(ticks[dimension].tickLabels[i]) << "\"\n\n";
             }
             if (dimension == data_.size() - 2) {
                 ss << "e\n";

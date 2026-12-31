@@ -20,6 +20,8 @@ namespace matplot {
     }
 
     void line_spec::parse_string(std::string_view expr) {
+        user_line_style_ = user_line_style_ ||
+                           expr.find_first_of("-:") != std::string_view::npos;
         for (size_t expr_pos = 0; expr_pos != expr.size(); ++expr_pos) {
             size_t chars_left = expr.size() - expr_pos;
             switch (expr[expr_pos]) {
@@ -336,9 +338,7 @@ namespace matplot {
         }
     }
 
-    void line_spec::color(std::string_view c) {
-        color(to_array(c));
-    }
+    void line_spec::color(std::string_view c) { color(to_array(c)); }
 
     void line_spec::color(enum color c) { color(to_array(c)); }
 
@@ -360,7 +360,19 @@ namespace matplot {
 
     void line_spec::line_style(enum line_spec::line_style line_style) {
         line_style_ = line_style;
+        user_line_style_ = true;
         touch();
+    }
+
+    void line_spec::use_default_style(std::string_view expr) {
+        if (user_line_style_) {
+            return;
+        }
+        class line_spec style(expr);
+        line_style_ = style.line_style_;
+        if (!has_marker()) {
+            marker_style_ = style.marker_style_;
+        }
     }
 
     float line_spec::line_width() const { return line_width_; }
@@ -491,9 +503,7 @@ namespace matplot {
         marker_color(to_array(m));
     }
 
-    void line_spec::marker_color(enum color m) {
-        marker_color(to_array(m));
-    }
+    void line_spec::marker_color(enum color m) { marker_color(to_array(m)); }
 
     void line_spec::marker_alpha(float alpha) {
         marker_color_[0] = alpha;

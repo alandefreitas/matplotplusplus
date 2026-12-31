@@ -474,14 +474,13 @@ namespace matplot {
 
         /** Get the font angle of the legend text
 
-            It has no effect on the plot yet.
-
             @return Font angle; "normal" by default
         */
         const std::string &font_angle() const;
         /** Set the font angle of the legend text
 
-            It has no effect on the plot yet.
+            It is the angle of the title and of the entries: "normal" or
+            "italic".
 
             @param font_angle Font angle string
         */

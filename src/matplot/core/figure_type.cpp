@@ -685,6 +685,20 @@ namespace matplot {
 
     axes_handle figure_type::current_axes() {
         axes_handle h = current_axes_;
+        if (h && !h->handle_visibility()) {
+            // functions such as plot leave hidden axes alone
+            const auto it = std::find_if(
+                children_.rbegin(), children_.rend(),
+                [](const auto &ax) { return ax->handle_visibility(); });
+            if (it != children_.rend()) {
+                current_axes_ = *it;
+                return *it;
+            }
+            h = std::make_shared<class axes_type>(this);
+            children_.emplace_back(h);
+            current_axes_ = h;
+            return h;
+        }
         if (!h) {
             h = this->add_axes();
         }

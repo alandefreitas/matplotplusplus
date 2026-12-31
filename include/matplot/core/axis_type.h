@@ -7,6 +7,7 @@
 
 #include <array>
 #include <matplot/detail/config.h>
+#include <matplot/util/colors.h>
 #include <matplot/util/handle_types.h>
 #include <matplot/util/keywords.h>
 #include <optional>

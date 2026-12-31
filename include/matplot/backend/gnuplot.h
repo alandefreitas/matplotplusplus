@@ -341,12 +341,12 @@ namespace matplot::backend {
 
         /** True if the user can use the mouse in the gnuplot window
 
-            The backend declares this setting but does not read it. It has
-            no effect on the plot yet.
+            When false, the backend sends the gnuplot command unset mouse
+            before the first frame. True by default.
         */
         static constexpr bool allow_using_mouse = true;
 
-#if defined(MATPLOT_TRACE_GNUPLOT_COMMANDS) &&                                         \
+#if defined(MATPLOT_TRACE_GNUPLOT_COMMANDS) &&                                 \
     !defined(MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES)
         /** True if gnuplot commands are printed to standard output
 

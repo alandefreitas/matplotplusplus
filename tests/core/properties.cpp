@@ -17,9 +17,10 @@ const v1 y = {2, 4, 3};
 const v2 Z = {{1, 10, 100}, {1000, 10000, 100000}};
 
 // The commands of one figure
-std::string commands(const std::function<void(axes_handle)> &setup) {
+std::string
+commands(const std::function<void(axes_handle)> &setup,
+         const std::shared_ptr<recorder> &r = std::make_shared<recorder>()) {
     auto f = figure(true);
-    auto r = std::make_shared<recorder>();
     f->backend(r);
     setup(f->current_axes());
     r->commands.clear();
@@ -326,7 +327,121 @@ void uneven_data() {
           "histogram values without edges");
 }
 
+bool has(const std::string &text, const std::string &part) {
+    return text.find(part) != std::string::npos;
+}
+
+// Settings that were stored and never drawn
+void settings_that_draw() {
+    const auto bars_of = [](bool vertical) {
+        return commands([&](axes_handle ax) {
+            ax->bar(v1{3, 7})->vertical_orientation(vertical);
+        });
+    };
+    check(has(bars_of(true), "with boxes ") &&
+              has(bars_of(false), "with boxxyerror ") &&
+              has(bars_of(false), "0 2 0 7 1.5"),
+          "horizontal bars");
+    check(has(bars_of(false), "set yrange [0.000000:3.000000]") &&
+              has(bars_of(false), "set ytics (\"1\" 1") &&
+              has(bars_of(false), "set xtics "),
+          "axes of horizontal bars");
+    const std::string two = commands([](axes_handle ax) {
+        ax->hold(true);
+        ax->bar(v1{3, 7})->vertical_orientation(false);
+        ax->bar(v1{1, 2})->vertical_orientation(false);
+    });
+    check(has(two, "set yrange [0.000000:3.000000]"),
+          "axes of two horizontal bars");
+
+    const std::string counts = commands([](axes_handle ax) {
+        ax->hist(v1{1, 1}, v1{0, 1, 2})->bin_counts({5, 9}).line_width(4);
+    });
+    check(has(counts, "0.5 5 1") && has(counts, "1.5 9 1") &&
+              has(counts, "linewidth 4"),
+          "bin counts and line width");
+    check(is_invalid([] {
+              commands([](axes_handle ax) {
+                  ax->hist(v1{1, 1}, v1{0, 1, 2})->bin_counts({5});
+              });
+          }),
+          "one bin count for two bins");
+    check(has(commands([](axes_handle ax) {
+                  ax->hist(v1{1, 1}, v1{0, 1, 2})->vertical_orientation(false);
+              }),
+              "with boxxyerror"),
+          "horizontal histogram");
+
+    const std::string lines = commands([](axes_handle ax) {
+        ax->parallelplot(v2{{1, 2}, {2, 1}})->line_widths({3, 7});
+    });
+    check(has(lines, "linewidth 3") && has(lines, "linewidth 7"),
+          "widths of parallel lines");
+
+    const auto vectors_with = [](const std::function<void(vectors_handle)> &f) {
+        return commands([&](axes_handle ax) {
+            f(ax->quiver(v1{1, 2}, v1{3, 4}, v1{1, 1}, v1{1, 1}, 0.));
+        });
+    };
+    check(has(vectors_with([](vectors_handle q) { q->impulse(true); }),
+              "with vectors nohead"),
+          "vectors without heads");
+    check(has(vectors_with([](vectors_handle q) { q->fill(true); }),
+              "with vectors filled"),
+          "vectors with filled heads");
+    const std::string markers = vectors_with([](vectors_handle q) {
+        q->line_style("-o").marker_indices({1});
+        q->marker_size(v1{12, 24}).marker_colors({5, 6});
+    });
+    check(has(markers, "with points") && has(markers, "pointsize variable") &&
+              has(markers, "linecolor palette") && has(markers, "2  4  4  6"),
+          "markers of vectors");
+
+    struct with_fonts : recorder {
+        bool supports_fonts() override { return true; }
+    };
+    const std::string text = commands(
+        [](axes_handle ax) {
+            ax->plot(v1{1, 2});
+            ax->font_weight("bold");
+            ax->legend({"one"});
+            ax->legend()->font_angle("italic");
+        },
+        std::make_shared<with_fonts>());
+    check(has(text, ":Bold,") && has(text, "title \"{/:Italic one}\""),
+          "bold ticks and italic legend");
+
+    const std::string styles = commands([](axes_handle ax) {
+        ax->colororder(std::vector<std::string>{"red"});
+        ax->line_style_order("-|--");
+        ax->hold(true);
+        ax->plot(v1{1, 2});
+        ax->plot(v1{1, 2});
+        ax->plot(v1{1, 2}, ":");
+        ax->plot(v1{1, 2}, "-");
+    });
+    const size_t dashed = styles.find("dashtype '--'");
+    check(dashed != std::string::npos && has(styles, "dashtype '.'") &&
+              styles.find("dashtype '--'", dashed + 1) == std::string::npos,
+          "line style order");
+
+    auto f = figure(true);
+    f->backend(std::make_shared<recorder>());
+    auto big = f->current_axes();
+    auto small = f->add_axes({0.6f, 0.6f, 0.2f, 0.2f});
+    check(f->current_axes() == small, "last axes are the current ones");
+    small->handle_visibility(false);
+    check(f->current_axes() == big, "hidden axes are not the current ones");
+
+    auto ax = f->current_axes();
+    grid(ax, matplot::minor);
+    const bool shown = ax->minor_grid();
+    grid(ax, matplot::minor);
+    check(shown && !ax->minor_grid(), "minor grid");
+}
+
 int main() {
+    settings_that_draw();
     colors();
     legends();
     axes_settings();

@@ -143,6 +143,9 @@ namespace matplot::backend {
             std::cerr << "Please install gnuplot 5.2.6+: http://www.gnuplot.info"
                 << std::endl;
         }
+        if constexpr (!allow_using_mouse) {
+            run_command("unset mouse");
+        }
     }
 
     gnuplot::~gnuplot() {

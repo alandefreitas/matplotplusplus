@@ -159,12 +159,6 @@ namespace matplot {
                     line_index = std::get<0>(child_segment);
                     segment_begin = std::get<1>(child_segment);
                     segment_end = std::get<2>(child_segment);
-                    // upper level
-                    // might need to fix that later:
-                    // children is not always the upper level
-                    // it might be the other way around
-                    // we need to check which is clockwise before deciding on
-                    // that
                     const bool is_ll2 =
                         is_lower_level(line_index, segment_begin, segment_end);
                     const double segment_z_level2 =

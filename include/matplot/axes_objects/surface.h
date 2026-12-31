@@ -5,14 +5,14 @@
 #ifndef MATPLOTPLUSPLUS_SURFACE_H
 #define MATPLOTPLUSPLUS_SURFACE_H
 
-#include <matplot/detail/config.h>
+#include <array>
+#include <matplot/core/axes_object.h>
 #include <matplot/core/figure_type.h>
+#include <matplot/core/line_spec.h>
+#include <matplot/detail/config.h>
+#include <matplot/util/common.h>
 #include <matplot/util/concepts.h>
 #include <matplot/util/handle_types.h>
-#include <matplot/core/axes_object.h>
-#include <matplot/core/line_spec.h>
-#include <matplot/util/common.h>
-#include <array>
 #include <optional>
 
 namespace matplot {
@@ -71,10 +71,11 @@ namespace matplot {
             an axes_type pointer
         */
         template <class... Args>
-        surface(const axes_handle &parent, Args&&... args)
+        surface(const axes_handle &parent, Args &&...args)
             : surface(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~surface() = default;
+
       public /* mandatory virtual functions */:
         /** Create the gnuplot commands to configure the surface
 
@@ -229,21 +230,23 @@ namespace matplot {
 
         /** Get the qnorm of the grid smoothing
 
-            The value goes to the gnuplot "set dgrid3d ... qnorm" command,
-            which is not used when drawing yet.
+            @deprecated The points of a surface are already a grid, so there
+            is nothing to smooth.
 
             @return qnorm parameter (default 2)
         */
-        size_t norm() const;
+        [[deprecated("a surface has no smoothing")]] size_t norm() const;
 
         /** Set the qnorm of the grid smoothing
 
-            It has no effect on the plot yet.
+            @deprecated The points of a surface are already a grid, so there
+            is nothing to smooth.
 
             @param norm qnorm parameter for the gnuplot dgrid3d command
             @return Reference to this object, so calls can be chained
         */
-        class surface &norm(size_t norm);
+        [[deprecated("a surface has no smoothing")]] class surface &
+        norm(size_t norm);
 
         /** Get the x grid
 
@@ -925,7 +928,7 @@ namespace matplot {
             @return 100 times the position of the surface in the children
             of the parent axes, starting at 100, or 100 when it is not found
         */
-        size_t create_line_index();
+        [[deprecated("no function uses it")]] size_t create_line_index();
 
       protected:
         /** Check if the plot has one element for each row

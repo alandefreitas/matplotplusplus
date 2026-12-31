@@ -1309,7 +1309,7 @@ namespace matplot {
 
         /** Set the font weight
 
-            The weight is stored but not used when drawing the axes yet.
+            It is the style of the tick labels: "normal", "bold" or "italic".
 
             @param font_weight Font weight string
         */
@@ -1428,6 +1428,14 @@ namespace matplot {
         /** Advance the color order index and wrap to 0 at the end */
         void bump_colororder_index();
 
+        /** Give the current style of the line style order to a line
+
+            A line that has a style of its own keeps it.
+
+            @param spec Line specification to change
+        */
+        void apply_line_style_order(class line_spec &spec) const;
+
         /** Get the next color in the color order and advance the index
 
             @return Color as `{alpha, red, green, blue}` from 0 to 1
@@ -1460,7 +1468,8 @@ namespace matplot {
 
         /** Check whether plot handles are visible
 
-            The value is stored but not used when drawing the axes yet.
+            Functions that use the current axes, such as plot() and gca(),
+            leave hidden axes alone.
 
             @return Whether plot handles are visible; true by default
         */
@@ -1468,7 +1477,9 @@ namespace matplot {
 
         /** Set whether plot handles are visible
 
-            The value is stored but not used when drawing the axes yet.
+            Functions that use the current axes, such as plot() and gca(),
+            leave hidden axes alone: they use the last axes that are not
+            hidden, or new axes. Hidden axes are still drawn.
 
             @param handle_visibility Whether plot handles are visible
         */
@@ -1666,7 +1677,7 @@ namespace matplot {
 
         /** Get the line style order for child objects
 
-            The value is stored but not used when drawing the axes yet.
+            The styles are separated by "|", as in "-|--|:".
 
             @return Line style order string; `"-"` by default
         */
@@ -1674,7 +1685,10 @@ namespace matplot {
 
         /** Set the line style order for child objects
 
-            The value is stored but not used when drawing the axes yet.
+            The styles are separated by "|", as in "-|--|:". A line without a
+            color and a style of its own takes the current one. The next style
+            comes after all the colors of colororder() were used, so set the
+            order before the lines are plotted, with hold on.
 
             @param line_style_order Line style order string
         */
@@ -1682,7 +1696,7 @@ namespace matplot {
 
         /** Get the index in the line style order
 
-            The value is stored but not used when drawing the axes yet.
+            It is the zero-based position of the style of the next line.
 
             @return Index in the line style order; 0 by default
         */
@@ -1690,7 +1704,8 @@ namespace matplot {
 
         /** Set the index in the line style order
 
-            The value is stored but not used when drawing the axes yet.
+            It is the zero-based position of the style of the next line. New
+            plots start from 0 when hold is off.
 
             @param line_style_order_index Index in the line style order
         */
@@ -4146,11 +4161,11 @@ namespace matplot {
 
         /** Create an undirected network graph
 
-            The edge weights are stored but have no effect on the plot yet.
+            The weights do not change the picture. Use network::line_widths() or
+            network::edge_labels() to show them.
 
             @param edges Pair of vertex indices for each edge
-            @param weights Weight of each edge; it has no effect on the plot
-            yet
+            @param weights Weight of each edge
             @param n_vertices Number of vertices, or 0 to use the highest
             vertex index in edges plus one
             @param line_spec Gnuplot line style; `"-o"` by default
@@ -6171,11 +6186,11 @@ namespace matplot {
 
         /** Create an undirected network graph
 
-            The edge weights are stored but have no effect on the plot yet.
+            The weights do not change the picture. Use network::line_widths() or
+            network::edge_labels() to show them.
 
             @param edges Pair of vertex indices for each edge
-            @param weights Weight of each edge; it has no effect on the plot
-            yet
+            @param weights Weight of each edge
             @param n_vertices Number of vertices, or 0 to use the highest
             vertex index in edges plus one
             @param line_spec Gnuplot line style; `"-o"` by default

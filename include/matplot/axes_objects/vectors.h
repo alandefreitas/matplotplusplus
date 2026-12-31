@@ -5,13 +5,13 @@
 #ifndef MATPLOTPLUSPLUS_VECTORS_H
 #define MATPLOTPLUSPLUS_VECTORS_H
 
-#include <matplot/detail/config.h>
+#include <array>
+#include <matplot/core/axes_object.h>
 #include <matplot/core/figure_type.h>
+#include <matplot/core/line_spec.h>
+#include <matplot/detail/config.h>
 #include <matplot/util/concepts.h>
 #include <matplot/util/handle_types.h>
-#include <matplot/core/axes_object.h>
-#include <matplot/core/line_spec.h>
-#include <array>
 
 namespace matplot {
     class axes_type;
@@ -197,6 +197,7 @@ namespace matplot {
             : vectors(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~vectors() = default;
+
       public /* mandatory virtual functions */:
         /** Create the gnuplot plot element that draws the vectors
 
@@ -402,14 +403,15 @@ namespace matplot {
 
         /** Get the positions where markers are drawn
 
-            @return Zero-based indices stored for the markers; they have
-            no effect on the plot yet
+            @return Zero-based indices of the vectors with markers, empty when
+            all of them have one
         */
         const std::vector<size_t> &marker_indices() const;
 
-        /** Set the positions where markers are drawn
+        /** Set the vectors that have a marker
 
-            The figure is redrawn. It has no effect on the plot yet.
+            A marker is at the origin of its vector, and needs a marker style
+            in the line spec, such as "-o". The figure is redrawn.
 
             @param marker_indices Zero-based indices of the vectors that
             get markers
@@ -437,32 +439,30 @@ namespace matplot {
 
         /** Check whether the vectors are drawn as impulses
 
-            @return True if impulse was set to true (default false); the
-            value has no effect on the plot yet
+            @return True if the vectors have no arrowhead (default false)
         */
         bool impulse() const;
 
         /** Set whether the vectors are drawn as impulses
 
-            The figure is redrawn. It has no effect on the plot yet.
+            An impulse is a line without an arrowhead. The figure is redrawn.
 
             @param impulse True to draw the vectors as impulses
             @return Reference to this object, so calls can be chained
         */
         class vectors &impulse(bool impulse);
 
-        /** Check whether the vectors are drawn as a filled area
+        /** Check whether the arrowheads are filled
 
-            @return True if fill was set to true (default false); the
-            value has no effect on the plot yet
+            @return True if the arrowheads are filled (default false)
         */
         bool fill() const;
 
-        /** Set whether the vectors are drawn as a filled area
+        /** Set whether the arrowheads are filled
 
-            The figure is redrawn. It has no effect on the plot yet.
+            The figure is redrawn.
 
-            @param fill True to draw the vectors as a filled area
+            @param fill True to fill the arrowheads
             @return Reference to this object, so calls can be chained
         */
         class vectors &fill(bool fill);
@@ -625,8 +625,8 @@ namespace matplot {
 
         /** Set the size of the markers in the line spec
 
-            plot_string() does not write a point size for vectors, so the
-            size has no effect on the plot yet. The figure is redrawn.
+            The markers need a marker style in the line spec, such as "-o".
+            The figure is redrawn.
 
             @param size Marker size (default 6)
             @return Reference to this object, so calls can be chained
@@ -635,8 +635,8 @@ namespace matplot {
 
         /** Set a separate size for each marker
 
-            The sizes are stored and the figure is redrawn. They have no
-            effect on the plot yet.
+            The vectors without a value use the first size. The figure is
+            redrawn.
 
             @param size_vector Marker size of each vector
             @return Reference to this object, so calls can be chained
@@ -646,7 +646,7 @@ namespace matplot {
         /** Set a separate size for each marker from double values
 
             The values are converted to float and passed to the
-            vector<float> overload. They have no effect on the plot yet.
+            vector<float> overload.
 
             @param size_vector Marker size of each vector
             @return Reference to this object, so calls can be chained
@@ -763,9 +763,8 @@ namespace matplot {
 
         /** Set a colormap color for each marker
 
-            The values are stored and the figure is redrawn. They have no
-            effect on the plot yet; the color values of the constructor
-            overloads set the colors of the vectors.
+            The color values of the constructor overloads set the colors of
+            the vectors. The figure is redrawn.
 
             @param cs Colormap value of each marker, one per vector
             @return Reference to this object, so calls can be chained
@@ -849,6 +848,11 @@ namespace matplot {
             of the parent axes.
         */
         void maybe_update_line_spec();
+
+      private:
+        // The markers are at the origins of the vectors
+        std::vector<line_spec::style_to_plot> marker_styles() const;
+        std::string marker_data_string(double size_denominator);
 
       protected:
         /** Radius of a circle with all vectors, rounded to a nice value

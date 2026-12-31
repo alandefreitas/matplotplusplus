@@ -246,6 +246,7 @@ namespace matplot {
     void line::maybe_update_line_spec() {
         if (line_spec_.has_line() && !line_spec_.user_color()) {
             // if user didn't set the color, get color from xlim
+            parent_->apply_line_style_order(line_spec_);
             auto c = parent_->get_color_and_bump();
             line_spec_.color(c);
         } else if (line_spec_.has_marker() && !line_spec_.user_color() &&

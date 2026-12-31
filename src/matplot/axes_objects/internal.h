@@ -3,8 +3,12 @@
 
 #include <algorithm>
 #include <cmath>
+#include <matplot/core/axes_type.h>
+#include <matplot/core/axis_type.h>
+#include <matplot/core/figure_type.h>
 #include <matplot/core/line_spec.h>
 #include <matplot/util/common.h>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 
@@ -42,6 +46,36 @@ namespace matplot::internal {
         @param default_value Value of a matrix without any value
         @return The smallest value of the matrix
     */
+    // Positions of a horizontal box for "with boxxyerror"
+    inline std::string horizontal_box(double center, double value, double width,
+                                      double base) {
+        std::stringstream ss;
+        ss.precision(15);
+        ss << "    " << base << " " << center << " " << std::min(base, value)
+           << " " << std::max(base, value) << " " << center - width / 2 << " "
+           << center + width / 2 << "\n";
+        return ss.str();
+    }
+
+    // Side of the horizontal boxes at the axis. There is no zero in a log axis.
+    inline double horizontal_base(const axes_type &ax,
+                                  const std::vector<double> &values) {
+        if (ax.x_axis().scale() != axis_type::axis_scale::log) {
+            return 0.;
+        }
+        double smallest = inf;
+        for (double v : values) {
+            if (v > 0.) {
+                smallest = std::min(smallest, v);
+            }
+        }
+        return std::isfinite(smallest) ? smallest / 10 : 1.;
+    }
+
+    // Exchange the settings of the x and y axes that bars and histograms
+    // choose, when an object changes its orientation
+    void swap_x_y_axes(axes_type &ax);
+
     inline double matrix_min(const vector_2d &m, double default_value) {
         bool first = true;
         double result = default_value;

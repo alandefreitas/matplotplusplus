@@ -5,13 +5,14 @@
 #ifndef MATPLOTPLUSPLUS_PARALLEL_LINES_H
 #define MATPLOTPLUSPLUS_PARALLEL_LINES_H
 
-#include <matplot/detail/config.h>
-#include <matplot/core/figure_type.h>
 #include <matplot/core/axes_object.h>
 #include <matplot/core/axis_type.h>
+#include <matplot/core/figure_type.h>
 #include <matplot/core/line_spec.h>
+#include <matplot/detail/config.h>
 #include <matplot/util/concepts.h>
 #include <matplot/util/handle_types.h>
+#include <set>
 
 namespace matplot {
     class axes_type;
@@ -54,10 +55,11 @@ namespace matplot {
             an axes_type pointer
         */
         template <class... Args>
-        parallel_lines(const axes_handle &parent, Args&&... args)
+        parallel_lines(const axes_handle &parent, Args &&...args)
             : parallel_lines(parent.get(), std::forward<Args>(args)...) {}
 
         virtual ~parallel_lines() = default;
+
       public /* mandatory virtual functions */:
         /** Create the gnuplot commands that set up the parallel plot
 
@@ -221,15 +223,15 @@ namespace matplot {
 
         /** Get the width of each line
 
-            It has no effect on the plot yet.
-
             @return Line widths, empty by default
         */
         const std::vector<float> &line_widths() const;
 
         /** Set the width of each line
 
-            It has no effect on the plot yet.
+            There is one line for each data point. The lines without a value
+            in the vector use the width of line_spec(). The figure is
+            redrawn.
 
             @param line_widths Width of each line
             @return Reference to this object, so calls can be chained
@@ -280,6 +282,11 @@ namespace matplot {
         std::vector<double> line_colors_{};
         bool jitter_{true};
         bool visible_{true};
+
+      private:
+        // Width of the line of a data point
+        float line_width_at(size_t i) const;
+        std::set<float> distinct_line_widths() const;
     };
 } // namespace matplot
 
