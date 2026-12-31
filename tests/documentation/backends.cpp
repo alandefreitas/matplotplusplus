@@ -41,4 +41,12 @@ void save_for_your_application() {
     // --8<-- [end:file]
 }
 
+void choose_gnuplot() {
+    // --8<-- [start:executable]
+    backend::gnuplot::executable("/opt/gnuplot/bin/gnuplot");
+    plot({1, 3, 2});
+    show();
+    // --8<-- [end:executable]
+}
+
 int main() {}

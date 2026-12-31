@@ -198,10 +198,38 @@ namespace matplot::backend {
         */
         bool flush_commands();
 
+        /** Gnuplot executable that new figures run
+
+            By default, it is `gnuplot`, from the directories of the `PATH`.
+            When it is not there, on Linux and macOS, the library looks in
+            the directories of Homebrew and MacPorts: `/opt/homebrew/bin`,
+            `/usr/local/bin` and `/opt/local/bin`.
+
+            @return Name or path of the executable
+        */
+        static const std::string &executable();
+
+        /** Set the gnuplot executable that new figures run
+
+            Call it before you create a figure. The figures that exist keep
+            the gnuplot they started with. The path can have spaces. There
+            is no search when gnuplot does not run from this path, so the
+            next figure prints an error to std::cerr.
+
+            @code
+            matplot::backend::gnuplot::executable("/opt/gnuplot/bin/gnuplot");
+            matplot::plot({1, 3, 2});
+            @endcode
+
+            @param path Path of the executable, or an empty string for the
+            default one
+        */
+        static void executable(const std::string &path);
+
         /** Default terminal type of the gnuplot installation
 
             Runs gnuplot to read its default terminal type and caches the
-            result after the first call. It returns qt when gnuplot does
+            result for each executable(). It returns qt when gnuplot does
             not report a terminal type.
 
             @return Name of the default gnuplot terminal, such as qt
@@ -220,7 +248,7 @@ namespace matplot::backend {
         /** Version of the gnuplot installation
 
             Runs gnuplot --version, parses the major, minor and patch
-            level, and caches the result after the first call. When the
+            level, and caches the result for each executable(). When the
             version cannot be read, it returns {5, 2, 6}.
 
             @return Major, minor and patch level of the gnuplot version

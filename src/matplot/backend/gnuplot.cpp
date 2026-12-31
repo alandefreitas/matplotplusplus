@@ -41,21 +41,13 @@ static size_t gnuplot_pipe_capacity(FILE *) {
 
 #endif // MATPLOT_HAS_FBUFSIZE
 
-// The output of "gnuplot --version", read once in each program
-static const std::string &gnuplot_version_output() {
-    static const std::string output =
-        matplot::run_and_get_output("gnuplot --version 2>&1");
-    return output;
-}
-
 // The text of the version, such as "gnuplot 6.0 patchlevel 6", or an empty
 // text when the output holds no version. A shell prints a warning before the
 // version when a setting of the environment, such as the locale, is not
 // valid, and that warning can hold the word gnuplot itself, so the version is
 // the first "gnuplot " that a number follows. The error of a shell without
 // gnuplot has no such text.
-static std::string_view gnuplot_version_text() {
-    const std::string &output = gnuplot_version_output();
+static std::string_view version_text_of(const std::string &output) {
     // sizeof("gnuplot ") - 1
     constexpr size_t after = 8;
     for (size_t at = output.find("gnuplot "); at != std::string::npos;
@@ -67,6 +59,73 @@ static std::string_view gnuplot_version_text() {
         }
     }
     return {};
+}
+
+// A path as one word of a command
+static std::string shell_word(const std::string &path) {
+#ifdef _WIN32
+    return '"' + path + '"';
+#else
+    std::string word = "'";
+    for (const char c : path) {
+        if (c == '\'') {
+            word += "'\\''";
+        } else {
+            word += c;
+        }
+    }
+    return word + "'";
+#endif
+}
+
+// What we know about the gnuplot in use, read once for each executable
+struct gnuplot_info {
+    std::string executable;
+    std::string version_output;
+    std::string default_terminal;
+    std::tuple<int, int, int> version{0, 0, 0};
+};
+
+static gnuplot_info read_gnuplot_info(const std::string &executable) {
+    gnuplot_info info;
+    info.executable = executable;
+    info.version_output =
+        matplot::run_and_get_output(shell_word(executable) + " --version 2>&1");
+    return info;
+}
+
+static gnuplot_info find_gnuplot() {
+    gnuplot_info in_path = read_gnuplot_info("gnuplot");
+#ifndef _WIN32
+    if (version_text_of(in_path.version_output).empty()) {
+        // On macOS, a program that starts from the Finder or from an IDE does
+        // not get the PATH of the terminal, which has these directories
+        for (const char *path :
+             {"/opt/homebrew/bin/gnuplot", "/usr/local/bin/gnuplot",
+              "/opt/local/bin/gnuplot"}) {
+            if (access(path, X_OK) == 0) {
+                gnuplot_info found = read_gnuplot_info(path);
+                if (!version_text_of(found.version_output).empty()) {
+                    return found;
+                }
+            }
+        }
+    }
+#endif
+    return in_path;
+}
+
+static gnuplot_info &current_gnuplot() {
+    static gnuplot_info info = find_gnuplot();
+    return info;
+}
+
+static std::string gnuplot_command() {
+    return shell_word(current_gnuplot().executable);
+}
+
+static std::string_view gnuplot_version_text() {
+    return version_text_of(current_gnuplot().version_output);
 }
 
 // The shell opens the pipe even without gnuplot, and then writing to the pipe
@@ -129,16 +188,17 @@ namespace matplot::backend {
         int perr = 0;
         if (gnuplot_can_run()) {
             if constexpr (windows_should_persist_by_default) {
-                perr = pipe_.open("gnuplot --persist");
+                perr = pipe_.open(gnuplot_command() + " --persist");
             } else {
-                perr = pipe_.open("gnuplot");
+                perr = pipe_.open(gnuplot_command());
             }
         }
 
         // Check if everything is OK
         if (perr != 0 || !pipe_.opened()) {
             std::cerr << "Opening the gnuplot failed: ";
-            std::cerr << (perr != 0 ? pipe_.error() : "cannot run gnuplot")
+            std::cerr << (perr != 0 ? pipe_.error()
+                                    : "cannot run " + executable())
                       << std::endl;
             std::cerr << "Please install gnuplot 5.2.6+: http://www.gnuplot.info"
                 << std::endl;
@@ -421,12 +481,22 @@ namespace matplot::backend {
         return res;
     }
 
+    const std::string &gnuplot::executable() {
+        return current_gnuplot().executable;
+    }
+
+    void gnuplot::executable(const std::string &path) {
+        current_gnuplot() =
+            path.empty() ? find_gnuplot() : read_gnuplot_info(path);
+    }
+
     std::string gnuplot::default_terminal_type() {
-        static std::string terminal_type;
+        std::string &terminal_type = current_gnuplot().default_terminal;
         const bool dont_know_term_type = terminal_type.empty();
         if (dont_know_term_type) {
-            terminal_type = run_and_get_output("gnuplot -e \"show terminal\" 2>&1");
-            terminal_type = word_after(terminal_type, "terminal type is ");
+            const std::string output = run_and_get_output(
+                gnuplot_command() + " -e \"show terminal\" 2>&1");
+            terminal_type = word_after(output, "terminal type is ");
             const bool still_dont_know_term_type = terminal_type.empty();
             if (still_dont_know_term_type) {
                 terminal_type = "qt";
@@ -440,7 +510,7 @@ namespace matplot::backend {
         // text to find is in two parts because the output of an error repeats
         // the commands.
         const std::string msg = run_and_get_output(
-            "gnuplot -e \"set terminal " + std::string{term} +
+            gnuplot_command() + " -e \"set terminal " + std::string{term} +
             "; print 'terminal_is_'.'available'\" 2>&1");
         return msg.find("terminal_is_available") != std::string::npos &&
                msg.find("unknown or ambiguous terminal") == std::string::npos;
@@ -455,7 +525,7 @@ namespace matplot::backend {
 
     std::tuple<int, int, int> gnuplot::gnuplot_version() {
         constexpr auto version_zero = std::make_tuple(0, 0, 0);
-        static auto version = version_zero;
+        auto &version = current_gnuplot().version;
         if (version == version_zero) { // unknown version
             const std::string_view version_str = gnuplot_version_text();
             // gnuplot version_str example: "gnuplot 5.2 patchlevel 6"

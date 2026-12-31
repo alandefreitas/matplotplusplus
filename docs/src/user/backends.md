@@ -61,6 +61,16 @@ In practice, of the plot types, only line plots, and the types built on them, se
 
 To keep the objects of a plot and only change their data, see [Data of an Existing Plot](data/plot-updates.md#data-of-an-existing-plot).
 
+## Path of Gnuplot
+
+Matplot++ runs the `gnuplot` of your `PATH`. On Linux and macOS, when it is not there, Matplot++ looks in the directories of Homebrew and MacPorts. A macOS application needs this, because an application opened from the Finder does not get the `PATH` of your terminal.
+
+If Gnuplot is in another directory, set its path with [`executable`][matplot::backend::gnuplot::executable] before you create a figure:
+
+```cpp
+--8<-- "tests/documentation/backends.cpp:executable"
+```
+
 ## Limits of Gnuplot
 
 The default backend sends its commands to Gnuplot through a pipe. Since a pipe is by definition unidirectional, this constrains some features we could have in interactive plots:

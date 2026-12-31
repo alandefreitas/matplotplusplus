@@ -87,5 +87,13 @@ if (UNIX)
         add_test(NAME gnuplot_warning COMMAND matplot_gnuplot_warning_test)
         set_tests_properties(gnuplot_warning PROPERTIES
                 ENVIRONMENT "GNUTERM=dumb;GNUPLOT_REAL=${GNUPLOT_REAL};PATH=${CMAKE_CURRENT_SOURCE_DIR}/gnuplot-warning:$ENV{PATH}")
+
+        # The PATH has a shell without gnuplot
+        add_executable(matplot_gnuplot_executable_test gnuplot_executable.cpp)
+        target_link_libraries(matplot_gnuplot_executable_test PRIVATE matplot)
+        maybe_target_pedantic_warnings(matplot_gnuplot_executable_test)
+        add_test(NAME gnuplot_executable COMMAND matplot_gnuplot_executable_test)
+        set_tests_properties(gnuplot_executable PROPERTIES
+                ENVIRONMENT "GNUTERM=dumb;GNUPLOT_REAL=${GNUPLOT_REAL};PATH=/nonexistent")
     endif ()
 endif ()
