@@ -81,7 +81,7 @@ The C++ graphics library for data visualization
 
 <div class="home-why" markdown>
 
-## Why Matplot++
+## Reasons to Use Matplot++
 
 <div class="grid cards home-cards" markdown>
 
@@ -105,11 +105,11 @@ The C++ graphics library for data visualization
 
 </div>
 
-## Where to go next
+## Next Steps
 
 <div class="grid cards home-cards" markdown>
 
-- :material-rocket-launch: **New to Matplot++?**
+- :material-rocket-launch: **New to Matplot++**
 
     [Install the library](user/getting-started/installation.md), then draw your [first plot](user/getting-started/basic-usage.md).
 
@@ -117,15 +117,15 @@ The C++ graphics library for data visualization
 
     Follow an example in [robotics](user/common-scenarios/robotics.md), [data analysis](user/common-scenarios/data-analysis.md), [finance](user/common-scenarios/finance.md), or [another field](user/getting-started/index.md).
 
-- :material-image-search: **Looking for a plot?**
+- :material-image-search: **Plots by Picture**
 
-    Find it by its picture in the [gallery](gallery/index.md) and copy the code.
+    Find it in the [gallery](gallery/index.md) and copy the code.
 
-- :material-palette: **Have a plot, but want it to look better?**
+- :material-palette: **Better-Looking Plots**
 
     Change [titles](user/appearance/titles-and-labels.md), [colors](user/appearance/colors.md) and [subplots](user/subplots/subplot-objects.md), or [save it](user/figures/figure-files.md) for a paper.
 
-- :material-source-pull: **Want to help?**
+- :material-source-pull: **Ways to Contribute**
 
     See the [types of contribution](contributor/getting-started/contribution-types.md) and [set up your environment](contributor/getting-started/environment.md).
 

@@ -12,20 +12,34 @@ They are the [three aims](../research/plotting-libraries.md#three-aims) that plo
 
 A common plot should take a single function call. Additional commands should be required solely to attach supplementary plots to a figure or to customize plot features. Programmers should not spend substantial development time to produce plots. The development cost of including plots should be near zero.
 
-## What Matplot++ Offers
+## Library Overview
 
 **Matplot++** is a graphics library for data visualization that provides interactive plotting, means for exporting plots in high-quality formats for scientific publications, a compact syntax consistent with similar libraries, dozens of plot categories with specialized algorithms, multiple coding styles, and supports generic backends. It is a [native C++ library](native-cpp-library.md).
 
-The library maintains a high-level hierarchical structure to manage plots the user can create transparently with single function calls. The main library objects represent [figures][glossary] and [axes][glossary] that can hierarchically store child objects that can collectively represent plots in many categories. Each plot category includes algorithms to solve numerous hurdles demanded in data visualization. For instance, producing plots might involve calculating multi-dimensional histogram bins, generating word clouds, efficiently cropping maps, converting data between coordinate systems, identifying contour lines, producing network layouts, and applying filters to images.
+The library maintains a high-level hierarchical structure to manage plots the user can create transparently with single function calls. The main library objects represent [figures][glossary] and [axes][glossary] that can hierarchically store child objects that can collectively represent plots in many categories. Each plot category includes algorithms to solve numerous hurdles demanded in data visualization. Producing plots might involve:
+
+- Calculating multi-dimensional histogram bins.
+- Generating word clouds.
+- Efficiently cropping maps.
+- Converting data between coordinate systems.
+- Identifying contour lines.
+- Producing network layouts.
+- Applying filters to images.
 
 ## Performance
 
-We are incrementally improving the code for performance and avoid any counter-productive coding patterns. Some objects that depend on expensive calculations, such as histograms, function lines and contour lines, use [lazy evaluation][glossary] to avoid calculating data for unnecessary plots. Having said that, **Matplot++** concentrates intensively on the design goals above: interactive plotting, high-quality exporting tools, and productivity. The rationale is that, for now, most applications of interest are environments where plotting is inexpensive compared to the processes we are monitoring. Directions for more work include continuous performance gains, further specialized backends for multiple operating systems, and more types of backends in the present plot categories.
+We are incrementally improving the code for performance and avoid any counter-productive coding patterns. Some objects that depend on expensive calculations, such as histograms, function lines and contour lines, use [lazy evaluation][glossary] to avoid calculating data for unnecessary plots.
+
+For now, **Matplot++** concentrates on the design goals above: interactive plotting, high-quality exporting tools, and productivity. Most applications of interest are environments where plotting is inexpensive compared to the processes we are monitoring. Directions for more work include:
+
+- Continuous performance gains.
+- Further specialized backends for multiple operating systems.
+- More types of backends in the present plot categories.
 
 ## For contributors
 
 <!-- --8<-- [start:contributors] -->
-A common plot takes one function call, such as `plot(x, y)`, and more calls are only needed to add other plots to a figure or to customize a plot. Keep it that way for every new plot type. When an object depends on an expensive calculation, prefer [lazy evaluation][glossary], as histograms and contour lines do, so no data is calculated for unnecessary plots. A few functions still calculate at once, such as `binscatter`, `fsurf` and `graph`.
+A common plot takes one function call, such as `plot(x, y)`, and more calls are only needed to add other plots to a figure or to customize a plot. Keep it that way for every new plot type. Prefer [lazy evaluation][glossary] for an object that depends on an expensive calculation, as histograms and contour lines do, so no data is calculated for plots that are not used. A few functions still calculate at once, such as `binscatter`, `fsurf` and `graph`.
 
 **Checked by:** review.
 <!-- --8<-- [end:contributors] -->

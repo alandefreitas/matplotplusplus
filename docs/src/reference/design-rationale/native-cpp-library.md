@@ -2,7 +2,7 @@
 
 Matplot++ is a native C++ library for data visualization, not a binding to a plotting library of another language.
 
-## Why a Native Library
+## Alternatives to a Native Library
 
 C++ is [well suited to scientific computing](../research/cpp-for-scientific-computing.md), so programmers need accessible data visualization in C++ itself. The [other ways to plot in C++](../research/plotting-alternatives.md) do not attend to the [design goals](design-goals.md) we expect from scientific libraries. Each one falls short:
 

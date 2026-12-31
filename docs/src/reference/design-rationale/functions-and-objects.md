@@ -10,7 +10,7 @@ Most free-standing functions that create plots are templated functions that use 
 
 This use of templates for the free-standing functions keeps both coding styles maintainable by the developers.
 
-## When a Function Needs the Axes
+## Functions that Need the Axes
 
 These two examples would generate the same plot:
 
@@ -30,7 +30,12 @@ These two examples would generate the same plot:
 Note that, because the example needs the `axes` object for the function `my_function`, we also need to get a reference to the `axes` object with the free-standing functions. In that case, the free-standing functions are not less verbose than the object-oriented interface.
 <!-- --8<-- [end:axes-needed] -->
 
-To adhere to free-standing functions, we could create two versions of `my_function`: one that receives an `axes_handle`, and a second version that would get an `axes_handle` from the figure registry and call the first version. If `my_function` is going to be exposed to other users as a library, this could be a convenience to these users. However, notice that this is only moving the verbosity from the main function to `my_function`. In fact, this is how the free-standing functions in **Matplot++** work.
+To adhere to free-standing functions, we could create two versions of `my_function`:
+
+- One version that receives an `axes_handle`.
+- A second version that would get an `axes_handle` from the figure registry and call the first version.
+
+If `my_function` is going to be exposed to other users as a library, this could be a convenience to these users. Notice that this is only moving the verbosity from the main function to `my_function`. In fact, this is how the free-standing functions in **Matplot++** work.
 
 ## For contributors
 

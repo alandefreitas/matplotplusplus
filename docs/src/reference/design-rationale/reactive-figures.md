@@ -4,20 +4,28 @@ A figure in Matplot++ can draw on each change, or only when asked.
 
 ## Two Styles of Plotting
 
-If we combine interactive figures with free-standing functions, we have a "Matlab-like style" for plots. This is a coding pattern where the figure registry works as a stream for plots. The problem with this coding style is that the user might unnecessarily create useless intermediary plots.
+Combining each mode with each interface gives two styles:
 
-The combination of the object-oriented coding style and quiet mode is the "OO-Matplotlib-like style" for plots.
+- **Matlab-like style.** Free-standing functions with reactive mode, a coding pattern where the figure registry works as a stream for plots. The user might unnecessarily create useless intermediary plots.
+- **OO-Matplotlib-like style.** The object-oriented coding style with quiet mode.
 
 We generally use free-standing functions with reactive mode and the object-oriented interface with quiet mode.
 
-## How a Change Reaches the Screen
+## The `touch` Function { #how-a-change-reaches-the-screen }
 
 Figures in reactive mode are updated through the [`touch`][matplot::axes_object::touch] function, that gets called on any child object when it changes its appearance. The function calls `draw` only if the figure is in reactive mode. It is meant to be used internally by child objects.
 
 ## For contributors
 
 <!-- --8<-- [start:contributors] -->
-In a setter that changes how the figure looks, change the member and then call `touch`, not `draw`. Only `touch` decides whether to draw, from the mode of the figure. A few functions do it their own way: `title`, `view`, `azimuth` and `elevation` of the axes check the mode themselves, to send only what changed, and `figure_type::children`, `figure_type::backend` and `figure_type::tiledlayout` do not redraw. A function that makes many changes can put the figure in quiet mode, restore the previous mode at the end, and then draw once if the figure was reactive.
+In a setter that changes how the figure looks, change the member and then call `touch`, not `draw`. Only `touch` decides whether to draw, from the mode of the figure.
+
+A few functions do it their own way:
+
+- `title`, `view`, `azimuth` and `elevation` of the axes check the mode themselves, to send only what changed.
+- `figure_type::children`, `figure_type::backend` and `figure_type::tiledlayout` do not redraw.
+
+A function that makes many changes can put the figure in quiet mode, restore the previous mode at the end, and then draw once if the figure was reactive.
 
 **Checked by:** review.
 <!-- --8<-- [end:contributors] -->

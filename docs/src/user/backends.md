@@ -11,7 +11,7 @@ flowchart TD
     figure -. drawing calls: axes and lines .-> opengl[OpenGL, experimental]
 ```
 
-## What Works Today
+## Current State
 
 | Technology | State in Matplot++ | Good at | Drawbacks |
 | --- | --- | --- | --- |
@@ -24,21 +24,21 @@ The experimental OpenGL backend is not the default, and CI does not build it. To
 2. Link your program to that target.
 3. Create the figure with `figure<backend::opengl>(true)`.
 
-What it does:
+The OpenGL backend:
 
 * It draws the background, the axes box, the tick marks, and the lines of line plots, in their colors.
 * It draws no text, markers, legend, or grid, so a scatter plot comes out as a line.
 * It cannot save figures: `save` returns `false`.
 
-## What Does Not Work
+## Current Limits
 
 There is **no stable interface for backends**. The library started with Gnuplot commands, which follow another model than backends that draw vertices. The interface for them cannot change without breaking the rest of the library's interface.
 
 In practice, of the plot types, only line plots, and the types built on them, send drawing calls to a backend. Every other plot type only knows how to write Gnuplot commands.
 
-## What People Ask For
+## Common Requests { #what-people-ask-for }
 
-| You want | What to do today |
+| You want | Options |
 | --- | --- |
 | A plot inside your window (Qt, MFC, wxWidgets, a game engine) | There is no backend for that. Save to a file and load it once it is written, or use the plotting library of your GUI toolkit |
 | Live plots | Use [quiet mode][glossary] and [call `draw` less often](figures/drawing-modes.md#drawing-rate-limit). Gnuplot is not made for many frames per second, so the window can flicker |
@@ -57,7 +57,7 @@ In practice, of the plot types, only line plots, and the types built on them, se
     --8<-- "tests/documentation/backends.cpp:file"
     ```
 
-    `save` returns before Gnuplot writes the file. When the figure ends, it waits for Gnuplot. Figures from `figure()` are kept until your program ends, so this one is created on its own.
+    `save` returns before Gnuplot writes the file. The figure waits for Gnuplot when it is destroyed. Figures from `figure()` are kept until your program ends, so this example creates its own figure.
 
 To keep the objects of a plot and only change their data, see [Data of an Existing Plot](data/plot-updates.md#data-of-an-existing-plot).
 
@@ -65,8 +65,10 @@ To keep the objects of a plot and only change their data, see [Data of an Existi
 
 The default backend sends its commands to Gnuplot through a pipe. Since a pipe is by definition unidirectional, this constrains some features we could have in interactive plots:
 
-* **Moving and resizing the window.** Parameters come from the `figure` object and not from the interactive window. This means plots are not as responsive as they could be when moving and resizing windows. It is best to set the window size on the figure object, with [`size`][matplot::figure_type::size], rather than changing it by hand, especially when you intend to save the image programmatically. The size applies to the window and to formats such as PNG, JPEG, GIF and SVG, but not to PDF, EPS, LaTeX or text files.
-* **Word clouds.** There is no straightforward way to query the exact word positions, so the algorithm that generates the cloud has to estimate where the words are. This makes word clouds very sensitive to the backend. When saving a word cloud, it is best to [save it from the window](figures/figure-files.md#manual-saving).
+* **Moving and resizing the window.** Parameters come from the `figure` object and not from the interactive window, so plots are not as responsive as they could be.
+    * Set the window size on the figure object, with [`size`][matplot::figure_type::size], rather than changing it by hand, especially when you intend to save the image programmatically.
+    * The size applies to the window and to formats such as PNG, JPEG, GIF and SVG, but not to PDF, EPS, LaTeX or text files.
+* **Word clouds.** There is no straightforward way to query the exact word positions, so the algorithm that generates the cloud has to estimate where the words are. This makes word clouds very sensitive to the backend. For a word cloud, it is best to [save it from the window](figures/figure-files.md#manual-saving).
 * **Rotating subplots.** If a figure has more than one subplot, Matplot++ turns off the Gnuplot mouse, so you cannot rotate a three-dimensional plot with it. Set the angles with [`view`][matplot::axes_type::view], or plot it in a figure of its own.
 
 ## Write a Backend
