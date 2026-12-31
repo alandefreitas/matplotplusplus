@@ -10,7 +10,7 @@ using std::vector;
 
 static const vector<double> x = linspace(0, 12);
 static const vector<double> y =
-    transform(x, [](double x) { return 20 + 15 * sin(x / 2); });
+    transform(x, [](double v) { return 20 + 15 * sin(v / 2); });
 
 void grid_lines() {
     // --8<-- [start:grid]

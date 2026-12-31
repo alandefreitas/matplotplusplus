@@ -59,9 +59,9 @@ int main() {
     top->hold(true);
     auto dots = top->plot(zero, zero, ".");
     dots->color({0.f, 0.80f, 0.47f, 0.65f}).marker_size(7);
-    auto equal = top->plot(std::vector<double>{-10, 35},
-                           std::vector<double>{-10, 35}, "--");
-    equal->color("black").line_width(1.5);
+    auto diagonal = top->plot(std::vector<double>{-10, 35},
+                              std::vector<double>{-10, 35}, "--");
+    diagonal->color("black").line_width(1.5);
     top->text(17, 31, "same return twice")->font_size(13);
     top->xlim({-10, 35});
     top->ylim({-10, 35});

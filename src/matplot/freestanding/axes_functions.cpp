@@ -492,7 +492,7 @@ namespace matplot {
         ax->minor_grid(!ax->minor_grid());
     }
 
-    void grid(keyword_minor_type minor) { grid(gca(), minor); }
+    void grid(keyword_minor_type) { grid(gca(), matplot::minor); }
 
     void colormap(axes_handle ax, const std::vector<std::vector<double>> &map) {
         ax->colormap(map);

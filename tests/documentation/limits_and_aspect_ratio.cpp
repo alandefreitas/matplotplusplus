@@ -9,8 +9,8 @@ using namespace matplot;
 using std::vector;
 
 static const vector<double> x = linspace(0, 2 * pi);
-static const vector<double> y = transform(x, [](double x) { return sin(x); });
-static const vector<double> c = transform(x, [](double x) { return cos(x); });
+static const vector<double> y = transform(x, [](double v) { return sin(v); });
+static const vector<double> c = transform(x, [](double v) { return cos(v); });
 
 void set_limits() {
     // --8<-- [start:limits]
@@ -79,8 +79,8 @@ void save_pictures(const std::string &dir) {
     round->save(dir + "/axis-equal.svg");
 
     // The limits that were set cut the new data, and axis(automatic) shows it
-    auto automatic = figure(true);
-    automatic->size(640, 420);
+    auto two_plots = figure(true);
+    two_plots->size(640, 420);
     subplot(1, 2, 0);
     set_limits();
     plot(x, c);
@@ -92,7 +92,7 @@ void save_pictures(const std::string &dir) {
     title("axis(automatic)");
     page_pictures::readable();
     page_pictures::axes_top();
-    automatic->save(dir + "/automatic-limits.svg");
+    two_plots->save(dir + "/automatic-limits.svg");
 }
 
 int main() {

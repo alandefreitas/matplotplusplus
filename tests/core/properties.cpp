@@ -14,7 +14,7 @@ using v2 = std::vector<v1>;
 
 const v1 x = {1, 2, 3};
 const v1 y = {2, 4, 3};
-const v2 Z = {{1, 10, 100}, {1000, 10000, 100000}};
+const v2 powers = {{1, 10, 100}, {1000, 10000, 100000}};
 
 // The commands of one figure
 std::string
@@ -87,16 +87,16 @@ void legends() {
 
 void axes_settings() {
     const auto log_bar = [](axes_handle ax) {
-        ax->imagesc(Z);
+        ax->imagesc(powers);
         ax->color_box(true);
         ax->color_box_log_scale(true);
     };
     check(contains(commands(log_bar), "set logscale cb"), "log color bar");
-    check(!contains(commands([](axes_handle ax) { ax->imagesc(Z); }),
+    check(!contains(commands([](axes_handle ax) { ax->imagesc(powers); }),
                     "set logscale cb"),
           "linear color bar");
     check(contains(commands([](axes_handle ax) {
-                       ax->imagesc(Z);
+                       ax->imagesc(powers);
                        ax->color_box(false);
                        ax->color_box_range(0, 7);
                    }),
@@ -158,7 +158,7 @@ void objects() {
               !contains(hidden, "hidden"),
           "hidden objects", hidden);
     check(contains(commands([](axes_handle ax) {
-                       ax->surf(Z, Z, Z)->visible(false);
+                       ax->surf(powers, powers, powers)->visible(false);
                    }),
                    "splot 2 with lines"),
           "axes with only a hidden surface");

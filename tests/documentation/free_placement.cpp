@@ -8,7 +8,7 @@ using std::vector;
 
 static const vector<double> x = linspace(0, 100, 1000);
 static const vector<double> y =
-    transform(x, [](double x) { return exp(-x / 20) * sin(x); });
+    transform(x, [](double v) { return exp(-v / 20) * sin(v); });
 
 void one_axes_at_a_position() {
     // --8<-- [start:position]

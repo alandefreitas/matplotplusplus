@@ -196,10 +196,10 @@ int main() {
 
     // Below, the borders of the kept network and of the network now, with the
     // training samples
-    auto left = f->add_axes({0.09f, 0.07f, 0.40f, 0.33f});
-    auto kept_border = plot_regions(left, training);
-    auto right = f->add_axes({0.56f, 0.07f, 0.40f, 0.33f});
-    auto border = plot_regions(right, training);
+    auto kept_axes = f->add_axes({0.09f, 0.07f, 0.40f, 0.33f});
+    auto kept_border = plot_regions(kept_axes, training);
+    auto current_axes = f->add_axes({0.56f, 0.07f, 0.40f, 0.33f});
+    auto border = plot_regions(current_axes, training);
     // --8<-- [end:figure]
 
     // --8<-- [start:update]
@@ -220,8 +220,8 @@ int main() {
         border->z_data(probability_of(net));
 
         top->title("Loss, epoch " + std::to_string(epochs.size()));
-        left->title("Kept: epoch " + std::to_string(best));
-        right->title("Now: epoch " + std::to_string(epochs.size()));
+        kept_axes->title("Kept: epoch " + std::to_string(best));
+        current_axes->title("Now: epoch " + std::to_string(epochs.size()));
         f->draw();
 
         // This network is small and fast, so wait to make the changes

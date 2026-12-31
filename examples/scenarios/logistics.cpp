@@ -179,9 +179,9 @@ int main() {
 
     // Below, its length in thousands of km against the changes tried: the
     // first search on the left, and the whole run, zoomed, on the right
-    auto panel = [&](float left, const std::string &title, double changes,
+    auto panel = [&](float x_origin, const std::string &title, double changes,
                      const std::vector<double> &thousands) {
-        auto ax = f->add_axes({left, 0.08f, 0.34f, 0.21f});
+        auto ax = f->add_axes({x_origin, 0.08f, 0.34f, 0.21f});
         auto line = ax->stairs(zero, zero);
         line->color(blue).line_width(3);
         ax->xlim({0, changes});

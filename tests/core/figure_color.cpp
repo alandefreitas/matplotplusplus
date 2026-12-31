@@ -87,12 +87,12 @@ void check_empty_subplot() {
             t.f->add_subplot(1, subplots, 1)->plot(std::vector<double>{1, 2});
         }
         const std::string commands = t.window();
-        const size_t background = commands.find("set object 1 rectangle");
+        const size_t rectangle = commands.find("set object 1 rectangle");
         const size_t title = commands.find("set label 9999");
         const size_t empty = commands.find("plot 2 with lines");
         const size_t reset = commands.find("    reset", empty);
         const size_t first = commands.find("$data_1_1 << EOD");
-        check(background < empty && title < empty && empty < reset &&
+        check(rectangle < empty && title < empty && empty < reset &&
                   reset < first && first != std::string::npos,
               "empty subplot", commands);
     }

@@ -12,10 +12,10 @@ using std::vector;
 static const vector<double> x = linspace(1, 100, 200);
 // a power of x
 static const vector<double> power =
-    transform(x, [](double x) { return pow(x, 2); });
+    transform(x, [](double v) { return pow(v, 2); });
 // an exponential of x
 static const vector<double> exponential =
-    transform(x, [](double x) { return exp(x / 10); });
+    transform(x, [](double v) { return exp(v / 10); });
 // --8<-- [end:data]
 
 void linear_scales() {

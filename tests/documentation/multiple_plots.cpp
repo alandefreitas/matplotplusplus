@@ -10,9 +10,9 @@ using std::vector;
 
 static const vector<double> x = linspace(0, 2 * pi);
 static const vector<double> sine =
-    transform(x, [](double x) { return sin(x); });
+    transform(x, [](double v) { return sin(v); });
 static const vector<double> cosine =
-    transform(x, [](double x) { return cos(x); });
+    transform(x, [](double v) { return cos(v); });
 
 void replace_the_plot() {
     // --8<-- [start:replace]
