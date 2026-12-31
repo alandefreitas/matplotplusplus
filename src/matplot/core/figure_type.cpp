@@ -721,6 +721,8 @@ namespace matplot {
 
     void figure_type::run_figure_properties_command() {
         run_command("reset");
+        // Draw the visible part of a line whose ends are both out of the axes
+        run_command("set clip two");
         run_terminal_init_command();
         if (children_.empty()) {
             run_command("unset border");

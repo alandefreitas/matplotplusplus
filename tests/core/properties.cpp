@@ -488,6 +488,15 @@ void bar_labels() {
     check(!contains(unlabeled, "set xtics ("), "automatic ticks", unlabeled);
 }
 
+// The part of a line inside the axes shows even if both of its ends are out
+void line_through_axes() {
+    const auto drawn = commands([](axes_handle ax) {
+        ax->plot({0., 10.}, {0., 10.});
+        ax->xlim({4., 6.});
+    });
+    check(contains(drawn, "set clip two"), "line through the axes", drawn);
+}
+
 int main() {
     settings_that_draw();
     colors();
@@ -496,5 +505,6 @@ int main() {
     objects();
     uneven_data();
     bar_labels();
+    line_through_axes();
     return failures;
 }
