@@ -17,15 +17,16 @@
 | `axes_objects/` | The commands and the vertices of each object a plot draws |
 | `layouts/` | The layouts of the graphs |
 | `util/` | Utility functions, such as the image functions and `iota` |
+| `uninstall/` | A test of the script that removes the installed files |
 | `documentation/` | The C++ that the pages include, one file for each page, with the sections between `// --8<-- [start:name]` and `// --8<-- [end:name]` marks |
 | `integration/` | A project that finds the installed library, as a user does |
 | `fetch_content/` | A project that adds the library with `FetchContent` |
 
 ## Build Integration
 
-`tests/CMakeLists.txt` adds the first four directories, and `documentation/` unless `MATPLOTPP_SKIP_DOCUMENTATION_TESTS` is on.
+`tests/CMakeLists.txt` adds the first five directories, and `documentation/` unless `MATPLOTPP_SKIP_DOCUMENTATION_TESTS` is on.
 
-* A test of one of those four directories is a file that its `CMakeLists.txt` names in four lines: `add_executable`, `target_link_libraries`, `maybe_target_pedantic_warnings` and `add_test`. The target is `matplot_<name>_test` and the test is `<name>`.
+* A C++ test of one of these directories is a file that its `CMakeLists.txt` names in four lines: `add_executable`, `target_link_libraries`, `maybe_target_pedantic_warnings` and `add_test`. The target is `matplot_<name>_test` and the test is `<name>`.
 * A test that starts gnuplot adds a fifth line, `set_tests_properties(<name> PROPERTIES ENVIRONMENT "GNUTERM=dumb")`, so gnuplot writes the figure in the terminal instead of opening a window. A test outside `core/` that includes `core/recorder.h` adds `target_include_directories(<target> PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../core)`.
 * A test under `documentation/` needs no line: the `GLOB_RECURSE` of `documentation/CMakeLists.txt` takes every `.cpp` there, and each one becomes the executable `matplot_documentation_<name>_test` and the test `documentation_<name>`. The directory is flat, so two files of two pages cannot share a name.
 * A page includes the file between marks, and the file has to run in the build on its own: it opens no window, it needs no gnuplot, and code that shows, saves or resizes a figure goes in a function that `main` does not call. See [C++ From Tested Files](../project-invariants/documentation.md#code-in-the-pages). The linter example, `check_synergy.py`, is the exception: it has its own `add_test` line.

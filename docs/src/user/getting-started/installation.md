@@ -293,6 +293,48 @@ The `debug` and `release` presets also build the tests and examples, for contrib
 
 If you built without presets, replace `build/dist` with `build`.
 
+#### Separate Folder
+
+A folder that only has Matplot++ is easier to manage, and needs no administrator:
+
+```bash
+cmake --install build/dist --prefix $HOME/matplot
+```
+
+Then set [`matplot_ROOT`](#usage) to that folder. To update Matplot++, delete the folder and install again. To uninstall it, delete the folder.
+
+### Uninstall
+
+If Matplot++ has a [separate folder](#separate-folder), delete that folder. Otherwise, the build directory has the list of the installed files. Keep it, and use it to remove them:
+
+=== "Ubuntu"
+
+    ```bash
+    sudo cmake --build build/dist --target uninstall
+    ```
+
+=== "macOS"
+
+    ```bash
+    sudo cmake --build build/dist --target uninstall
+    ```
+
+=== "Windows"
+
+    ```bash
+    cmake --build build/dist --target uninstall
+    ```
+
+    Run it in a terminal opened as administrator.
+
+Without the build directory, install the same version again and then uninstall it.
+
+!!! warning
+
+    Use this target with caution. It deletes every path in the list of that build directory, even if another version or another package has replaced the file since. For instance, if you install one version, then a newer one from another build directory, and then uninstall the first, the files of the newer one are deleted.
+
+    CMake [does not provide this target by default](https://gitlab.kitware.com/cmake/community/-/wikis/FAQ#can-i-do-make-uninstall-with-cmake), so that it does not remove useful files from the system. Projects that add one, such as [the CMake modules of KDE](https://api.kde.org/ecm/module/ECMUninstallTarget.html), give the same warning.
+
 ## Usage
 
 In your project, find the package and link to the target `Matplot++::matplot`:

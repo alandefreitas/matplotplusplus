@@ -14,7 +14,7 @@
 | Entry in `utils/` | Content |
 | --- | --- |
 | `lint/` | The guards, the `lint.py` that runs them, and `changed_lines.py`, which finds what a branch changed |
-| `cmake/` | The functions of our build, and the modules that find GLAD and the filesystem library |
+| `cmake/` | The functions of our build, the modules that find GLAD and the filesystem library, and the script of the target `uninstall` |
 | `bootstrap/` | The dependencies that `bootstrap.py` builds, in `recipes.json`, and the code that installs them |
 | `generate_examples/` | The program that runs the examples and writes their pictures and thumbnails |
 | `record_gif.py` | The script that records the figure of a program as an animated GIF |

@@ -193,6 +193,16 @@ if (MATPLOTPP_BUILD_INSTALLER)
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/Matplot++ConfigVersion.cmake
             DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/matplot
             RENAME matplot-config-version.cmake)
+
+    # CMake has no command to remove what it installed
+    if (MASTER_PROJECT AND NOT TARGET uninstall)
+        add_custom_target(uninstall
+                COMMAND ${CMAKE_COMMAND}
+                -DMANIFEST=${CMAKE_BINARY_DIR}/install_manifest.txt
+                -P ${CMAKE_CURRENT_SOURCE_DIR}/utils/cmake/uninstall.cmake
+                COMMENT "Removing the installed files"
+                VERBATIM)
+    endif ()
 endif ()
 
 #######################################################
