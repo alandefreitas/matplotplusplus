@@ -26,10 +26,6 @@ Matplot++ is developed on [GitHub](https://github.com/alandefreitas/matplotplusp
 
     There is no paper or DOI, so [cite the repository](citation.md).
 
-- :material-scale-balance: **You ship it in your product**
-
-    The library is MIT, and some bundled files have [their own terms](license.md).
-
 - :material-source-pull: **You want to write the change yourself**
 
     See how people [become contributors](contributing.md).

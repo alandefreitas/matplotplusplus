@@ -115,25 +115,25 @@ The C++ graphics library for data visualization
 
     [Install the library](user/getting-started/installation.md), then draw your [first plot](user/getting-started/basic-usage.md).
 
-- :material-briefcase-search: **You have a problem in your field**
+- :material-swap-horizontal: **You come from Matplotlib or Matlab**
 
-    Follow an example in [finance](user/advanced-scenarios/finance.md), [data analysis](user/common-scenarios/data-analysis.md), or [robotics](user/advanced-scenarios/robotics.md).
+    Compare the [same calls side by side](user/getting-started/migration-notes.md#coming-from-matplotlib-or-matlab).
 
 - :material-image-search: **You know the picture you want**
 
     Find it in the [gallery](gallery/index.md) and copy its code.
 
-- :material-palette: **You are preparing a plot for a paper**
+- :material-chart-scatter-plot: **You have data and no plot in mind**
 
-    Set the [titles](user/appearance/titles-and-labels.md) and [colors](user/appearance/colors.md), then [save the file](user/figures/figure-files.md).
+    Match the data to a plot in [Plot Types](user/data/plot-types.md).
 
-- :material-source-pull: **You want to change the library**
+- :material-briefcase-search: **You have a problem in your field**
 
-    Pick a [type of contribution](contributor/getting-started/contribution-types.md), then follow the [Quickstart](contributor/getting-started/quickstart.md).
+    Follow an example in [finance](user/advanced-scenarios/finance.md), [data analysis](user/common-scenarios/data-analysis.md), or [robotics](user/advanced-scenarios/robotics.md).
 
-- :material-message-text: **You already use Matplot++**
+- :material-book-open-variant: **You already use the library**
 
-    Tell us about it in a short [usage experience form](https://github.com/alandefreitas/matplotplusplus/issues/new?template=usage-experience.yml).
+    Look up a function in the [API reference](reference/index.md).
 
 </div>
 

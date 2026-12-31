@@ -365,14 +365,6 @@ If you like this project, give it a star.
 
     Follow a search for [portfolios](../advanced-scenarios/finance.md), a [robot filter](../advanced-scenarios/robotics.md), or a [study with many runs](../advanced-scenarios/scientific-research.md).
 
-- :material-application-cog: **Your program needs the plot inside it**
-
-    Update [figures inside an application](../figures/drawing-modes.md#figures-inside-an-application), or check the [limits for your own window](../backends.md#what-people-ask-for).
-
-- :material-monitor-off: **Your plot window does not open**
-
-    Find your symptom under [Missing Window](basic-usage.md#missing-window).
-
 </div>
 
 </div>

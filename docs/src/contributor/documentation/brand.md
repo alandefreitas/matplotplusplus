@@ -46,7 +46,7 @@ Blue, orange and purple are default colors of the plots. The page stays white an
 
 ## End of a Page
 
-The `next-steps` element closes a guide page. A reader who sees its blue rule and contour lines knows that the page is over, and picks a way by their own case. The [end of this page](#next-steps) is a real one.
+The `next-steps` element closes a guide page. A reader who sees its contour lines knows that the page is over, and picks a way by their own case. The [end of this page](#next-steps) is a real one.
 
 ```markdown
 <div class="next-steps" markdown>
@@ -69,6 +69,7 @@ The `next-steps` element closes a guide page. A reader who sees its blue rule an
 | Heading | `Next Steps`, a level 2 section at the very end of the page |
 | Bold text | The situation of the reader, not the title of a page |
 | Sentence | One short sentence, with 1 to 3 links |
+| Choice | Only situations that are likely for a reader of that page. A reader who just installed the library does not want to change it yet |
 | Icon | One `:material-...:` icon that fits the situation |
 
 - Add one only where a reader has different ways to go. A list of the pages near this one is not a reason.

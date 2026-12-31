@@ -477,8 +477,7 @@
   isolation: isolate;
   margin: 3.2rem 0 1rem;
   padding: 0 0.8rem 0.8rem;
-  border: 1px solid var(--brand-line);
-  border-top: 0.2rem solid var(--md-typeset-a-color);
+  border-top: 1px solid var(--brand-line);
 }
 .md-typeset .next-steps::before {
   position: absolute;
@@ -486,11 +485,10 @@
   inset: 0;
   content: "";
   background: url(../img/contour.svg) center / cover;
-  opacity: 0.17;
+  opacity: 0.1;
 }
 .md-typeset .next-steps > h2 {
   margin: 1rem 0 0;
-  font-size: 1.4rem;
 }
 .md-typeset .next-steps .grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -498,7 +496,7 @@
 }
 .md-typeset .next-steps .grid.cards > ul > li {
   position: relative;
-  padding: 0.8rem 0.8rem 0.8rem 3rem;
+  padding: 0.8rem 0.8rem 0.8rem 2.6rem;
   border: 1px solid var(--brand-line);
   border-radius: 0.2rem;
   background-color: var(--md-default-bg-color);
@@ -513,16 +511,12 @@
 .md-typeset .next-steps li > p + p {
   margin-top: 0.3rem;
 }
-.md-typeset .next-steps li > p > strong {
-  color: var(--brand-ink);
-  line-height: 1.35;
-}
 .md-typeset .next-steps li .twemoji {
   position: absolute;
   top: 0.8rem;
   left: 0.8rem;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.1rem;
+  height: 1.1rem;
   color: var(--md-typeset-a-color);
 }
 .md-typeset .next-steps li .twemoji svg {
@@ -542,7 +536,7 @@
 }
 /* The home page has no sidebar, so there the sheet spans the window, as its other bands do */
 .md-typeset:has(.home-intro) .next-steps {
-  padding: 0 0 0.8rem;
+  padding: 1rem 0 0.8rem;
   border: 0;
 }
 .md-typeset:has(.home-intro) .next-steps::before {
@@ -551,9 +545,9 @@
 .md-typeset:has(.home-intro) .next-steps::after {
   position: absolute;
   inset: 0 calc(50% - 50vw) auto;
-  height: 0.2rem;
+  height: 1px;
   content: "";
-  background-color: var(--md-typeset-a-color);
+  background-color: var(--brand-line);
 }
 /* The boxes that name the check of an invariant, in the blue of the first plus */
 :root {
