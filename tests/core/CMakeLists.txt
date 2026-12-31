@@ -56,6 +56,17 @@ target_link_libraries(matplot_tick_settings_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_tick_settings_test)
 add_test(NAME tick_settings COMMAND matplot_tick_settings_test)
 
+add_executable(matplot_saving_test saving.cpp)
+target_link_libraries(matplot_saving_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_saving_test)
+add_test(NAME saving COMMAND matplot_saving_test)
+set_tests_properties(saving PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
+add_executable(matplot_properties_test properties.cpp)
+target_link_libraries(matplot_properties_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_properties_test)
+add_test(NAME properties COMMAND matplot_properties_test)
+
 # On Windows, CreateProcess also looks for gnuplot out of the PATH
 if (UNIX)
     add_executable(matplot_without_gnuplot_test without_gnuplot.cpp)

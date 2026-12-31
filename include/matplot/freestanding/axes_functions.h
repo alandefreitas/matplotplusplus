@@ -1292,6 +1292,55 @@ namespace matplot {
     legend_handle legend(std::vector<axes_object_handle> objs,
                          const std::vector<std::string> &names);
 
+    /** Set one legend name on given axes
+
+        Without this function, a single name is read as `true`, which
+        shows the legend without the name.
+
+        @param ax Axes that receive the legend
+        @param name Legend entry
+        @return Handle to the legend
+    */
+    template <std::size_t N>
+    legend_handle legend(axes_handle ax, const char (&name)[N]) {
+        return legend(ax, std::vector<std::string>{name});
+    }
+
+    /** Set one legend name on the current axes
+
+        @param name Legend entry
+        @return Handle to the legend
+    */
+    template <std::size_t N> legend_handle legend(const char (&name)[N]) {
+        return legend(std::vector<std::string>{name});
+    }
+
+    /** Set the legend names from texts in braces on given axes
+
+        Without this function, a single name in braces is read as
+        `true`.
+
+        @param ax Axes that receive the legend
+        @param names Legend entries in the order of the plotted objects
+        @return Handle to the legend
+    */
+    template <typename T,
+              typename = std::enable_if_t<std::is_same_v<T, const char *>>>
+    legend_handle legend(axes_handle ax, std::initializer_list<T> names) {
+        return legend(ax, std::vector<std::string>(names.begin(), names.end()));
+    }
+
+    /** Set the legend names from texts in braces on the current axes
+
+        @param names Legend entries in the order of the plotted objects
+        @return Handle to the legend
+    */
+    template <typename T,
+              typename = std::enable_if_t<std::is_same_v<T, const char *>>>
+    legend_handle legend(std::initializer_list<T> names) {
+        return legend(gca(), names);
+    }
+
     // Hackfix for a compiler bug in MSVC
     namespace {
         /** Set the legend names from text on given axes

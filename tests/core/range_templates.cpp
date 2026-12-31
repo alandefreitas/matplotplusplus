@@ -46,6 +46,10 @@ int main() {
     // numbers in braces are the explode values and strings are the labels
     check(ax->pie(s, {0, 0, 0}) != nullptr, "pie with explode in braces");
     check(ax->pie(s, {"x", "y", "z"}) != nullptr, "pie with labels in braces");
+    // two strings in braces are labels, not a pair of iterators
+    check(ax->pie(v, {"x", "y"}) != nullptr, "pie with two labels");
+    check(ax->pie(v, {0, 0}) != nullptr, "pie with two explode values");
+    check(ax->pie({1., 2.}, {"x", "y"}) != nullptr, "pie with only braces");
     ax->wordcloud(words, s);
     check(ax->pie(s, words) != nullptr, "pie with labels");
     ax->wordcloud("a b c d", words, " ", 10, s);
@@ -65,6 +69,22 @@ int main() {
 
     scatter(s, s);
     pie(s, words);
+    pie(v, {0, 1});
+    pie(v, {"x", "y"});
+    pie(v, {0, 1}, {"x", "y"});
+    pie(ax, v, {0, 1});
+    pie(ax, v, {"x", "y"});
+    const auto product = [](double a, double b) { return a * b; };
+    fcontour(product, {-1., 1., -1., 1.});
+    fcontour(ax, product, {-1., 1., -1., 1.});
+
+    // text is not a list of numbers
+    static_assert(!is_iterable_value_v<std::vector<std::string>>);
+    static_assert(!is_iterable_iterable_v<std::vector<std::string>>);
+    static_assert(!is_iterable_value_v<std::wstring>);
+    static_assert(!is_iterable_value_v<std::u16string>);
+    static_assert(is_iterable_value_v<std::vector<double>>);
+    static_assert(is_iterable_iterable_v<std::vector<std::vector<double>>>);
     wordcloud("a b c d", words, " ", 10, s);
     surfc(ss, ss, ss);
     graph(edges);

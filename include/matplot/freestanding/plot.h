@@ -901,6 +901,89 @@ namespace matplot {
         return ax->pie(std::forward<Args>(args)...);
     }
 
+    /** Draw a pie chart with lists in braces in the current axes
+
+        @param x Size of each slice
+        @param explode Offset factor for each slice; empty for no explosion
+        @param labels Text after each slice; missing labels show the
+        percentage of the slice
+        @return Handle to the new circles object
+    */
+    inline circles_handle pie(const std::vector<double> &x,
+                              const std::vector<double> &explode,
+                              const std::vector<std::string> &labels = {}) {
+        return gca()->pie(x, explode, labels);
+    }
+
+    /** Draw a pie chart with a list of labels in the current axes
+
+        @param x Size of each slice
+        @param labels Text after each slice; missing labels show the
+        percentage of the slice
+        @return Handle to the new circles object
+    */
+    inline circles_handle pie(const std::vector<double> &x,
+                              const std::vector<std::string> &labels) {
+        return gca()->pie(x, labels);
+    }
+
+    /** Draw a pie chart with labels in braces in the current axes
+
+        @param x Size of each slice
+        @param labels Text after each slice; missing labels show the
+        percentage of the slice
+        @return Handle to the new circles object
+    */
+    template <class T,
+              class = std::enable_if_t<std::is_same_v<T, const char *>>>
+    circles_handle pie(const std::vector<double> &x,
+                       std::initializer_list<T> labels) {
+        return gca()->pie(x, labels);
+    }
+
+    /** Draw a pie chart with lists in braces in a given axes
+
+        @param ax Axes where the slices are added
+        @param x Size of each slice
+        @param explode Offset factor for each slice; empty for no explosion
+        @param labels Text after each slice; missing labels show the
+        percentage of the slice
+        @return Handle to the new circles object
+    */
+    inline circles_handle pie(axes_handle ax, const std::vector<double> &x,
+                              const std::vector<double> &explode,
+                              const std::vector<std::string> &labels = {}) {
+        return ax->pie(x, explode, labels);
+    }
+
+    /** Draw a pie chart with a list of labels in a given axes
+
+        @param ax Axes where the slices are added
+        @param x Size of each slice
+        @param labels Text after each slice; missing labels show the
+        percentage of the slice
+        @return Handle to the new circles object
+    */
+    inline circles_handle pie(axes_handle ax, const std::vector<double> &x,
+                              const std::vector<std::string> &labels) {
+        return ax->pie(x, labels);
+    }
+
+    /** Draw a pie chart with labels in braces in a given axes
+
+        @param ax Axes where the slices are added
+        @param x Size of each slice
+        @param labels Text after each slice; missing labels show the
+        percentage of the slice
+        @return Handle to the new circles object
+    */
+    template <class T,
+              class = std::enable_if_t<std::is_same_v<T, const char *>>>
+    circles_handle pie(axes_handle ax, const std::vector<double> &x,
+                       std::initializer_list<T> labels) {
+        return ax->pie(x, labels);
+    }
+
     /** Draw a matrix of scatter plots in the current figure
 
         Calls the matching plotmatrix function of the current figure. Each
@@ -1644,7 +1727,7 @@ namespace matplot {
     */
     inline contours_handle fcontour(axes_type::fcontour_function_type fn,
                                     const std::array<double, 4> &xy_range,
-                                    std::vector<double> levels,
+                                    std::vector<double> levels = {},
                                     std::string_view line_spec = "") {
         return gca()->fcontour(fn, xy_range, levels, line_spec);
     }
@@ -1680,7 +1763,7 @@ namespace matplot {
     inline contours_handle fcontour(axes_handle ax,
                                     axes_type::fcontour_function_type fn,
                                     const std::array<double, 4> &xy_range,
-                                    std::vector<double> levels,
+                                    std::vector<double> levels = {},
                                     std::string_view line_spec = "") {
         return ax->fcontour(fn, xy_range, levels, line_spec);
     }

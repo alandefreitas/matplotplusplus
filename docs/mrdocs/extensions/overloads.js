@@ -42,6 +42,7 @@ const written = {
     "matplot::nexttile": "Add a tile to the tiled layout of the current figure",
     "matplot::num2str": "Text from a number",
     "matplot::peaks": "Values of the MATLAB peaks function, an example surface",
+    "matplot::pie": "Draw a pie chart",
     "matplot::plot": "Draw line plots",
     "matplot::pol2cart": "Cartesian coordinates from polar coordinates",
     "matplot::rand": "Random values from a uniform distribution",

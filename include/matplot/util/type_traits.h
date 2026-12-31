@@ -55,12 +55,55 @@ namespace matplot {
     constexpr bool has_iterable_value_type_v =
         has_iterable_value_type<C>::value;
 
+    /** Whether a type is text of any character type
+
+        @tparam C Type to check, such as `std::string` or `std::wstring_view`
+    */
+    template <typename C, typename = void> struct is_text : std::false_type {};
+
+    /** Whether a type is text: the types with the traits of a string
+
+        @tparam C Type to check
+    */
+    template <typename C>
+    struct is_text<C, std::void_t<typename C::traits_type, decltype(C::npos)>>
+        : std::true_type {};
+
+    /** The type of the values of a container
+
+        @tparam C Type of the container
+    */
+    template <typename C, typename = void> struct value_type_of {
+        /** No type, because the container has no value type */
+        using type = void;
+    };
+
+    /** The type of the values of a container with a value type
+
+        @tparam C Type of the container
+    */
+    template <typename C>
+    struct value_type_of<C, std::void_t<typename C::value_type>> {
+        /** Type of the values */
+        using type = typename C::value_type;
+    };
+
+    /** Whether a type is text or a list of text, not a list of numbers
+
+        @tparam C Type to check, such as `std::vector<std::string>`
+    */
+    template <typename C>
+    constexpr bool is_text_or_texts_v =
+        is_text<C>::value || std::is_convertible_v<C, std::string_view> ||
+        is_text<typename value_type_of<C>::type>::value ||
+        std::is_convertible_v<typename value_type_of<C>::type, const char *>;
+
     // Something like std::vector<double>, but not a string, such as a line spec
     template <class C>
     struct is_iterable_value
         : public std::integral_constant<
               bool, is_iterable_v<C> && !has_iterable_value_type_v<C> &&
-                        !std::is_convertible_v<C, std::string_view>> {};
+                        !is_text_or_texts_v<C>> {};
 
     template <typename C>
     constexpr bool is_iterable_value_v = is_iterable_value<C>::value;
@@ -69,7 +112,8 @@ namespace matplot {
     template <class C>
     struct is_iterable_iterable
         : public std::integral_constant<
-              bool, is_iterable_v<C> && has_iterable_value_type_v<C>> {};
+              bool, is_iterable_v<C> && has_iterable_value_type_v<C> &&
+                        !is_text_or_texts_v<C>> {};
 
     template <typename C>
     constexpr bool is_iterable_iterable_v = is_iterable_iterable<C>::value;

@@ -1,0 +1,233 @@
+#include "recorder.h"
+#include <cmath>
+#include <functional>
+#include <memory>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using namespace matplot;
+using v1 = std::vector<double>;
+using v2 = std::vector<v1>;
+
+const v1 x = {1, 2, 3};
+const v1 y = {2, 4, 3};
+const v2 Z = {{1, 10, 100}, {1000, 10000, 100000}};
+
+// The commands of one figure
+std::string commands(const std::function<void(axes_handle)> &setup) {
+    auto f = figure(true);
+    auto r = std::make_shared<recorder>();
+    f->backend(r);
+    setup(f->current_axes());
+    r->commands.clear();
+    f->draw();
+    return r->commands;
+}
+
+// The number after a text, such as "set rmargin at screen "
+double number_after(const std::string &text, const std::string &before) {
+    const size_t at = text.find(before);
+    return at == std::string::npos ? std::nan("")
+                                   : std::stod(text.substr(at + before.size()));
+}
+
+template <class F> bool is_invalid(const F &call) {
+    try {
+        call();
+    } catch (const std::invalid_argument &) {
+        return true;
+    }
+    return false;
+}
+
+void colors() {
+    check(is_invalid([] { to_array("gren"); }), "a wrong color name");
+    check(is_invalid([] { to_array("#12"); }), "a wrong hex color");
+    for (int i = 0; i < 256; ++i) {
+        const color_array color = {0.f, i / 255.f, 0.f, 0.f};
+        const std::string text = to_string(color);
+        check(to_string(to_array(text)) == text, "the same color again", text);
+    }
+    auto f = figure(true);
+    f->color("#DBE7F3");
+    check(std::lround(f->color()[3] * 255) == 0xF3, "hex figure color");
+}
+
+void legends() {
+    const auto rmargin = [](bool inside, legend::horizontal_alignment where) {
+        const auto drawn = commands([&](axes_handle ax) {
+            ax->plot(x, y);
+            auto l = ::matplot::legend(ax, {"one"});
+            l->inside(inside);
+            l->horizontal_location(where);
+        });
+        return number_after(drawn, "set rmargin at screen ");
+    };
+    using side = legend::horizontal_alignment;
+    check(rmargin(false, side::right) < rmargin(true, side::right),
+          "room for a legend at the right");
+    check(rmargin(false, side::left) == rmargin(true, side::left),
+          "no room at the right for a legend at the left");
+
+    // One name is not a boolean
+    auto f = figure(true);
+    auto ax = f->current_axes();
+    ax->plot(x, y);
+    check(::matplot::legend(ax, {"one"})->strings().size() == 1, "{name}");
+    check(::matplot::legend({"one"})->strings().size() == 1, "current {name}");
+    check(::matplot::legend(ax, "two")->strings().front() == "two", "name");
+    check(::matplot::legend("two")->strings().size() == 1, "current name");
+    check(::matplot::legend({})->strings().empty(), "no names");
+    check(!::matplot::legend(false)->visible(), "hidden legend");
+}
+
+void axes_settings() {
+    const auto log_bar = [](axes_handle ax) {
+        ax->imagesc(Z);
+        ax->color_box(true);
+        ax->color_box_log_scale(true);
+    };
+    check(contains(commands(log_bar), "set logscale cb"), "log color bar");
+    check(!contains(commands([](axes_handle ax) { ax->imagesc(Z); }),
+                    "set logscale cb"),
+          "linear color bar");
+    check(contains(commands([](axes_handle ax) {
+                       ax->imagesc(Z);
+                       ax->color_box(false);
+                       ax->color_box_range(0, 7);
+                   }),
+                   "set cbrange [0.000000:7.000000]"),
+          "color range without a color bar");
+
+    // The grid of a log scale, after a draw with it
+    const std::string no_grid = commands([](axes_handle ax) {
+        ax->loglog(x, y);
+        ax->grid(true);
+        ax->draw();
+        ax->grid(false);
+    });
+    check(!contains(no_grid, "set grid mxtics"), "no minor grid", no_grid);
+
+    // A unit has the same length in both axes, also under a figure title
+    for (const bool title : {false, true}) {
+        const std::string circle = commands([&](axes_handle ax) {
+            ax->plot(v1{-1, 0, 1, 0}, v1{0, 1, 0, -1});
+            ax->axis(equal);
+            if (title) {
+                ax->parent()->title("Title");
+            }
+        });
+        const double width =
+            560 * (number_after(circle, "set rmargin at screen ") -
+                   number_after(circle, "set lmargin at screen "));
+        const double height =
+            420 * (number_after(circle, "set tmargin at screen ") -
+                   number_after(circle, "set bmargin at screen "));
+        const double x_length = -2 * number_after(circle, "set xrange [");
+        const double y_length = -2 * number_after(circle, "set yrange [");
+        check(std::abs(width / x_length - height / y_length) < 1.,
+              "round circle",
+              std::to_string(width / x_length) + " and " +
+                  std::to_string(height / y_length));
+    }
+
+    // Limits after axis(equal) stay
+    check(contains(commands([](axes_handle ax) {
+                       ax->plot(x, y);
+                       ax->axis(equal);
+                       ax->xlim({5, 8});
+                   }),
+                   "set xrange [5.000000:8.000000]"),
+          "limits after axis(equal)");
+}
+
+void objects() {
+    // Hidden objects leave the plot, and the other ones stay
+    const std::string hidden = commands([](axes_handle ax) {
+        ax->hold(true);
+        ax->bar(y)->visible(false);
+        ax->plot(x, y);
+        ax->hist(y)->visible(false);
+        ax->text(1, 2, "hidden")->visible(false);
+    });
+    check(contains(hidden, "with line ") && !contains(hidden, "with boxes") &&
+              !contains(hidden, "hidden"),
+          "hidden objects", hidden);
+    check(contains(commands([](axes_handle ax) {
+                       ax->surf(Z, Z, Z)->visible(false);
+                   }),
+                   "splot 2 with lines"),
+          "axes with only a hidden surface");
+
+    // Markers without a point type in gnuplot
+    const auto marker = [](const std::string &spec) {
+        return commands([&](axes_handle ax) { ax->plot(x, y, spec); });
+    };
+    check(contains(marker("->"), "\"▷\""), "right triangle", marker("->"));
+    check(contains(marker("-<f"), "\"◀\""), "filled left triangle",
+          marker("-<f"));
+    check(contains(marker("h"), "\"✡\""), "hexagram", marker("h"));
+    check(contains(commands([](axes_handle ax) {
+                       auto l = ax->plot(x, y);
+                       l->line_spec().marker_style(
+                           line_spec::marker_style::custom);
+                       l->line_spec().custom_marker("@");
+                   }),
+                   "\"@\""),
+          "custom marker");
+
+    check(contains(commands([](axes_handle ax) {
+                       ax->bar(y)->edge_style(line_spec("--"));
+                   }),
+                   "dashtype '--'"),
+          "dashed edges of bars");
+
+    // A missing value leaves a gap in the area
+    const std::string gap =
+        commands([](axes_handle ax) { ax->area(x, v1{1, std::nan(""), 2}); });
+    check(!contains(gap, "nan"), "area with a missing value", gap);
+
+    // A line spec from another object still redraws its new owner
+    auto f = figure(false);
+    auto r = std::make_shared<recorder>();
+    f->backend(r);
+    auto ax = f->current_axes();
+    ax->hold(true);
+    auto a = ax->plot(x, y);
+    auto b = ax->plot(y, x);
+    a->line_spec(b->line_spec());
+    r->commands.clear();
+    a->line_spec().line_width(7);
+    check(contains(r->commands, "linewidth 7"), "redraw after a copy");
+}
+
+void uneven_data() {
+    const v2 uneven = {{1, 2}, {}};
+    const v2 even = {{1, 2}, {1, 2}};
+    auto ax = figure(true)->current_axes();
+    check(is_invalid([&] { ax->contour(even, even, uneven); }), "contour");
+    check(is_invalid([&] { ax->surf(even, even, uneven); }), "surf");
+    check(is_invalid([&] {
+              commands([&](axes_handle a) { a->parallelplot(uneven); });
+          }),
+          "parallelplot");
+    check(is_invalid([&] {
+              commands([&](axes_handle a) { a->hist(v1{1, 2}, v1{1}); });
+          }),
+          "one bin edge");
+    check(is_invalid([&] {
+              commands([&](axes_handle a) { a->hist(v1{})->values({1, 2}); });
+          }),
+          "histogram values without edges");
+}
+
+int main() {
+    colors();
+    legends();
+    axes_settings();
+    objects();
+    uneven_data();
+    return failures;
+}
