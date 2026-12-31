@@ -1,4 +1,5 @@
 // The code of docs/src/user/figures/drawing-modes.md
+#include <chrono>
 #include <matplot/matplot.h>
 #include <string>
 #include <vector>
@@ -33,6 +34,20 @@ class my_application {
     axes_handle ax_;
 };
 // --8<-- [end:application]
+
+// --8<-- [start:rate-limit]
+// Draws a change only if the last drawing was more than a second ago. A change
+// that comes sooner stays pending for a later call
+void draw_sometimes(axes_handle ax, bool &changed) {
+    using clock = std::chrono::steady_clock;
+    static auto last = clock::now() - std::chrono::seconds(2);
+    if (changed && clock::now() - last > std::chrono::seconds(1)) {
+        last = clock::now();
+        ax->draw();
+        changed = false;
+    }
+}
+// --8<-- [end:rate-limit]
 
 // Not called by main: these open a window and wait for the user
 
@@ -71,6 +86,8 @@ int main() {
     f->backend(std::make_shared<silent_backend>());
     my_application app(f->current_axes());
     app.show_data(y);
+    bool changed = true;
+    draw_sometimes(f->current_axes(), changed);
     if (f->current_axes()->children().empty()) {
         std::cerr << "The application did not plot" << std::endl;
         return 1;

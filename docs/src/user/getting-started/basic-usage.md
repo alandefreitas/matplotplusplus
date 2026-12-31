@@ -113,4 +113,4 @@ More in [Plot Updates](../data/plot-updates.md).
 
 * Choose how to call the library, and when it draws: [Functions and Objects](../figures/functions-and-objects.md) and [Drawing Modes](../figures/drawing-modes.md).
 * Find the plot for your data: [Plot Types](../data/plot-types.md) or the [gallery](../../gallery/index.md).
-* See it solve a problem like yours: [Robotics](../common-scenarios/robotics.md), [Data Analysis](../common-scenarios/data-analysis.md), [Finance](../common-scenarios/finance.md), or [another scenario](index.md).
+* See it solve a problem like yours: [Robotics](../advanced-scenarios/robotics.md), [Data Analysis](../common-scenarios/data-analysis.md), [Finance](../advanced-scenarios/finance.md), or [another scenario](index.md).

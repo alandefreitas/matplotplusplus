@@ -914,15 +914,18 @@ nav:
       - Basic Usage: user/getting-started/basic-usage.md
       - Migration Notes: user/getting-started/migration-notes.md
     - Common Scenarios:
-      - Robotics: user/common-scenarios/robotics.md
-      - Simulation: user/common-scenarios/simulation.md
-      - Scientific Research: user/common-scenarios/scientific-research.md
-      - Data Analysis: user/common-scenarios/data-analysis.md
-      - Machine Learning: user/common-scenarios/machine-learning.md
-      - Embedded Systems: user/common-scenarios/embedded-systems.md
       - Benchmarks: user/common-scenarios/benchmarks.md
-      - Finance: user/common-scenarios/finance.md
-      - Logistics: user/common-scenarios/logistics.md
+      - Simulation: user/common-scenarios/simulation.md
+      - Data Analysis: user/common-scenarios/data-analysis.md
+    - Advanced Scenarios:
+      - Finance: user/advanced-scenarios/finance.md
+      - Scientific Research: user/advanced-scenarios/scientific-research.md
+      - Robotics: user/advanced-scenarios/robotics.md
+      - Machine Learning: user/advanced-scenarios/machine-learning.md
+      - Embedded Systems: user/advanced-scenarios/embedded-systems.md
+      - Games: user/advanced-scenarios/games.md
+      - Signal Processing: user/advanced-scenarios/signal-processing.md
+      - Logistics: user/advanced-scenarios/logistics.md
     - Figures:
       - First Figure: user/figures/first-figure.md
       - Functions and Objects: user/figures/functions-and-objects.md

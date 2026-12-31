@@ -66,7 +66,7 @@ The links come from `docs/extensions/reference_links.py`. The names of our refer
 
 ## Animated Pictures
 
-The pages of the common scenarios show a GIF of a program while it runs. `utils/record_gif.py` makes it from the program as it is, with no window on the screen. It needs gnuplot and ffmpeg, on Linux or macOS.
+The pages of the common and advanced scenarios show a GIF of a program while it runs. `utils/record_gif.py` makes it from the program as it is, with no window on the screen. It needs gnuplot and ffmpeg, on Linux or macOS.
 
 Build the examples with `-D MATPLOTPP_BUILD_EXAMPLES=ON`, then:
 

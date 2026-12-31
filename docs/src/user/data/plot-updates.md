@@ -47,7 +47,7 @@ To change the data of a plot that already exists, keep the handle that `plot` re
 
 ### A Route on a Map
 
-The [Logistics](../common-scenarios/logistics.md#plan-a-trip-across-the-americas) scenario draws a route through many cities on a map, and draws it again when its search finds a better one. The whole program is also in the gallery, as [Trip across the Americas](../../gallery/geography/geoplot/trip-across-the-americas.md).
+The gallery program [Trip across the Americas](../../gallery/geography/geoplot/trip-across-the-americas.md) draws a route through many cities on a map, and draws it again when its search finds a better one. The [Logistics](../advanced-scenarios/logistics.md) scenario updates a route on a map in the same way.
 
 * A program that clears the subplot and creates the plots again every time it draws repeats work. For instance, it recalculates the same limits of the map every time.
 * If the program keeps a handle to a plot, and not only to the subplot, it can create the plots once and then only change their data.

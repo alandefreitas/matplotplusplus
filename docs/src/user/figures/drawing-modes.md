@@ -71,7 +71,9 @@ The library architecture allows tighter integration with GUIs with the developme
 If your program changes a plot many times a second, call `draw()` only when there is something new to show and the last drawing was long enough ago. In this function, long enough is more than a second:
 
 ```cpp
---8<-- "tests/documentation/scenarios/logistics.cpp:draw-if-improvement"
+--8<-- "tests/documentation/drawing_modes.cpp:rate-limit"
 ```
 
-It comes from [Logistics](../common-scenarios/logistics.md), a whole program that draws a route while it searches for a shorter one.
+A change that it skips stays pending, so call `draw()` once more when your work ends.
+
+[Logistics](../advanced-scenarios/logistics.md) is a whole program that draws a route while it searches for a shorter one.

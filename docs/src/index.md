@@ -115,7 +115,7 @@ The C++ graphics library for data visualization
 
 - :material-lightbulb-on: **See it solve a problem like yours**
 
-    Follow an example in [robotics](user/common-scenarios/robotics.md), [data analysis](user/common-scenarios/data-analysis.md), [finance](user/common-scenarios/finance.md), or [another field](user/getting-started/index.md).
+    Follow an example in [robotics](user/advanced-scenarios/robotics.md), [data analysis](user/common-scenarios/data-analysis.md), [finance](user/advanced-scenarios/finance.md), or [another field](user/getting-started/index.md).
 
 - :material-image-search: **Plots by Picture**
 
