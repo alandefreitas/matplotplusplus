@@ -84,6 +84,34 @@ std::vector<std::string> stacked_blocks(const v2 &Y) {
     return bar_blocks([&](matplot::axes_handle ax) { ax->barstacked(Y); });
 }
 
+// The values of the bars of each data block, without the positions, which
+// depend on the number of series
+std::vector<std::string> block_values(
+    const std::function<void(matplot::axes_handle)> &call) {
+    std::vector<std::string> values;
+    for (const std::string &block : bar_blocks(call)) {
+        std::string current;
+        size_t begin = 0;
+        while (begin < block.size()) {
+            const size_t end = block.find('\n', begin);
+            const std::vector<std::string> fields =
+                columns(block.substr(begin, end - begin));
+            if (!fields.empty()) {
+                current += fields.back() + "\n";
+            }
+            if (end == std::string::npos) {
+                break;
+            }
+            begin = end + 1;
+        }
+        if (!current.empty()) {
+            current.pop_back();
+        }
+        values.emplace_back(current);
+    }
+    return values;
+}
+
 // A bar chart with one position only reads no position outside of that
 // position, however wide the bar is
 void check_bar_single_position() {
@@ -177,11 +205,36 @@ void check_barstacked_missing_value() {
           values.empty() ? "" : values[0]);
 }
 
+// A bar chart with an empty first row draws the bars of the rows with values
+void check_bar_empty_first_row() {
+    const v1 x = {1, 2};
+    const v2 Y = {{}, {1, 2}};
+    const std::vector<std::string> with_positions =
+        block_values([&](matplot::axes_handle ax) { ax->bar(x, Y); });
+    const std::vector<std::string> without_positions =
+        block_values([&](matplot::axes_handle ax) { ax->bar(Y); });
+    check(with_positions.size() == 1, "bar with an empty first row: the bars",
+          std::to_string(with_positions.size()));
+    if (with_positions.size() == 1) {
+        check(with_positions[0] == "1\n2",
+              "bar with an empty first row: the values of the bars",
+              with_positions[0]);
+    }
+    check(with_positions == without_positions,
+          "bar with an empty first row: the positions change no value",
+          without_positions.empty() ? "" : without_positions[0]);
+    auto f = matplot::figure(true);
+    const double xmax = f->current_axes()->bar(Y)->xmax();
+    check(xmax == 3., "bar with an empty first row: the range of the bars",
+          std::to_string(xmax));
+}
+
 int main() {
     check_bar_single_position();
     check_barstacked_more_series();
     check_barstacked_empty_first_row();
     check_barstacked_mixed_signs();
     check_barstacked_missing_value();
+    check_bar_empty_first_row();
     return failures;
 }

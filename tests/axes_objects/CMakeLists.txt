@@ -10,6 +10,14 @@ maybe_target_pedantic_warnings(matplot_line_vertices_test)
 add_test(NAME line_vertices COMMAND matplot_line_vertices_test)
 set_tests_properties(line_vertices PROPERTIES ENVIRONMENT "GNUTERM=dumb")
 
+add_executable(matplot_empty_data_test empty_data.cpp)
+target_link_libraries(matplot_empty_data_test PRIVATE matplot)
+target_include_directories(matplot_empty_data_test
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../core)
+maybe_target_pedantic_warnings(matplot_empty_data_test)
+add_test(NAME empty_data COMMAND matplot_empty_data_test)
+set_tests_properties(empty_data PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
 add_executable(matplot_bar_values_test bar_values.cpp)
 target_link_libraries(matplot_bar_values_test PRIVATE matplot)
 target_include_directories(matplot_bar_values_test

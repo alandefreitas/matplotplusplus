@@ -51,6 +51,10 @@ namespace matplot {
             face_color_ = parent_->get_color_and_bump();
             user_face_color_ = true;
         }
+        if (x_.empty() || y_.empty()) {
+            // there is no data to plot, and no error
+            return {};
+        }
         std::string str = " '-' with circles linecolor ";
         str += color_.empty() ? "\"" + to_string(face_color_) + "\""
                               : " variable ";

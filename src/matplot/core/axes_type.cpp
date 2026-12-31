@@ -6,6 +6,7 @@
 #include <cmath>
 #include <iomanip>
 #include <memory>
+#include <numeric>
 #include <sstream>
 
 #include <matplot/core/axes_object.h>
@@ -111,6 +112,21 @@ namespace matplot {
                 }
             }
             return result;
+        }
+
+        // The length of one arrow of a vector field along one of its
+        // dimensions: the smallest difference between two coordinates, or the
+        // largest value of the field when all the coordinates are the same.
+        double step(std::vector<double> x, const std::vector<double> &u) {
+            std::sort(x.begin(), x.end());
+            x.erase(std::unique(x.begin(), x.end()), x.end());
+            if (x.size() < 2) {
+                // the field spans the coordinates it has, and none are left
+                return u.empty() ? 0. : *std::max_element(u.begin(), u.end());
+            }
+            std::vector<double> differences(x.size());
+            std::adjacent_difference(x.begin(), x.end(), differences.begin());
+            return *std::min_element(differences.begin() + 1, differences.end());
         }
 
         // The values of each series of a stacked bar chart: each series goes
@@ -1079,6 +1095,14 @@ namespace matplot {
         for (const auto &child : children_) {
             plot_strings.push_back(child->plot_string());
         }
+        // An object without data has no plot string: it leaves the command and
+        // the legend to the objects that have data
+        std::vector<size_t> plotted;
+        for (size_t i = 0; i < plot_strings.size(); ++i) {
+            if (!plot_strings[i].empty()) {
+                plotted.emplace_back(i);
+            }
+        }
 
         // Send the data first, in datablocks named after the subplot, so the
         // names are unique in the figure and the next draw reuses them
@@ -1092,7 +1116,7 @@ namespace matplot {
         bool last_is_inline = false;
         std::vector<std::string> inline_data;
         bool first = true;
-        for (size_t i = 0; i < children_.size(); ++i) {
+        for (const size_t i : plotted) {
             std::string data = children_[i]->data_string();
             std::vector<std::string_view> blocks;
             const bool complete = split_data_blocks(data, blocks);
@@ -1160,14 +1184,20 @@ namespace matplot {
             if (ok) {
                 auto legend_it = legend_->begin();
                 auto legend_end = legend_->end();
-                for (auto child_it = children_.begin();
-                     child_it != children_.end(); ++child_it) {
+                for (size_t i = 0; i < children_.size(); ++i) {
+                    const auto &child = children_[i];
                     const bool no_legend = legend_it == legend_end &&
-                                           (*child_it)->display_name().empty();
+                                           child->display_name().empty();
                     if (no_legend) {
                         continue;
                     }
-                    const auto &child = *child_it;
+                    // An object without data keeps its title and its color, so
+                    // it only leaves the command when it has no title
+                    const std::string entry =
+                        child->legend_string(legend_it, legend_end);
+                    if (entry.empty()) {
+                        continue;
+                    }
                     if (!first) {
                         plot_command += ", ";
                     } else {
@@ -1175,19 +1205,21 @@ namespace matplot {
                     }
                     // https://stackoverflow.com/a/60624922/2983585
                     // http://gnuplot.sourceforge.net/demo_svg_5.5/custom_key.html
-                    plot_command += child->legend_string(legend_it, legend_end);
+                    plot_command += entry;
                 }
             }
         }
 
-        if (plot_command != "plot ") {
+        if (plotted.empty()) {
+            // No object has data to plot, and gnuplot has no axes for a
+            // command that only has legend entries
+            run_empty_plot_command();
+        } else {
             run_command(plot_command);
             // inline data would have to be sent again with the command
             if (parent_->backend_->output().empty() && inline_data.empty()) {
                 plot_command_ = plot_command;
             }
-        } else {
-            run_empty_plot_command();
         }
 
         for (const std::string &data : inline_data) {
@@ -2676,6 +2708,10 @@ namespace matplot {
     std::vector<line_handle>
     axes_type::rgbplot(const std::vector<std::vector<double>> &map) {
         axes_silencer s{this};
+        if (map.empty() || map[0].empty()) {
+            // there are no color components to plot, and no error
+            return {};
+        }
         // Process data
         auto rgb = transpose(map);
         auto r = plot(rgb[0], "r-");
@@ -3280,6 +3316,10 @@ namespace matplot {
                           histogram::binning_algorithm algorithm,
                           enum bin_scatter_style scatter_style,
                           enum histogram::normalization normalization_alg) {
+        if (x.empty() || y.empty()) {
+            // there are no bins to count, and no error
+            return this->scatter(x, y);
+        }
         auto [min_x, max_x] = std::minmax_element(x.begin(), x.end());
         auto x_edges =
             histogram::histogram_edges(x, *min_x, *max_x, algorithm, false);
@@ -3307,6 +3347,10 @@ namespace matplot {
                           const std::vector<double> &y, size_t nbins_x,
                           size_t nbins_y, enum bin_scatter_style scatter_style,
                           enum histogram::normalization normalization_alg) {
+        if (x.empty() || y.empty()) {
+            // there are no bins to count, and no error
+            return this->scatter(x, y);
+        }
         auto [minx, maxx] = std::minmax_element(x.begin(), x.end());
         double xrange = *maxx - *minx;
         auto x_edges =
@@ -3431,12 +3475,16 @@ namespace matplot {
         this->emplace_object(pcolor);
 
         auto [h, w] = size(m);
-        this->ylim({1, static_cast<double>(h + 1)});
-        this->y_axis().tick_values(
-            iota(static_cast<double>(1), static_cast<double>(h)));
-        this->xlim({1, static_cast<double>(w + 1)});
-        this->x_axis().tick_values(
-            iota(static_cast<double>(1), static_cast<double>(w)));
+        if (h > 0) {
+            this->ylim({1, static_cast<double>(h + 1)});
+            this->y_axis().tick_values(
+                iota(static_cast<double>(1), static_cast<double>(h)));
+        }
+        if (w > 0) {
+            this->xlim({1, static_cast<double>(w + 1)});
+            this->x_axis().tick_values(
+                iota(static_cast<double>(1), static_cast<double>(w)));
+        }
         this->y_axis().reverse(false);
         this->box(true);
         this->grid(true);
@@ -3460,7 +3508,7 @@ namespace matplot {
         l->line_colors(colors);
         this->colormap(palette::paired());
         this->emplace_object(l);
-        if (children_.size() == 1) {
+        if (children_.size() == 1 && !X.empty()) {
             xlim({0.5, static_cast<double>(X.size()) + 0.5});
             ylim({0.0, 1.});
             this->y_axis_.visible(false);
@@ -3507,18 +3555,20 @@ namespace matplot {
         // set angles
         std::vector<double> start_angle(x.size(), 0);
         std::vector<double> end_angle(x.size(), 360);
-        start_angle[0] = 90;
-        for (size_t i = 0; i < x.size() - 1; ++i) {
-            end_angle[i] = start_angle[i] + (x[i] / pie_total_x) * 360;
-            while (end_angle[i] > 360) {
-                end_angle[i] -= 360;
+        if (!x.empty()) {
+            start_angle[0] = 90;
+            for (size_t i = 0; i < x.size() - 1; ++i) {
+                end_angle[i] = start_angle[i] + (x[i] / pie_total_x) * 360;
+                while (end_angle[i] > 360) {
+                    end_angle[i] -= 360;
+                }
+                start_angle[i + 1] = end_angle[i];
             }
-            start_angle[i + 1] = end_angle[i];
-        }
-        end_angle[x.size() - 1] =
-            real_total_x >= 1.0 ? 90 : (real_total_x * 360) + 90;
-        while (end_angle[x.size() - 1] > 360) {
-            end_angle[x.size() - 1] -= 360;
+            end_angle[x.size() - 1] =
+                real_total_x >= 1.0 ? 90 : (real_total_x * 360) + 90;
+            while (end_angle[x.size() - 1] > 360) {
+                end_angle[x.size() - 1] -= 360;
+            }
         }
 
         // pie colors
@@ -3776,6 +3826,8 @@ namespace matplot {
                       const std::vector<std::string> &names, double p_threshold,
                       size_t item_threshold) {
         axes_silencer temp_silencer_{this};
+        // a second y axis and its range come from the values of the bars
+        const bool has_data = !y.empty();
         std::vector<size_t> rankings(y.size());
         rank_elements(y.begin(), y.end(), rankings.begin(),
                       std::greater<double>());
@@ -3810,8 +3862,10 @@ namespace matplot {
         // plot line
         line_handle l = plot(cummulative_y);
         l->line_width(1.);
-        this->y2_axis_.visible(true);
-        l->use_y2(true);
+        if (has_data) {
+            this->y2_axis_.visible(true);
+            l->use_y2(true);
+        }
 
         // plot bars
         bool p2 = this->next_plot_replace();
@@ -3821,18 +3875,24 @@ namespace matplot {
         this->next_plot_replace(p2);
 
         // set range
-        this->y_axis().limits({0, total_y});
+        if (has_data) {
+            this->y_axis().limits({0, total_y});
+        }
 
         // set ticks
         this->x_axis().tick_values(
             iota(1., static_cast<double>(largest_y.size())));
         this->x_axis().ticklabels(x_ticklabels);
-        this->x_axis().limits({0.5, double(x_ticklabels.size()) + 0.5});
+        if (has_data) {
+            this->x_axis().limits({0.5, double(x_ticklabels.size()) + 0.5});
+        }
 
         // set y2 axis
-        this->y2_axis().visible(true);
-        this->y2_axis().limits({0, inf});
-        this->y2_axis().tick_label_format("%g%%");
+        if (has_data) {
+            this->y2_axis().visible(true);
+            this->y2_axis().limits({0, inf});
+            this->y2_axis().tick_label_format("%g%%");
+        }
 
         this->box(true);
 
@@ -3989,6 +4049,10 @@ namespace matplot {
                                           const std::vector<double> &longitude,
                                           const std::vector<double> &weights) {
         axes_silencer temp_silencer_{this};
+        if (latitude.empty() || longitude.empty()) {
+            // there are no points to bin, and no error
+            return this->plot(latitude, longitude);
+        }
         bool p2 = this->next_plot_replace();
 
         // create map if we need
@@ -4760,29 +4824,12 @@ namespace matplot {
                                      std::string_view line_spec) {
         axes_silencer temp_silencer_{this};
 
-        auto x_copy = x;
-        std::sort(x_copy.begin(), x_copy.end());
-        x_copy.resize(std::distance(x_copy.begin(),
-                                    std::unique(x_copy.begin(), x_copy.end())));
-        std::vector<double> x_diff(x_copy.size());
-        std::adjacent_difference(x_copy.begin(), x_copy.end(), x_diff.begin());
-        auto xdiffmin = std::min_element(x_diff.begin() + 1, x_diff.end());
-        double u_max = *std::max_element(u.begin(), u.end());
-        double x_max = xdiffmin != x_diff.end() ? *xdiffmin : u_max;
-
-        auto y_copy = y;
-        std::sort(y_copy.begin(), y_copy.end());
-        y_copy.resize(std::distance(y_copy.begin(),
-                                    std::unique(y_copy.begin(), y_copy.end())));
-        std::vector<double> y_diff(y_copy.size());
-        std::adjacent_difference(y_copy.begin(), y_copy.end(), y_diff.begin());
-        auto ydiffmin = std::min_element(y_diff.begin() + 1, y_diff.end());
-        double v_max = *std::max_element(v.begin(), v.end());
-        double y_max = ydiffmin != y_diff.end() ? *ydiffmin : v_max;
+        const double x_max = step(x, u);
+        const double y_max = step(y, v);
 
         // scale u, v with same ratio to retain direction
         double mag_max = 1;
-        for (size_t i = 0; i < u.size(); ++i) {
+        for (size_t i = 0; i < u.size() && i < v.size(); ++i) {
             double mag = sqrt(u[i] * u[i] + v[i] * v[i]);
             mag_max = mag > mag_max ? mag : mag_max;
         }
@@ -4847,39 +4894,13 @@ namespace matplot {
         std::string_view line_spec) {
         axes_silencer temp_silencer_{this};
 
-        auto x_copy = x;
-        std::sort(x_copy.begin(), x_copy.end());
-        x_copy.resize(std::distance(x_copy.begin(),
-                                    std::unique(x_copy.begin(), x_copy.end())));
-        std::vector<double> x_diff(x_copy.size());
-        std::adjacent_difference(x_copy.begin(), x_copy.end(), x_diff.begin());
-        auto xdiffmin = std::min_element(x_diff.begin() + 1, x_diff.end());
-        double u_max = *std::max_element(u.begin(), u.end());
-        double x_max = xdiffmin != x_diff.end() ? *xdiffmin : u_max;
-
-        auto y_copy = y;
-        std::sort(y_copy.begin(), y_copy.end());
-        y_copy.resize(std::distance(y_copy.begin(),
-                                    std::unique(y_copy.begin(), y_copy.end())));
-        std::vector<double> y_diff(y_copy.size());
-        std::adjacent_difference(y_copy.begin(), y_copy.end(), y_diff.begin());
-        auto ydiffmin = std::min_element(y_diff.begin() + 1, y_diff.end());
-        double v_max = *std::max_element(v.begin(), v.end());
-        double y_max = ydiffmin != y_diff.end() ? *ydiffmin : v_max;
-
-        auto z_copy = z;
-        std::sort(z_copy.begin(), z_copy.end());
-        z_copy.resize(std::distance(z_copy.begin(),
-                                    std::unique(z_copy.begin(), z_copy.end())));
-        std::vector<double> z_diff(z_copy.size());
-        std::adjacent_difference(z_copy.begin(), z_copy.end(), z_diff.begin());
-        auto zdiffmin = std::min_element(z_diff.begin() + 1, z_diff.end());
-        double w_max = *std::max_element(w.begin(), w.end());
-        double z_max = zdiffmin != z_diff.end() ? *zdiffmin : w_max;
+        const double x_max = step(x, u);
+        const double y_max = step(y, v);
+        const double z_max = step(z, w);
 
         // scale u, v, w with same ratio to retain direction
         double mag_max = 1;
-        for (size_t i = 0; i < u.size(); ++i) {
+        for (size_t i = 0; i < u.size() && i < v.size() && i < w.size(); ++i) {
             double mag = sqrt(u[i] * u[i] + v[i] * v[i] + w[i] * w[i]);
             mag_max = mag > mag_max ? mag : mag_max;
         }

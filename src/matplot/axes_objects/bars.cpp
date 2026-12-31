@@ -9,6 +9,8 @@
 #include <matplot/util/common.h>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
 
     bars::bars(class axes_type *parent) : axes_object(parent) {}
@@ -19,7 +21,7 @@ namespace matplot {
     bars::bars(class axes_type *parent,
                const std::vector<std::vector<double>> &Y)
         : axes_object(parent), ys_(Y) {
-        if (parent_->children().empty()) {
+        if (internal::has_values(ys_) && parent_->children().empty()) {
             parent_->x_axis().limits({0, double(ys_[0].size() + 1)});
             if (ys_[0].size() <= 15) {
                 parent_->x_axis().tick_values(
@@ -27,12 +29,7 @@ namespace matplot {
             }
         }
         if (parent_->y_axis().limits_mode_auto()) {
-            double min_min = ys_[0][0];
-            for (size_t i = 0; i < ys_.size(); ++i) {
-                min_min = std::min(
-                    min_min, *std::min_element(ys_[i].begin(), ys_[i].end()));
-            }
-            if (min_min > 0) {
+            if (internal::matrix_min(ys_, 0.) > 0) {
                 parent_->y_axis().limits({ymin(), inf});
             }
         }
@@ -46,7 +43,8 @@ namespace matplot {
     bars::bars(class axes_type *parent, const std::vector<double> &x,
                const std::vector<std::vector<double>> &Y)
         : axes_object(parent), x_(x), ys_(Y) {
-        if (parent_->children().empty()) {
+        if (!x_.empty() && internal::has_values(ys_) &&
+            parent_->children().empty()) {
             const double min_x_diff = x_minimum_difference();
             parent_->x_axis().limits(
                 {x.front() - min_x_diff, x.back() + min_x_diff});
@@ -55,12 +53,7 @@ namespace matplot {
             }
         }
         if (parent_->y_axis().limits_mode_auto()) {
-            double min_min = ys_[0][0];
-            for (size_t i = 0; i < ys_.size(); ++i) {
-                min_min = std::min(
-                    min_min, *std::min_element(ys_[i].begin(), ys_[i].end()));
-            }
-            if (min_min > 0) {
+            if (internal::matrix_min(ys_, 0.) > 0) {
                 parent_->y_axis().limits({ymin(), inf});
             }
         }
@@ -69,16 +62,26 @@ namespace matplot {
 
     std::string bars::plot_string() {
         maybe_update_face_colors();
+        if (!internal::has_any_values(ys_)) {
+            // there is no data to plot, and no error
+            return {};
+        }
         std::string res;
+        bool first = true;
         for (size_t i = 0; i < ys_.size(); ++i) {
+            if (ys_[i].empty()) {
+                // a series without values has no bars to plot
+                continue;
+            }
+            if (!first) {
+                res += ", ";
+            }
+            first = false;
             res += " '-' with boxes linewidth " + num2str(line_width_) +
                    " fillstyle transparent solid 1.0 border rgb '" +
                    to_string(edge_color_) + "'";
 
             res += " fillcolor '" + to_string(face_colors_[i]) + "'";
-            if (i != ys_.size() - 1) {
-                res += ", ";
-            }
         }
         return res;
     }
@@ -142,6 +145,10 @@ namespace matplot {
         double m = x_minimum_difference();
         double cw = cluster_width();
         for (size_t bar_group = 0; bar_group < ys_.size(); ++bar_group) {
+            if (ys_[bar_group].empty()) {
+                // a series without values sends no data block
+                continue;
+            }
             for (size_t i = 0; i < ys_[bar_group].size(); ++i) {
                 // <box center>    <box height>    <box width>
                 ss << "    " << x_end_point(bar_group, i) << " "
@@ -157,9 +164,12 @@ namespace matplot {
     double bars::xmax() {
         if (!x_.empty()) {
             return *std::max_element(x_.begin(), x_.end());
-        } else {
-            return static_cast<double>(ys_[0].size() + 1);
         }
+        // an empty series has no positions of its own
+        const auto row = std::find_if(ys_.begin(), ys_.end(),
+                                      [](const auto &y) { return !y.empty(); });
+        return row != ys_.end() ? static_cast<double>(row->size() + 1)
+                                : axes_object::xmax();
     }
 
     double bars::xmin() {
@@ -171,21 +181,11 @@ namespace matplot {
     }
 
     double bars::ymax() {
-        double max_max = ys_[0][0];
-        for (size_t i = 0; i < ys_.size(); ++i) {
-            max_max = std::max(max_max,
-                               *std::max_element(ys_[i].begin(), ys_[i].end()));
-        }
-        return max_max;
+        return internal::matrix_max(ys_, axes_object::ymax());
     }
 
     double bars::ymin() {
-        double min_min = ys_[0][0];
-        for (size_t i = 0; i < ys_.size(); ++i) {
-            min_min = std::min(min_min,
-                               *std::min_element(ys_[i].begin(), ys_[i].end()));
-        }
-        return std::min(min_min, 0.);
+        return std::min(internal::matrix_min(ys_, axes_object::ymin()), 0.);
     }
 
     enum axes_object::axes_category bars::axes_category() {

@@ -126,7 +126,7 @@ namespace matplot {
 
     std::vector<double> iota(double d1, double step, double d2) {
         vector_1d r;
-        r.reserve(static_cast<size_t>((d2 - d1) / step));
+        r.reserve(static_cast<size_t>(std::max(0., (d2 - d1) / step)));
         for (double i = d1; i <= d2; i += step) {
             r.emplace_back(i);
         }
@@ -699,7 +699,10 @@ namespace matplot {
             return image_channels_t{};
         }
         auto [h, w] = size(A[0]);
-        return imresize(A, static_cast<size_t>(h * scale), static_cast<size_t>(w * scale), m);
+        // an image has no negative size
+        scale = std::max(0., scale);
+        return imresize(A, static_cast<size_t>(h * scale),
+                        static_cast<size_t>(w * scale), m);
     }
 
     void imwrite(const image_channels_t &A, const std::string &filename) {

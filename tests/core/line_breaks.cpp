@@ -1,31 +1,7 @@
 #include <iostream>
 #include <matplot/matplot.h>
 
-int failures = 0;
-
-void check(bool ok, const std::string &name, const std::string &result) {
-    if (!ok) {
-        ++failures;
-        std::cerr << name << ": " << result << "\n";
-    }
-}
-
-// Records the commands, with a terminal that has a window title. Nothing is
-// sent to gnuplot.
-class recorder : public matplot::backend::backend_interface {
-  public:
-    bool consumes_gnuplot_commands() override { return true; }
-    const std::string &output_format() override { return terminal_; }
-    void run_command(const std::string &command) override {
-        commands += command + "\n";
-    }
-    void include_comment(const std::string &) override {}
-    bool render_data() override { return true; }
-    std::string commands;
-
-  private:
-    std::string terminal_{"qt"};
-};
+#include "recorder.h"
 
 // A line break in a text is written as \n, so it does not break the command
 void check_escape() {

@@ -25,6 +25,10 @@ namespace matplot {
 
     std::string box_chart::plot_string() {
         maybe_update_face_color();
+        if (y_data_.empty()) {
+            // there is no data to plot, and no error
+            return {};
+        }
         maybe_complete_groups();
         std::vector<double> unique_groups = unique(x_data_);
         if (unique_groups.empty()) {

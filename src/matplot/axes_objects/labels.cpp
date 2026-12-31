@@ -47,6 +47,10 @@ namespace matplot {
     }
 
     std::string labels::plot_string() {
+        if (labels_.empty()) {
+            // there is no text to plot, and no error
+            return {};
+        }
         std::string res = " '-' with labels";
         switch (alignment_) {
         case alignment::left:

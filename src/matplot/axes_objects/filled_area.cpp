@@ -47,6 +47,10 @@ namespace matplot {
     std::string filled_area::plot_string() {
         // we get the fill color and not the line spec from the xlim
         maybe_update_face_color();
+        if (y_data_.empty()) {
+            // there is no data to plot, and no error
+            return {};
+        }
 
         // plot fill curve
         std::string res = "'-' with filledcurve linecolor rgb \"" +

@@ -55,6 +55,10 @@ namespace matplot {
     std::string network::plot_string() {
         maybe_update_line_spec();
         maybe_update_graph_layout();
+        if (x_data_.empty()) {
+            // there is no graph to plot, and no error
+            return {};
+        }
 
         std::string res;
         bool first = true;

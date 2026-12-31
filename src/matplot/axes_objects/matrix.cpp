@@ -100,6 +100,10 @@ namespace matplot {
     }
 
     std::string matrix::plot_string() {
+        if (!has_values()) {
+            // there is no image to plot, and no error
+            return {};
+        }
         std::string res = "'-' with";
         if (!has_alpha()) {
             if (matrices_.size() < 3) {
@@ -319,13 +323,23 @@ namespace matplot {
                                     : matrix_data_string();
     }
 
-    double matrix::xmax() { return (x_ + w_ - 1) + x_width() / 2; }
+    double matrix::xmax() {
+        return has_values() ? (x_ + w_ - 1) + x_width() / 2
+                            : axes_object::xmax();
+    }
 
-    double matrix::xmin() { return x_ - x_width() / 2; }
+    double matrix::xmin() {
+        return has_values() ? x_ - x_width() / 2 : axes_object::xmin();
+    }
 
-    double matrix::ymax() { return (y_ + h_ - 1) + y_width() / 2; }
+    double matrix::ymax() {
+        return has_values() ? (y_ + h_ - 1) + y_width() / 2
+                            : axes_object::ymax();
+    }
 
-    double matrix::ymin() { return y_ - y_width() / 2; }
+    double matrix::ymin() {
+        return has_values() ? y_ - y_width() / 2 : axes_object::ymin();
+    }
 
     enum axes_object::axes_category matrix::axes_category() {
         return axes_object::axes_category::two_dimensional;

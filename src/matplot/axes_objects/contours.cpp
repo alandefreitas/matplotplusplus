@@ -14,6 +14,8 @@
 #include <sstream>
 #include <unordered_set>
 
+#include "internal.h"
+
 namespace matplot {
     contours::contours(class axes_type *parent, const vector_2d &X,
                        const vector_2d &Y, const vector_2d &Z,
@@ -21,9 +23,11 @@ namespace matplot {
         : axes_object(parent), line_spec_(this, line_spec), X_data_(X),
           Y_data_(Y), Z_data_(Z) {
         initialize_preprocessed_data();
-        contour_generator_ =
-            QuadContourGenerator(X_data_, Y_data_, Z_data_, _corner_mask,
-                                 static_cast<long>(nchunk_));
+        if (internal::has_values(Z_data_)) {
+            contour_generator_ =
+                QuadContourGenerator(X_data_, Y_data_, Z_data_, _corner_mask,
+                                     static_cast<long>(nchunk_));
+        }
     }
 
     contours::contours(class axes_type *parent, const vector_2d &Z,
@@ -31,9 +35,11 @@ namespace matplot {
         : axes_object(parent), line_spec_(this, line_spec), Z_data_(Z) {
         automatic_xy_ = true;
         initialize_preprocessed_data();
-        contour_generator_ =
-            QuadContourGenerator(X_data_, Y_data_, Z_data_, _corner_mask,
-                                 static_cast<long>(nchunk_));
+        if (internal::has_values(Z_data_)) {
+            contour_generator_ =
+                QuadContourGenerator(X_data_, Y_data_, Z_data_, _corner_mask,
+                                     static_cast<long>(nchunk_));
+        }
     }
 
     std::string contours::set_variables_string() {
@@ -42,6 +48,10 @@ namespace matplot {
     }
 
     std::string contours::plot_string() {
+        if (!internal::has_values(Z_data_)) {
+            // there is no data to plot, and no error
+            return {};
+        }
         make_sure_data_is_preprocessed();
         // double zmax_ = zmax();
         // double zmin_ = zmin();
@@ -260,7 +270,7 @@ namespace matplot {
     }
 
     void contours::maybe_update_grid() {
-        if (!grid_changed_ || Z_data_.empty()) {
+        if (!grid_changed_ || !internal::has_values(Z_data_)) {
             return;
         }
         if (automatic_xy_) {
@@ -502,6 +512,9 @@ namespace matplot {
     }
 
     std::string contours::legend_string(std::string_view title) {
+        if (levels_.empty()) {
+            return {};
+        }
         auto [min_level_it, max_level_it] =
             std::minmax_element(levels_.begin(), levels_.end());
         double zmax = *max_level_it;
@@ -1257,43 +1270,19 @@ namespace matplot {
     bool contours::requires_colormap() { return true; }
 
     double contours::xmax() {
-        double m = X_data_[0][0];
-        for (size_t i = 0; i < X_data_.size(); ++i) {
-            for (size_t j = 0; j < X_data_[i].size(); ++j) {
-                m = std::max(m, X_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_max(X_data_, axes_object::xmax());
     }
 
     double contours::xmin() {
-        double m = X_data_[0][0];
-        for (size_t i = 0; i < X_data_.size(); ++i) {
-            for (size_t j = 0; j < X_data_[i].size(); ++j) {
-                m = std::min(m, X_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_min(X_data_, axes_object::xmin());
     }
 
     double contours::ymax() {
-        double m = Y_data_[0][0];
-        for (size_t i = 0; i < Y_data_.size(); ++i) {
-            for (size_t j = 0; j < Y_data_[i].size(); ++j) {
-                m = std::max(m, Y_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_max(Y_data_, axes_object::ymax());
     }
 
     double contours::ymin() {
-        double m = Y_data_[0][0];
-        for (size_t i = 0; i < Y_data_.size(); ++i) {
-            for (size_t j = 0; j < Y_data_[i].size(); ++j) {
-                m = std::min(m, Y_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_min(Y_data_, axes_object::ymin());
     }
 
     enum axes_object::axes_category contours::axes_category() {
@@ -1642,6 +1631,17 @@ namespace matplot {
     }
 
     void contours::initialize_preprocessed_data() {
+        if (!internal::has_values(Z_data_)) {
+            zmin_ = NaN;
+            zmax_ = NaN;
+            if (internal::has_values(X_data_) ||
+                internal::has_values(Y_data_)) {
+                // A grid without values is a mistake of the caller, not an
+                // empty contour plot
+                check_xyz();
+            }
+            return;
+        }
         if (X_data_.empty() || Y_data_.empty()) {
             initialize_x_y();
         } else {

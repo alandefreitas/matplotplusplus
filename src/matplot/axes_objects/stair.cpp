@@ -39,6 +39,10 @@ namespace matplot {
 
     std::string stair::plot_string() {
         line::maybe_update_line_spec();
+        if (y_data_.empty()) {
+            // there is no data to plot, and no error
+            return {};
+        }
         std::string res;
         bool first = true;
         for (const auto &style : styles_to_plot()) {

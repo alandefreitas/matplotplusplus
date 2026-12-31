@@ -78,6 +78,10 @@ namespace matplot {
     }
 
     std::string parallel_lines::plot_string() {
+        if (data_.empty() || data_[0].empty()) {
+            // there is no data to plot, and no error
+            return {};
+        }
         maybe_update_line_spec();
         /*
          * The ideal would be to use "with parallel",

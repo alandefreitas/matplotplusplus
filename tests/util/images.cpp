@@ -42,6 +42,8 @@ void check_resize() {
     check(taller.size() == 3 && taller[0].size() == 64 &&
               taller[0][0].size() == 24,
           "resize to another shape");
+    check(matplot::imresize(image, -1.) == matplot::imresize(image, 0.),
+          "resize to a negative size");
 }
 
 int main() {

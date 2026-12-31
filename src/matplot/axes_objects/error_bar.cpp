@@ -42,6 +42,10 @@ namespace matplot {
     std::string error_bar::plot_string() {
         // the color might come from the axes, so set it before the bars use it
         maybe_update_line_spec();
+        if (y_data_.empty()) {
+            // there is no data to plot, and no error
+            return {};
+        }
         const auto &bar_color = line_spec_.has_line() || line_spec_.user_color()
                                     ? line_spec_.color()
                                     : line_spec_.marker_color();

@@ -884,6 +884,11 @@ namespace matplot {
                             const std::vector<std::vector<double>> &Y,
                             std::string_view line_spec,
                             bool histogram_on_diagonals) {
+        if (X.empty() || Y.empty()) {
+            // there is no matrix of plots to draw, and no error
+            return {};
+        }
+
         bool p = this->quiet_mode();
         this->quiet_mode(true);
 
@@ -901,6 +906,10 @@ namespace matplot {
         std::vector<double> X_min(X.size());
         std::vector<double> X_max(X.size());
         for (size_t i = 0; i < X.size(); ++i) {
+            if (X[i].empty()) {
+                // a column without values has no range of its own
+                continue;
+            }
             auto [xmin_it, xmax_it] =
                 std::minmax_element(X[i].begin(), X[i].end());
             X_min[i] = *xmin_it;
@@ -909,6 +918,10 @@ namespace matplot {
         std::vector<double> Y_min(Y.size());
         std::vector<double> Y_max(Y.size());
         for (size_t i = 0; i < Y.size(); ++i) {
+            if (Y[i].empty()) {
+                // a row without values has no range of its own
+                continue;
+            }
             auto [ymin_it, ymax_it] =
                 std::minmax_element(Y[i].begin(), Y[i].end());
             Y_min[i] = *ymin_it;
@@ -926,15 +939,21 @@ namespace matplot {
                     S[i][j] = s;
                     s->line_style(line_spec);
                     // set limits
-                    axs[i][j]->x_axis().limits({X_min[j], X_max[j]});
-                    axs[i][j]->y_axis().limits({Y_min[i], Y_max[i]});
+                    if (!X[j].empty()) {
+                        axs[i][j]->x_axis().limits({X_min[j], X_max[j]});
+                    }
+                    if (!Y[i].empty()) {
+                        axs[i][j]->y_axis().limits({Y_min[i], Y_max[i]});
+                    }
                 } else {
                     histogram_handle h = axs[i][j]->hist(X[i]);
                     H[i] = h;
                     // set limits
                     // we let the Y axis be defined automatically because
                     // it is in a different range from the other Y axes
-                    axs[i][j]->x_axis().limits({X_min[i], X_max[i]});
+                    if (!X[i].empty()) {
+                        axs[i][j]->x_axis().limits({X_min[i], X_max[i]});
+                    }
                 }
                 if (i != n_rows - 1) {
                     axs[i][j]->xticks({});
@@ -972,12 +991,19 @@ namespace matplot {
         if (histogram_on_diagonals) {
             for (size_t i = 0; i < std::min(n_rows, n_cols); ++i) {
                 const std::vector<double> edges = H[i]->bin_edges();
+                if (edges.empty()) {
+                    // a histogram without values has no bins to extend the
+                    // range with
+                    continue;
+                }
                 X_min[i] = std::min(X_min[i], edges.front());
                 X_max[i] = std::max(X_max[i], edges.back());
             }
             for (size_t i = 0; i < n_rows; ++i) {
                 for (size_t j = 0; j < n_cols; ++j) {
-                    axs[i][j]->x_axis().limits({X_min[j], X_max[j]});
+                    if (!X[j].empty()) {
+                        axs[i][j]->x_axis().limits({X_min[j], X_max[j]});
+                    }
                 }
             }
         }

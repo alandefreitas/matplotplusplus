@@ -45,6 +45,12 @@ target_link_libraries(matplot_redraw_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_redraw_test)
 add_test(NAME redraw COMMAND matplot_redraw_test)
 
+add_executable(matplot_empty_series_test empty_series.cpp)
+target_link_libraries(matplot_empty_series_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_empty_series_test)
+add_test(NAME empty_series COMMAND matplot_empty_series_test)
+set_tests_properties(empty_series PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
 # On Windows, CreateProcess also looks for gnuplot out of the PATH
 if (UNIX)
     add_executable(matplot_without_gnuplot_test without_gnuplot.cpp)

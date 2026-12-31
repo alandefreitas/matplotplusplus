@@ -11,6 +11,17 @@
 
 namespace matplot {
 
+    namespace {
+        // round_polar_max() is undefined for an empty or null range
+        double polar_max(const std::vector<double> &values) {
+            const double max_value = values.empty()
+                                         ? 0.
+                                         : *std::max_element(values.begin(),
+                                                             values.end());
+            return max_value > 0. ? round_polar_max(max_value) : 1.;
+        }
+    } // namespace
+
     histogram::histogram(class axes_type *parent) : axes_object(parent) {
         if (parent_->y_axis().limits_mode_auto()) {
             parent_->y_axis().limits({0, inf});
@@ -54,6 +65,11 @@ namespace matplot {
 
     std::string histogram::plot_string() {
         maybe_update_face_color();
+        make_sure_data_is_preprocessed();
+        if (values_.empty()) {
+            // there is no data to plot, and no error
+            return {};
+        }
         std::stringstream ss;
         ss.precision(10);
         ss << std::fixed;
@@ -146,42 +162,46 @@ namespace matplot {
 
     double histogram::xmax() {
         make_sure_data_is_preprocessed();
-        if (!is_polar()) {
-            return *std::max_element(bin_edges_.begin(), bin_edges_.end());
-        } else {
-            return round_polar_max(
-                *std::max_element(values_.begin(), values_.end()));
+        if (is_polar()) {
+            return polar_max(values_);
         }
+        if (bin_edges_.empty()) {
+            return axes_object::xmax();
+        }
+        return *std::max_element(bin_edges_.begin(), bin_edges_.end());
     }
 
     double histogram::xmin() {
         make_sure_data_is_preprocessed();
-        if (!is_polar()) {
-            return *std::min_element(bin_edges_.begin(), bin_edges_.end());
-        } else {
-            return -round_polar_max(
-                *std::max_element(values_.begin(), values_.end()));
+        if (is_polar()) {
+            return -polar_max(values_);
         }
+        if (bin_edges_.empty()) {
+            return axes_object::xmin();
+        }
+        return *std::min_element(bin_edges_.begin(), bin_edges_.end());
     }
 
     double histogram::ymax() {
         make_sure_data_is_preprocessed();
-        if (!is_polar()) {
-            return *std::max_element(values_.begin(), values_.end());
-        } else {
-            return round_polar_max(
-                *std::max_element(values_.begin(), values_.end()));
+        if (is_polar()) {
+            return polar_max(values_);
         }
+        if (values_.empty()) {
+            return axes_object::ymax();
+        }
+        return *std::max_element(values_.begin(), values_.end());
     }
 
     double histogram::ymin() {
         make_sure_data_is_preprocessed();
-        if (!is_polar()) {
-            return *std::min_element(values_.begin(), values_.end());
-        } else {
-            return -round_polar_max(
-                *std::max_element(values_.begin(), values_.end()));
+        if (is_polar()) {
+            return -polar_max(values_);
         }
+        if (values_.empty()) {
+            return axes_object::ymin();
+        }
+        return *std::min_element(values_.begin(), values_.end());
     }
 
     enum axes_object::axes_category histogram::axes_category() {
@@ -209,6 +229,13 @@ namespace matplot {
     void histogram::make_sure_data_is_preprocessed() {
         const bool data_is_ok = !values_.empty();
         if (!data_is_ok) {
+            // Without data there is nothing to bin, and no error
+            if (data_.empty() &&
+                (binning_mode_ != binning_mode_type::use_fixed_edges ||
+                 bin_edges_.empty())) {
+                bin_edges_.clear();
+                return;
+            }
             switch (binning_mode_) {
             case binning_mode_type::use_algorithm: {
                 double minx = *std::min_element(data_.begin(), data_.end());
@@ -873,9 +900,9 @@ namespace matplot {
 
     size_t histogram::fewerbins(double bin_decrease) {
         size_t old_size = this->num_bins();
-        size_t new_size = static_cast<size_t>(
-            ceil(static_cast<double>(this->num_bins()) * (1. - bin_decrease)));
-        new_size -= new_size == old_size;
+        size_t new_size = static_cast<size_t>(ceil(
+            static_cast<double>(old_size) * std::max(0., 1. - bin_decrease)));
+        new_size -= new_size == old_size && new_size > 0;
         new_size = std::max(new_size, size_t(1));
         this->num_bins(new_size);
         return this->num_bins();

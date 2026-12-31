@@ -71,6 +71,10 @@ namespace matplot {
 
     std::string vectors::plot_string() {
         maybe_update_line_spec();
+        if (v_data_.empty()) {
+            // there is no vector to plot, and no error
+            return {};
+        }
         std::stringstream ss;
         ss.precision(10);
         ss << std::fixed;

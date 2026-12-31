@@ -9,6 +9,8 @@
 #include <matplot/util/regex.h>
 #include <sstream>
 
+#include "internal.h"
+
 namespace matplot {
     surface::surface(class axes_type *parent) : axes_object(parent) {}
 
@@ -261,6 +263,11 @@ namespace matplot {
     }
 
     std::string surface::plot_string() {
+        if (!internal::has_values(X_data_) || !internal::has_values(Y_data_) ||
+            !internal::has_values(Z_data_)) {
+            // there is no data to plot, and no error
+            return {};
+        }
         std::stringstream ss;
         ss.precision(10);
         ss << std::fixed;
@@ -586,43 +593,19 @@ namespace matplot {
     }
 
     double surface::xmax() {
-        double m = X_data_[0][0];
-        for (size_t i = 0; i < X_data_.size(); ++i) {
-            for (size_t j = 0; j < X_data_[i].size(); ++j) {
-                m = std::max(m, X_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_max(X_data_, axes_object::xmax());
     }
 
     double surface::xmin() {
-        double m = X_data_[0][0];
-        for (size_t i = 0; i < X_data_.size(); ++i) {
-            for (size_t j = 0; j < X_data_[i].size(); ++j) {
-                m = std::min(m, X_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_min(X_data_, axes_object::xmin());
     }
 
     double surface::ymax() {
-        double m = Y_data_[0][0];
-        for (size_t i = 0; i < Y_data_.size(); ++i) {
-            for (size_t j = 0; j < Y_data_[i].size(); ++j) {
-                m = std::max(m, Y_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_max(Y_data_, axes_object::ymax());
     }
 
     double surface::ymin() {
-        double m = Y_data_[0][0];
-        for (size_t i = 0; i < Y_data_.size(); ++i) {
-            for (size_t j = 0; j < Y_data_[i].size(); ++j) {
-                m = std::min(m, Y_data_[i][j]);
-            }
-        }
-        return m;
+        return internal::matrix_min(Y_data_, axes_object::ymin());
     }
 
     enum axes_object::axes_category surface::axes_category() {

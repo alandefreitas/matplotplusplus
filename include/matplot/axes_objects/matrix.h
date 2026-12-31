@@ -409,6 +409,12 @@ namespace matplot {
         std::string image_data_string();
         std::string labels_data_string();
 
+        /** True when there is at least one value to draw */
+        bool has_values() const {
+            return !matrices_.empty() && !matrices_[0].empty() &&
+                   !matrices_[0][0].empty();
+        }
+
         /** Distance between columns; a single column has width 1 */
         inline double x_width() {
             const size_t n = matrices_[0][0].size();
