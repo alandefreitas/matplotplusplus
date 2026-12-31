@@ -4,7 +4,7 @@ The C++ of the repository follows `.clang-format`, applied to the lines of a cha
 
 ## Formatting of the Changed Lines { #changed-lines }
 
-A branch formats the lines it adds or edits, so a diff shows the change and not the formatting of the file around it. The command of the [Developer Workflow](../developer-workflow.md#formatting) takes the merge base as its revision:
+A branch formats the lines it adds or edits, so a diff shows the change and not the formatting of the file around it. The command takes the merge base as its revision:
 
 ```bash
 git add <files>
@@ -31,4 +31,4 @@ The command rewrites the files in place and its status is 1 after a change, so t
 
 !!! guard "Guard"
 
-    No tool checks it. `utils/lint/lint.py` runs the linters of the project, which never fail on formatting, so a branch with unformatted lines passes CI. The [header guards](naming-and-layout.md#header-guards) and the [include style](naming-and-layout.md#includes) are rules of their own, and they apply whether or not the lines are formatted.
+    No tool checks it. `utils/lint/lint.py` runs the linters of the project, which never fail on formatting, so a branch with unformatted lines passes CI. The [header guards](cpp.md#header-guards) and the [include style](cpp.md#includes) are rules of their own, and they apply whether or not the lines are formatted.

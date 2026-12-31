@@ -4,7 +4,18 @@ The history is the record of the project, and the release notes are read from it
 
 ## Commit Types { #commit-type }
 
-A commit title is `type: subject`, where the type is one of the eight of this project: `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci` and `chore`. The type separates a change to the library from a change to its build or to its pages, both in the log and in the notes of a release.
+A commit title is `type: subject`. The type separates a change to the library from a change to its build or to its pages, both in the log and in the notes of a release.
+
+| Type | Change |
+| --- | --- |
+| `feat` | A new feature |
+| `fix` | A bug fix |
+| `docs` | Documentation and comments |
+| `test` | Tests |
+| `refactor` | Code with the same behavior |
+| `build` | CMake and scripts of the build |
+| `ci` | The workflow of GitHub Actions |
+| `chore` | Other upkeep |
 
 ```bash
 git commit -m "added a way to plot dates"
@@ -51,6 +62,19 @@ A commit with two concerns is hard to review: the reader has to tell which lines
 !!! guard "Guard"
 
     No tool checks this rule. A branch with one large commit passes CI, and the review is where the split happens.
+
+## Branches From the Current Master { #branches }
+
+A branch starts from the current `master` of the main repository, and a pull request goes back to it. The `master` of a fork may be behind, and a branch from there brings conflicts that are not yours.
+
+```bash
+git fetch upstream
+git switch -c fix-title-line-breaks upstream/master
+```
+
+!!! guard "Guard"
+
+    No tool checks this rule. GitHub shows the conflicts in the pull request.
 
 ## Release Notes From the Commit Messages { #release-notes }
 

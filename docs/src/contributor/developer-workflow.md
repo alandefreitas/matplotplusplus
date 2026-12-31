@@ -1,165 +1,90 @@
 # Developer Workflow
 
-The steps of a change, from a branch to a pull request. Run each command in the root of the repository. On Windows, type `python` instead of `python3`.
+The bootstrap script leaves your checkout ready to build and test, and the `justfile` has the commands.
 
-## Setup
+## Basic Commands
 
-Once, a fork and its clone with the [tools](getting-started/quickstart.md#tools) of the Quickstart. The remote `upstream` is the main repository, and `origin` is your fork.
-
-| Clone you have | Command in its directory |
-| --- | --- |
-| None | `gh repo fork alandefreitas/matplotplusplus --clone`, then `cd matplotplusplus` |
-| Of the main repository | `gh repo fork --remote` |
-| Of your fork | `git remote add upstream https://github.com/alandefreitas/matplotplusplus.git` |
-
-With write access to the main repository, keep your clone of it and add the `upstream` remote, as in the last row. Then, for every clone:
+These commands of [just](https://just.systems/man/en/packages.html) cover most use cases:
 
 ```bash
-gh repo set-default alandefreitas/matplotplusplus
+just bootstrap        # once: dependencies and presets
+just build            # build the library, the tests and the examples
+just test             # build, then run the tests
+just lint             # the checks on your changed lines
+just docs             # build the website
 ```
 
-Then the build, with the image libraries of the [Quickstart](getting-started/quickstart.md#dependencies) installed first:
+## Bootstrap
 
-=== "Linux and macOS"
-
-    ```bash
-    python3 bootstrap.py --skip-build
-    cmake --preset debug
-    ```
-
-=== "Windows"
-
-    ```powershell
-    python bootstrap.py --skip-build --build-type Debug --tests
-    cmake --preset debug-windows-msvc
-    ```
-
-## Branch
-
-Each change starts from the current `master` of the main repository:
+`just bootstrap` looks for the compiler, CMake, Gnuplot and the image libraries, installs the missing ones, and writes a CMake preset. It runs:
 
 ```bash
-git fetch upstream
-git switch -c fix-title-line-breaks upstream/master
+python3 bootstrap.py --skip-build --build-type Debug --tests
 ```
 
-## Code
+On Windows, the program is `python`. The page of the [Bootstrap Script](../reference/utilities/bootstrap.md) covers all the options.
 
-* **Files**: the [Codebase Layout](codebase-layout/index.md) has the place of each one.
-* **Rules**: the [Project Invariants](project-invariants/index.md) have the ones of each change.
+## Justfile
 
-## Formatting
-
-The second command changes the C++ lines of your branch, so the files are added again. Its exit status is 1 after a change.
+To see all the commands in one place:
 
 ```bash
-git add <files>
-git clang-format --extensions h,cpp "$(git merge-base upstream/master HEAD)"
-git add <files>
+just --list
+```
+
+To see what a recipe runs, ask for a dry run:
+
+```text
+$ just --dry-run configure
+cmake --preset debug
+```
+
+## Building
+
+`just build` configures the build when its directory is missing. To configure and build:
+
+```bash
+just configure
+just build
+```
+
+The default preset is `debug`, and on Windows the `debug-windows-msvc` that bootstrap writes. To use another one:
+
+```bash
+just preset=release build
+```
+
+To build one target, or to leave out the examples, which take most of the time and 15 GB of the disk:
+
+```bash
+just build --target matplot_reactive_test
+just configure -D MATPLOTPP_BUILD_EXAMPLES=OFF
+just build
+```
+
+## Linting
+
+`just lint` runs every check of the [Project Invariants](project-invariants/index.md) that needs no build. Each one judges what changed since the merge base with `upstream`, and `--all` judges the whole tree:
+
+```bash
+just lint --all
 ```
 
 ## Tests
 
-Build and run all of them:
-
-=== "Linux and macOS"
-
-    ```bash
-    cmake --build --preset debug --parallel 4
-    ctest --preset debug
-    ```
-
-=== "Windows"
-
-    ```powershell
-    cmake --build --preset debug-windows-msvc --parallel 4
-    ctest --preset debug-windows-msvc
-    ```
-
-While you work, build and run only one, such as `tests/core/reactive.cpp`:
-
-=== "Linux and macOS"
-
-    ```bash
-    cmake --build --preset debug --parallel 4 --target matplot_reactive_test
-    ctest --preset debug -R "^reactive$"
-    ```
-
-=== "Windows"
-
-    ```powershell
-    cmake --build --preset debug-windows-msvc --parallel 4 --target matplot_reactive_test
-    ctest --preset debug-windows-msvc -R "^reactive$"
-    ```
-
-CI does not build the OpenGL backend. A change to `backend/`, `axes_objects/` or the drawing code is also built [with it](getting-started/environment.md#opengl-backend).
-
-## Linters
+To run all the tests, or only one:
 
 ```bash
-python3 -I utils/lint/lint.py
+just test
+just test -R reactive
 ```
 
-After a change to a public header, also check its comments:
+## Documentation
+
+`just docs` generates the API reference and writes the website under `docs/site`. For a preview that follows your changes:
 
 ```bash
-python3 -I utils/lint/check_reference.py
+just docs --serve
 ```
 
-## Website
-
-For changes to `docs/` or to the comments of the headers:
-
-=== "Linux and macOS"
-
-    ```bash
-    python3 -m venv .venv
-    .venv/bin/pip install -r docs/requirements.txt
-    .venv/bin/python docs/build.py
-    ```
-
-=== "Windows"
-
-    ```powershell
-    python -m venv .venv
-    .venv\Scripts\pip install -r docs/requirements.txt
-    .venv\Scripts\python docs/build.py
-    ```
-
-* **Pages**: edit them in [`docs/src`](https://github.com/alandefreitas/matplotplusplus/tree/master/docs/src).
-* **Menu**: the `nav` list in `docs/mkdocs.yml`.
-* **Moved pages**: add the old address to `redirect_maps` in the same file.
-* **More**: [Website](documentation/website.md) has the preview and the links to the API reference.
-
-## Commit
-
-The title is `type: subject`, with a noun first in the subject.
-
-```bash
-git add <files>
-git commit -m "fix: line breaks in titles"
-```
-
-CI writes the release notes from these titles, so no changelog file needs an edit.
-
-| Type | Change |
-| --- | --- |
-| `feat` | A new feature |
-| `fix` | A bug fix |
-| `docs` | Documentation and comments |
-| `test` | Tests |
-| `refactor` | Code with the same behavior |
-| `build` | CMake and scripts of the build |
-| `ci` | The workflow of GitHub Actions |
-| `chore` | Other upkeep |
-
-## Pull Request
-
-Push the branch to your fork, and open the pull request against `master`:
-
-```bash
-git push -u origin fix-title-line-breaks
-gh pr create --base master
-```
-
-[Pull Requests](pull-requests.md) has the rest of the way, from the checks of CI to the release.
+It needs Python 3.11 or later. [Website](documentation/website.md) has the rest.

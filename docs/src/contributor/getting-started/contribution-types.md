@@ -12,14 +12,4 @@ There are many ways in which you can contribute to this library:
 * **Documentation.** Report or fix a [problem in these pages](https://github.com/alandefreitas/matplotplusplus/issues?q=is%3Aopen+is%3Aissue+label%3A%22enhancement+-+documentation%22).
 * **Your own idea.** Whatever seems interesting to you.
 
-## Contributions We Don't Accept
-
-The only thing we ask you is to make sure your contribution is not destructive. We don't accept a change that:
-
-* **Removes or deprecates an optional feature.** Other people use the features that one person does not need.
-* **Drops a feature to support an older version of C++.** The change needs an equivalent alternative for the people who use the feature.
-* **Drops a feature to avoid a dependency.** This also needs an equivalent alternative.
-* **Makes a costly promise with nobody to keep it.** Support for a new platform or tool needs a person who stays to maintain it.
-* **Is extractive.** An [extractive contribution](https://llvm.org/docs/AIToolPolicy.html#extractive-contributions) takes more work from the people who review it than the project gains from it, as the LLVM project defines it.
-
-In doubt, please open a [discussion](https://github.com/alandefreitas/matplotplusplus/discussions) first.
+Before you start, see the [contributions we don't accept](../pull-requests.md#contributions-we-dont-accept). There are only a few.

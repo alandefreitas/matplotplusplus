@@ -91,7 +91,12 @@ The builds of users set these options, so a new name or a new default breaks the
 | `MATPLOTPP_WITH_IMAGE_FILES` | `ON` | `OFF` on Windows, which has no package for the image libraries |
 | `MATPLOTPP_BUILD_SHARED_LIBS` | `BUILD_SHARED_LIBS` | `ON` through `BUILD_SHARED_LIBS` in the shared and coverage entries |
 
-[Environment](../getting-started/environment.md#cmake-options) has the options of a local build.
+CI never builds the OpenGL backend. A change to `backend/`, `axes_objects/` or the drawing code is also built on your computer with `MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND`:
+
+```bash
+just configure -D MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND=ON
+just build
+```
 
 !!! guard "Guard"
 

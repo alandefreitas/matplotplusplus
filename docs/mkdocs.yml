@@ -968,9 +968,8 @@ nav:
       - Contributing: user/community/contributing.md
   - Contributor Guide:
     - Getting Started:
-      - Quickstart: contributor/getting-started/quickstart.md
+      - Contribution Steps: contributor/getting-started/contribution-steps.md
       - Contribution Types: contributor/getting-started/contribution-types.md
-      - Environment: contributor/getting-started/environment.md
     - How To:
       - New Plot Type: contributor/how-to/new-plot-type.md
       - New Property: contributor/how-to/new-property.md
@@ -998,12 +997,11 @@ nav:
       - Brand: contributor/documentation/brand.md
     - Project Invariants:
       - contributor/project-invariants/index.md
-      - Documentation: contributor/project-invariants/documentation.md
       - Layout: contributor/project-invariants/layout.md
-      - Build: contributor/project-invariants/build.md
-      - Naming and Layout: contributor/project-invariants/naming-and-layout.md
-      - Formatting: contributor/project-invariants/formatting.md
+      - Documentation: contributor/project-invariants/documentation.md
       - C++ Conventions: contributor/project-invariants/cpp.md
+      - Build: contributor/project-invariants/build.md
+      - Formatting: contributor/project-invariants/formatting.md
       - Git Repository: contributor/project-invariants/git.md
     - Pull Requests: contributor/pull-requests.md
   - Reference:
@@ -1089,14 +1087,14 @@ plugins:
         coding-styles/motivation-and-details.md: reference/research/index.md
         coding-styles/ranges.md: user/data/data-arguments.md
         coding-styles/reactive-vs-quiet-figures.md: user/figures/drawing-modes.md
-        community/contributing-guidelines.md: contributor/getting-started/environment.md
+        community/contributing-guidelines.md: contributor/getting-started/contribution-steps.md
         community/contributors.md: user/community/contributing.md
         community/get-involved.md: user/community/index.md
         community/ideas-and-roadmap.md: contributor/getting-started/contribution-types.md
         contribute/codebase-layout.md: contributor/codebase-layout/index.md
         contributor/brand.md: contributor/documentation/brand.md
         contributor/common-scenarios/add-a-plot-type.md: contributor/how-to/new-plot-type.md
-        contributor/contributing-guidelines.md: contributor/getting-started/environment.md
+        contributor/contributing-guidelines.md: contributor/getting-started/contribution-steps.md
         contributor/ideas-and-roadmap.md: contributor/getting-started/contribution-types.md
         contributor/markdown-links.md: contributor/project-invariants/documentation.md#markdown-links
         contributor/menu.md: contributor/project-invariants/documentation.md#menu

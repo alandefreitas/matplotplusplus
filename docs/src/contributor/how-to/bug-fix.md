@@ -19,7 +19,7 @@ Start with the shortest program that shows the bug:
 --8<-- "tests/documentation/bug_fix.cpp:report"
 ```
 
-The library sends commands to Gnuplot. An [option of the build](../getting-started/environment.md#cmake-options) prints them, and the data of the line shows values that the program never gave. Use a separate build directory, because CMake remembers the option:
+The library sends commands to Gnuplot. The option `MATPLOT_TRACE_GNUPLOT_COMMANDS` prints them, and the data of the line shows values that the program never gave. Use a separate build directory, because CMake remembers the option:
 
 ```bash
 cmake --preset debug -B build/trace -D MATPLOT_TRACE_GNUPLOT_COMMANDS=ON
@@ -75,4 +75,4 @@ After the fix, it passes. Then `ctest --preset debug` runs all the tests, and `p
 
 * Usually none, because the pages show the behavior after the fix.
 * A page that describes the wrong behavior. Search `docs/src` for the name of the function.
-* No changelog: CI writes the release notes from the commit titles, as in [Developer Workflow](../developer-workflow.md#commit).
+* No changelog: CI writes the release notes from the commit titles, as in [Git Repository](../project-invariants/git.md#release-notes).

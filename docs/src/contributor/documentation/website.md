@@ -3,15 +3,13 @@
 One command generates the API reference, puts it together with the pages, and writes the HTML to `docs/site`. It needs Python 3.11 or later, because of Zensical, which writes the HTML. Run it from the root of the repository:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -r docs/requirements.txt
-.venv/bin/python docs/build.py
+just docs
 ```
 
 To see your changes while you write, use `--serve` and open <http://localhost:8000>:
 
 ```bash
-.venv/bin/python docs/build.py --serve
+just docs --serve
 ```
 
 The first step takes most of the time. With `--keep-reference`, the command uses the reference of the last run, so use it when you did not change a header. The Literature and Glossary pages are made when the command starts, so start it again after you add an entry.
