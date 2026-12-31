@@ -12,7 +12,7 @@ The rule to keep in the code.
 <!-- ;--8<-- [end:contributors] -->
 ````
 
-What we studied before deciding goes to [Reference, Research](../../reference/research/index.md), not to these pages. Research is true without Matplot++: what others do, what exists, and the pros and cons of alternatives. A rationale page says what Matplot++ decided and why, and can name a finding it rests on in one sentence, with a link to the research.
+Studies of other work go to [Reference, Research](../../reference/research/index.md), not to these pages. Research is true without Matplot++: the practice of others, the existing tools, and the pros and cons of alternatives. A rationale page has the decision of Matplot++ and its reasons, and can name a finding it rests on in one sentence, with a link to the research.
 
 After `**Checked by:**`, write what checks the rule, such as the name of a linter or a test, or `review` when only a code review does. In these two parts, all the text goes between the marks, and nothing comes after "For users". This page includes the part for contributors:
 

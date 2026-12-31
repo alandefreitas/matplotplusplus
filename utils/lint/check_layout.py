@@ -83,6 +83,7 @@ ALLOWED_DIRS = (
 )
 
 ALLOWED_FILES = (
+    "AGENTS.md",
     "CMakeLists.txt",
     "CMakePresets.json",
     "Matplot++Config.cmake.in",

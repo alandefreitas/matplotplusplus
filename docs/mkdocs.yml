@@ -965,14 +965,17 @@ nav:
       - Contributing: user/community/contributing.md
   - Contributor Guide:
     - Getting Started:
+      - Quickstart: contributor/getting-started/quickstart.md
       - Contribution Types: contributor/getting-started/contribution-types.md
       - Environment: contributor/getting-started/environment.md
     - Common Scenarios:
       - Add a Plot Type: contributor/common-scenarios/add-a-plot-type.md
+    - Developer Workflow: contributor/developer-workflow.md
     - Codebase Layout: contributor/codebase-layout.md
     - Concepts:
       - Architecture: contributor/concepts/architecture.md
     - Project Invariants:
+      - contributor/project-invariants/index.md
       - Code in the Pages: contributor/project-invariants/code-in-the-pages.md
       - Markdown Links: contributor/project-invariants/markdown-links.md
       - Menu: contributor/project-invariants/menu.md

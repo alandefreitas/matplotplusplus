@@ -49,7 +49,7 @@ option(MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS "Use pedantic warnings. This is us
 option(MATPLOTPP_BUILD_SHARED_LIBS "Build shared libraries" ${BUILD_SHARED_LIBS})
 # The dependencies we find or download follow the same option
 set(BUILD_SHARED_LIBS ${MATPLOTPP_BUILD_SHARED_LIBS})
-option(MATPLOTPP_BUILD_WITH_SANITIZERS "Use pedantic warnings." ${DEBUG_MODE})
+option(MATPLOTPP_BUILD_WITH_SANITIZERS "Use address, leak and undefined behavior sanitizers." ${DEBUG_MODE})
 
 # MSVC hacks
 option(MATPLOTPP_BUILD_WITH_MSVC_HACKS "Accept utf-8 in MSVC by default." ON)

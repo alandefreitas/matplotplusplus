@@ -33,14 +33,7 @@ Git ignores `docs/site` and the generated pages of `docs/src/reference`. Do not 
 The reference comes from the comments of the public headers, which look like this:
 
 ```cpp
-/** Set the width of the line
-
-    The value is the gnuplot linewidth of the line element. The
-    figure is redrawn.
-
-    @param line_width Width of the line (default 0.5)
-    @return Reference to this object, so calls can be chained
-*/
+--8<-- "tests/documentation/website.cpp:comment"
 ```
 
 CI checks that every public symbol has a comment with a summary, its parameters and its return value. To check it on your computer:
@@ -49,11 +42,9 @@ CI checks that every public symbol has a comment with a summary, its parameters 
 python3 -I utils/lint/check_reference.py
 ```
 
-An overloaded function has one page for all its overloads. Its summary comes from the comments of the overloads when they say the same thing. When they do not, the check asks for a summary in `docs/mrdocs/extensions/overloads.js`.
-
-Names that users do not need are listed in `docs/mrdocs.yml`. A name in `implementation-defined`, such as `matplot::detail`, has no page, and signatures show it as `/* implementation-defined */`. A name in `see-below`, such as `matplot::NotAxesHandle`, keeps its page and its comment, without the implementation.
-
-The address of a page depends only on the headers, so links from other websites keep working. For example, `reference/matplot/plot/` has all the overloads of the function, and `reference/matplot/plot-1/` has the first one in the header. The criteria are in `docs/mrdocs/extensions/pretty-anchors.js`, and the build stops if two pages still have the same address.
+* **Overloads**: an overloaded function has one page for all of them. Its summary comes from their comments when they say the same thing. Otherwise, the check asks for a summary in `docs/mrdocs/extensions/overloads.js`.
+* **Hidden names**: names that users do not need are listed in `docs/mrdocs.yml`. A name in `implementation-defined`, such as `matplot::detail`, has no page, and signatures show it as `/* implementation-defined */`. A name in `see-below`, such as `matplot::NotAxesHandle`, keeps its page and its comment, without the implementation.
+* **Addresses**: the address of a page depends only on the headers, so links from other websites keep working. For example, `reference/matplot/plot/` has all the overloads of the function, and `reference/matplot/plot-1/` has the first one in the header. The criteria are in `docs/mrdocs/extensions/pretty-anchors.js`, and the build stops if two pages still have the same address.
 
 ### Links to the reference
 

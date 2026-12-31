@@ -127,7 +127,7 @@ The C++ graphics library for data visualization
 
 - :material-source-pull: **Ways to Contribute**
 
-    See the [types of contribution](contributor/getting-started/contribution-types.md) and [set up your environment](contributor/getting-started/environment.md).
+    See the [types of contribution](contributor/getting-started/contribution-types.md) and [start with the Quickstart](contributor/getting-started/quickstart.md).
 
 - :material-message-text: **Your Use of Matplot++**
 

@@ -14,11 +14,11 @@ classDiagram
     axes_type *-- "0..1" legend
 ```
 
-The [`figure_type`][matplot::figure_type] object is the object that ultimately connects to a backend. This might be a backend to render interactive plots or to export graphics to a file. A figure might have multiple plots represented by [`axes_type`][matplot::axes_type] objects. Each axes has eight [axis objects](../../user/subplots/subplot-objects.md#axis-objects).
+The [`figure_type`][matplot::figure_type] object is the object that ultimately connects to a backend. This might be a backend to render interactive plots or to export graphics to a file. A figure might have multiple subplots, represented by [`axes_type`][matplot::axes_type] objects. Each subplot has eight [axis objects](../../user/subplots/subplot-objects.md#axis-objects).
 
-An axes holds a collection of [`axes_object`][matplot::axes_object], the primitives that represent plots. Lastly, a `legend` object is responsible for storing a list of labels we can associate with each object in the axes, and the appearance of the box where we present these labels.
+A subplot holds a collection of [`axes_object`][matplot::axes_object], the primitives that represent plots. Lastly, a `legend` object is responsible for storing a list of labels we can associate with each object in the subplot, and the appearance of the box where we present these labels.
 
-## Figures and Axes
+## Figures and Subplots
 
 ```mermaid
 classDiagram
@@ -41,7 +41,7 @@ classDiagram
 
 The [figure registry][glossary] is not a class: `figure_registry.cpp` keeps the figures and the current one, behind free functions of `matplot::detail`, such as `current_figure_handle`.
 
-## Inside an Axes
+## Inside a Subplot
 
 ```mermaid
 classDiagram
@@ -70,18 +70,18 @@ classDiagram
     axes_type *-- "0..1" legend
 ```
 
-## Who Draws Whom
+## Drawing Order
 
-A figure in [quiet mode][glossary] is only updated when the user calls [`draw`][matplot::figure_type::draw] or [`show`][matplot::figure_type::show]. `draw` sends the appropriate commands or vertices to the backend. For that, the figure asks each of its axes for them, and each axes asks each of its objects:
+A figure in [quiet mode][glossary] is only updated when the user calls [`draw`][matplot::figure_type::draw], [`show`][matplot::figure_type::show] or [`save`][matplot::figure_type::save]. `draw` sends the appropriate commands or vertices to the backend. For that, the figure asks each of its subplots for them, and each subplot asks each of its objects:
 
-* For a backend that draws vertices, the figure calls `run_draw_commands` on each axes, which calls `run_draw_commands` on each object.
-* For a backend that consumes gnuplot commands, such as the default one, the figure calls `run_commands` on each axes, which builds one plot command from the `plot_string` of its objects.
+* For a backend that draws vertices, the figure calls `run_draw_commands` on each subplot, which calls `run_draw_commands` on each object.
+* For a backend that consumes gnuplot commands, such as the default one, the figure calls `run_commands` on each subplot, which builds one plot command from the `plot_string` of its objects.
 
 If a figure is not in quiet mode, updating a property in any child object calls `draw`. The objects ask for it with `touch`, which goes up to the figure: see [How a Change Reaches the Screen](../../reference/design-rationale/reactive-figures.md#how-a-change-reaches-the-screen).
 
-## Adding an Object to the Axes
+## New Objects in a Subplot { #adding-an-object-to-the-axes }
 
-The method [`emplace_object`][matplot::axes_type::emplace_object] pushes a new `axes_object` to the axes. When `next_plot_replace` is true, which is the default, it first removes the objects already there.
+The method [`emplace_object`][matplot::axes_type::emplace_object] pushes a new `axes_object` to the subplot. With `next_plot_replace` true, which is the default, it first removes the objects already there.
 
 This method is not expected to be used directly. A variety of auxiliary methods create the appropriate `axes_object` for a given plot category and make the necessary calls to `emplace_object`. For instance,
 
@@ -105,7 +105,7 @@ Figures, subplots, legends and plot objects are held by shared pointers, such as
 
 ## Plot Objects
 
-`axes_object` is an abstract class that represents what should be drawn in the axes. The following diagram shows the classes that inherit from it. Each arrow points to the base class.
+`axes_object` is an abstract class that represents what should be drawn in the subplot. The following diagram shows the classes that inherit from it. Each arrow points to the base class.
 
 ```mermaid
 flowchart RL

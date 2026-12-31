@@ -3,7 +3,7 @@
 Anyone can become a contributor. The Contributor Guide has the instructions:
 
 - **[Contribution Types](../../contributor/getting-started/contribution-types.md):** ideas for a change
-- **[Environment](../../contributor/getting-started/environment.md):** the tools and the first build
+- **[Quickstart](../../contributor/getting-started/quickstart.md):** the tools and the first build
 
 ## Contributors
 

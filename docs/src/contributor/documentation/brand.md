@@ -1,8 +1,8 @@
 # Brand
 
-How Matplot++ looks and sounds, on the website and everywhere else.
+The look and voice of Matplot++, on the website and everywhere else.
 
-## Name and tagline
+## Name and Tagline
 
 - Write the name as **Matplot++**, never "matplot++" or "Matplotplusplus" in a text.
 - The tagline is **The C++ graphics library for data visualization**. Keep it as it is, with "The".
