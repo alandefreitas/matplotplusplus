@@ -86,7 +86,32 @@ void check_legend_without_data() {
           "legend without any data: an empty plot", backend->commands);
 }
 
+// The entry of an area is a box with the color of the area, and its border has
+// the color of the line
+void check_area_legend() {
+    auto f = matplot::figure(true);
+    auto backend = std::make_shared<recorder>();
+    f->backend(backend);
+    auto ax = f->current_axes();
+    auto a = ax->area(v1{1, 2, 3});
+    a->face_color({0.f, 1.f, 0.f, 0.f});
+    ax->legend({"area"});
+    f->draw();
+    check(contains(backend->commands,
+                   "keyentry with boxes fillstyle transparent solid 1.0 "
+                   "border rgb 'black' fillcolor 'red' title \"area\""),
+          "legend of an area: a box", backend->commands);
+
+    backend->commands.clear();
+    a->line_spec(matplot::line_spec("o"));
+    f->draw();
+    check(contains(backend->commands,
+                   "solid 1.0 noborder fillcolor 'red' title \"area\""),
+          "legend of an area without a line: no border", backend->commands);
+}
+
 int main() {
+    check_area_legend();
     check_empty_series_legend();
     check_legend_without_data();
     return failures;

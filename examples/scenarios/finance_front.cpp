@@ -114,8 +114,7 @@ int main() {
     for (size_t k = funds; k-- > 0;) {
         areas[k] = bottom->area(zero, zero);
         areas[k]->face_color(fund_colors[k]);
-        // The line is also the key of the area in the legend
-        areas[k]->color(fund_colors[k]).line_width(3);
+        areas[k]->color(fund_colors[k]);
         areas[k]->plot_base_line(false);
         areas[k]->stacked(false);
     }

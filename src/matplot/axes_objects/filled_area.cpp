@@ -71,6 +71,18 @@ namespace matplot {
         return res;
     }
 
+    std::string filled_area::legend_string(std::string_view title) {
+        maybe_update_face_color();
+        // a box with the colors of the area and of the line around it
+        const std::string border =
+            line_spec_.has_line()
+                ? "border rgb '" + to_string(line_spec_.color()) + "'"
+                : "noborder";
+        return " keyentry with boxes fillstyle transparent solid 1.0 " +
+               border + " fillcolor '" + to_string(face_color_) + "' title \"" +
+               escape(title) + "\"";
+    }
+
     std::string filled_area::data_string() {
         std::stringstream ss;
         ss.precision(15);

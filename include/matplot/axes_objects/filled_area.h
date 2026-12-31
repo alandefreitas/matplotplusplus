@@ -90,6 +90,17 @@ namespace matplot {
         */
         std::string plot_string() override;
 
+        /** Create the gnuplot command to draw the area in the legend
+
+            The entry is a box with the face color of the area. Its border
+            has the color of the line, and there is no border when the line
+            spec has no line.
+
+            @param title Text of the legend entry
+            @return Gnuplot command for the entry in the legend
+        */
+        std::string legend_string(std::string_view title) override;
+
         /** Create the gnuplot inline data for the filled area
 
             The data has a block with x, base value and y for the filled curve,
