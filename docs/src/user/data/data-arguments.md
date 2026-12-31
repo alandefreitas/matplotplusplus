@@ -10,7 +10,7 @@ Most plotting functions work on any range of elements convertible to `double`. F
 --8<-- "tests/documentation/data_arguments.cpp:range"
 ```
 
-Any object that has the functions [`begin`][std::begin] and [`end`][std::end] are considered iterable ranges.
+Any object that works in a range-based `for` is a range: containers, C arrays, `std::span`, and the views of C++20. The plot copies the values, so your data can change or go away after the call.
 
 With only one range, the values go on the `y` axis, and `x` is 1, 2, 3, and so on. To choose the `x` values, pass two ranges:
 
@@ -95,7 +95,7 @@ The same happens with infinite values. A bar plot leaves the place of the bar em
 
 ## Common Mistakes
 
-* **A C array does not compile.** `int y[] = {1, 4, 9};` has no `begin` function. Use a `std::array` or a `std::vector`.
+* **A list of text or ticks does not compile.** Names, labels, ticks and colormaps are not plot data, so they need a `std::vector`. For instance, `legend` takes a `std::vector<std::string>`, not a `std::list`.
 * **A braced list does not compile.** Initializer lists only work for functions that are explicitly defined for them. `plot({1, 3, 2})` works, but `bar({1, 3, 2})` does not: put the values in a `std::vector` first.
 * **Points are missing.** If `x` and `y` have different sizes, `plot` leaves the extra values out, with no error.
 

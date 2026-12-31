@@ -2,6 +2,15 @@
 #include <list>
 #include <matplot/matplot.h>
 #include <set>
+#if __has_include(<version>)
+#include <version>
+#endif
+#ifdef __cpp_lib_span
+#include <span>
+#endif
+#ifdef __cpp_lib_ranges
+#include <ranges>
+#endif
 
 int failures = 0;
 
@@ -78,7 +87,49 @@ int main() {
     fcontour(product, {-1., 1., -1., 1.});
     fcontour(ax, product, {-1., 1., -1., 1.});
 
+    // anything that works in a range-based for is a range
+    const int y[] = {1, 2, 3};
+    double m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    check(ax->plot(y, y)->y_data() == v, "plot of arrays");
+    check(plot(y)->y_data() == v, "free plot of an array");
+    check(plot(y, "--r")->y_data() == v, "plot of an array with a line spec");
+    check(scatter(y, y)->y_data() == v, "scatter of arrays");
+    bar(y);
+    hist(y);
+    check(polarplot(y)->y_data() == v, "polarplot of an array");
+    check(polarplot(s, "--")->y_data() == v, "polarplot of a set");
+    const std::list<double> c = {4, 5, 6};
+    check(quiver(y, y, y, y, c)->y_data() == v, "quiver with colors");
+    check(quiver3(y, y, y, y, y, y, c)->y_data() == v, "quiver3 with colors");
+    quiver(m, m, m, m, m);
+    quiver3(m, m, m, m, m);
+    quiver3(m, m, m, m, m, m, m);
+    const std::pair<int, int> array_of_edges[] = {{0, 1}, {1, 2}};
+    graph(array_of_edges);
+    digraph(array_of_edges);
+    heatmap(m);
+    surf(m, m, m);
+#ifdef __cpp_lib_span
+    const std::span<const int> span{y};
+    check(plot(span, span)->y_data() == v, "plot of spans");
+    area(span);
+#endif
+#ifdef __cpp_lib_ranges
+    const auto numbers = std::views::iota(1, 4);
+    const auto squares =
+        numbers | std::views::transform([](int i) { return i * i; });
+    check(plot(numbers, squares)->y_data() == std::vector<double>{1, 4, 9},
+          "plot of views");
+    bar(numbers, squares);
+#endif
+
     // text is not a list of numbers
+    static_assert(!is_iterable_value_v<char[4]>);
+    static_assert(!is_iterable_value_v<wchar_t[4]>);
+    static_assert(!is_iterable_value_v<const char *[2]>);
+    static_assert(!is_iterable_v<double>);
+    static_assert(is_iterable_value_v<double[3]>);
+    static_assert(is_iterable_iterable_v<double[2][3]>);
     static_assert(!is_iterable_value_v<std::vector<std::string>>);
     static_assert(!is_iterable_iterable_v<std::vector<std::string>>);
     static_assert(!is_iterable_value_v<std::wstring>);

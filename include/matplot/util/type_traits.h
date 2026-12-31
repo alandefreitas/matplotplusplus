@@ -5,55 +5,52 @@
 #ifndef MATPLOTPLUSPLUS_TYPE_TRAITS_H
 #define MATPLOTPLUSPLUS_TYPE_TRAITS_H
 
+#include <cstddef>
+#include <iterator>
 #include <string>
 #include <string_view>
 #include <type_traits>
+#include <utility>
 #include <vector>
 
 namespace matplot {
-    template <typename C> struct is_iterable {
-        typedef long false_type;
-        typedef char true_type;
+    namespace detail {
+        /** Type without its reference and its `const`, where an array does not
+            become a pointer
 
-        template <class T> static false_type check(...);
-        template <class T>
-        static true_type check(int, typename T::const_iterator = C().end());
+            @tparam T Type to change
+        */
+        template <typename T>
+        using remove_cvref_t = std::remove_cv_t<std::remove_reference_t<T>>;
 
-        enum { value = sizeof(check<C>(0)) == sizeof(true_type) };
-    };
+        /** The type of the elements of a range
+
+            @tparam C Type of the range
+        */
+        template <typename C>
+        using range_value_t =
+            remove_cvref_t<decltype(*std::begin(std::declval<const C &>()))>;
+    } // namespace detail
+
+    /** Whether a range-based `for` works with a type
+
+        @tparam C Type to check
+    */
+    template <typename C, typename = void>
+    struct is_iterable : std::false_type {};
+
+    /** Whether a range-based `for` works with a type: it does, because the type
+        has a beginning and an end
+
+        @tparam C Type to check, such as `std::vector<double>` or `double[3]`
+    */
+    template <typename C>
+    struct is_iterable<
+        C, std::void_t<detail::range_value_t<C>,
+                       decltype(std::end(std::declval<const C &>()))>>
+        : std::true_type {};
 
     template <typename C> constexpr bool is_iterable_v = is_iterable<C>::value;
-
-    template <typename C> struct has_value_type {
-        typedef long false_type;
-        typedef char true_type;
-
-        template <class T> static false_type check(...);
-        template <class T>
-        static true_type check(int, typename T::value_type = *C().begin());
-
-        enum { value = sizeof(check<C>(0)) == sizeof(true_type) };
-    };
-
-    template <typename C>
-    constexpr bool has_value_type_v = has_value_type<C>::value;
-
-    template <typename C> struct has_iterable_value_type {
-        typedef long false_type;
-        typedef char true_type;
-
-        template <class T> static false_type check(...);
-        template <class T>
-        static true_type
-        check(int,
-              typename T::value_type::value_type = *(C().begin()->begin()));
-
-        enum { value = sizeof(check<C>(0)) == sizeof(true_type) };
-    };
-
-    template <typename C>
-    constexpr bool has_iterable_value_type_v =
-        has_iterable_value_type<C>::value;
 
     /** Whether a type is text of any character type
 
@@ -69,24 +66,43 @@ namespace matplot {
     struct is_text<C, std::void_t<typename C::traits_type, decltype(C::npos)>>
         : std::true_type {};
 
-    /** The type of the values of a container
+    /** Whether a type is text: an array of characters, such as a literal
 
-        @tparam C Type of the container
+        @tparam T Type of the characters
+        @tparam N Number of characters
+    */
+    template <typename T, std::size_t N>
+    struct is_text<T[N]>
+        : std::bool_constant<
+              std::is_same_v<T, char> || std::is_same_v<T, wchar_t> ||
+#ifdef __cpp_char8_t
+              std::is_same_v<T, char8_t> ||
+#endif
+              std::is_same_v<T, char16_t> || std::is_same_v<T, char32_t>> {
+    };
+
+    /** The type of the elements of a range, or `void`
+
+        @tparam C Type of the range
     */
     template <typename C, typename = void> struct value_type_of {
-        /** No type, because the container has no value type */
+        /** No type, because this is not a range */
         using type = void;
     };
 
-    /** The type of the values of a container with a value type
+    /** The type of the elements of a range
 
-        @tparam C Type of the container
+        @tparam C Type of the range
     */
     template <typename C>
-    struct value_type_of<C, std::void_t<typename C::value_type>> {
-        /** Type of the values */
-        using type = typename C::value_type;
+    struct value_type_of<C, std::void_t<detail::range_value_t<C>>> {
+        /** Type of the elements */
+        using type = detail::range_value_t<C>;
     };
+
+    template <typename C>
+    constexpr bool has_iterable_value_type_v =
+        is_iterable_v<typename value_type_of<C>::type>;
 
     /** Whether a type is text or a list of text, not a list of numbers
 
@@ -137,7 +153,7 @@ namespace matplot {
     struct is_iterable_pair
         : public std::integral_constant<
               bool, is_iterable_v<C> && !has_iterable_value_type_v<C> &&
-                        is_pair_v<typename C::value_type>> {};
+                        is_pair_v<typename value_type_of<C>::type>> {};
 
     template <typename C>
     constexpr bool is_iterable_pair_v = is_iterable_pair<C>::value;

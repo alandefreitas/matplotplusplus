@@ -19,6 +19,15 @@ maybe_target_pedantic_warnings(matplot_range_templates_test)
 add_test(NAME range_templates COMMAND matplot_range_templates_test)
 set_tests_properties(range_templates PROPERTIES ENVIRONMENT "GNUTERM=dumb")
 
+# The same test with the spans and views of C++20
+if ("cxx_std_20" IN_LIST CMAKE_CXX_COMPILE_FEATURES AND NOT CMAKE_CXX_STANDARD GREATER_EQUAL 20)
+    add_executable(matplot_range_templates_20_test range_templates.cpp)
+    target_link_libraries(matplot_range_templates_20_test PRIVATE matplot)
+    set_target_properties(matplot_range_templates_20_test PROPERTIES CXX_STANDARD 20)
+    add_test(NAME range_templates_20 COMMAND matplot_range_templates_20_test)
+    set_tests_properties(range_templates_20 PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+endif ()
+
 add_executable(matplot_greedy_tsp_test greedy_tsp.cpp)
 target_link_libraries(matplot_greedy_tsp_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_greedy_tsp_test)

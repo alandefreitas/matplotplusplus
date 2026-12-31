@@ -105,18 +105,21 @@ namespace matplot {
 
     // TypeConcept where C is true only if T is Iterable
     template <typename T>
-    using Iterable = TypeConcept<T, is_iterable_v<std::decay_t<T>>>;
+    using Iterable = TypeConcept<T, is_iterable_v<detail::remove_cvref_t<T>>>;
 
-    /** Any list of values, such as `std::vector<double>` or `std::set<int>`
+    /** Any range of values, such as `std::vector<double>`, `std::set<int>`,
+        `double[3]`, `std::span<double>` or a view of C++20
 
         @tparam T Type of the list
     */
     template <typename T>
-    using IterableValues = TypeConcept<T, is_iterable_value_v<std::decay_t<T>>>;
+    using IterableValues =
+        TypeConcept<T, is_iterable_value_v<detail::remove_cvref_t<T>>>;
 
     // TypeConcept where C is true only if T is IterablePair
     template <typename T>
-    using IterablePairs = TypeConcept<T, is_iterable_pair_v<std::decay_t<T>>>;
+    using IterablePairs =
+        TypeConcept<T, is_iterable_pair_v<detail::remove_cvref_t<T>>>;
 
     /** Any list of lists, such as `std::vector<std::vector<double>>`
 
@@ -124,7 +127,7 @@ namespace matplot {
     */
     template <typename T>
     using IterableIterables =
-        TypeConcept<T, is_iterable_iterable_v<std::decay_t<T>>>;
+        TypeConcept<T, is_iterable_iterable_v<detail::remove_cvref_t<T>>>;
 
     /** Any type except an axes handle
 

@@ -43,7 +43,7 @@ namespace matplot {
         @return Handle or handles to the new line objects
     */
     template <class T1, class... Args>
-    auto plot(NotAxesHandle<T1> x, Args&&... args) {
+    auto plot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->plot(x, std::forward<Args>(args)...);
     }
 
@@ -252,7 +252,7 @@ namespace matplot {
         @relates line
     */
     template <class T1, class... Args>
-    auto loglog(NotAxesHandle<T1> x, Args&&... args) {
+    auto loglog(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->loglog(x, std::forward<Args>(args)...);
     }
 
@@ -287,7 +287,7 @@ namespace matplot {
         @relates line
     */
     template <class T1, class... Args>
-    auto semilogx(NotAxesHandle<T1> x, Args&&... args) {
+    auto semilogx(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->semilogx(x, std::forward<Args>(args)...);
     }
 
@@ -322,7 +322,7 @@ namespace matplot {
         @relates line
     */
     template <class T1, class... Args>
-    auto semilogy(NotAxesHandle<T1> x, Args&&... args) {
+    auto semilogy(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->semilogy(x, std::forward<Args>(args)...);
     }
 
@@ -355,7 +355,7 @@ namespace matplot {
         @return Handles to the red, green and blue lines and the marker line
     */
     template <class T1, class... Args>
-    auto rgbplot(NotAxesHandle<T1> x, Args&&... args) {
+    auto rgbplot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->rgbplot(x, std::forward<Args>(args)...);
     }
 
@@ -384,7 +384,7 @@ namespace matplot {
         @return Handle or handles to the new line objects
     */
     template <class T1, class... Args>
-    auto plot3(NotAxesHandle<T1> x, Args&&... args) {
+    auto plot3(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->plot3(x, std::forward<Args>(args)...);
     }
 
@@ -413,7 +413,7 @@ namespace matplot {
         @return Handle or handles to the new stairs objects
     */
     template <class T1, class... Args>
-    auto stairs(NotAxesHandle<T1> x, Args&&... args) {
+    auto stairs(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->stairs(x, std::forward<Args>(args)...);
     }
 
@@ -444,7 +444,7 @@ namespace matplot {
         @return Handle to the new error bar object
     */
     template <class T1, class... Args>
-    auto errorbar(NotAxesHandle<T1> x, Args&&... args) {
+    auto errorbar(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->errorbar(x, std::forward<Args>(args)...);
     }
 
@@ -474,7 +474,7 @@ namespace matplot {
         @return Handle or handles to the new filled area objects
     */
     template <class T1, class... Args>
-    auto area(NotAxesHandle<T1> x, Args&&... args) {
+    auto area(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->area(x, std::forward<Args>(args)...);
     }
 
@@ -505,7 +505,7 @@ namespace matplot {
         @return Handle or handles to the new function objects
     */
     template <class T1, class... Args>
-    auto fplot(NotAxesHandle<T1> x, Args&&... args) {
+    auto fplot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fplot(x, std::forward<Args>(args)...);
     }
 
@@ -536,7 +536,7 @@ namespace matplot {
         @return Handle to the new line object
     */
     template <class T1, class... Args>
-    auto fimplicit(NotAxesHandle<T1> x, Args&&... args) {
+    auto fimplicit(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fimplicit(x, std::forward<Args>(args)...);
     }
 
@@ -567,7 +567,7 @@ namespace matplot {
         @return Handle to the new function line object
     */
     template <class T1, class... Args>
-    auto fplot3(NotAxesHandle<T1> x, Args&&... args) {
+    auto fplot3(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fplot3(x, std::forward<Args>(args)...);
     }
 
@@ -598,7 +598,7 @@ namespace matplot {
         @return Handle to the new histogram object
     */
     template <class T1, class... Args>
-    auto hist(NotAxesHandle<T1> x, Args&&... args) {
+    auto hist(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->hist(x, std::forward<Args>(args)...);
     }
 
@@ -659,7 +659,7 @@ namespace matplot {
         @return Handle to the new scatter or matrix object
     */
     template <class T1, class... Args>
-    auto binscatter(NotAxesHandle<T1> x, Args&&... args) {
+    auto binscatter(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->binscatter(x, std::forward<Args>(args)...);
     }
 
@@ -693,7 +693,7 @@ namespace matplot {
         @relates axes_object
     */
     template <class T1, class... Args>
-    auto hist2(NotAxesHandle<T1> x, Args&&... args) {
+    auto hist2(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->hist2(x, std::forward<Args>(args)...);
     }
 
@@ -728,7 +728,7 @@ namespace matplot {
         @return Handle to the new bars object
     */
     template <class T1, class... Args>
-    auto bar(NotAxesHandle<T1> x, Args&&... args) {
+    auto bar(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->bar(x, std::forward<Args>(args)...);
     }
 
@@ -759,7 +759,7 @@ namespace matplot {
         @return Handles to the new bars objects, one per row of Y
     */
     template <class T1, class... Args>
-    auto barstacked(NotAxesHandle<T1> x, Args&&... args) {
+    auto barstacked(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->barstacked(x, std::forward<Args>(args)...);
     }
 
@@ -790,7 +790,7 @@ namespace matplot {
         @return Handle to the new matrix object
     */
     template <class T1, class... Args>
-    auto heatmap(NotAxesHandle<T1> x, Args&&... args) {
+    auto heatmap(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->heatmap(x, std::forward<Args>(args)...);
     }
 
@@ -821,7 +821,7 @@ namespace matplot {
         @return Handle to the new matrix object
     */
     template <class T1, class... Args>
-    auto pcolor(NotAxesHandle<T1> x, Args&&... args) {
+    auto pcolor(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->pcolor(x, std::forward<Args>(args)...);
     }
 
@@ -853,7 +853,7 @@ namespace matplot {
         @return Handle to the new parallel lines object
     */
     template <class T1, class... Args>
-    auto parallelplot(NotAxesHandle<T1> x, Args&&... args) {
+    auto parallelplot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->parallelplot(x, std::forward<Args>(args)...);
     }
 
@@ -883,7 +883,7 @@ namespace matplot {
         @return Handle to the new circles object
     */
     template <class T1, class... Args>
-    auto pie(NotAxesHandle<T1> x, Args&&... args) {
+    auto pie(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->pie(x, std::forward<Args>(args)...);
     }
 
@@ -999,7 +999,7 @@ namespace matplot {
         axes handles
     */
     template <class T1, class... Args>
-    auto plotmatrix(NotFigureHandle<T1> x, Args&&... args) {
+    auto plotmatrix(const NotFigureHandle<T1> &x, Args &&...args) {
         return gcf()->plotmatrix(x, std::forward<Args>(args)...);
     }
 
@@ -1033,7 +1033,7 @@ namespace matplot {
         @return Handle to the new line object
     */
     template <class T1, class... Args>
-    auto scatter(NotAxesHandle<T1> x, Args&&... args) {
+    auto scatter(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->scatter(x, std::forward<Args>(args)...);
     }
 
@@ -1065,7 +1065,7 @@ namespace matplot {
         @return Handle to the new line object
     */
     template <class T1, class... Args>
-    auto scatter3(NotAxesHandle<T1> x, Args&&... args) {
+    auto scatter3(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->scatter3(x, std::forward<Args>(args)...);
     }
 
@@ -1096,7 +1096,7 @@ namespace matplot {
         @return Handle to the new labels object
     */
     template <class T1, class... Args>
-    auto wordcloud(NotAxesHandle<T1> x, Args&&... args) {
+    auto wordcloud(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->wordcloud(x, std::forward<Args>(args)...);
     }
 
@@ -1127,7 +1127,7 @@ namespace matplot {
         @return Pair of handles to the new bars object and cumulative line
     */
     template <class T1, class... Args>
-    auto pareto(NotAxesHandle<T1> x, Args&&... args) {
+    auto pareto(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->pareto(x, std::forward<Args>(args)...);
     }
 
@@ -1160,7 +1160,7 @@ namespace matplot {
         @return Handle or handles to the new line objects
     */
     template <class T1, class... Args>
-    auto stem(NotAxesHandle<T1> x, Args&&... args) {
+    auto stem(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->stem(x, std::forward<Args>(args)...);
     }
 
@@ -1192,7 +1192,7 @@ namespace matplot {
         @return Handle or handles to the new line objects
     */
     template <class T1, class... Args>
-    auto stem3(NotAxesHandle<T1> x, Args&&... args) {
+    auto stem3(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->stem3(x, std::forward<Args>(args)...);
     }
 
@@ -1224,7 +1224,7 @@ namespace matplot {
         @return Handle to the new circles object
     */
     template <class T1, class... Args>
-    auto geobubble(NotAxesHandle<T1> x, Args&&... args) {
+    auto geobubble(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->geobubble(x, std::forward<Args>(args)...);
     }
 
@@ -1255,7 +1255,7 @@ namespace matplot {
         @return Handle to the new scatter line object
     */
     template <class T1, class... Args>
-    auto geodensityplot(NotAxesHandle<T1> x, Args&&... args) {
+    auto geodensityplot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->geodensityplot(x, std::forward<Args>(args)...);
     }
 
@@ -1285,7 +1285,7 @@ namespace matplot {
         @return Handle to the new line object
     */
     template <class T1, class... Args>
-    auto geoplot(NotAxesHandle<T1> x, Args&&... args) {
+    auto geoplot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->geoplot(x, std::forward<Args>(args)...);
     }
 
@@ -1325,7 +1325,7 @@ namespace matplot {
         such as the longitude limits
     */
     template <class T1, class... Args>
-    void geolimits(NotAxesHandle<T1> x, Args&&... args) {
+    void geolimits(const NotAxesHandle<T1> &x, Args &&...args) {
         gca()->geolimits(x, std::forward<Args>(args)...);
     }
 
@@ -1384,7 +1384,7 @@ namespace matplot {
         @return Handle to the new scatter line object
     */
     template <class T1, class... Args>
-    auto geoscatter(NotAxesHandle<T1> x, Args&&... args) {
+    auto geoscatter(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->geoscatter(x, std::forward<Args>(args)...);
     }
 
@@ -1415,7 +1415,7 @@ namespace matplot {
         @return Handle to the new vectors object
     */
     template <class T1, class... Args>
-    auto compass(NotAxesHandle<T1> x, Args&&... args) {
+    auto compass(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->compass(x, std::forward<Args>(args)...);
     }
 
@@ -1447,7 +1447,7 @@ namespace matplot {
         @return Handle or handles to the new function objects
     */
     template <class T1, class... Args>
-    auto ezpolar(NotAxesHandle<T1> x, Args&&... args) {
+    auto ezpolar(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->ezpolar(x, std::forward<Args>(args)...);
     }
 
@@ -1478,7 +1478,7 @@ namespace matplot {
         @return Handle to the new histogram object
     */
     template <class T1, class... Args>
-    auto polarhistogram(NotAxesHandle<T1> x, Args&&... args) {
+    auto polarhistogram(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->polarhistogram(x, std::forward<Args>(args)...);
     }
 
@@ -1510,7 +1510,7 @@ namespace matplot {
         @return Handle to the new line object
     */
     template <class T1, class... Args>
-    auto polarplot(NotAxesHandle<T1> x, Args&&... args) {
+    auto polarplot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->polarplot(x, std::forward<Args>(args)...);
     }
 
@@ -1542,7 +1542,7 @@ namespace matplot {
         @return Handle to the new line object
     */
     template <class T1, class... Args>
-    auto polarscatter(NotAxesHandle<T1> x, Args&&... args) {
+    auto polarscatter(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->polarscatter(x, std::forward<Args>(args)...);
     }
 
@@ -1604,7 +1604,7 @@ namespace matplot {
         @return Handle to the new contour object
     */
     template <class T1, class... Args>
-    auto contour(NotAxesHandle<T1> x, Args&&... args) {
+    auto contour(const NotAxesHandle<T1> &x, Args &&...args) {
         return contour(gca(), x, std::forward<Args>(args)...);
     }
 
@@ -1675,7 +1675,7 @@ namespace matplot {
         @return Handle to the new contour object
     */
     template <class T1, class... Args>
-    auto contourf(NotAxesHandle<T1> x, Args&&... args) {
+    auto contourf(const NotAxesHandle<T1> &x, Args &&...args) {
         return contourf(gca(), x, std::forward<Args>(args)...);
     }
 
@@ -1708,7 +1708,7 @@ namespace matplot {
         @return Handle to the new contour object
     */
     template <class T1, class... Args>
-    auto fcontour(NotAxesHandle<T1> x, Args&&... args) {
+    auto fcontour(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fcontour(x, std::forward<Args>(args)...);
     }
 
@@ -1797,7 +1797,7 @@ namespace matplot {
         @return Handle to the new vectors object
     */
     template <class T1, class... Args>
-    auto feather(NotAxesHandle<T1> x, Args&&... args) {
+    auto feather(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->feather(x, std::forward<Args>(args)...);
     }
 
@@ -1828,7 +1828,7 @@ namespace matplot {
         @return Handle to the new vectors object
     */
     template <class T1, class... Args>
-    auto quiver(NotAxesHandle<T1> x, Args&&... args) {
+    auto quiver(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->quiver(x, std::forward<Args>(args)...);
     }
 
@@ -1860,7 +1860,7 @@ namespace matplot {
         @return Handle to the new vectors object
     */
     template <class T1, class... Args>
-    auto quiver3(NotAxesHandle<T1> x, Args&&... args) {
+    auto quiver3(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->quiver3(x, std::forward<Args>(args)...);
     }
 
@@ -1890,7 +1890,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto fence(NotAxesHandle<T1> x, Args&&... args) {
+    auto fence(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fence(x, std::forward<Args>(args)...);
     }
 
@@ -1922,7 +1922,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto fmesh(NotAxesHandle<T1> x, Args&&... args) {
+    auto fmesh(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fmesh(x, std::forward<Args>(args)...);
     }
 
@@ -1952,7 +1952,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto fsurf(NotAxesHandle<T1> x, Args&&... args) {
+    auto fsurf(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fsurf(x, std::forward<Args>(args)...);
     }
 
@@ -2351,7 +2351,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto mesh(NotAxesHandle<T1> x, Args&&... args) {
+    auto mesh(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->mesh(x, std::forward<Args>(args)...);
     }
 
@@ -2380,7 +2380,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto meshc(NotAxesHandle<T1> x, Args&&... args) {
+    auto meshc(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->meshc(x, std::forward<Args>(args)...);
     }
 
@@ -2409,7 +2409,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto meshz(NotAxesHandle<T1> x, Args&&... args) {
+    auto meshz(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->meshz(x, std::forward<Args>(args)...);
     }
 
@@ -2440,7 +2440,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto ribbon(NotAxesHandle<T1> x, Args&&... args) {
+    auto ribbon(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->ribbon(x, std::forward<Args>(args)...);
     }
 
@@ -2470,7 +2470,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto surf(NotAxesHandle<T1> x, Args&&... args) {
+    auto surf(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->surf(x, std::forward<Args>(args)...);
     }
 
@@ -2498,7 +2498,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto surfc(NotAxesHandle<T1> x, Args&&... args) {
+    auto surfc(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->surfc(x, std::forward<Args>(args)...);
     }
 
@@ -2527,7 +2527,7 @@ namespace matplot {
         @return Handle to the new surface object
     */
     template <class T1, class... Args>
-    auto waterfall(NotAxesHandle<T1> x, Args&&... args) {
+    auto waterfall(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->waterfall(x, std::forward<Args>(args)...);
     }
 
@@ -2558,7 +2558,7 @@ namespace matplot {
         @return Handle to the new network object
     */
     template <class T1, class... Args>
-    auto graph(NotAxesHandle<T1> x, Args&&... args) {
+    auto graph(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->graph(x, std::forward<Args>(args)...);
     }
 
@@ -2590,7 +2590,7 @@ namespace matplot {
         @return Handle to the new image object
     */
     template <class T1, class... Args>
-    auto imshow(NotAxesHandle<T1> x, Args&&... args) {
+    auto imshow(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->imshow(x, std::forward<Args>(args)...);
     }
 
@@ -2622,7 +2622,7 @@ namespace matplot {
         @return Handle to the new image object
     */
     template <class T1, class... Args>
-    auto image(NotAxesHandle<T1> x, Args&&... args) {
+    auto image(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->image(x, std::forward<Args>(args)...);
     }
 
@@ -2649,7 +2649,7 @@ namespace matplot {
         @return Handle to the new labels object
     */
     template <class T1, class... Args>
-    auto text(NotAxesHandle<T1> x, Args&&... args) {
+    auto text(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->text(x, std::forward<Args>(args)...);
     }
 
@@ -2740,7 +2740,7 @@ namespace matplot {
         @return Handle to the new vectors object
     */
     template <class T1, class... Args>
-    auto arrow(NotAxesHandle<T1> x, Args&&... args) {
+    auto arrow(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->arrow(x, std::forward<Args>(args)...);
     }
 
@@ -2803,7 +2803,7 @@ namespace matplot {
         vectors object
     */
     template <class T1, class... Args>
-    auto textarrow(NotAxesHandle<T1> x, Args&&... args) {
+    auto textarrow(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->textarrow(x, std::forward<Args>(args)...);
     }
 
@@ -2835,7 +2835,7 @@ namespace matplot {
         @return Handle to the new line plot
     */
     template <class T1, class... Args>
-    auto rectangle(NotAxesHandle<T1> x, Args&&... args) {
+    auto rectangle(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->rectangle(x, std::forward<Args>(args)...);
     }
 
@@ -2865,7 +2865,7 @@ namespace matplot {
         @return Pair of handles to the new labels object and the box line
     */
     template <class T1, class... Args>
-    auto textbox(NotAxesHandle<T1> x, Args&&... args) {
+    auto textbox(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->textbox(x, std::forward<Args>(args)...);
     }
 
@@ -2894,7 +2894,7 @@ namespace matplot {
         @return Handle to the new line plot
     */
     template <class T1, class... Args>
-    auto fill(NotAxesHandle<T1> x, Args&&... args) {
+    auto fill(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->fill(x, std::forward<Args>(args)...);
     }
 
@@ -2926,7 +2926,7 @@ namespace matplot {
         @relates line
     */
     template <class T1, class... Args>
-    auto polygon(NotAxesHandle<T1> x, Args&&... args) {
+    auto polygon(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->polygon(x, std::forward<Args>(args)...);
     }
 
@@ -2958,7 +2958,7 @@ namespace matplot {
         @return Handle to the new line plot
     */
     template <class T1, class... Args>
-    auto ellipse(NotAxesHandle<T1> x, Args&&... args) {
+    auto ellipse(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->ellipse(x, std::forward<Args>(args)...);
     }
 
@@ -2989,7 +2989,7 @@ namespace matplot {
         @relates network
     */
     template <class T1, class... Args>
-    auto digraph(NotAxesHandle<T1> x, Args&&... args) {
+    auto digraph(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->digraph(x, std::forward<Args>(args)...);
     }
 
@@ -3022,7 +3022,7 @@ namespace matplot {
         @relates matrix
     */
     template <class T1, class... Args>
-    auto imagesc(NotAxesHandle<T1> x, Args&&... args) {
+    auto imagesc(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->imagesc(x, std::forward<Args>(args)...);
     }
 
@@ -3054,7 +3054,7 @@ namespace matplot {
         @return Handle to the new box chart object
     */
     template <class T1, class... Args>
-    auto boxplot(NotAxesHandle<T1> x, Args&&... args) {
+    auto boxplot(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->boxplot(x, std::forward<Args>(args)...);
     }
 
@@ -3082,7 +3082,7 @@ namespace matplot {
         @relates box_chart
     */
     template <class T1, class... Args>
-    auto boxchart(NotAxesHandle<T1> x, Args&&... args) {
+    auto boxchart(const NotAxesHandle<T1> &x, Args &&...args) {
         return gca()->boxchart(x, std::forward<Args>(args)...);
     }
 

@@ -5658,6 +5658,20 @@ namespace matplot {
             return polarplot(to_vector_1d(theta), to_vector_1d(rho), line_spec);
         }
 
+        /** Create a line plot in polar coordinates with automatic theta
+
+            The angles are spaced evenly from 0 to 2*pi.
+
+            @param rho Radius values
+            @param line_spec Gnuplot line style; empty uses the color order
+            @return Handle to the line object
+        */
+        template <class T1>
+        line_handle polarplot(const IterableValues<T1> &rho,
+                              std::string_view line_spec = "") {
+            return polarplot(to_vector_1d(rho), line_spec);
+        }
+
         /** Create a scatter plot in polar coordinates
 
             @param theta Angles in radians
@@ -6023,6 +6037,127 @@ namespace matplot {
                            to_vector_2d(w), scale, line_spec);
         }
 
+        /** Create a quiver plot with color values
+
+            @param x X coordinate of each arrow origin
+            @param y Y coordinate of each arrow origin
+            @param u X component of each arrow
+            @param v Y component of each arrow
+            @param c Color value for each arrow, mapped through the colormap
+            @param scale Scale factor for vector length; 1 by default
+            @param line_spec Gnuplot line style; empty uses the color order
+            @return Handle to the vectors object
+        */
+        template <class T1, class T2, class T3, class T4, class T5>
+        std::enable_if_t<is_iterable_value_v<T1>, vectors_handle>
+        quiver(const IterableValues<T1> &x, const IterableValues<T2> &y,
+               const IterableValues<T3> &u, const IterableValues<T4> &v,
+               const IterableValues<T5> &c, double scale = 1.0,
+               std::string_view line_spec = "") {
+            return quiver(to_vector_1d(x), to_vector_1d(y), to_vector_1d(u),
+                          to_vector_1d(v), to_vector_1d(c), scale, line_spec);
+        }
+
+        /** Create a quiver plot from matrices with color values
+
+            The matrices are flattened before drawing.
+
+            @param x X coordinate of each arrow origin
+            @param y Y coordinate of each arrow origin
+            @param u X component of each arrow
+            @param v Y component of each arrow
+            @param c Color value for each arrow, mapped through the colormap
+            @param scale Scale factor for vector length; 1 by default
+            @param line_spec Gnuplot line style; empty uses the color order
+            @return Handle to the vectors object
+        */
+        template <class T1, class T2, class T3, class T4, class T5>
+        std::enable_if_t<is_iterable_iterable_v<T1>, vectors_handle>
+        quiver(const IterableIterables<T1> &x, const IterableIterables<T2> &y,
+               const IterableIterables<T3> &u, const IterableIterables<T4> &v,
+               const IterableIterables<T5> &c, double scale = 1.0,
+               std::string_view line_spec = "") {
+            return quiver(to_vector_2d(x), to_vector_2d(y), to_vector_2d(u),
+                          to_vector_2d(v), to_vector_2d(c), scale, line_spec);
+        }
+
+        /** Create a 3D quiver plot with color values
+
+            @param x X coordinate of each arrow origin
+            @param y Y coordinate of each arrow origin
+            @param z Z coordinate of each arrow origin
+            @param u X component of each arrow
+            @param v Y component of each arrow
+            @param w Z component of each arrow
+            @param c Color value for each arrow, mapped through the colormap
+            @param scale Scale factor for vector length; 1 by default
+            @param line_spec Gnuplot line style; empty uses the color order
+            @return Handle to the vectors object
+        */
+        template <class T1, class T2, class T3, class T4, class T5, class T6,
+                  class T7>
+        std::enable_if_t<is_iterable_value_v<T1>, vectors_handle>
+        quiver3(const IterableValues<T1> &x, const IterableValues<T2> &y,
+                const IterableValues<T3> &z, const IterableValues<T4> &u,
+                const IterableValues<T5> &v, const IterableValues<T6> &w,
+                const IterableValues<T7> &c, double scale = 1.0,
+                std::string_view line_spec = "") {
+            return quiver3(to_vector_1d(x), to_vector_1d(y), to_vector_1d(z),
+                           to_vector_1d(u), to_vector_1d(v), to_vector_1d(w),
+                           to_vector_1d(c), scale, line_spec);
+        }
+
+        /** Create a 3D quiver plot from matrices with color values
+
+            The matrices are flattened before drawing.
+
+            @param x X coordinate of each arrow origin
+            @param y Y coordinate of each arrow origin
+            @param z Z coordinate of each arrow origin
+            @param u X component of each arrow
+            @param v Y component of each arrow
+            @param w Z component of each arrow
+            @param c Color value for each arrow, mapped through the colormap
+            @param scale Scale factor for vector length; 1 by default
+            @param line_spec Gnuplot line style; empty uses the color order
+            @return Handle to the vectors object
+        */
+        template <class T1, class T2, class T3, class T4, class T5, class T6,
+                  class T7>
+        std::enable_if_t<is_iterable_iterable_v<T1>, vectors_handle>
+        quiver3(const IterableIterables<T1> &x, const IterableIterables<T2> &y,
+                const IterableIterables<T3> &z, const IterableIterables<T4> &u,
+                const IterableIterables<T5> &v, const IterableIterables<T6> &w,
+                const IterableIterables<T7> &c, double scale = 1.0,
+                std::string_view line_spec = "") {
+            return quiver3(to_vector_2d(x), to_vector_2d(y), to_vector_2d(z),
+                           to_vector_2d(u), to_vector_2d(v), to_vector_2d(w),
+                           to_vector_2d(c), scale, line_spec);
+        }
+
+        /** Create a 3D quiver plot with automatic x and y and color values
+
+            Uses x = 1, 2, ..., p and y = 1, 2, ..., n for an n by p matrix.
+
+            @param z Z coordinate of each arrow origin
+            @param u X component of each arrow
+            @param v Y component of each arrow
+            @param w Z component of each arrow
+            @param c Color value for each arrow, mapped through the colormap
+            @param scale Scale factor for vector length; 1 by default
+            @param line_spec Gnuplot line style; empty uses the color order
+            @return Handle to the vectors object
+        */
+        template <class T1, class T2, class T3, class T4, class T5>
+        std::enable_if_t<is_iterable_iterable_v<T1>, vectors_handle>
+        quiver3(const IterableIterables<T1> &z, const IterableIterables<T2> &u,
+                const IterableIterables<T3> &v, const IterableIterables<T4> &w,
+                const IterableIterables<T5> &c, double scale = 1.0,
+                std::string_view line_spec = "") {
+            return quiver3(to_vector_2d(z), to_vector_2d(u), to_vector_2d(v),
+                           to_vector_2d(w), to_vector_2d(c), scale, line_spec);
+        }
+
         /** Create a 3D fence plot from grids of x, y and z values
 
             Draws the mesh with fences along the z axis.
@@ -6201,8 +6336,8 @@ namespace matplot {
                              const IterableValues<T2> &weights = {},
                              size_t n_vertices = 0,
                              std::string_view line_spec = "-o") {
-            return graph(std::vector<std::pair<size_t, size_t>>(edges.begin(),
-                                                                edges.end()),
+            return graph(std::vector<std::pair<size_t, size_t>>(
+                             std::begin(edges), std::end(edges)),
                          to_vector_1d(weights), n_vertices, line_spec);
         }
 
@@ -6215,8 +6350,8 @@ namespace matplot {
         template <class T1>
         network_handle graph(const IterableValues<T1> &edges,
                              std::string_view line_spec) {
-            return graph(std::vector<std::pair<size_t, size_t>>(edges.begin(),
-                                                                edges.end()),
+            return graph(std::vector<std::pair<size_t, size_t>>(
+                             std::begin(edges), std::end(edges)),
                          line_spec);
         }
 

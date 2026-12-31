@@ -494,11 +494,10 @@ namespace matplot {
         if constexpr (std::is_same_v<T, vector_1d>) {
             return v;
         } else {
-            using std::begin, std::end;
-            vector_1d r(v.size());
-            std::transform(v.begin(), v.end(), r.begin(), [](const auto &x) {
-                return static_cast<double>(x);
-            });
+            vector_1d r;
+            for (const auto &x : v) {
+                r.push_back(static_cast<double>(x));
+            }
             return r;
         }
     }
@@ -515,12 +514,10 @@ namespace matplot {
         if constexpr (std::is_same_v<T, vector_2d>) {
             return v;
         } else {
-            using std::begin, std::end;
-
-            vector_2d r(std::distance(begin(v), end(v)));
-            std::transform(
-                begin(v), end(v), r.begin(),
-                [](auto &&e) -> vector_1d { return to_vector_1d(e); });
+            vector_2d r;
+            for (const auto &e : v) {
+                r.push_back(to_vector_1d(e));
+            }
             return r;
         }
     }
@@ -539,12 +536,10 @@ namespace matplot {
         if constexpr (std::is_same_v<T, std::vector<vector_2d>>) {
             return v;
         } else {
-            using std::begin, std::end;
-
-            std::vector<vector_2d> r(std::distance(begin(v), end(v)));
-            std::transform(
-                begin(v), end(v), r.begin(),
-                [](auto &&e) -> vector_2d { return to_vector_2d(e); });
+            std::vector<vector_2d> r;
+            for (const auto &e : v) {
+                r.push_back(to_vector_2d(e));
+            }
             return r;
         }
     }
