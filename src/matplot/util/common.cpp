@@ -296,6 +296,10 @@ namespace matplot {
     } // namespace detail
 
     double randn(double mean, double stddev) {
+        // std::normal_distribution does not accept a deviation of 0
+        if (stddev == 0.) {
+            return mean;
+        }
         std::normal_distribution<double> d(mean, stddev);
         return d(detail::default_generator());
     }

@@ -45,6 +45,8 @@ void check_parallelplot_constant_column() {
 }
 
 int main() {
+    check(matplot::randn(5., 0.) == 5., "randn without deviation",
+          matplot::num2str(matplot::randn(5., 0.)));
     check_calcticks_single_value();
     check_parallelplot_constant_column();
     return failures;

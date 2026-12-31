@@ -562,7 +562,8 @@ namespace matplot {
     /** Random value from a normal distribution
 
         @param mean Mean of the distribution
-        @param stddev Standard deviation of the distribution
+        @param stddev Standard deviation of the distribution. With 0, the
+        result is the mean
         @return Random value
     */
     MATPLOT_EXPORTS
@@ -571,7 +572,8 @@ namespace matplot {
 
         @param n Number of values
         @param mean Mean of the distribution
-        @param stddev Standard deviation of the distribution
+        @param stddev Standard deviation of the distribution. With 0, the
+        result is the mean
         @return Vector of `n` random values
     */
     MATPLOT_EXPORTS
