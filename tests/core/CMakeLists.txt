@@ -64,4 +64,17 @@ if (UNIX)
     add_test(NAME without_gnuplot COMMAND matplot_without_gnuplot_test)
     set_tests_properties(without_gnuplot PROPERTIES
             ENVIRONMENT "GNUTERM=dumb;PATH=/nonexistent")
+
+    # gnuplot-warning/gnuplot prints a warning before the output of the real
+    # gnuplot, as a shell does when the locale of the environment is not the
+    # one it asks for
+    find_program(GNUPLOT_REAL gnuplot)
+    if (GNUPLOT_REAL)
+        add_executable(matplot_gnuplot_warning_test gnuplot_warning.cpp)
+        target_link_libraries(matplot_gnuplot_warning_test PRIVATE matplot)
+        maybe_target_pedantic_warnings(matplot_gnuplot_warning_test)
+        add_test(NAME gnuplot_warning COMMAND matplot_gnuplot_warning_test)
+        set_tests_properties(gnuplot_warning PROPERTIES
+                ENVIRONMENT "GNUTERM=dumb;GNUPLOT_REAL=${GNUPLOT_REAL};PATH=${CMAKE_CURRENT_SOURCE_DIR}/gnuplot-warning:$ENV{PATH}")
+    endif ()
 endif ()

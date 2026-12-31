@@ -45,6 +45,27 @@ static const std::string &gnuplot_version_output() {
     return output;
 }
 
+// The text of the version, such as "gnuplot 6.0 patchlevel 6", or an empty
+// text when the output holds no version. A shell prints a warning before the
+// version when a setting of the environment, such as the locale, is not
+// valid, and that warning can hold the word gnuplot itself, so the version is
+// the first "gnuplot " that a number follows. The error of a shell without
+// gnuplot has no such text.
+static std::string_view gnuplot_version_text() {
+    const std::string &output = gnuplot_version_output();
+    // sizeof("gnuplot ") - 1
+    constexpr size_t after = 8;
+    for (size_t at = output.find("gnuplot "); at != std::string::npos;
+         at = output.find("gnuplot ", at + 1)) {
+        // The first character of the number
+        if (at + after < output.size() &&
+            std::isdigit(static_cast<unsigned char>(output[at + after])) != 0) {
+            return std::string_view{output}.substr(at);
+        }
+    }
+    return {};
+}
+
 // The shell opens the pipe even without gnuplot, and then writing to the pipe
 // ends the program with SIGPIPE. On Windows, opening the pipe fails instead.
 static bool gnuplot_can_run() {
@@ -52,7 +73,7 @@ static bool gnuplot_can_run() {
     return true;
 #else
     // The output, because a program that ignores SIGCHLD gets no exit status
-    return gnuplot_version_output().rfind("gnuplot ", 0) == 0;
+    return !gnuplot_version_text().empty();
 #endif
 }
 
@@ -387,8 +408,8 @@ namespace matplot::backend {
         constexpr auto version_zero = std::make_tuple(0, 0, 0);
         static auto version = version_zero;
         if (version == version_zero) { // unknown version
-            const std::string_view version_str = gnuplot_version_output();
-            // gnuplot version_str example: "5.2 patchlevel 6"
+            const std::string_view version_str = gnuplot_version_text();
+            // gnuplot version_str example: "gnuplot 5.2 patchlevel 6"
             const auto major_minor = word_after(version_str, "gnuplot"); // "5.2"
             const auto minor = word_after(major_minor, "."); // "2"
             const auto patch = word_after(version_str, "patchlevel"); // "6"

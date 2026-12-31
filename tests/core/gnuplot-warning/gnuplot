@@ -1,0 +1,9 @@
+#!/bin/sh
+# A gnuplot that prints warnings before its output, as bash does when it runs
+# as /bin/sh and the locale of the environment is not installed. The second
+# warning holds the word gnuplot, so the test covers a warning that could be
+# taken for the version. The test puts this directory before the real gnuplot
+# in PATH.
+echo "/bin/sh: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)" >&2
+echo "warning: old gnuplot settings: /etc/gnuplot/gnuplotrc is not readable" >&2
+exec "$GNUPLOT_REAL" "$@"
