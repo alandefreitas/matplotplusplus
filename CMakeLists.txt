@@ -212,12 +212,18 @@ if (MATPLOTPP_BUILD_INSTALLER AND MATPLOTPP_BUILD_PACKAGE)
     set(CPACK_RESOURCE_FILE_LICENSE "${MATPLOT_ROOT_DIR}/LICENSE")
     set(CPACK_RESOURCE_FILE_README "${MATPLOT_ROOT_DIR}/README.md")
 
-    # Set CPACK_SOURCE_IGNORE_FILES with files source packages shouldn't install
-    # We get these from .gitignore to avoid redundancy
-    FILE(READ .gitignore GITIGNORE_CONTENTS)
-    STRING(REGEX REPLACE ";" "\\\\;" GITIGNORE_CONTENTS "${GITIGNORE_CONTENTS}")
-    STRING(REGEX REPLACE "\n" ";" GITIGNORE_CONTENTS "${GITIGNORE_CONTENTS}")
-    set(CPACK_SOURCE_IGNORE_FILES ${GITIGNORE_CONTENTS})
+    # Files that are not in the source package. CPack reads each entry as a
+    # regular expression on the whole path, so the lines of .gitignore do not
+    # work here: `out` would leave out layout.cpp too. The root directory is
+    # escaped, because its path can have characters such as the + of C++, and
+    # CPack keeps the escapes only with CPACK_VERBATIM_VARIABLES.
+    set(CPACK_VERBATIM_VARIABLES ON)
+    string(REGEX REPLACE "([][+.*()^$?|\\])" "\\\\\\1" escaped_root "${MATPLOT_ROOT_DIR}")
+    set(CPACK_SOURCE_IGNORE_FILES
+            "^${escaped_root}/(build|cmake-build|out|install|local|temp|node_modules)[^/]*/"
+            "^${escaped_root}/\\.(git|venv|vs|vscode|idea|claude|run|code|roadmap)(/|$)"
+            "/__pycache__/"
+            "/\\.DS_Store$")
 
     # Always include CPack at last
     include(CPack)
