@@ -1,28 +1,24 @@
 # Project Invariants
 
-The rules that each change keeps, and the check of each one.
+The promises this project makes about its own code, and the check of each one. A promise without a check breaks without notice. The invariants cover the code, the documentation and the repository; the behavior of the library, such as the drawing of a figure, is the work of the tests.
 
-| Rule | Check | Page |
-| --- | --- | --- |
-| Only listed entries at the top level | `utils/lint/check_layout.py` | [Codebase Layout](../codebase-layout/index.md) |
-| Links to files that exist | `utils/lint/check_markdown_links.py` | [Markdown Links](markdown-links.md) |
-| Every page in the menu | `utils/lint/check_menu.py` | [Menu](menu.md) |
-| A gallery page for every gallery example | `utils/lint/check_gallery.py` | [Gallery](../documentation/website.md#gallery) |
-| C++ of the pages from compiled files | `utils/lint/check_snippets.py` | [Code in the Pages](code-in-the-pages.md) |
-| Code of the pages that compiles and runs | Tests `documentation_*` | [Code in the Pages](code-in-the-pages.md) |
-| Every reference cited, and no repeated key | `utils/lint/check_literature.py` | [Citations and Terms](citations-and-terms.md) |
-| Three parts in each page of design rationale | `utils/lint/check_rationale.py` | [Design Rationale](design-rationale.md) |
-| Plain text: noun titles, no questions, no walls of text | `utils/lint/check_prose.py` | [Text of the Pages](prose.md) |
-| The design rules of the library code, such as `touch` and not `draw` in a setter | Review | [Design Rationale](design-rationale.md) |
-| Tests that pass | `ctest`, in the GCC coverage entry of job `build` | [Tests](../developer-workflow.md#tests) |
-| A complete comment for every public symbol | `utils/lint/check_reference.py`, job `docs` | [API Reference](../documentation/website.md#api-reference) |
-| A website with no warning | Job `docs` | [Website](../documentation/website.md) |
-| No compiler warning | Pedantic warnings, job `build` | [CMake Options](../getting-started/environment.md#cmake-options) |
-| An installed library that projects find as `matplot` and `Matplot++`, and support for `FetchContent` | Job `build` | [CI Jobs](../developer-workflow.md#ci-jobs) |
-| A working `bootstrap.py` | Job `bootstrap` | [CI Jobs](../developer-workflow.md#ci-jobs) |
+Change a promise and its check in the same commit, so the page and the check never disagree. A rule that no tool checks says so in its box.
 
-`utils/lint/lint.py` runs the linters that need no build, which are all of the above but `check_reference.py`:
+## Linter Command { #linter-command }
 
 ```bash
 python3 -I utils/lint/lint.py
 ```
+
+`just lint` runs the same command. None of these checks needs a build. The check of the reference comments does, and it runs in the `docs` job instead ([Comments of the Public API](documentation.md#reference)). Some checks judge what your branch changed: the lines it adds or edits and the files it adds, renames or removes, against the merge base with the default branch of `upstream`, then `upstream/master`, then `origin/master`.
+
+The others compare whole files, and run only when the change touched one of the files they read. Otherwise they print `<check>: not affected` and pass. A problem they find in an old page fails a change that touched another page of the same kind.
+
+| Option | Effect |
+| --- | --- |
+| `--base REF` | Another branch or commit to compare with |
+| `--all` | Every check reads the whole tree |
+| `--files PATH...` | Only those paths, for the checks that take files |
+| `--sarif FILE` | The findings of every check, as one SARIF file |
+
+No check takes files today, so `--files` limits nothing yet. Without a base and without `--all`, the run names the refs it tried and exits 1. The status is 1 when a check failed, and 0 otherwise. No check reads the formatting, so the run never fails on it ([Formatting](formatting.md)).

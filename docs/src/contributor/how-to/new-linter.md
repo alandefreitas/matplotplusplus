@@ -8,9 +8,10 @@
 | --- | --- | --- |
 | 1 | `utils/lint/check_synergy.py` | The linter, new |
 | 2 | `utils/lint/lint.py` | One `Guard` in `GUARDS`, and its line in the list at the top of the file |
-| 3 | `utils/lint/sarif.py` | One entry in `RULE_PAGES` for each rule |
-| 4 | `docs/src/contributor/project-invariants/synergy.md` | The page of the rule, new, with the id of the rule as an anchor, such as `{ #synergy }` |
-| 5 | `docs/src/contributor/project-invariants/index.md`, `docs/mkdocs.yml` | A row of the table and a line of the menu |
+| 3 | `utils/lint/sarif.py` | One entry in `RULE_PAGES`, with the page that holds the section of the rule |
+| 4 | `docs/src/contributor/project-invariants/documentation.md` | A section in the page of the area, with the id of the rule as its anchor, such as `{ #synergy }` |
+
+A rule is a section of the page of its area, so it adds no line to the menu, which lists the pages. A rule that belongs to no area becomes a page of its own, and the `nav` list of `docs/mkdocs.yml` gets its line.
 
 ## Code
 
@@ -39,7 +40,7 @@ CI runs `lint.py`, so the workflow needs no change.
 A change with one bad page gives this:
 
 ```text
-synergy: docs/src/contributor/how-to/synergy.md:3: Our teams have a lot of synergy.
+synergy: docs/src/user/plotting.md:3: Our teams have a lot of synergy.
 synergy: failed (1 files)
 ```
 
@@ -53,7 +54,6 @@ python3 -I utils/lint/lint.py --all
 
 * A page with the word on purpose, in a temporary directory, to see the rule fail.
 
-## Pages to Update
+## The Section of the Rule
 
-* The page of the rule, with an example of the error and its fix, such as [Text of the Pages](../project-invariants/prose.md).
-* [Project Invariants](../project-invariants/index.md), with the rule and its check.
+The section goes after the sections of the rules of that area. It holds the id of the rule as its anchor, the promise with its reason, an example that breaks it, the fix, and the box that names the linter and what it does not check. [Cited References](../project-invariants/documentation.md#literature) is a section of that form.

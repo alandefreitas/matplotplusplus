@@ -27,9 +27,7 @@ The first step takes most of the time. With `--keep-reference`, the command uses
 
 MrDocs needs CMake and a C++ compiler. The command downloads the release we use to `build/mrdocs`. If you have that release, set `MRDOCS` to the path of the program and nothing is downloaded.
 
-Git ignores `docs/site` and the generated pages of `docs/src/reference`. Do not edit them, because the next run replaces them.
-
-## API reference
+## API Reference
 
 The reference comes from the comments of the public headers, which look like this:
 
@@ -37,17 +35,15 @@ The reference comes from the comments of the public headers, which look like thi
 --8<-- "tests/documentation/website.cpp:comment"
 ```
 
-CI checks that every public symbol has a comment with a summary, its parameters and its return value. To check it on your computer:
+To check them on your computer:
 
 ```bash
 python3 -I utils/lint/check_reference.py
 ```
 
-* **Overloads**: an overloaded function has one page for all of them. Its summary comes from their comments when they say the same thing. Otherwise, the check asks for a summary in `docs/mrdocs/extensions/overloads.js`.
-* **Hidden names**: names that users do not need are listed in `docs/mrdocs.yml`. A name in `implementation-defined`, such as `matplot::detail`, has no page, and signatures show it as `/* implementation-defined */`. A name in `see-below`, such as `matplot::NotAxesHandle`, keeps its page and its comment, without the implementation.
-* **Addresses**: the address of a page depends only on the headers, so links from other websites keep working. For example, `reference/matplot/plot/` has all the overloads of the function, and `reference/matplot/plot-1/` has the first one in the header. The criteria are in `docs/mrdocs/extensions/pretty-anchors.js`, and the build stops if two pages still have the same address.
+The form of a comment, the names without a page and the addresses of the pages are in [Documentation](../project-invariants/documentation.md#reference).
 
-### Links to the reference
+### Links to the Reference
 
 A name in backticks becomes a link when it is in our reference or in [cppreference](https://en.cppreference.com). Links to cppreference open in a new tab.
 
@@ -82,10 +78,4 @@ python3 utils/record_gif.py build/examples/scenarios/example_scenario_simulation
 
 ## Gallery
 
-Each plot of the gallery is a page in `docs/src/gallery`, by category and type. For example, `gallery/line-plots/line-plot/line-styles.md` shows the picture and the code of `examples/gallery/line_plot/plot/plot_4.cpp`.
-
-CI checks that every example in `examples/gallery/` has a page. [New Gallery Example](../how-to/new-gallery-example.md) goes through the program, the picture and the page of one, and the linters of the repository check the rest:
-
-```bash
-python3 -I utils/lint/lint.py
-```
+Each plot of the gallery is a page in `docs/src/gallery`, by category and type. For example, `gallery/line-plots/line-plot/line-styles.md` shows the picture and the code of `examples/gallery/line_plot/plot/plot_4.cpp`. [New Gallery Example](../how-to/new-gallery-example.md) goes through the program, the picture and the page of one.

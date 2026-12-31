@@ -32,19 +32,21 @@ VERSION = "2.1.0"
 CONTRIBUTOR_URL = "https://alandefreitas.github.io/matplotplusplus/contributor"
 
 # The page under docs/src/contributor that holds the anchor of each rule id.
+# A rule of the documentation lives in the section of its topic on one page, so
+# most ids open the same page at a different anchor.
 RULE_PAGES = {
-    "code-in-the-pages": "project-invariants/code-in-the-pages",
-    "layout": "codebase-layout",
-    "markdown-links": "project-invariants/markdown-links",
-    "menu": "project-invariants/menu",
-    "literature": "project-invariants/citations-and-terms",
-    "rationale": "project-invariants/design-rationale",
-    "gallery": "documentation/website",
-    "question-word": "project-invariants/prose",
-    "question": "project-invariants/prose",
-    "verb-title": "project-invariants/prose",
-    "wall-of-text": "project-invariants/prose",
-    "parentheses-title": "project-invariants/prose",
+    "code-in-the-pages": "project-invariants/documentation",
+    "gallery": "project-invariants/documentation",
+    "layout": "project-invariants/layout",
+    "literature": "project-invariants/documentation",
+    "markdown-links": "project-invariants/documentation",
+    "menu": "project-invariants/documentation",
+    "parentheses-title": "project-invariants/documentation",
+    "question": "project-invariants/documentation",
+    "question-word": "project-invariants/documentation",
+    "rationale": "project-invariants/documentation",
+    "verb-title": "project-invariants/documentation",
+    "wall-of-text": "project-invariants/documentation",
 }
 LEVELS = ("error", "warning", "note", "none")
 

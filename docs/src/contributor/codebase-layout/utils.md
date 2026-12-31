@@ -25,7 +25,7 @@ No `utils/CMakeLists.txt` exists. The root build includes `utils/cmake/functions
 
 * `utils/cmake/functions.cmake` includes one file for each group: the project flags, the sanitizers, the target options and the link of an external library. A new function goes in the file of its group, and a new group needs its `include` line there. A new find module in `utils/cmake/` needs no edit: the root build adds the directory to `CMAKE_MODULE_PATH`.
 * `utils/generate_examples/` is a C++ project of the repository, and `utils/lint/check_layout.py` names it in `CPP_PROJECTS`, so it obeys the layout at the root. Its `CMakeLists.txt` builds `generate_examples` from the files it lists, so a second source needs a line there.
-* A new linter in `utils/lint/` needs the file, a `Guard` in the `GUARDS` list of `lint.py`, its line in the list at the top of that file, its id in `RULE_PAGES` of `sarif.py`, its page among the invariants and its row in the table there. [New Linter](../how-to/new-linter.md) has the steps, with an example.
+* A new linter in `utils/lint/` needs the file, a `Guard` in the `GUARDS` list of `lint.py`, its line in the list at the top of that file, its id in `RULE_PAGES` of `sarif.py`, and a section in the page of its area in [Project Invariants](../project-invariants/index.md). [New Linter](../how-to/new-linter.md) has the steps, with an example.
 * A Python script needs no build. `python3 -I utils/lint/lint.py` runs the guards from the root, and `python3 utils/record_gif.py <program> <file.gif>` records a figure.
 
 !!! guard "Guard"

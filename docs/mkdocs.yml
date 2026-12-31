@@ -994,12 +994,13 @@ nav:
       - Architecture: contributor/concepts/architecture.md
     - Project Invariants:
       - contributor/project-invariants/index.md
-      - Code in the Pages: contributor/project-invariants/code-in-the-pages.md
-      - Markdown Links: contributor/project-invariants/markdown-links.md
-      - Menu: contributor/project-invariants/menu.md
-      - Citations and Terms: contributor/project-invariants/citations-and-terms.md
-      - Design Rationale: contributor/project-invariants/design-rationale.md
-      - Text of the Pages: contributor/project-invariants/prose.md
+      - Documentation: contributor/project-invariants/documentation.md
+      - Layout: contributor/project-invariants/layout.md
+      - Build: contributor/project-invariants/build.md
+      - Naming and Layout: contributor/project-invariants/naming-and-layout.md
+      - Formatting: contributor/project-invariants/formatting.md
+      - C++ Conventions: contributor/project-invariants/cpp.md
+      - Git Repository: contributor/project-invariants/git.md
     - Documentation:
       - Organization: contributor/documentation/organization.md
       - Website: contributor/documentation/website.md
@@ -1096,8 +1097,8 @@ plugins:
         contributor/common-scenarios/add-a-plot-type.md: contributor/how-to/new-plot-type.md
         contributor/contributing-guidelines.md: contributor/getting-started/environment.md
         contributor/ideas-and-roadmap.md: contributor/getting-started/contribution-types.md
-        contributor/markdown-links.md: contributor/project-invariants/markdown-links.md
-        contributor/menu.md: contributor/project-invariants/menu.md
+        contributor/markdown-links.md: contributor/project-invariants/documentation.md#markdown-links
+        contributor/menu.md: contributor/project-invariants/documentation.md#menu
         contributor/website.md: contributor/documentation/website.md
         exporting/saving-manually.md: user/figures/figure-files.md#manual-saving
         exporting/saving-programatically.md: user/figures/figure-files.md

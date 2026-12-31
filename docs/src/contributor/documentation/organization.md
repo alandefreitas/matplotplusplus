@@ -11,7 +11,7 @@ The place of each kind of content, and the decisions behind the shape of the web
 | An idea of the library, such as a figure | [User Guide](../../user/figures/first-figure.md) | [First Figure](../../user/figures/first-figure.md) |
 | One plot type with its code | [Gallery](../../gallery/line-plots/line-plot/index.md) | [Line Plot](../../gallery/line-plots/line-plot/index.md) |
 | A fact to look up | [Reference](../../reference/design-rationale/index.md) | The API, the decisions, the research, the terms, the release notes |
-| A rule of a change | [Project Invariants](../project-invariants/index.md) | [Menu](../project-invariants/menu.md), [Text of the Pages](../project-invariants/prose.md) |
+| A rule of a change | [Project Invariants](../project-invariants/index.md) | [Menu](../project-invariants/documentation.md#menu), [Text of the Pages](../project-invariants/documentation.md#text-rules) |
 | A feature added to the library | [How To](../how-to/new-plot-type.md) | [New Plot Type](../how-to/new-plot-type.md) |
 
 ## Decisions and Their Checks
@@ -35,11 +35,11 @@ The place of each kind of content, and the decisions behind the shape of the web
 
 | Page | Content |
 | --- | --- |
-| [Text of the Pages](../project-invariants/prose.md) | Noun titles, no questions, and the structure of the text |
-| [Code in the Pages](../project-invariants/code-in-the-pages.md) | The C++ of the pages, from files that CI compiles |
-| [Design Rationale](../project-invariants/design-rationale.md) | The three parts of a decision, and the box a Guide shows |
-| [Citations and Terms](../project-invariants/citations-and-terms.md) | The keys and the terms that a page links to |
-| [Menu](../project-invariants/menu.md) | The list that every page is in |
+| [Text of the Pages](../project-invariants/documentation.md#text-rules) | Noun titles, no questions, and the structure of the text |
+| [Code in the Pages](../project-invariants/documentation.md#code-in-the-pages) | The C++ of the pages, from files that CI compiles |
+| [Design Rationale](../project-invariants/documentation.md#rationale) | The three parts of a decision, and the box a Guide shows |
+| [Citations and Terms](../project-invariants/documentation.md#literature) | The keys and the terms that a page links to |
+| [Menu](../project-invariants/documentation.md#menu) | The list that every page is in |
 | [Website](website.md) | The parts of the site, and the command that builds them |
 | [Codebase Layout](../codebase-layout/index.md) | The place of each file and directory |
 | [Project Invariants](../project-invariants/index.md) | Every rule that CI checks, with the check of each one |

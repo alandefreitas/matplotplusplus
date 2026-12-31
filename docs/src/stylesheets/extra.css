@@ -555,3 +555,26 @@
   content: "";
   background-color: var(--md-typeset-a-color);
 }
+/* The boxes that name the check of an invariant, in the blue of the first plus */
+:root {
+  --md-admonition-icon--guard: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg>');
+  --brand-guard: #0072bd;
+}
+[data-md-color-scheme="slate"] {
+  --brand-guard: #3d9fe6;
+}
+.md-typeset .admonition.guard {
+  border: 0.05rem solid var(--brand-guard);
+  background-color: color-mix(in srgb, var(--brand-guard) 7%, var(--md-default-bg-color));
+}
+.md-typeset .admonition.guard:focus-within {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--brand-guard) 15%, transparent);
+}
+.md-typeset .admonition.guard > .admonition-title {
+  color: var(--brand-guard);
+  background-color: transparent;
+}
+.md-typeset .admonition.guard > .admonition-title::before {
+  background-color: var(--brand-guard);
+  mask-image: var(--md-admonition-icon--guard);
+}
