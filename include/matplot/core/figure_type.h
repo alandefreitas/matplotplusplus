@@ -477,9 +477,8 @@ namespace matplot {
 
         /** Set the figure background from an RGBA color array
 
-            Marks the color as custom. The gnuplot backend draws the
-            background only when the figure title is empty and the color is
-            not white.
+            Marks the color as custom. The gnuplot backend draws a custom
+            color in windows and in saved files, under the figure title.
 
             @param c Background color as {alpha, red, green, blue}, each from
             0 to 1, where alpha 0 is opaque
@@ -487,8 +486,7 @@ namespace matplot {
         void color(const color_array &c);
         /** Set the figure background color from red, green and blue values
 
-            The color is opaque. Unlike the RGBA overload, it does not mark
-            the color as custom.
+            The color is opaque and marked as custom, as in the RGBA overload.
 
             @param c Background color as {red, green, blue}, each from 0 to 1
         */
@@ -517,8 +515,7 @@ namespace matplot {
 
         /** True if the user set the figure color
 
-            The RGBA, name and named-color overloads of color() set the
-            flag; the red, green and blue overload does not.
+            Every overload of color() that takes a color sets the flag.
 
             @return True if the color was set by the user; false by default
         */
@@ -672,7 +669,8 @@ namespace matplot {
 
             The gnuplot backend writes the title at the top of a multiplot in
             bold. While the title is not empty, the backend does not draw the
-            window background color.
+            default background color. A color set with color() is drawn under
+            the title.
 
             @return Title text; empty by default
         */
@@ -780,10 +778,11 @@ namespace matplot {
         void run_terminal_init_command();
         /** Set the gnuplot background color
 
-            Sends a rectangle command behind the plot when the color is not
-            white and the figure has no title. It is skipped for 3D plots
-            that are not 3D maps unless the color is custom or gnuplot
-            supports the wall option.
+            Sends a rectangle command behind the plot. A custom color also
+            sends the figure title as a label, so the title is over the
+            rectangle. The default color is skipped when it is white, when
+            the figure has a title, and in 3D plots that are not 3D maps
+            unless gnuplot supports the wall option.
         */
         void run_window_color_command();
         /** Remove the gnuplot background color rectangle
@@ -797,9 +796,9 @@ namespace matplot {
         void run_unset_window_color_command();
         /** Start a gnuplot multiplot with the figure title
 
-            Sends `set multiplot`. When the figure has a title, it adds the
-            title in bold with the figure font, the title font size
-            multiplier and the title color.
+            Sends `set multiplot`. When the figure has a title and no custom
+            color, it adds the title in bold with the figure font, the title
+            font size multiplier and the title color.
         */
         void run_multiplot_command();
 

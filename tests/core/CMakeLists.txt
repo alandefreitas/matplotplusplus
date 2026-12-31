@@ -35,6 +35,11 @@ target_link_libraries(matplot_datablocks_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_datablocks_test)
 add_test(NAME datablocks COMMAND matplot_datablocks_test)
 
+add_executable(matplot_figure_color_test figure_color.cpp)
+target_link_libraries(matplot_figure_color_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_figure_color_test)
+add_test(NAME figure_color COMMAND matplot_figure_color_test)
+
 add_executable(matplot_redraw_test redraw.cpp)
 target_link_libraries(matplot_redraw_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_redraw_test)

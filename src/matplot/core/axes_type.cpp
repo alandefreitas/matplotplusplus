@@ -959,7 +959,9 @@ namespace matplot {
         const bool saving_to_file = !parent_->backend_->output().empty();
         const bool using_default_color =
             color_ == std::array<float, 4>{0, 1.0, 1.0, 1.0};
-        if (saving_to_file && using_default_color) {
+        // a figure with a custom color has the same axes background in files
+        // and in windows
+        if (saving_to_file && using_default_color && !parent_->custom_color_) {
             return;
         }
         include_comment("Axes background");
@@ -989,7 +991,7 @@ namespace matplot {
     fs transparent solid 0.5 " "border -1 fc rgb '" + to_string(color()) + "'");
                         }
                         */
-                } else if (is_polar()) {
+                } else if (is_polar() && !children_.empty()) {
                     double m = children_[0]->xmax();
                     run_command("set object 2 ellipse at first 0,0 size " +
                                 num2str(m * 2) + "," + num2str(m * 2) +

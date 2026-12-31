@@ -144,7 +144,25 @@ namespace matplot {
             run_multiplot_command();
             bool first = true;
             include_comment("Window background");
-            if (backend_->output().empty()) {
+            // files only have a background when the user chose its color
+            if (custom_color_) {
+                // A subplot with no valid points draws nothing, not even the
+                // background and the title of the figure, so a plot that
+                // cannot fail draws them first
+                run_window_color_command();
+                run_command("    unset border");
+                run_command("    unset xtics");
+                run_command("    unset ytics");
+                plot_empty_plot();
+                run_command("    reset");
+                // a single subplot in a window keeps them for the title and
+                // view changes that plot it again. Twice would darken a
+                // transparent color.
+                if (children_.size() == 1 && backend_->output().empty() &&
+                    color_[0] == 0) {
+                    run_window_color_command();
+                }
+            } else if (backend_->output().empty()) {
                 run_window_color_command();
             }
             size_t index = 1;
@@ -281,8 +299,7 @@ namespace matplot {
     std::string figure_type::name() const { return name_; }
 
     void figure_type::color(const std::array<float, 3> &c) {
-        color_ = {0, c[0], c[1], c[2]};
-        touch();
+        color(color_array{0, c[0], c[1], c[2]});
     }
 
     void figure_type::color(const color_array &c) {
@@ -740,17 +757,26 @@ namespace matplot {
         // If the background is custom, we plot it, but
         // gnuplot will not be able to plot the axes background if it's 3d and
         // its version is less than 5.5. It's the user's choice then.
-        const bool force_background_anyway = custom_color_;
+        const bool draw_default_color = title_.empty() &&
+                                        three_d_is_not_a_problem &&
+                                        to_array(color::white) != color_;
 
-        if (title_.empty()) {
-            if (three_d_is_not_a_problem || force_background_anyway) {
-                if (to_array(color::white) != color_) {
-                    run_command("set object 1 rectangle from screen 0,0 to "
-                                "screen 1,1 behind fillcolor rgb \"" +
-                                to_string(color_) +
-                                "\" fillstyle solid 1.0 noborder");
-                }
-            }
+        if (custom_color_ || draw_default_color) {
+            run_command("set object 1 rectangle from screen 0,0 to "
+                        "screen 1,1 behind fillcolor rgb \"" +
+                        to_string(color_) + "\" fillstyle solid 1.0 noborder");
+        }
+
+        // The rectangle is drawn over the title of a multiplot, so the title
+        // is a label in front of it, at the same place
+        if (custom_color_ && !title_.empty() && !children_.empty()) {
+            run_command(
+                "set label 9999 \"" + enhanced_group("Bold", escape(title_)) +
+                "\" at screen 0.5, screen 1 center front "
+                "offset character 0,-1 font '" +
+                font_ + "," +
+                num2str(unsigned(font_size_ * title_font_size_multiplier_)) +
+                "' textcolor rgb '" + to_string(title_color_) + "'");
         }
     }
 
@@ -770,7 +796,8 @@ namespace matplot {
 
     void figure_type::run_multiplot_command() {
         std::string cmd = "set multiplot";
-        if (!title_.empty()) {
+        // with a custom color, run_window_color_command() draws the title
+        if (!title_.empty() && !custom_color_) {
             cmd += " title \"" + enhanced_group("Bold", escape(title_)) + "\"";
             cmd += " font '" + font_ + "," +
                    num2str(unsigned(font_size_ * title_font_size_multiplier_)) +

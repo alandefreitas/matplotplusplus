@@ -34,7 +34,7 @@ Set the font before you plot: each subplot copies it when it is created.
 --8<-- "tests/documentation/figure_window.cpp:color"
 ```
 
-The color shows only in the window of a figure with no title.
+The color shows in the window and in saved files.
 
 ## Properties by Output
 
@@ -47,7 +47,7 @@ The default [backend](../backends.md) does not use every property in every outpu
 | Size | Yes | PNG, SVG, JPEG and GIF. Not PDF, EPS or LaTeX |
 | Title | Yes | Yes |
 | Font name | Yes | SVG, PNG and EPS. In JPEG and GIF, only the figure title. Not PDF or LaTeX |
-| Background color | Without a title | No |
+| Background color | Yes | Yes |
 
 ## Functions
 
