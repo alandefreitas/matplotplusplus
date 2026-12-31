@@ -45,12 +45,16 @@ if(NOT ${MATPLOT_BUILT_SHARED})
             target_link_libraries(Matplot++::cimg_dependencies INTERFACE ${${package}_LIBRARIES})
         endforeach()
     endif()
-    # OpenGL backend
-    if (@MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND@)
-        find_dependency(glad)
-        find_dependency(glfw3)
-    endif()
     list(POP_BACK CMAKE_MODULE_PATH)
+endif()
+
+# The OpenGL backend is a separate target, and its headers use these libraries.
+# When the build downloaded them, they are installed next to this library
+if (@MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND@)
+    include(CMakeFindDependencyMacro)
+    set(MATPLOT_PREFIX "${PACKAGE_PREFIX_DIR}")
+    find_dependency(glad CONFIG HINTS "${MATPLOT_PREFIX}")
+    find_dependency(glfw3 CONFIG HINTS "${MATPLOT_PREFIX}")
 endif()
 
 # Create imported targets

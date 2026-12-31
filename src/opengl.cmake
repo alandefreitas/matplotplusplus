@@ -43,6 +43,9 @@ if (NOT glad_FOUND)
 endif ()
 if (NOT glad_FOUND AND NOT GLAD_FOUND)
     # Download it only if not found, to avoid ODR violations
+    # A project that uses the installed library needs the package of glad, which
+    # glad does not install by default
+    set(GLAD_INSTALL ${MATPLOTPP_BUILD_INSTALLER} CACHE INTERNAL "")
     FetchContent_Declare(glad GIT_REPOSITORY https://github.com/Dav1dde/glad.git GIT_TAG v0.1.36)
     # CMake 4 rejects the version that this release of glad asks for
     set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
@@ -51,12 +54,6 @@ if (NOT glad_FOUND AND NOT GLAD_FOUND)
 endif ()
 if (TARGET glad AND NOT TARGET glad::glad)
     add_library(glad::glad ALIAS glad)
-    if (MATPLOTPP_BUILD_INSTALLER)
-        install(TARGETS glad EXPORT Matplot++Targets
-                RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-                LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-                ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
-    endif ()
 endif ()
 if (NOT TARGET glad::glad)
     # FindGLAD does not create a target, so we create it from its variables
