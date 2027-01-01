@@ -483,6 +483,7 @@ namespace matplot {
             }
 
             for (const auto &[parent_segment, holes, area] : line_segments_) {
+                (void)area;
                 const auto &[line_index, begin_index, end_index] =
                     parent_segment;
                 const auto &[xs, ys] = filled_lines_[line_index];
