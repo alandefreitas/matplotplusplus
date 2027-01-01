@@ -6633,6 +6633,11 @@ namespace matplot {
         void run_position_margin_command();
         std::tuple<double, double, double, double, double, double>
         calculate_margins();
+        // whether there is a title over a 3d box
+        bool has_3d_title();
+        // distance between the center and the top of the 3d box in the current
+        // view, for a box with height 1 seen from the front
+        double box_half_height() const;
         // width and height in pixels of the area where the objects are drawn
         std::array<double, 2> plot_area_size();
         // room below and above the axes for a font larger than the default
@@ -6661,6 +6666,7 @@ namespace matplot {
         // left, right, bottom and top room of a legend out of the axes
         std::array<double, 4> outside_legend_margins() const;
         void run_title_command();
+        void run_title_room_commands();
         void run_box_command();
         void run_grid_command();
         void run_axes_command();

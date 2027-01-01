@@ -444,6 +444,22 @@ namespace matplot {
         run_command(unset_variables_command);
     }
 
+    /** Count the line breaks in a label, written as "\n" or as "\\n" */
+    static size_t count_line_breaks(const std::string &label) {
+        size_t count = std::count(label.begin(), label.end(), '\n');
+        for (size_t pos = label.find("\\n"); pos != std::string::npos;
+             pos = label.find("\\n", pos + 2)) {
+            ++count;
+        }
+        return count;
+    }
+
+    void axes_type::run_title_room_commands() {
+        // the margins depend on the title, and both depend on the 3d view
+        run_position_margin_command();
+        run_title_command();
+    }
+
     void axes_type::run_title_command() {
         include_comment("Axes title");
         if (title_visible_ && !title_.empty()) {
@@ -470,6 +486,24 @@ namespace matplot {
                 cmd += " enhanced";
             } else {
                 cmd += " noenhanced";
+            }
+            if (has_3d_title()) {
+                // gnuplot places the title above the margin, and the top
+                // corner of the box is higher
+                const auto margins = calculate_margins();
+                const double bmargin = std::get<4>(margins);
+                const double tmargin = std::get<5>(margins);
+                // the other lines of the title go below the first one
+                const double other_lines =
+                    1.5 * count_line_breaks(title_) * font_size() *
+                    title_font_size_multiplier_ / parent_->height();
+                const double offset =
+                    (tmargin - bmargin) * (box_half_height() - 0.5) +
+                    other_lines;
+                cmd += " offset screen 0," + num2str(offset);
+            } else if (is_3d()) {
+                // gnuplot keeps the offset of the last title
+                cmd += " offset 0,0";
             }
             run_command(cmd);
         } else {
@@ -555,16 +589,6 @@ namespace matplot {
         return iequals(weight, "bold")     ? ":Bold"
                : iequals(weight, "italic") ? ":Italic"
                                            : "";
-    }
-
-    /** Count the line breaks in a label, written as "\n" or as "\\n" */
-    static size_t count_line_breaks(const std::string &label) {
-        size_t count = std::count(label.begin(), label.end(), '\n');
-        for (size_t pos = label.find("\\n"); pos != std::string::npos;
-             pos = label.find("\\n", pos + 2)) {
-            ++count;
-        }
-        return count;
     }
 
     bool axes_type::is_below(const axes_type &other) const {
@@ -825,6 +849,20 @@ namespace matplot {
         return margins;
     }
 
+    bool axes_type::has_3d_title() {
+        return title_visible_ && !title_.empty() && is_3d() && !is_3d_map();
+    }
+
+    double axes_type::box_half_height() const {
+        const double azimuth = azimuth_ * pi / 180.;
+        const double elevation = elevation_ * pi / 180.;
+        const double base =
+            std::abs(std::sin(azimuth)) + std::abs(std::cos(azimuth));
+        return (base * std::abs(std::sin(elevation)) +
+                std::abs(std::cos(elevation))) /
+               2.;
+    }
+
     std::tuple<double, double, double, double, double, double>
     axes_type::calculate_margins() {
         // There are conditions on which the xlim are smaller than requested
@@ -956,6 +994,32 @@ namespace matplot {
         const double tmargin = y + height() - height() * tmargin_multiplier -
                                colorbar_tmargin - title_tmargin -
                                legend_tmargin - font_tmargin + row_top_shift;
+
+        if (has_3d_title()) {
+            // The corners of the box are out of the margins. Make the box
+            // smaller, if the title does not fit above it.
+            const double line =
+                font_size() * title_font_size_multiplier_ / parent_->height();
+            const double title_height =
+                line * (2. + 1.5 * count_line_breaks(title_));
+            const double limit =
+                std::min(y + height() + room_above(), 1.) - title_height;
+            const double center = (bmargin + tmargin) / 2;
+            const double half = (tmargin - bmargin) * box_half_height();
+            constexpr double figure_margin = 0.02;
+            const double bottom = std::max(center - half, figure_margin);
+            const double scale = (limit - bottom) / (2 * half);
+            if (scale > 0. && scale < 1.) {
+                const double new_center = (bottom + limit) / 2;
+                const double new_height = (tmargin - bmargin) * scale;
+                const double x_center = (lmargin + rmargin) / 2;
+                const double new_width = (rmargin - lmargin) * scale;
+                return std::make_tuple(
+                    bg_width, bg_height, x_center - new_width / 2,
+                    x_center + new_width / 2, new_center - new_height / 2,
+                    new_center + new_height / 2);
+            }
+        }
 
         return std::make_tuple(bg_width, bg_height, lmargin, rmargin, bmargin,
                                tmargin);
@@ -2601,7 +2665,7 @@ namespace matplot {
         title_ = title;
         title_visible_ = !title.empty();
         if (can_repeat_plot()) {
-            run_title_command();
+            run_title_room_commands();
             repeat_plot();
         } else {
             touch();
@@ -2827,6 +2891,7 @@ namespace matplot {
                     gnuplot_azimuth_ -= 360;
                 }
                 run_command("set view ," + num2str(gnuplot_azimuth_));
+                run_title_room_commands();
                 repeat_plot();
             } else {
                 touch();
@@ -2851,6 +2916,7 @@ namespace matplot {
                     gnuplot_elevation_ -= 180;
                 }
                 run_command("set view " + num2str(gnuplot_elevation_));
+                run_title_room_commands();
                 repeat_plot();
             } else {
                 touch();
@@ -2888,6 +2954,7 @@ namespace matplot {
 
                 run_command("set view " + num2str(gnuplot_elevation_) + "," +
                             num2str(gnuplot_azimuth_));
+                run_title_room_commands();
                 repeat_plot();
             } else {
                 touch();

@@ -32,6 +32,10 @@ namespace {
         for (size_t i = 0; i < std::min(bottoms.size(), tops.size()); ++i) {
             result.push_back({bottoms[i], tops[i]});
         }
+        if (result.empty()) {
+            // a failed check, and not an exception
+            result.push_back({0., 0.});
+        }
         return result;
     }
 } // namespace
@@ -151,6 +155,65 @@ int main() {
                   close(titled_inside[i].top, plain_inside[i].top),
               "axes inside other axes", r->commands);
     }
+
+    // The title of a 3d plot is above the top corner of the box
+    f->tiledlayout(1, 1);
+    auto ax = f->add_axes();
+    auto value_after = [](const std::string &commands, const std::string &key) {
+        const size_t i = commands.rfind(key);
+        return i == std::string::npos
+                   ? 0.
+                   : std::stod(commands.substr(i + key.size()));
+    };
+    // the title is at this distance from the top margin
+    auto title_offset = [&] {
+        return value_after(r->commands, " offset screen 0,");
+    };
+    ax->scatter3(v, v, v);
+    ax->view(40, 35);
+    const vertical_range no_title = draw().at(0);
+    check(!contains(r->commands, "offset screen"), "3d plot with no title",
+          r->commands);
+    ax->title("Title");
+    const vertical_range corner_view = draw().at(0);
+    const double azimuth = 40 * pi / 180;
+    const double elevation = 35 * pi / 180;
+    const double half =
+        (std::sin(azimuth) + std::cos(azimuth)) * std::sin(elevation) / 2 +
+        std::cos(elevation) / 2;
+    const double center = (corner_view.bottom + corner_view.top) / 2;
+    const double corner = center + half * corner_view.height();
+    check(corner_view.height() < no_title.height(), "3d box with a title",
+          r->commands);
+    check(close(corner_view.top + title_offset(), corner), "3d title",
+          r->commands);
+    check((1 - corner) * pixels > title, "room above the 3d box", r->commands);
+
+    // a view from the side already has room
+    ax->view(0, 0);
+    const vertical_range side_view = draw().at(0);
+    check(close(side_view.height(), no_title.height()) &&
+              close(title_offset(), 0),
+          "title of a view from the side", r->commands);
+
+    // a new view or title in the window moves the title without a full draw
+    f->quiet_mode(false);
+    r->commands.clear();
+    ax->view(40, 35);
+    check(close(vertical_ranges(r->commands).at(0).height(),
+                corner_view.height()) &&
+              title_offset() > .01,
+          "new view in the window", r->commands);
+    r->commands.clear();
+    ax->title("First line\nSecond line");
+    check(vertical_ranges(r->commands).at(0).height() < corner_view.height(),
+          "new title in the window", r->commands);
+
+    // and the view from above does not need an offset
+    ax->title("Title");
+    ax->view(0, 90);
+    draw();
+    check(close(title_offset(), 0), "title of a view from above", r->commands);
 
     return failures;
 }
