@@ -109,6 +109,17 @@ The `histogram` object has several algorithms to calculate the edges and bins. S
 
 [![Six binning algorithms on the same data](../img/histogram_2.png){ loading=lazy }](../../gallery/data-distribution/histogram/binning-algorithms.md)
 
+### Heatmap
+
+Each cell of a heatmap has its value, with 4 digits. As in MATLAB, this is automatic by default: a value that does not fit has a smaller font, and a heatmap with very small cells has only its colors. The [`matrix`][matplot::matrix] object that `heatmap` returns changes this:
+
+| Function | Example |
+| --- | --- |
+| `label_format` | `h->label_format("%.2f")` draws 0.611382 as 0.61 |
+| `label_font_size` | `h->label_font_size(5)` draws every number in this size, also in small cells |
+| `always_show_labels` | `h->always_show_labels(true)` draws the numbers in cells of any size |
+| `always_hide_labels` | `h->always_hide_labels(true)` draws only the colors |
+
 ### Parallel Coordinates
 
 The function `parallelplot` creates a plot with Parallel Coordinates. In this type of plot, a [`parallel lines`][matplot::parallel_lines] object stores an arbitrary set of [`axis`][matplot::axis_type] objects to represent multi-dimensional data. These axes are generated on top of a two-dimensional subplot.

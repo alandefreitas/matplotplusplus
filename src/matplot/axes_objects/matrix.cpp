@@ -130,26 +130,67 @@ namespace matplot {
         }
 
         if (should_plot_labels()) {
-            // low values in black
-            res += ", '-' with labels font \"" +
-                   detail::font_name(*parent_->parent(), parent_->font()) +
-                   "," + num2str(round(parent_->font_size())) +
-                   "\" textcolor 'black'";
-            // high values in white
-            res += ", '-' with labels font \"" +
-                   detail::font_name(*parent_->parent(), parent_->font()) +
-                   "," + num2str(round(parent_->font_size())) +
-                   "\" textcolor 'white'";
+            const std::string font =
+                ", '-' with labels font \"" +
+                detail::font_name(*parent_->parent(), parent_->font()) + "," +
+                num2str(std::floor(drawn_label_font_size())) + "\" textcolor ";
+            // low values in black, and high values in white
+            res += font + "'black'" + font + "'white'";
         }
         return res;
+    }
+
+    // Labels below this font size are not drawn
+    static constexpr float smallest_readable_size = 6.f;
+
+    /// Cells that the axes show along one axis
+    static double visible_cells(const axis_type &axis, size_t n,
+                                double cell_size) {
+        if (axis.limits_mode_auto() || cell_size <= 0.) {
+            return static_cast<double>(n);
+        }
+        const auto [low, high] = axis.limits();
+        const double visible = (high - low) / cell_size;
+        return std::isfinite(visible) && visible > 0. ? visible
+                                                      : static_cast<double>(n);
+    }
+
+    float matrix::drawn_label_font_size() {
+        if (label_font_size_ > 0.f) {
+            return label_font_size_;
+        }
+        const auto &m = matrices_[0];
+        const auto [width, height] = parent_->plot_area_size();
+        const double cell_width =
+            width / visible_cells(parent_->x_axis(), m[0].size(), x_width());
+        const double cell_height =
+            height / visible_cells(parent_->y_axis(), m.size(), y_width());
+        // size of a character, with some space around the text
+        constexpr double character_width = 0.6;
+        constexpr double line_height = 1.25;
+        double size =
+            std::min({cell_width / character_width, cell_height / line_height,
+                      static_cast<double>(parent_->font_size())});
+        if (size < smallest_readable_size && !always_show_labels_) {
+            // not even one digit fits, so a large image needs no texts
+            return static_cast<float>(size);
+        }
+        for (const auto &row : m) {
+            for (const double value : row) {
+                const size_t n = num2str(value, label_format_).size();
+                size = std::min(size, cell_width / (character_width * (n + 1)));
+            }
+        }
+        // a font of size 0 has no meaning
+        return static_cast<float>(std::max(size, 1.));
     }
 
     bool matrix::should_plot_labels() {
         if (always_hide_labels_ || matrices_.size() > 1) {
             return false;
-        } else {
-            return matrices_[0].size() < 20 && matrices_[0][0].size() < 30;
         }
+        return always_show_labels_ || label_font_size_ > 0.f ||
+               drawn_label_font_size() >= smallest_readable_size;
     }
 
     std::string matrix::matrix_data_string() {
@@ -250,53 +291,36 @@ namespace matplot {
             }
             double threshold = minm + 0.7 * (maxm - minm);
 
-            for (size_t i = 0; i < matrix_.size(); ++i) {
-                for (size_t j = 0; j < matrix_[i].size(); ++j) {
-                    double normalized_value = matrix_[i][j];
-                    double normalized_threshold = threshold;
-                    if (normalization_ == color_normalization::columns) {
-                        normalized_value = (normalized_value - value_min[j]) /
-                                           (value_max[j] - value_min[j]);
-                        normalized_threshold = 0.7;
-                    } else if (normalization_ == color_normalization::rows) {
-                        normalized_value = (normalized_value - value_min[i]) /
-                                           (value_max[i] - value_min[i]);
-                        normalized_threshold = 0.7;
+            // low values in the first block, and high values in the second one
+            for (const bool high_values : {false, true}) {
+                for (size_t i = 0; i < matrix_.size(); ++i) {
+                    for (size_t j = 0; j < matrix_[i].size(); ++j) {
+                        double value = matrix_[i][j];
+                        if (std::isnan(value)) {
+                            continue;
+                        }
+                        double value_threshold = threshold;
+                        if (normalization_ == color_normalization::columns) {
+                            value = scale(value - value_min[j],
+                                          value_max[j] - value_min[j]);
+                            value_threshold = 0.7;
+                        } else if (normalization_ ==
+                                   color_normalization::rows) {
+                            value = scale(value - value_min[i],
+                                          value_max[i] - value_min[i]);
+                            value_threshold = 0.7;
+                        }
+                        if ((value > value_threshold) == high_values) {
+                            ss << "    " << x_ + x_width_ * j << "  "
+                               << y_ + y_width_ * i << "  \""
+                               << escape(num2str(matrix_[i][j], label_format_))
+                               << "\"\n";
+                        }
                     }
-
-                    if (normalized_value <= normalized_threshold) {
-                        ss << "    " << x_ + x_width_ * j << "  "
-                           << y_ + y_width_ * i << "  \""
-                           << num2str(matrix_[i][j], "%g") << "\"\n";
-                    }
+                    ss << "\n";
                 }
-                ss << "\n";
+                ss << "    e\n";
             }
-            ss << "    e\n";
-
-            for (size_t i = 0; i < matrix_.size(); ++i) {
-                for (size_t j = 0; j < matrix_[i].size(); ++j) {
-                    double normalized_value = matrix_[i][j];
-                    double normalized_threshold = threshold;
-                    if (normalization_ == color_normalization::columns) {
-                        normalized_value = (normalized_value - value_min[j]) /
-                                           (value_max[j] - value_min[j]);
-                        normalized_threshold = 0.7;
-                    } else if (normalization_ == color_normalization::rows) {
-                        normalized_value = (normalized_value - value_min[i]) /
-                                           (value_max[i] - value_min[i]);
-                        normalized_threshold = 0.7;
-                    }
-
-                    if (normalized_value > normalized_threshold) {
-                        ss << "    " << x_ + x_width_ * j << "  "
-                           << y_ + y_width_ * i << "  \""
-                           << num2str(matrix_[i][j], "%g") << "\"\n";
-                    }
-                }
-                ss << "\n";
-            }
-            ss << "    e\n";
         }
 
         return ss.str();
@@ -433,6 +457,32 @@ namespace matplot {
 
     class matrix &matrix::always_hide_labels(bool always_hide_labels) {
         always_hide_labels_ = always_hide_labels;
+        always_show_labels_ = always_show_labels_ && !always_hide_labels;
+        touch();
+        return *this;
+    }
+
+    bool matrix::always_show_labels() const { return always_show_labels_; }
+
+    class matrix &matrix::always_show_labels(bool always_show_labels) {
+        always_show_labels_ = always_show_labels;
+        always_hide_labels_ = always_hide_labels_ && !always_show_labels;
+        touch();
+        return *this;
+    }
+
+    const std::string &matrix::label_format() const { return label_format_; }
+
+    class matrix &matrix::label_format(std::string_view label_format) {
+        label_format_ = label_format;
+        touch();
+        return *this;
+    }
+
+    float matrix::label_font_size() const { return label_font_size_; }
+
+    class matrix &matrix::label_font_size(float label_font_size) {
+        label_font_size_ = label_font_size;
         touch();
         return *this;
     }

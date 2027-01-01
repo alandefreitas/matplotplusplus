@@ -6694,6 +6694,8 @@ namespace matplot {
         void run_plot_objects_draw_commands();
 
       public /* commands children objects can call to draw on the axes */:
+        // the labels of a heatmap fit in the cells of the plot area
+        friend class matrix;
         /*
          * These functions are intermediaries between the axes
          * and the backend because the axes need to clamp points

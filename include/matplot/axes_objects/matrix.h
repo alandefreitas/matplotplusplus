@@ -48,8 +48,7 @@ namespace matplot {
 
             The values can be any double. The y axis is reversed, so the
             first row is drawn at the top. Numeric labels are drawn in each
-            cell when the matrix has fewer than 20 rows and fewer than 30
-            columns.
+            cell when the cells are large enough to read them.
 
             @param parent Axes where the matrix is drawn
             @param matrix Values with one row for each y position and one
@@ -289,20 +288,75 @@ namespace matplot {
 
         /** Check whether the numeric labels are always hidden
 
-            @return True if labels are hidden even when the matrix is small
-            enough to draw them (default false)
+            @return True if labels are hidden even when they fit in the cells
+            (default false)
         */
         bool always_hide_labels() const;
         /** Set whether the numeric labels are always hidden
 
-            Labels are drawn in each cell of a single matrix with fewer than
-            20 rows and fewer than 30 columns. When true, they are hidden
-            even in that case.
+            Labels are drawn in each cell of a single matrix when the cells
+            are large enough to read them, or when label_font_size() is set.
+            When true, they are hidden even in these cases, and
+            always_show_labels() becomes false.
 
             @param always_hide_labels True to never draw numeric labels
             @return Reference to this object, so calls can be chained
         */
         class matrix &always_hide_labels(bool always_hide_labels);
+
+        /** Check whether the numeric labels are always drawn
+
+            @return True if labels are drawn even when they are too small to
+            read (default false)
+        */
+        bool always_show_labels() const;
+        /** Set whether the numeric labels are always drawn
+
+            Labels that do not fit in the cells have a smaller font, and they
+            are hidden when it is too small to read. When true, they are drawn
+            in that small font, and always_hide_labels() becomes false. A
+            matrix with the channels of an image has no labels.
+
+            @param always_show_labels True to draw the labels in cells of any
+            size
+            @return Reference to this object, so calls can be chained
+        */
+        class matrix &always_show_labels(bool always_show_labels);
+
+        /** Get the format of the numeric labels
+
+            @return Format of the labels, as in printf (default "%.4g")
+        */
+        const std::string &label_format() const;
+        /** Set the format of the numeric labels
+
+            For instance, "%.2f" draws the value 0.6114 as 0.61, and "%.0f%%"
+            draws the value 61 as 61%.
+
+            @param label_format Format as in printf, with one conversion for a
+            double, such as %f, %e or %g
+            @return Reference to this object, so calls can be chained
+        */
+        class matrix &label_format(std::string_view label_format);
+
+        /** Get the font size of the numeric labels
+
+            @return Font size of the labels, or 0 when it depends on the size
+            of the cells (default 0)
+        */
+        float label_font_size() const;
+        /** Set the font size of the numeric labels
+
+            With 0, the labels have the font size of the axes, or a smaller one
+            that fits in the cells, and they are hidden when they would be too
+            small to read. Any other size is used as it is, and the labels are
+            always drawn.
+
+            @param label_font_size Font size of the labels, or 0 to fit the
+            cells
+            @return Reference to this object, so calls can be chained
+        */
+        class matrix &label_font_size(float label_font_size);
 
         /** Get the x position of the first column
 
@@ -404,6 +458,10 @@ namespace matplot {
 
       private:
         bool should_plot_labels();
+
+        // The font size of the labels, which fits them in the cells when
+        // label_font_size() is 0
+        float drawn_label_font_size();
         std::string matrix_data_string();
         std::string image_data_string();
 
@@ -440,6 +498,10 @@ namespace matplot {
 
         // Style
         bool always_hide_labels_{false};
+        bool always_show_labels_{false};
+        std::string label_format_{"%.4g"};
+        // 0 fits the size of the cells
+        float label_font_size_{0.f};
         labels_handle labels_;
         double alpha_ = 0.0;
 
