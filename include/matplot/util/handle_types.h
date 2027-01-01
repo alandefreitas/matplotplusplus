@@ -167,6 +167,15 @@ namespace matplot {
     */
     using bars_handle = std::shared_ptr<class bars>;
 
+    class candlesticks;
+    /** Shared pointer to a candlestick chart
+
+        The candlesticks object draws the open, high, low and close prices of
+        each period as a candle. The candle function returns a
+        candlesticks_handle.
+    */
+    using candlesticks_handle = std::shared_ptr<class candlesticks>;
+
     class vectors;
     /** Shared pointer to a vector field plot
 

@@ -52,6 +52,7 @@ int main() {
         {"barstacked", [&](axes_handle ax) { ax->barstacked(m); }},
         {"barstacked with x",
          [&](axes_handle ax) { ax->barstacked({2, 4}, m); }},
+        {"candle", [&](axes_handle ax) { ax->candle(v, v, v, v); }},
         {"long bar", [&](axes_handle ax) { ax->bar(iota(1, 9)); }},
         {"hist", [&](axes_handle ax) { ax->hist(v); }},
         {"pareto", [&](axes_handle ax) { ax->pareto(v, names); }},

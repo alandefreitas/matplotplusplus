@@ -388,6 +388,9 @@ int main() {
     empty_call("barstacked matrix", [](auto ax) { ax->barstacked(v2{{}}); });
     empty_call("barstacked(x, matrix)",
                [](auto ax) { ax->barstacked(v1{}, v2{}); });
+    empty_call("candle", [](auto ax) { ax->candle(v1{}, v1{}, v1{}, v1{}); });
+    empty_call("candle with x",
+               [](auto ax) { ax->candle(v1{}, v1{}, v1{}, v1{}, v1{}); });
     empty_call("hist", [](auto ax) { ax->hist(v1{}); });
     empty_call("hist with empty edges", [](auto ax) { ax->hist(v1{}, v1{}); });
     empty_call("hist with 0 bins", [](auto ax) { ax->hist(v1{}, 0); });

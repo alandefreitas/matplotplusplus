@@ -8,7 +8,7 @@ A subplot can hold plots in many categories. Find yours by what you want to show
 |---|---|---|
 | Changes of a value, or a function | [Line Plots](#line-plots) | `plot`, `fplot` |
 | Spread of values, or the relation of two | [Data Distribution](#data-distribution) | `hist`, `scatter`, `boxplot` |
-| Amounts of separate items | [Discrete Data](#discrete-data) | `bar`, `stem` |
+| Amounts of separate items | [Discrete Data](#discrete-data) | `bar`, `candle`, `stem` |
 | Values that depend on an angle | [Polar Plots](polar-and-3d-coordinates.md#polar-plots) | `polarplot` |
 | Places on a map | [Geography](#geography) | `geoplot`, `geoscatter` |
 | Level lines of a value over an area | [Contour Plots](#contour-plots) | `contour`, `contourf` |
@@ -25,7 +25,7 @@ A subplot can hold plots in many categories. Find yours by what you want to show
 
     * **Line plots** depend on the [`line`][matplot::line] object. This object stores data for two or three-dimensional lines. The `stair` object renders the line with stairs between data points to denote discrete data. The `error bar` object includes extra lines to represent error around data points.
     * **Data distribution** plots depend on the object types `histogram`, `box chart`, [`line`][matplot::line], `matrix`, `parallel lines`, `circles`, and `labels`. Scatter plots also depend on the `line` object. As the line object can represent lines with markers, the `scatter` function simply creates markers without the lines.
-    * **Discrete data** plots depend on the object types `bars` and [`line`][matplot::line]. Bar Plots depend on the `bars` object. Pareto Charts emplace a combination of `bars` and [`line`][matplot::line]. Stem plots rely on the `line` object.
+    * **Discrete data** plots depend on the object types `bars` and [`line`][matplot::line]. Bar Plots depend on the `bars` object, and Candlestick Charts on the `candlesticks` object. Pareto Charts emplace a combination of `bars` and [`line`][matplot::line]. Stem plots rely on the `line` object.
     * **Geography** plots use the [`line`][matplot::line] object to draw the world map. Geoplot, Geoscatter, and Geodensity also draw the data over the map with it, while Geobubble draws `circles`.
     * **Contour plots** depend on the `contours` type. They also depend on lazy evaluation for generating the contour lines. A call to [`draw`][matplot::figure_type::draw] in the `contours` class preprocesses all contour lines for a three-dimensional function.
     * **Vector fields** depend on the `vectors` object type.
@@ -158,15 +158,28 @@ By default, the colors and the sizes depend on the word frequencies. We can cust
 
 ## Discrete Data
 
-Use `bar` to compare the amounts of separate items, `pareto` to find the few items that make most of the total, and `stem` for samples at separate points, such as a signal.
+Use `bar` to compare the amounts of separate items, `candle` for the prices of each day, `pareto` to find the few items that make most of the total, and `stem` for samples at separate points, such as a signal.
 
 <div class="gallery" markdown>
 
 - [![](../examples/discrete_data/bar/bar_1.png){ loading=lazy } Bar Plot](../../gallery/discrete-data/bar-plot/index.md) `bar(y)`
+- [![](../examples/discrete_data/candle/candle_1.svg){ loading=lazy } Candlestick Chart](../../gallery/discrete-data/candlestick-chart/index.md) `candle(open, high, low, close)`
 - [![](../examples/discrete_data/pareto/pareto_1.svg){ loading=lazy } Pareto Chart](../../gallery/discrete-data/pareto-chart/index.md) `pareto(y)`
 - [![](../examples/discrete_data/stem/stem_1.svg){ loading=lazy } Stem Plot](../../gallery/discrete-data/stem-plot/index.md) `stem(Y)`
 
 </div>
+
+### Candlestick Chart
+
+The function `candle` takes four vectors of the same size: the open, high, low and close prices. Put a vector of `x` values before them for other positions than 1, 2, 3. A price that is `NaN` leaves a gap. The [`candlesticks`][matplot::candlesticks] object that it returns has the colors and the width of the bodies.
+
+[![Candlestick chart with gaps](../examples/discrete_data/candle/candle_2.svg){ loading=lazy }](../../gallery/discrete-data/candlestick-chart/days-and-colors.md)
+
+??? note "Code of this plot"
+
+    ```cpp title="examples/gallery/discrete_data/candle/candle_2.cpp"
+    --8<-- "examples/gallery/discrete_data/candle/candle_2.cpp"
+    ```
 
 ### Pareto Chart
 

@@ -46,6 +46,13 @@ namespace matplot::internal {
         @param default_value Value of a matrix without any value
         @return The smallest value of the matrix
     */
+    // Whether an object is the first one of its plot, and chooses the x axis
+    inline bool is_new_plot(const axes_type &ax) {
+        return ax.children().empty() ||
+               (ax.next_plot_replace() && ax.x_axis().limits_mode_auto() &&
+                ax.x_axis().tick_values_automatic());
+    }
+
     // Positions of a horizontal box for "with boxxyerror"
     inline std::string horizontal_box(double center, double value, double width,
                                       double base) {

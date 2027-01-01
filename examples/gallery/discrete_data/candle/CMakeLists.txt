@@ -1,0 +1,2 @@
+add_matplot_example(example_candle_1 candle_1.cpp)
+add_matplot_example(example_candle_2 candle_2.cpp)

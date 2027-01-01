@@ -50,3 +50,11 @@ target_include_directories(matplot_heatmap_labels_test
 maybe_target_pedantic_warnings(matplot_heatmap_labels_test)
 add_test(NAME heatmap_labels COMMAND matplot_heatmap_labels_test)
 set_tests_properties(heatmap_labels PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+
+add_executable(matplot_candle_prices_test candle_prices.cpp)
+target_link_libraries(matplot_candle_prices_test PRIVATE matplot)
+target_include_directories(matplot_candle_prices_test
+                           PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../core)
+maybe_target_pedantic_warnings(matplot_candle_prices_test)
+add_test(NAME candle_prices COMMAND matplot_candle_prices_test)
+set_tests_properties(candle_prices PROPERTIES ENVIRONMENT "GNUTERM=dumb")

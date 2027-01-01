@@ -778,6 +778,36 @@ namespace matplot {
         return ax->barstacked(std::forward<Args>(args)...);
     }
 
+    /** Draw a candlestick chart in the current axes
+
+        Calls the matching candle function of the current axes, which draws the
+        prices of each period as a candle. The current figure and axes are
+        created when they do not exist.
+
+        @param x First argument of candle, which is the open prices, or the x
+        positions when there are five vectors
+        @param args Remaining arguments forwarded to candle of the axes: the
+        open prices after the x positions, and the high, low and close prices
+        @return Handle to the new candlesticks object
+    */
+    template <class T1, class... Args>
+    auto candle(const NotAxesHandle<T1> &x, Args &&...args) {
+        return gca()->candle(x, std::forward<Args>(args)...);
+    }
+
+    /** Draw a candlestick chart in a given axes
+
+        Calls the matching candle function of the axes.
+
+        @param ax Axes where the candles are added
+        @param args Arguments forwarded to candle of the axes, which are the
+        open, high, low and close prices, after optional x positions
+        @return Handle to the new candlesticks object
+    */
+    template <class... Args> auto candle(axes_handle ax, Args &&...args) {
+        return ax->candle(std::forward<Args>(args)...);
+    }
+
     /** Draw a heatmap in the current axes
 
         Calls the matching heatmap function of the current axes, which

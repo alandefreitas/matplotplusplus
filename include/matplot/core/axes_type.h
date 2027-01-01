@@ -2815,6 +2815,38 @@ namespace matplot {
         barstacked(const std::vector<double> &x,
                    const std::vector<std::vector<double>> &Y);
 
+        /** Create a candlestick chart with automatic x positions
+
+            The candles are placed at x = 1, 2, ..., n. Their bodies go from the
+            open to the close price, and their lines from the low to the high
+            price.
+
+            @param open First price of each period
+            @param high Highest price of each period
+            @param low Lowest price of each period
+            @param close Last price of each period
+            @return Handle to the candlesticks object
+        */
+        candlesticks_handle candle(const std::vector<double> &open,
+                                   const std::vector<double> &high,
+                                   const std::vector<double> &low,
+                                   const std::vector<double> &close);
+
+        /** Create a candlestick chart at the given x positions
+
+            @param x Position of each candle along the x axis
+            @param open First price of each period
+            @param high Highest price of each period
+            @param low Lowest price of each period
+            @param close Last price of each period
+            @return Handle to the candlesticks object
+        */
+        candlesticks_handle candle(const std::vector<double> &x,
+                                   const std::vector<double> &open,
+                                   const std::vector<double> &high,
+                                   const std::vector<double> &low,
+                                   const std::vector<double> &close);
+
         /** Create a heatmap from a matrix of values
 
             Reverses the y axis, shows the colorbar, sets one tick per row and
@@ -5188,6 +5220,45 @@ namespace matplot {
             return barstacked(to_vector_1d(x), to_vector_2d(Y));
         }
 
+        /** Create a candlestick chart with automatic x positions
+
+            The candles are placed at x = 1, 2, ..., n. Their bodies go from the
+            open to the close price, and their lines from the low to the high
+            price.
+
+            @param open First price of each period
+            @param high Highest price of each period
+            @param low Lowest price of each period
+            @param close Last price of each period
+            @return Handle to the candlesticks object
+        */
+        template <class T1, class T2, class T3, class T4>
+        candlesticks_handle
+        candle(const IterableValues<T1> &open, const IterableValues<T2> &high,
+               const IterableValues<T3> &low, const IterableValues<T4> &close) {
+            return candle(to_vector_1d(open), to_vector_1d(high),
+                          to_vector_1d(low), to_vector_1d(close));
+        }
+
+        /** Create a candlestick chart at the given x positions
+
+            @param x Position of each candle along the x axis
+            @param open First price of each period
+            @param high Highest price of each period
+            @param low Lowest price of each period
+            @param close Last price of each period
+            @return Handle to the candlesticks object
+        */
+        template <class T1, class T2, class T3, class T4, class T5>
+        candlesticks_handle
+        candle(const IterableValues<T1> &x, const IterableValues<T2> &open,
+               const IterableValues<T3> &high, const IterableValues<T4> &low,
+               const IterableValues<T5> &close) {
+            return candle(to_vector_1d(x), to_vector_1d(open),
+                          to_vector_1d(high), to_vector_1d(low),
+                          to_vector_1d(close));
+        }
+
         /** Create a heatmap from a matrix of values
 
             Reverses the y axis, shows the colorbar, sets one tick per row and
@@ -6638,6 +6709,8 @@ namespace matplot {
         // distance between the center and the top of the 3d box in the current
         // view, for a box with height 1 seen from the front
         double box_half_height() const;
+        // the labels of a heatmap fit in the cells of the plot area
+        friend class matrix;
         // width and height in pixels of the area where the objects are drawn
         std::array<double, 2> plot_area_size();
         // room below and above the axes for a font larger than the default
@@ -6694,8 +6767,6 @@ namespace matplot {
         void run_plot_objects_draw_commands();
 
       public /* commands children objects can call to draw on the axes */:
-        // the labels of a heatmap fit in the cells of the plot area
-        friend class matrix;
         /*
          * These functions are intermediaries between the axes
          * and the backend because the axes need to clamp points

@@ -26,6 +26,7 @@
 // Axes objects
 #include <matplot/axes_objects/bars.h>
 #include <matplot/axes_objects/box_chart.h>
+#include <matplot/axes_objects/candlesticks.h>
 #include <matplot/axes_objects/circles.h>
 #include <matplot/axes_objects/contours.h>
 #include <matplot/axes_objects/error_bar.h>

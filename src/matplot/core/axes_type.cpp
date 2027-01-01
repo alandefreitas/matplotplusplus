@@ -24,6 +24,7 @@
 
 #include <matplot/axes_objects/bars.h>
 #include <matplot/axes_objects/box_chart.h>
+#include <matplot/axes_objects/candlesticks.h>
 #include <matplot/axes_objects/circles.h>
 #include <matplot/axes_objects/contours.h>
 #include <matplot/axes_objects/error_bar.h>
@@ -4234,6 +4235,29 @@ namespace matplot {
         colororder_index_ = color_index;
         this->next_plot_replace(p2);
         return hs;
+    }
+
+    candlesticks_handle axes_type::candle(const std::vector<double> &open,
+                                          const std::vector<double> &high,
+                                          const std::vector<double> &low,
+                                          const std::vector<double> &close) {
+        axes_silencer temp_silencer_{this};
+        candlesticks_handle h =
+            std::make_shared<class candlesticks>(this, open, high, low, close);
+        this->emplace_object(h);
+        return h;
+    }
+
+    candlesticks_handle axes_type::candle(const std::vector<double> &x,
+                                          const std::vector<double> &open,
+                                          const std::vector<double> &high,
+                                          const std::vector<double> &low,
+                                          const std::vector<double> &close) {
+        axes_silencer temp_silencer_{this};
+        candlesticks_handle h = std::make_shared<class candlesticks>(
+            this, x, open, high, low, close);
+        this->emplace_object(h);
+        return h;
     }
 
     matrix_handle

@@ -82,6 +82,7 @@ const written = {
     "axes_type::barstacked": "Create stacked bars",
     "axes_type::binscatter": "Create a binned scatter plot",
     "axes_type::boxplot": "Create a box plot",
+    "axes_type::candle": "Create a candlestick chart",
     "axes_type::children": "Get or replace the plot objects in the axes",
     "axes_type::contour": "Create a contour plot",
     "axes_type::contourf": "Create a filled contour plot",

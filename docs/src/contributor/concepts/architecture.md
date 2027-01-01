@@ -111,6 +111,7 @@ Figures, subplots, legends and plot objects are held by shared pointers, such as
 flowchart RL
     bars --> axes_object
     box_chart --> axes_object
+    candlesticks --> axes_object
     circles --> axes_object
     contours --> axes_object
     histogram --> axes_object

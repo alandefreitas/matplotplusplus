@@ -322,6 +322,10 @@ nav:
         - Edge color: gallery/discrete-data/bar-plot/edge-color.md
         - One different bar: gallery/discrete-data/bar-plot/one-different-bar.md
         - Color of one group: gallery/discrete-data/bar-plot/color-of-one-group.md
+      - Candlestick Chart:
+        - gallery/discrete-data/candlestick-chart/index.md
+        - Prices: gallery/discrete-data/candlestick-chart/prices.md
+        - Days and colors: gallery/discrete-data/candlestick-chart/days-and-colors.md
       - Pareto Chart:
         - gallery/discrete-data/pareto-chart/index.md
         - Values: gallery/discrete-data/pareto-chart/values.md
