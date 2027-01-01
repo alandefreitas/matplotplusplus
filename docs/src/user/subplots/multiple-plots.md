@@ -32,7 +32,7 @@ If you have all the data at once, give `plot` each pair of `x` and `y`:
 
 ## Plots After `hold(off)`
 
-After `hold(off)`, the next plot replaces all the plots in the subplot. The title, labels and [limits](limits-and-aspect-ratio.md) you set stay. To remove the plots and the legend yourself, [clear the subplot](subplot-objects.md#the-cla-function).
+After `hold(off)`, the next plot replaces all the plots in the subplot. The title, labels and [limits](limits-and-aspect-ratio.md) you set stay. The settings of the old plot, such as the reversed y axis of a [heatmap][matplot::heatmap], do not. To remove the plots and the legend yourself, [clear the subplot](subplot-objects.md#the-cla-function).
 
 ===! "Plot"
 

@@ -7,7 +7,10 @@
 #include <iomanip>
 #include <memory>
 #include <numeric>
+#include <optional>
 #include <sstream>
+#include <tuple>
+#include <utility>
 
 #include <matplot/core/axes_object.h>
 #include <matplot/core/axes_type.h>
@@ -164,6 +167,209 @@ namespace matplot {
 
     void axes_type::touch() { parent_->touch(); }
 
+    namespace {
+        /// The values of the tuples of references
+        template <class... T>
+        std::tuple<T...> copy_values(const std::tuple<T &...> &values) {
+            return values;
+        }
+
+        template <class... T> auto copy_values(const std::tuple<T...> &values) {
+            return std::apply(
+                [](const auto &...v) {
+                    return std::make_tuple(copy_values(v)...);
+                },
+                values);
+        }
+
+        bool same_value(const line_spec &a, const line_spec &b) {
+            return a.line_width() == b.line_width() && a.color() == b.color() &&
+                   a.line_style() == b.line_style();
+        }
+
+        template <class T> bool same_value(const T &a, const T &b) {
+            return a == b;
+        }
+
+        template <class A, class B, size_t... I>
+        bool same_values(const A &a, const B &b, std::index_sequence<I...>) {
+            return (same_value(std::get<I>(a), std::get<I>(b)) && ...);
+        }
+
+        template <class... T, class... U>
+        bool same(const std::tuple<T...> &a, const std::tuple<U...> &b) {
+            return same_values(a, b, std::index_sequence_for<T...>{});
+        }
+    } // namespace
+
+    /** The settings of the axes that a plot function might change
+
+        Each tuple has the members that only make sense together, such as the
+        limits and whether they are automatic.
+    */
+    struct axes_type::setting_fields {
+        static auto fields(class axis_type &a) {
+            // the scale is not here because each new plot resets it
+            return std::make_tuple(
+                std::tie(a.limits_, a.limits_mode_auto_), std::tie(a.reverse_),
+                std::tie(a.exponent), std::tie(a.geographic_),
+                std::tie(a.tick_values_, a.tick_values_automatic_),
+                std::tie(a.tick_label_format_), std::tie(a.tickangle_),
+                std::tie(a.ticklabels_, a.ticklabels_mode_), std::tie(a.color_),
+                std::tie(a.tick_length_),
+                std::tie(a.minor_tick_, a.minor_tick_values_),
+                std::tie(a.label_), std::tie(a.label_weight_),
+                std::tie(a.label_font_size_), std::tie(a.label_color_),
+                std::tie(a.is_timestamp_), std::tie(a.line_width_),
+                std::tie(a.zero_axis_), std::tie(a.on_axis_),
+                std::tie(a.visible_));
+        }
+
+        static auto fields(axes_type &a) {
+            return std::make_tuple(
+                std::tie(a.cb_vertical_, a.cb_inside_, a.cb_position_),
+                std::tie(a.equal_axes_limits_),
+                std::tie(a.is_image_color_range_),
+                std::tie(a.azimuth_, a.elevation_),
+                std::tie(a.axes_aspect_ratio_, a.axes_aspect_ratio_auto_),
+                std::tie(a.title_), std::tie(a.title_visible_),
+                std::tie(a.color_), std::tie(a.colormap_),
+                std::tie(a.max_colors_), std::tie(a.box_),
+                std::tie(a.box_full_), std::tie(a.box_color_),
+                std::tie(a.grid_line_style_),
+                std::tie(a.minor_grid_line_style_), std::tie(a.grid_front_),
+                std::tie(a.visible_), std::tie(a.x_grid_, a.x_user_grid_),
+                std::tie(a.x_minor_grid_, a.x_user_minor_grid_),
+                std::tie(a.y_grid_, a.y_user_grid_),
+                std::tie(a.y_minor_grid_, a.y_user_minor_grid_),
+                std::tie(a.z_grid_, a.z_user_grid_),
+                std::tie(a.z_minor_grid_, a.z_user_minor_grid_),
+                std::tie(a.r_grid_, a.r_user_grid_),
+                std::tie(a.r_minor_grid_, a.r_user_minor_grid_),
+                std::tie(a.t_minor_grid_));
+        }
+
+        static std::array<class axis_type *, 8> axis_list(axes_type &a) {
+            return {&a.x_axis_, &a.x2_axis_, &a.y_axis_, &a.y2_axis_,
+                    &a.z_axis_, &a.r_axis_,  &a.t_axis_, &a.cb_axis_};
+        }
+    };
+
+    /** Record of the settings that the plot functions changed
+
+        A plot function such as heatmap also changes the axes: it reverses the
+        y axis, and sets the ticks and the grid. The next plot that replaces it
+        undoes these changes, and keeps the changes of the user.
+    */
+    struct axes_type::plot_settings {
+        struct snapshot {
+            explicit snapshot(axes_type &a)
+                : axes(copy_values(setting_fields::fields(a))) {
+                for (class axis_type *axis : setting_fields::axis_list(a)) {
+                    each_axis.emplace_back(
+                        copy_values(setting_fields::fields(*axis)));
+                }
+            }
+
+            decltype(copy_values(
+                setting_fields::fields(std::declval<axes_type &>()))) axes;
+            std::vector<decltype(copy_values(
+                setting_fields::fields(std::declval<class axis_type &>())))>
+                each_axis;
+        };
+
+        /// Call a function with each field of some tuples of the same size
+        template <class Function, size_t... I, class First, class... Tuples>
+        static void for_each_field(Function f, std::index_sequence<I...>,
+                                   First &&first, Tuples &...tuples) {
+            auto call = [&](auto index) {
+                f(std::get<index()>(first), std::get<index()>(tuples)...);
+            };
+            (call(std::integral_constant<size_t, I>{}), ...);
+        }
+
+        /// Call a function with each setting of the axes and of the snapshots
+        template <class Function, class... Snapshots>
+        static void for_each(Function f, axes_type &a,
+                             Snapshots &...snapshots) {
+            auto values = setting_fields::fields(a);
+            for_each_field(
+                f,
+                std::make_index_sequence<std::tuple_size_v<decltype(values)>>{},
+                values, snapshots.axes...);
+            const auto list = setting_fields::axis_list(a);
+            for (size_t i = 0; i < list.size(); ++i) {
+                auto axis_values = setting_fields::fields(*list[i]);
+                for_each_field(f,
+                               std::make_index_sequence<
+                                   std::tuple_size_v<decltype(axis_values)>>{},
+                               axis_values, snapshots.each_axis[i]...);
+            }
+        }
+
+        /// A plot function starts. It might call other plot functions.
+        void start(axes_type &a) {
+            if (depth++ == 0) {
+                at_start.emplace(a);
+            }
+        }
+
+        /// A plot function ends, and what it changed goes to the record
+        void finish(axes_type &a) {
+            if (--depth != 0) {
+                return;
+            }
+            if (!before) {
+                before = at_start;
+                after = at_start;
+            }
+            for_each(
+                [](const auto &current, const auto &first, auto &old,
+                   auto &last) {
+                    if (!same(current, first)) {
+                        if (!same(last, first)) {
+                            // the user changed it since the last plot function
+                            old = first;
+                        }
+                        last = current;
+                    }
+                },
+                a, *at_start, *before, *after);
+            at_start.reset();
+        }
+
+        /// Undo what the plot functions changed and the user did not
+        void undo(axes_type &a) {
+            if (!before) {
+                return;
+            }
+            const std::array<std::array<double, 2>, 2> limits = {
+                a.x_axis_.limits_, a.y_axis_.limits_};
+            if (a.equal_axes_limits_ && limits == a.fitted_limits_) {
+                // a new size of the figure changed them, and not the user
+                std::get<0>(std::get<0>(after->each_axis[0])) =
+                    a.x_axis_.limits_;
+                std::get<0>(std::get<0>(after->each_axis[2])) =
+                    a.y_axis_.limits_;
+            }
+            for_each(
+                [](auto &current, const auto &old, const auto &last) {
+                    if (!same(old, last) && same(current, last)) {
+                        current = old;
+                    }
+                },
+                a, *before, *after);
+            before.reset();
+            after.reset();
+        }
+
+        int depth{0};
+        std::optional<snapshot> at_start;
+        // values before and after the changes of the plot functions
+        std::optional<snapshot> before;
+        std::optional<snapshot> after;
+    };
+
     void axes_type::emplace_object(axes_object_handle obj) {
         if (legend_ && !detail::is_annotation(obj)) {
             // Check before replacing children. Only a shorter list needs a
@@ -176,6 +382,10 @@ namespace matplot {
             }
         }
         if (next_plot_replace_) {
+            if (plot_settings_ && plot_settings_->depth == 0) {
+                // an object that does not come from a plot function
+                plot_settings_->undo(*this);
+            }
             children_.clear();
             colororder_index_ = 0;
             line_style_order_index_ = 0;
@@ -1769,6 +1979,10 @@ namespace matplot {
     axes_handle axes_type::copy(figure_handle parent) {
         axes_handle new_axes = std::make_shared<class axes_type>(*this);
         new_axes->parent_ = parent.get();
+        if (plot_settings_) {
+            new_axes->plot_settings_ =
+                std::make_shared<plot_settings>(*plot_settings_);
+        }
         // the axes and the legend of the copy belong to the copy
         for (class axis_type *axis :
              {&new_axes->x_axis_, &new_axes->x2_axis_, &new_axes->y_axis_,
@@ -2921,6 +3135,9 @@ namespace matplot {
         // one redraw for all the changes
         const bool quiet_mode = parent_->quiet_mode();
         parent_->quiet_mode(true);
+        if (plot_settings_ && plot_settings_->depth == 0) {
+            plot_settings_->undo(*this);
+        }
         children_.clear();
         legend_.reset();
         colororder_index_ = 0;
@@ -3012,14 +3229,37 @@ namespace matplot {
         touch();
     }
 
+    /** Makes one redraw for all the changes of a plot function
+
+        It also records the settings that the function changes, for the next
+        plot to undo them.
+    */
     class axes_silencer {
       public:
-        explicit axes_silencer(class axes_type *ax)
+        /// Whether the function replaces the plot, or only adds to it
+        enum class mode { replace, add };
+
+        explicit axes_silencer(class axes_type *ax, mode m = mode::replace)
             : ax_(ax), previous_quiet_mode_(ax->parent()->quiet_mode()) {
+            if (!ax_->plot_settings_) {
+                ax_->plot_settings_ =
+                    std::make_shared<axes_type::plot_settings>();
+            }
+            auto &settings = *ax_->plot_settings_;
+            if (m == mode::replace && ax_->next_plot_replace_ &&
+                settings.depth == 0) {
+                // before the function reads or changes any setting
+                settings.undo(*ax_);
+            }
+            settings.start(*ax_);
             ax_->parent()->quiet_mode(true);
         }
 
+        axes_silencer(const axes_silencer &) = delete;
+        axes_silencer &operator=(const axes_silencer &) = delete;
+
         ~axes_silencer() {
+            ax_->plot_settings_->finish(*ax_);
             ax_->parent()->quiet_mode(previous_quiet_mode_);
             if (!previous_quiet_mode_) {
                 ax_->draw();
@@ -3779,7 +4019,9 @@ namespace matplot {
     /** Bar stacked - Many Y - Automatic x */
     std::vector<bars_handle>
     axes_type::barstacked(const std::vector<std::vector<double>> &Y) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
+        bool p2 = this->next_plot_replace();
+        this->next_plot_replace(false);
         std::vector<bars_handle> hs;
         for (const auto &values : stacked_values(Y)) {
             bars_handle h = std::make_shared<class bars>(this, values);
@@ -3787,8 +4029,6 @@ namespace matplot {
             hs.emplace_back(h);
         }
 
-        bool p2 = this->next_plot_replace();
-        this->next_plot_replace(false);
         for (auto it = hs.rbegin(); it != hs.rend(); ++it) {
             this->emplace_object(*it);
         }
@@ -3800,15 +4040,15 @@ namespace matplot {
     std::vector<bars_handle>
     axes_type::barstacked(const std::vector<double> &x,
                           const std::vector<std::vector<double>> &Y) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
+        bool p2 = this->next_plot_replace();
+        this->next_plot_replace(false);
         std::vector<bars_handle> hs;
         for (const auto &values : stacked_values(Y)) {
             bars_handle h = std::make_shared<class bars>(this, x, values);
             h->face_color(this->get_color_and_bump());
             hs.emplace_back(h);
         }
-        bool p2 = this->next_plot_replace();
-        this->next_plot_replace(false);
         for (auto it = hs.rbegin(); it != hs.rend(); ++it) {
             this->emplace_object(*it);
         }
@@ -3900,7 +4140,7 @@ namespace matplot {
     circles_handle axes_type::pie(const std::vector<double> &x,
                                   const std::vector<double> &explode,
                                   const std::vector<std::string> &labels) {
-        // axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this};
 
         // pie position
         constexpr double pie_center_x = 0.0;
@@ -3958,8 +4198,6 @@ namespace matplot {
         // t=0:0.01:2*pi;
         // x = r * cos(t);
         // y = r * sin(t);
-        // bool r = this->next_plot_replace();
-        this->next_plot_replace(false);
         std::vector<double> label_x(x.size());
         std::vector<double> label_y(x.size());
         std::vector<std::string> pie_labels(x.size());
@@ -4374,12 +4612,20 @@ namespace matplot {
         return this->stem3(x, y, z, line_spec);
     }
 
+    /// Whether the axes have a world map, which the map functions add to
+    static bool has_map(const axes_type &ax) {
+        return std::any_of(ax.children().begin(), ax.children().end(),
+                           [](const auto &c) { return c->tag() == "map"; });
+    }
+
     /** Core geoplot function */
     circles_handle axes_type::geobubble(const std::vector<double> &latitude,
                                         const std::vector<double> &longitude,
                                         const std::vector<double> &sizes,
                                         const std::vector<double> &colors) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, has_map(*this)
+                                               ? axes_silencer::mode::add
+                                               : axes_silencer::mode::replace};
         bool p2 = this->next_plot_replace();
 
         // create map if we need
@@ -4420,7 +4666,9 @@ namespace matplot {
     line_handle axes_type::geodensityplot(const std::vector<double> &latitude,
                                           const std::vector<double> &longitude,
                                           const std::vector<double> &weights) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, has_map(*this)
+                                               ? axes_silencer::mode::add
+                                               : axes_silencer::mode::replace};
         if (latitude.empty() || longitude.empty()) {
             // there are no points to bin, and no error
             return this->plot(latitude, longitude);
@@ -4485,7 +4733,9 @@ namespace matplot {
 
     /** Plot world map on the axes */
     line_handle axes_type::geoplot() {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, has_map(*this)
+                                               ? axes_silencer::mode::add
+                                               : axes_silencer::mode::replace};
 
         for (const auto &child : this->children()) {
             if (child->tag() == "map") {
@@ -4516,7 +4766,9 @@ namespace matplot {
     line_handle axes_type::geoplot(const std::vector<double> &latitude,
                                    const std::vector<double> &longitude,
                                    std::string_view line_spec) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, has_map(*this)
+                                               ? axes_silencer::mode::add
+                                               : axes_silencer::mode::replace};
         bool p2 = this->next_plot_replace();
         this->geoplot();
         this->next_plot_replace(false);
@@ -4531,7 +4783,9 @@ namespace matplot {
     */
     void axes_type::geolimits(const std::array<double, 2> &latitude,
                               const std::array<double, 2> &longitude) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, has_map(*this)
+                                               ? axes_silencer::mode::add
+                                               : axes_silencer::mode::replace};
 
         // look for map object in the xlim
         line_handle map = nullptr;
@@ -4677,7 +4931,9 @@ namespace matplot {
                                       const std::vector<double> &longitude,
                                       const std::vector<double> &sizes,
                                       const std::vector<double> &colors) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, has_map(*this)
+                                               ? axes_silencer::mode::add
+                                               : axes_silencer::mode::replace};
         bool p2 = this->next_plot_replace();
 
         // create map if we need
@@ -5865,7 +6121,7 @@ namespace matplot {
     */
     labels_handle axes_type::text(const vector_1d &x, const vector_1d &y,
                                   const std::vector<std::string> &texts) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
 
         this->next_plot_replace(false);
@@ -5893,7 +6149,7 @@ namespace matplot {
     /** Annotate plot with arrow */
     vectors_handle axes_type::arrow(double x1, double y1, double x2,
                                     double y2) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
@@ -5911,7 +6167,7 @@ namespace matplot {
 
     /** Annotate plot with single line between two points */
     line_handle axes_type::line(double x1, double y1, double x2, double y2) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
@@ -5926,7 +6182,7 @@ namespace matplot {
     std::pair<labels_handle, vectors_handle>
     axes_type::textarrow(double x1, double y1, double x2, double y2,
                          std::string_view str) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
@@ -5956,7 +6212,7 @@ namespace matplot {
     /** Annotate plot with rectangle */
     line_handle axes_type::rectangle(double x, double y, double w, double h,
                                      double curvature) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
@@ -6010,7 +6266,7 @@ namespace matplot {
     std::pair<labels_handle, line_handle>
     axes_type::textbox(double x, double y, double w, double h,
                        std::string_view str) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
@@ -6024,7 +6280,7 @@ namespace matplot {
 
     line_handle axes_type::fill(const vector_1d &x, const vector_1d &y,
                                 std::string_view line_spec) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
@@ -6036,7 +6292,7 @@ namespace matplot {
     }
 
     line_handle axes_type::ellipse(double x, double y, double w, double h) {
-        axes_silencer temp_silencer_{this};
+        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
         bool p2 = this->next_plot_replace();
         this->next_plot_replace(false);
 
@@ -6052,6 +6308,7 @@ namespace matplot {
 
     /** Create boxplot from vector 1d */
     box_chart_handle axes_type::boxplot(const std::vector<double> &data) {
+        axes_silencer temp_silencer_{this};
         box_chart_handle l = std::make_shared<class box_chart>(this, data);
         this->emplace_object(l);
         return l;
@@ -6060,6 +6317,7 @@ namespace matplot {
     /** Create boxplot from vector 2d */
     box_chart_handle
     axes_type::boxplot(const std::vector<std::vector<double>> &data) {
+        axes_silencer temp_silencer_{this};
         std::vector<double> y_data;
         std::vector<double> x_data;
         size_t index = 1;
@@ -6081,6 +6339,7 @@ namespace matplot {
     /** Create boxplot with groups */
     box_chart_handle axes_type::boxplot(const std::vector<double> &data,
                                         const std::vector<double> &groups) {
+        axes_silencer temp_silencer_{this};
         box_chart_handle l =
             std::make_shared<class box_chart>(this, data, groups);
         this->emplace_object(l);
@@ -6091,6 +6350,7 @@ namespace matplot {
     box_chart_handle
     axes_type::boxplot(const std::vector<double> &y_data,
                        const std::vector<std::string> &groups) {
+        axes_silencer temp_silencer_{this};
         // map<group,index>
         std::map<std::string, double> category_indexes;
         std::vector<double> group_indexes;

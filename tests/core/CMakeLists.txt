@@ -39,6 +39,11 @@ target_link_libraries(matplot_line_breaks_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_line_breaks_test)
 add_test(NAME line_breaks COMMAND matplot_line_breaks_test)
 
+add_executable(matplot_replaced_plots_test replaced_plots.cpp)
+target_link_libraries(matplot_replaced_plots_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_replaced_plots_test)
+add_test(NAME replaced_plots COMMAND matplot_replaced_plots_test)
+
 add_executable(matplot_datablocks_test datablocks.cpp)
 target_link_libraries(matplot_datablocks_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_datablocks_test)

@@ -35,6 +35,13 @@ namespace matplot {
         ax.parent()->quiet_mode(quiet_mode);
     }
 
+    /// Whether the bars are the first object of the plot, and choose its x axis
+    static bool is_new_plot(const axes_type &ax) {
+        return ax.children().empty() ||
+               (ax.next_plot_replace() && ax.x_axis().limits_mode_auto() &&
+                ax.x_axis().tick_values_automatic());
+    }
+
     bars::bars(class axes_type *parent) : axes_object(parent) {}
 
     bars::bars(class axes_type *parent, const std::vector<double> &y)
@@ -43,7 +50,7 @@ namespace matplot {
     bars::bars(class axes_type *parent,
                const std::vector<std::vector<double>> &Y)
         : axes_object(parent), ys_(Y) {
-        if (internal::has_values(ys_) && parent_->children().empty()) {
+        if (internal::has_values(ys_) && is_new_plot(*parent_)) {
             parent_->x_axis().limits({0, double(ys_[0].size() + 1)});
             if (ys_[0].size() <= 15) {
                 parent_->x_axis().tick_values(
@@ -65,8 +72,7 @@ namespace matplot {
     bars::bars(class axes_type *parent, const std::vector<double> &x,
                const std::vector<std::vector<double>> &Y)
         : axes_object(parent), x_(x), ys_(Y) {
-        if (!x_.empty() && internal::has_values(ys_) &&
-            parent_->children().empty()) {
+        if (!x_.empty() && internal::has_values(ys_) && is_new_plot(*parent_)) {
             const double min_x_diff = x_minimum_difference();
             parent_->x_axis().limits(
                 {x.front() - min_x_diff, x.back() + min_x_diff});

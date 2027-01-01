@@ -92,7 +92,10 @@ namespace matplot {
         /** Add a plot object to the axes
 
             When next_plot_replace is true, the existing objects are removed
-            and the color order index is reset before adding the object.
+            and the color order index is reset before adding the object. The
+            settings that the previous plot functions changed, such as the
+            reversed y axis of a heatmap, also return to what they were. The
+            settings that the user changed do not.
 
             @param obj Object to add to the axes
         */
@@ -6802,6 +6805,13 @@ namespace matplot {
         // children objects
         std::vector<axes_object_handle> children_;
         bool next_plot_replace_ = true;
+
+        // The settings that the plot functions changed, for the next plot to
+        // undo them
+        struct setting_fields;
+        struct plot_settings;
+        friend class axes_silencer;
+        std::shared_ptr<plot_settings> plot_settings_;
 
         // The last plot command sent to a window. Its data is still in the
         // datablocks of gnuplot.
