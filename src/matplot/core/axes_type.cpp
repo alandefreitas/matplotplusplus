@@ -567,26 +567,134 @@ namespace matplot {
         return count;
     }
 
-    double axes_type::room_above() const {
-        const double top = y_origin() + height();
+    bool axes_type::is_below(const axes_type &other) const {
+        return &other != this &&
+               other.y_origin() + 1e-4 >= y_origin() + height() &&
+               other.x_origin() < x_origin() + width() &&
+               x_origin() < other.x_origin() + other.width();
+    }
+
+    bool axes_type::has_axes_above() const {
+        return std::any_of(parent_->children_.begin(), parent_->children_.end(),
+                           [this](const auto &c) { return is_below(*c); });
+    }
+
+    /// Fraction of the height of the axes that the title of the figure takes
+    static double figure_title_share(const axes_type &ax) {
+        return ax.parent()->title().empty() ? 0. : 0.2 * ax.height();
+    }
+
+    /// Points of the font of the figure over the size that the margins expect
+    static double extra_font_size(const axes_type &ax) {
+        constexpr float default_font_size = 10.f;
+        return std::max(ax.parent()->font_size() - default_font_size, 0.f);
+    }
+
+    std::array<double, 2> axes_type::font_vertical_margins() {
+        if (is_3d() && !is_3d_map()) {
+            return {0., 0.};
+        }
+        const double extra_size = extra_font_size(*this) / parent_->height();
+        const double lines_below = x_axis_.label().empty() ? 1.5 : 4.4;
+        double lines_above = 0.;
+        if (title_visible_ && !title_.empty()) {
+            lines_above = 3.;
+        } else if (!parent_->title().empty()) {
+            lines_above = 1.;
+        }
+        return {lines_below * extra_size, lines_above * extra_size};
+    }
+
+    std::array<double, 2> axes_type::vertical_range() {
+        const double share = figure_title_share(*this);
+        const auto [font_bmargin, font_tmargin] = font_vertical_margins();
+        // the further from y=0, the larger the shift
+        const double bottom = y_origin() - 1.5 * y_origin() * share;
+        const double margin = height() * share / 2.;
+        return {bottom + margin + font_bmargin,
+                bottom + height() - margin - font_tmargin};
+    }
+
+    double axes_type::room_above() {
+        if (!has_axes_above()) {
+            return 1. - (y_origin() + height());
+        }
         double limit = 1.;
         for (const auto &other : parent_->children_) {
-            const bool is_above =
-                other.get() != this && other->y_origin() + 1e-4 >= top &&
-                other->x_origin() < x_origin() + width() &&
-                x_origin() < other->x_origin() + other->width();
-            if (is_above) {
+            if (is_below(*other)) {
                 // its tick numbers and its label are below it
                 const double text =
                     (other->x_axis_.visible() ? 1.5 * other->font_size() : 0.) +
                     (other->x_axis_.label().empty()
                          ? 0.
                          : 1.5 * other->x_axis_.label_font_size());
-                limit = std::min(limit,
-                                 other->y_origin() - text / parent_->height());
+                limit = std::min(limit, other->vertical_range()[0] -
+                                            text / parent_->height());
             }
         }
-        return limit - top;
+        return limit - vertical_range()[1];
+    }
+
+    double axes_type::title_room_needed() {
+        const bool has_title = title_visible_ && !title_.empty();
+        if (!has_title || !has_axes_above() || (is_3d() && !is_3d_map())) {
+            return 0.;
+        }
+        constexpr double line_spacing = 1.5;
+        // the lines of the title, and the space around them
+        const double lines = count_line_breaks(title_) + 2.7;
+        const double needed = lines * line_spacing * font_size() *
+                              title_font_size_multiplier_ / parent_->height();
+        return std::max(needed - room_above(), 0.);
+    }
+
+    std::array<double, 2> axes_type::title_row_shift() const {
+        const auto &all_axes = parent_->children_;
+        double gap = 0.;
+        for (const auto &ax : all_axes) {
+            gap = std::max(gap, ax->title_room_needed());
+        }
+        if (gap == 0.) {
+            return {0., 0.};
+        }
+
+        // Axes over other axes are not rows of subplots
+        constexpr double tolerance = 1e-3;
+        std::vector<double> rows;
+        for (const auto &ax : all_axes) {
+            for (const auto &other : all_axes) {
+                if (ax != other &&
+                    ax->y_origin() + tolerance <
+                        other->y_origin() + other->height() &&
+                    other->y_origin() + tolerance <
+                        ax->y_origin() + ax->height() &&
+                    ax->x_origin() + tolerance <
+                        other->x_origin() + other->width() &&
+                    other->x_origin() + tolerance <
+                        ax->x_origin() + ax->width()) {
+                    return {0., 0.};
+                }
+            }
+            const double row = ax->y_origin();
+            if (std::none_of(rows.begin(), rows.end(), [&](double r) {
+                    return std::abs(r - row) < tolerance;
+                })) {
+                rows.emplace_back(row);
+            }
+            // no subplot loses more than half of its height
+            gap = std::min(gap, 0.5 * ax->height());
+        }
+
+        // Each row gets shorter by the same height. The first row keeps its
+        // top, the last row keeps its bottom, and the others move.
+        auto rows_below = [&](double y) {
+            return static_cast<double>(
+                std::count_if(rows.begin(), rows.end(),
+                              [&](double row) { return row + tolerance < y; }));
+        };
+        const auto n = static_cast<double>(rows.size());
+        return {gap * rows_below(y_origin()) / n,
+                gap * (rows_below(y_origin() + height()) - n) / n};
     }
 
     size_t axes_type::y_tick_characters() const {
@@ -727,15 +835,11 @@ namespace matplot {
         double x = x_origin();
         double y = y_origin();
 
-        // if parent has a title
-        if (!parent_->title().empty()) {
-            // open room for the title
-            double room_needed = 0.2;
-            double this_axes_contribution = room_needed * height();
-            height_multiplier -= this_axes_contribution;
-            // the further from y=0, the larger the shift
-            y -= 1.5 * y * this_axes_contribution;
-        }
+        // open room for the title of the figure
+        const double title_share = figure_title_share(*this);
+        height_multiplier -= title_share;
+        // the further from y=0, the larger the shift
+        y -= 1.5 * y * title_share;
 
         double rmargin_multiplier = (1. - width_multiplier) / 2.;
         double lmargin_multiplier = (1. - width_multiplier) / 2.;
@@ -794,11 +898,8 @@ namespace matplot {
         // figure, and the default margins have room for the default size.
         double font_lmargin = 0.;
         double font_rmargin = 0.;
-        double font_bmargin = 0.;
-        double font_tmargin = 0.;
-        constexpr float default_font_size = 10.f;
-        const double extra_size =
-            std::max(parent_->font_size() - default_font_size, 0.f);
+        const auto [font_bmargin, font_tmargin] = font_vertical_margins();
+        const double extra_size = extra_font_size(*this);
         if (extra_size > 0. && (!is_3d() || is_3d_map())) {
             constexpr double character_width = 0.6;
             if (y_axis_.visible() && y_axis_.label().empty()) {
@@ -810,13 +911,6 @@ namespace matplot {
             if (cb_axis_.visible() && !cb_inside_ && cb_vertical_) {
                 font_rmargin =
                     4. * character_width * extra_size / parent_->width();
-            }
-            const double lines_below = x_axis_.label().empty() ? 1.5 : 4.4;
-            font_bmargin = lines_below * extra_size / parent_->height();
-            if (title_visible_ && !title_.empty()) {
-                font_tmargin = 3. * extra_size / parent_->height();
-            } else if (!parent_->title().empty()) {
-                font_tmargin = extra_size / parent_->height();
             }
         }
 
@@ -835,13 +929,16 @@ namespace matplot {
         lmargin += y_label_margin(lmargin);
         const double rmargin = x + width() - width() * rmargin_multiplier -
                                colorbar_rmargin - legend_rmargin - font_rmargin;
+        // room between rows of subplots, for the titles
+        const auto [row_bottom_shift, row_top_shift] = title_row_shift();
         const double bmargin = y + height() * bmargin_multiplier +
                                colorbar_bmargin + xlabel_bmargin +
-                               legend_bmargin + font_bmargin;
+                               legend_bmargin + font_bmargin + row_bottom_shift;
         // The same for the title. Axes in another position only lose the room
         // that the title does not have above them.
         double title_tmargin = 0.;
-        if ((!is_3d() || is_3d_map()) && title_visible_ &&
+        const bool row_has_room = row_top_shift != 0. && has_axes_above();
+        if ((!is_3d() || is_3d_map()) && title_visible_ && !row_has_room &&
             count_line_breaks(title_) != 0) {
             constexpr double line_spacing = 1.5;
             const double line_height = line_spacing * font_size() *
@@ -858,7 +955,7 @@ namespace matplot {
 
         const double tmargin = y + height() - height() * tmargin_multiplier -
                                colorbar_tmargin - title_tmargin -
-                               legend_tmargin - font_tmargin;
+                               legend_tmargin - font_tmargin + row_top_shift;
 
         return std::make_tuple(bg_width, bg_height, lmargin, rmargin, bmargin,
                                tmargin);

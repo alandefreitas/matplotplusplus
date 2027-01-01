@@ -6635,8 +6635,21 @@ namespace matplot {
         calculate_margins();
         // width and height in pixels of the area where the objects are drawn
         std::array<double, 2> plot_area_size();
+        // room below and above the axes for a font larger than the default
+        std::array<double, 2> font_vertical_margins();
+        // bottom and top of the axes, which the title of the figure and a
+        // larger font move
+        std::array<double, 2> vertical_range();
         // fraction of the figure between these axes and what is above them
-        double room_above() const;
+        double room_above();
+        // whether other axes are directly above these axes
+        bool is_below(const axes_type &other) const;
+        bool has_axes_above() const;
+        // room that the title needs besides the room below the axes above
+        double title_room_needed();
+        // distance that the bottom and the top of the axes move for all the
+        // rows of subplots to have room for the titles
+        std::array<double, 2> title_row_shift() const;
         // room that the y label needs besides the room it has
         double y_label_margin(double available);
         // length of the longest tick number of the y axis

@@ -44,6 +44,11 @@ target_link_libraries(matplot_replaced_plots_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_replaced_plots_test)
 add_test(NAME replaced_plots COMMAND matplot_replaced_plots_test)
 
+add_executable(matplot_title_room_test title_room.cpp)
+target_link_libraries(matplot_title_room_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_title_room_test)
+add_test(NAME title_room COMMAND matplot_title_room_test)
+
 add_executable(matplot_datablocks_test datablocks.cpp)
 target_link_libraries(matplot_datablocks_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_datablocks_test)
