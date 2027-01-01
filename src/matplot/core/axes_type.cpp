@@ -608,10 +608,12 @@ namespace matplot {
         return ax.parent()->title().empty() ? 0. : 0.2 * ax.height();
     }
 
-    /// Points of the font of the figure over the size that the margins expect
+    /// Points of the larger font over the size that the margins expect
     static double extra_font_size(const axes_type &ax) {
         constexpr float default_font_size = 10.f;
-        return std::max(ax.parent()->font_size() - default_font_size, 0.f);
+        const float font_size =
+            std::max(ax.parent()->font_size(), ax.font_size());
+        return std::max(font_size - default_font_size, 0.f);
     }
 
     std::array<double, 2> axes_type::font_vertical_margins() {
@@ -4183,19 +4185,26 @@ namespace matplot {
     /** Bar stacked - Many Y - Automatic x */
     std::vector<bars_handle>
     axes_type::barstacked(const std::vector<std::vector<double>> &Y) {
-        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
+        axes_silencer temp_silencer_{this};
         bool p2 = this->next_plot_replace();
-        this->next_plot_replace(false);
+        if (p2) {
+            // the same colors as in new axes
+            colororder_index_ = 0;
+        }
         std::vector<bars_handle> hs;
         for (const auto &values : stacked_values(Y)) {
             bars_handle h = std::make_shared<class bars>(this, values);
             h->face_color(this->get_color_and_bump());
             hs.emplace_back(h);
         }
+        const auto color_index = colororder_index_;
 
         for (auto it = hs.rbegin(); it != hs.rend(); ++it) {
+            // the first bars replace the last plot, and the others join them
             this->emplace_object(*it);
+            this->next_plot_replace(false);
         }
+        colororder_index_ = color_index;
         this->next_plot_replace(p2);
         return hs;
     }
@@ -4204,18 +4213,25 @@ namespace matplot {
     std::vector<bars_handle>
     axes_type::barstacked(const std::vector<double> &x,
                           const std::vector<std::vector<double>> &Y) {
-        axes_silencer temp_silencer_{this, axes_silencer::mode::add};
+        axes_silencer temp_silencer_{this};
         bool p2 = this->next_plot_replace();
-        this->next_plot_replace(false);
+        if (p2) {
+            // the same colors as in new axes
+            colororder_index_ = 0;
+        }
         std::vector<bars_handle> hs;
         for (const auto &values : stacked_values(Y)) {
             bars_handle h = std::make_shared<class bars>(this, x, values);
             h->face_color(this->get_color_and_bump());
             hs.emplace_back(h);
         }
+        const auto color_index = colororder_index_;
         for (auto it = hs.rbegin(); it != hs.rend(); ++it) {
+            // the first bars replace the last plot, and the others join them
             this->emplace_object(*it);
+            this->next_plot_replace(false);
         }
+        colororder_index_ = color_index;
         this->next_plot_replace(p2);
         return hs;
     }

@@ -156,6 +156,16 @@ int main() {
               "axes inside other axes", r->commands);
     }
 
+    // A larger font of the axes needs more room for the title
+    f->tiledlayout(1, 1);
+    auto large = f->add_axes();
+    large->plot(v);
+    large->title("Title");
+    const double default_top = draw().at(0).top;
+    large->font_size(20);
+    check(draw().at(0).top < default_top - .02, "larger font of the axes",
+          r->commands);
+
     // The title of a 3d plot is above the top corner of the box
     f->tiledlayout(1, 1);
     auto ax = f->add_axes();
