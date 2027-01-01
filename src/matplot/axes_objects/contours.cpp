@@ -49,184 +49,56 @@ namespace matplot {
     }
 
     std::string contours::plot_string() {
-        if (!internal::has_values(Z_data_)) {
-            // there is no data to plot, and no error
+        if (!has_contours()) {
+            // there is nothing to plot, and no error
             return {};
         }
         make_sure_data_is_preprocessed();
-        // double zmax_ = zmax();
-        // double zmin_ = zmin();
-        auto [min_it, max_it] =
-            std::minmax_element(levels_.begin(), levels_.end());
-        double contour_min_level = *min_it;
-        double contour_max_level = *max_it;
-
         std::stringstream ss;
         ss.precision(10);
         ss << std::fixed;
+        auto separator = [&ss] { return ss.tellp() > 0 ? "," : ""; };
         if (filled_) {
-            auto [lower_levels, upper_levels] = get_lowers_and_uppers();
-            // Command for background filled curve
-            // The background polygon with the whole area has its level defined
-            // by the largest polygon. Whatever level is outside this largest
-            // polygon is the level for the "background". The largest polygon is
-            // always touching the background because because some polygon
-            // larger than it would always be touching it. This background
-            // polygon will appear if we define a level < z_min.
-
-            // We plot background only if one of the levels is below zmin
-            bool plot_background = lower_levels[0] < zmin_;
-            if (plot_background) {
-                auto &largest_segment_with_children = line_segments_[0];
-                auto &largest_segment =
-                    std::get<0>(largest_segment_with_children);
-                size_t line_index = std::get<0>(largest_segment);
-                size_t segment_begin = std::get<1>(largest_segment);
-                size_t segment_end = std::get<2>(largest_segment);
-                bool parent_is_lower_level =
-                    is_lower_level(line_index, segment_begin, segment_end);
-                auto previous_color = line_spec_.color();
-                bool previous_color_manual = line_spec_.user_color();
-                if (parent_is_lower_level) {
-                    // background is 1 lower than parent on lower level
-                    size_t level_index = line_index > 0 ? line_index - 1 : 0;
-                    double background_z_level = lower_levels[level_index];
-                    line_spec_.color(parent_->colormap_interpolation(
-                        background_z_level, contour_min_level,
-                        contour_max_level));
-                } else {
-                    // background is 1 higher than parent on upper level
-                    size_t level_index = line_index > 0 ? line_index - 1 : 0;
-                    double background_z_level = upper_levels[level_index];
-                    line_spec_.color(parent_->colormap_interpolation(
-                        background_z_level, contour_min_level,
-                        contour_max_level));
-                }
-
-                std::string ls =
-                    " '-' with filledcurve " +
-                    line_spec_.plot_string(
-                        line_spec::style_to_plot::plot_line_only, false);
-                // filledcurves need to use the palette to initialize the
-                // colorbox
-                ls =
-                    std::regex_replace(ls, std::regex(" linecolor rgb +[^ ]+ "),
-                                       " linecolor palette ");
-                ss << ls;
-                line_spec_.color(previous_color);
-                line_spec_.user_color(previous_color_manual);
-            }
-
-            // Other curves
-            for (size_t i = 0; i < line_segments_.size(); ++i) {
-                if (i != 0 || plot_background) {
-                    ss << ",";
-                }
-                parent_and_children_type &parent_and_children_segment =
-                    line_segments_[i];
-                line_segment_type &parent_segment =
-                    std::get<0>(parent_and_children_segment);
-                size_t line_index = std::get<0>(parent_segment);
-                size_t segment_begin = std::get<1>(parent_segment);
-                size_t segment_end = std::get<2>(parent_segment);
-
-                bool is_ll =
-                    is_lower_level(line_index, segment_begin, segment_end);
-                double segment_z_level =
-                    is_ll ? lower_levels[line_index] : upper_levels[line_index];
-
-                auto previous_color = line_spec_.color();
-                bool previous_color_manual = line_spec_.user_color();
-
-                line_spec_.color(parent_->colormap_interpolation(
-                    segment_z_level, contour_min_level, contour_max_level));
-                std::string ls =
-                    " '-' with filledcurve " +
-                    line_spec_.plot_string(
-                        line_spec::style_to_plot::plot_line_only, false);
-                ls =
-                    std::regex_replace(ls, std::regex(" linecolor rgb +[^ ]+ "),
-                                       " linecolor palette ");
-                ss << ls;
-                line_spec_.color(previous_color);
-                line_spec_.user_color(previous_color_manual);
-
-                // create filledcurves for the children
-                std::vector<line_segment_type> &children_segments =
-                    std::get<1>(parent_and_children_segment);
-                for (size_t j = 0; j < children_segments.size(); ++j) {
-                    ss << ",";
-                    line_segment_type &child_segment = children_segments[j];
-                    line_index = std::get<0>(child_segment);
-                    segment_begin = std::get<1>(child_segment);
-                    segment_end = std::get<2>(child_segment);
-                    const bool is_ll2 =
-                        is_lower_level(line_index, segment_begin, segment_end);
-                    const double segment_z_level2 =
-                        is_ll2 ? lower_levels[line_index]
-                               : upper_levels[line_index];
-
-                    line_spec_.color(parent_->colormap_interpolation(
-                        segment_z_level2, contour_min_level,
-                        contour_max_level));
-                    // the region below the first level of the user is empty
-                    const bool is_empty = is_empty_region(line_index, is_ll2);
-                    if (is_empty) {
-                        line_spec_.color(parent_->color());
-                    }
-                    std::string ls2 =
-                        " '-' with filledcurve " +
-                        line_spec_.plot_string(
-                            line_spec::style_to_plot::plot_line_only, false);
-                    if (!is_empty) {
-                        ls2 = std::regex_replace(
-                            ls2, std::regex(" linecolor rgb +[^ ]+ "),
-                            " linecolor palette ");
-                    }
-                    ss << ls2;
-                }
-                line_spec_.color(previous_color);
-                line_spec_.user_color(previous_color_manual);
-            }
-
-            // check if Z has nans
-            bool z_has_nans = false;
-            for (size_t i = 0; !z_has_nans && i < Z_data_.size(); ++i) {
-                for (size_t j = 0; !z_has_nans && j < Z_data_[i].size(); ++j) {
-                    if (!std::isfinite(Z_data_[i][j])) {
-                        z_has_nans = true;
-                    }
-                }
-            }
-            if (z_has_nans) {
-                // include another filled curve with background color
-                // this curve will hide everything that has nan in it
+            auto filled_curve = [&](bool is_empty) {
                 auto previous_color = line_spec_.color();
                 bool previous_color_manual = line_spec_.user_color();
                 line_spec_.color(parent_->color());
                 std::string ls =
-                    ", '-' with filledcurve " +
+                    " '-' with filledcurve " +
                     line_spec_.plot_string(
                         line_spec::style_to_plot::plot_line_only, false);
-                // this one does not use palletes. it's always the background
-                // color
-                ss << ls;
                 line_spec_.color(previous_color);
                 line_spec_.user_color(previous_color_manual);
+                if (!is_empty) {
+                    // filledcurves need to use the palette to initialize the
+                    // colorbox
+                    ls = std::regex_replace(
+                        ls, std::regex(" linecolor rgb +[^ ]+ "),
+                        " linecolor palette ");
+                }
+                return ls;
+            };
+            if (has_background()) {
+                ss << filled_curve(false);
+            }
+            for (const auto &parent_and_children : line_segments_) {
+                ss << separator() << filled_curve(false);
+                const auto &parent_segment = std::get<0>(parent_and_children);
+                if (has_empty_holes(std::get<0>(parent_segment))) {
+                    const auto &holes = std::get<1>(parent_and_children);
+                    for (size_t j = 0; j < holes.size(); ++j) {
+                        ss << "," << filled_curve(true);
+                    }
+                }
             }
         }
 
         // plot normal contour lines
-        bool first_non_empty_line = true;
         for (size_t i = 0; i < lines_.size(); ++i) {
             if (lines_[i].first.empty()) {
                 continue;
             }
-            if (!first_non_empty_line || filled_) {
-                ss << ",";
-            } else {
-                first_non_empty_line = false;
-            }
+            ss << separator();
             auto previous_color = line_spec_.color();
             bool previous_color_manual = line_spec_.user_color();
             if (!previous_color_manual && filled_ &&
@@ -548,542 +420,87 @@ namespace matplot {
         return ss.str();
     }
 
-    bool contours::is_empty_region(size_t line_index, bool is_lower) const {
-        return manual_levels_ && is_lower && line_index == 0;
+    bool contours::has_empty_holes(size_t line_index) const {
+        return has_missing_values_ || (manual_levels_ && line_index == 0);
     }
 
-    /** If a line is lower (true) or upper level (false)
-        We have to know if it's lower or upper level
-        to decide its color.
-    */
-    bool contours::is_lower_level(size_t line_index, size_t segment_begin,
-                                  size_t segment_end) {
-        // The parent non-hole is not always the lower or upper level.
-        // That depends on whether the function is increasing
-        // or decreasing on that region.
-        // lower level <-> higher values on the left
-        // upper level <-> higher values on the right
-
-        // Find limits
-        double _xmax = xmax();
-        double _xmin = xmin();
-        double _ymax = ymax();
-        double _ymin = ymin();
-
-        // Take two points - outside the border when possible
-        double x1 = filled_lines_[line_index].first[segment_begin];
-        double x2 = filled_lines_[line_index].first[segment_begin + 1];
-        double y1 = filled_lines_[line_index].second[segment_begin];
-        double y2 = filled_lines_[line_index].second[segment_begin + 1];
-        auto is_on_border = [&]() {
-            return (x1 <= _xmin || x1 >= _xmax || x2 <= _xmin || x2 >= _xmax ||
-                    y1 <= _ymin || y1 >= _ymax || y2 <= _ymin || y2 >= _ymax);
-        };
-        size_t sample_begin = segment_begin;
-        while (is_on_border() && sample_begin < segment_end - 1) {
-            ++sample_begin;
-            x1 = filled_lines_[line_index].first[sample_begin];
-            x2 = filled_lines_[line_index].first[sample_begin + 1];
-            y1 = filled_lines_[line_index].second[sample_begin];
-            y2 = filled_lines_[line_index].second[sample_begin + 1];
-        }
-        double avg_x = 0.5 * (x1 + x2);
-        double avg_y = 0.5 * (y1 + y2);
-        bool x_is_increasing = x2 > x1;
-        bool y_is_increasing = y2 > y1;
-
-        // look for the grid position of (x > x1, y > y1) - NE
-        auto it_y =
-            std::find_if(Y_data_.begin(), Y_data_.end(),
-                         [&](const auto &y_row) { return y_row[0] > avg_y; });
-        auto it_x = std::find_if(
-            X_data_[0].begin(), X_data_[0].end(),
-            [&](const double &x_row_value) { return x_row_value > avg_x; });
-        size_t n_row = it_y - Y_data_.begin();
-        size_t n_col = it_x - X_data_[0].begin();
-
-        // look at the left
-        // If x is increasing, the left is in the north
-        // - Do nothing because we are already at a position where y > avg_y
-        // If x is not increasing, the left is in the south
-        // - Try to reduce the n_row (our current grid position is NE)
-        if (!x_is_increasing && n_row > 0) {
-            n_row--;
-        }
-        // If y is increasing, the left is in the west
-        // - Try to reduce the n_col (our current grid position is NE)
-        // If y is not increasing, the left is in the east
-        // - Do nothing because we are already at a position where x > avg_x
-        if (y_is_increasing && n_col > 0) {
-            n_col--;
-        }
-
-        // Find the opposite grid position to compare whether higher
-        // values are on the left or on the right
-        // The logic is the same
-        size_t opposite_row = n_row;
-        size_t opposite_col = n_col;
-
-        if (x_is_increasing && opposite_row > 0) {
-            opposite_row--;
-        } else if (!x_is_increasing && (opposite_row < Y_data_.size() - 1)) {
-            opposite_row++;
-        }
-
-        if (y_is_increasing && opposite_col < X_data_[0].size() - 1) {
-            opposite_col++;
-        } else if (!y_is_increasing && opposite_col > 0) {
-            opposite_col--;
-        }
-
-        // if it increases
-        if (Z_data_.size() < n_row + 1 || Z_data_[n_row].size() < n_col + 1 ||
-            Z_data_.size() < opposite_row + 1 ||
-            Z_data_[opposite_row].size() < opposite_col + 1) {
-            // if we are outside the grid, we don't know
-            // if it's lower or upper level
+    bool contours::has_contours() {
+        if (!internal::has_values(Z_data_)) {
             return false;
         }
-        bool higher_values_on_left =
-            Z_data_[n_row][n_col] > Z_data_[opposite_row][opposite_col];
-        if (higher_values_on_left) {
-            // lower level
-            return true;
-        } else {
-            // else, upper level
-            return false;
-        }
+        // constant values have no automatic levels
+        return manual_levels_ ? std::isfinite(zmin()) : zmin() < zmax();
     }
 
-    /** Generate points to close a polygon if not closed yet
-
-        Some polygons might not be closed yet.
-        Large polygons that end on borders might not be going around
-        the borders properly as it should. That's fine for lines
-        but it's not fine for filled curves.
-        In these cases, we have to sanitize and continue clockwise or
-        anticlockwise around the borders until we reach the initial point.
-
-        If they start or end outside the borders, there is nothing
-        to do because we don't know the appropriate path to close
-        the polygon. For this reason, these interior areas are
-        already closed.
-
-        If they start and end at the borders, as we know it is
-        going clockwise, we know how to close it because we can
-        go around the borders. In these cases, the contourc
-        algorithm does not close the polygons for us.
-    */
-    std::pair<vector_1d, vector_1d>
-    contours::fill_border_jump(double start_x, double start_y, double end_x,
-                               double end_y, double x_min, double x_max,
-                               double y_min, double y_max, bool is_parent) {
-        // start_b = identify if starting border W,S,E,N
-        constexpr uint8_t NONE = 0;
-        constexpr uint8_t NORTH = 1;
-        constexpr uint8_t SOUTH = 2;
-        constexpr uint8_t WEST = 3;
-        constexpr uint8_t EAST = 4;
-        uint8_t xy1_border = NONE;
-        if (start_x <= x_min) {
-            xy1_border = WEST;
-        } else if (start_x >= x_max) {
-            xy1_border = EAST;
-        } else if (start_y <= y_min) {
-            xy1_border = SOUTH;
-        } else if (start_y >= y_max) {
-            xy1_border = NORTH;
-        }
-        if (xy1_border == NONE) {
-            return {};
-        }
-
-        // end_b   = identify if closing border border W,S,E,N
-        uint8_t xy2_border = NONE;
-        if (end_x <= x_min) {
-            xy2_border = WEST;
-        } else if (end_x >= x_max) {
-            xy2_border = EAST;
-        } else if (end_y <= y_min) {
-            xy2_border = SOUTH;
-        } else if (end_y >= y_max) {
-            xy2_border = NORTH;
-        }
-        if (xy2_border == NONE) {
-            return {};
-        }
-
-        // parents go anticlockwise
-        // we need to know the direction we should use to fill the border
-        const bool clockwise = !is_parent;
-
-        std::pair<vector_1d, vector_1d> result;
-        if (clockwise) {
-            while (xy1_border != xy2_border) {
-                switch (xy1_border) {
-                case WEST:
-                    // append NW
-                    result.first.emplace_back(x_min);
-                    result.second.emplace_back(y_max);
-                    xy1_border = NORTH;
-                    break;
-                case NORTH:
-                    // append NE
-                    result.first.emplace_back(x_max);
-                    result.second.emplace_back(y_max);
-                    xy1_border = EAST;
-                    break;
-                case EAST:
-                    // append SE
-                    result.first.emplace_back(x_max);
-                    result.second.emplace_back(y_min);
-                    xy1_border = SOUTH;
-                    break;
-                case SOUTH:
-                    // append SW
-                    result.first.emplace_back(x_min);
-                    result.second.emplace_back(y_min);
-                    xy1_border = WEST;
-                    break;
-                default:
-                    throw std::logic_error("Invalid direction");
-                }
-            }
-        } else {
-            // anticlockwise
-            while (xy1_border != xy2_border) {
-                switch (xy1_border) {
-                case WEST:
-                    // append SW
-                    result.first.emplace_back(x_min);
-                    result.second.emplace_back(y_min);
-                    xy1_border = SOUTH;
-                    break;
-                case SOUTH:
-                    // append SE
-                    result.first.emplace_back(x_max);
-                    result.second.emplace_back(y_min);
-                    xy1_border = EAST;
-                    break;
-                case EAST:
-                    // append NE
-                    result.first.emplace_back(x_max);
-                    result.second.emplace_back(y_max);
-                    xy1_border = NORTH;
-                    break;
-                case NORTH:
-                    // append NW
-                    result.first.emplace_back(x_min);
-                    result.second.emplace_back(y_max);
-                    xy1_border = WEST;
-                    break;
-                default:
-                    throw std::logic_error("Invalid direction");
-                }
-            }
-        }
-        return result;
+    bool contours::has_background() {
+        return !line_segments_.empty() && !has_missing_values_ &&
+               get_lowers_and_uppers().first[0] < zmin_;
     }
 
     std::string contours::data_string() {
+        if (!has_contours()) {
+            return {};
+        }
         make_sure_data_is_preprocessed();
-        // If there is a jump from a border to the other, we need to complete
-        // the curve from one point to another to avoid filled curves that don't
-        // make sense.
-        double _xmax = xmax();
-        double _xmin = xmin();
-        double _ymax = ymax();
-        double _ymin = ymin();
-        auto is_border_jump = [&](double x1, double y1, double x2, double y2) {
-            constexpr uint8_t NONE = 0;
-            constexpr uint8_t NORTH = 1;
-            constexpr uint8_t SOUTH = 2;
-            constexpr uint8_t WEST = 3;
-            constexpr uint8_t EAST = 4;
-            uint8_t xy1_border = NONE;
-            if (x1 <= _xmin) {
-                xy1_border = WEST;
-            } else if (x1 >= _xmax) {
-                xy1_border = EAST;
-            } else if (y1 <= _ymin) {
-                xy1_border = SOUTH;
-            } else if (y1 >= _ymax) {
-                xy1_border = NORTH;
-            }
-            if (xy1_border != NONE) {
-                uint8_t xy2_border = NONE;
-                if (x2 <= _xmin) {
-                    xy2_border = WEST;
-                } else if (x2 >= _xmax) {
-                    xy2_border = EAST;
-                } else if (y2 <= _ymin) {
-                    xy2_border = SOUTH;
-                } else if (y2 >= _ymax) {
-                    xy2_border = NORTH;
-                }
-                if (xy2_border != NONE && xy2_border != xy1_border) {
-                    return true;
-                }
-            }
-            return false;
-        };
-
-        const vector_1d lower_levels = get_lowers_and_uppers().first;
-
         // Every band of a filled contour has the color of its lower level. With
         // automatic levels, the region below the first level is one step below
         // it.
         const double level_below =
             levels_.size() > 1 ? 2. * levels_[0] - levels_[1] : zmin_;
-        auto z_level = [&](size_t i, bool is_ll, bool is_hole) {
-            if (is_hole) {
-                // a hole belongs to the band below or above
-                i = is_ll ? i - std::min<size_t>(i, 1) : i + 1;
-            }
+        auto band_level = [&](size_t i) {
             return _levels[i] < levels_[0] ? level_below : _levels[i];
         };
 
         std::stringstream ss;
         ss.precision(15);
         if (filled_) {
-            // Plot the line segments
-            // Create one filled curve for each segment of a contour.
+            auto send_point = [&](double x, double y, double z) {
+                ss << "    " << x << "  " << y << "  " << z << "\n";
+            };
 
-            bool plot_background = lower_levels[0] < zmin_;
-            if (plot_background) {
-                // find background polygon level
-                auto &largest_segment_with_children = line_segments_[0];
-                auto &largest_segment =
-                    std::get<0>(largest_segment_with_children);
-                size_t line_index = std::get<0>(largest_segment);
-                size_t segment_begin = std::get<1>(largest_segment);
-                size_t segment_end = std::get<2>(largest_segment);
-                bool parent_is_lower_level =
-                    is_lower_level(line_index, segment_begin, segment_end);
-                double background_z_level =
-                    _levels[0] == zmin_
-                        ? _levels[0]
-                        : z_level(line_index, parent_is_lower_level, true);
-                // Plot background polygon
-                ss << "    " << _xmin << "  " << _ymin << "  "
-                   << background_z_level << "\n";
-                ss << "    " << _xmin << "  " << _ymax << "  "
-                   << background_z_level << "\n";
-                ss << "    " << _xmax << "  " << _ymax << "  "
-                   << background_z_level << "\n";
-                ss << "    " << _xmax << "  " << _ymin << "  "
-                   << background_z_level << "\n";
-                ss << "    " << _xmin << "  " << _ymin << "  "
-                   << background_z_level << "\n";
+            // The polygons cover the whole grid. The background only hides
+            // the gaps that antialiasing leaves between them.
+            if (has_background()) {
+                const auto &largest_segment = std::get<0>(line_segments_[0]);
+                const double z = band_level(std::get<0>(largest_segment));
+                // go around the grid, which might not be a rectangle
+                const size_t last_row = X_data_.size() - 1;
+                const size_t last_col = X_data_[0].size() - 1;
+                for (size_t j = 0; j < last_col; ++j) {
+                    send_point(X_data_[0][j], Y_data_[0][j], z);
+                }
+                for (size_t i = 0; i < last_row; ++i) {
+                    send_point(X_data_[i][last_col], Y_data_[i][last_col], z);
+                }
+                for (size_t j = last_col; j > 0; --j) {
+                    send_point(X_data_[last_row][j], Y_data_[last_row][j], z);
+                }
+                for (size_t i = last_row; i > 0; --i) {
+                    send_point(X_data_[i][0], Y_data_[i][0], z);
+                }
+                send_point(X_data_[0][0], Y_data_[0][0], z);
                 ss << "    e\n";
             }
 
-            for (size_t i = 0; i < line_segments_.size(); ++i) {
-                // Send data for parent polygon
-                auto &parent_and_children = line_segments_[i];
-                auto &parent_segment = std::get<0>(parent_and_children);
-                size_t line_index = std::get<0>(parent_segment);
-                size_t begin_index = std::get<1>(parent_segment);
-                size_t end_index = std::get<2>(parent_segment);
+            for (const auto &[parent_segment, holes, area] : line_segments_) {
+                const auto &[line_index, begin_index, end_index] =
+                    parent_segment;
+                const auto &[xs, ys] = filled_lines_[line_index];
+                const double z = band_level(line_index);
                 for (size_t j = begin_index; j < end_index; ++j) {
-                    double x = filled_lines_[line_index].first[j];
-                    double y = filled_lines_[line_index].second[j];
-                    // z = palette value
-                    bool is_ll =
-                        is_lower_level(line_index, begin_index, end_index);
-                    double segment_z_level = z_level(line_index, is_ll, false);
-                    ss << "    " << x << "  " << y << "  " << segment_z_level
-                       << "\n";
-
-                    // work-around for edge cases
-                    bool is_one_before_last = j == end_index - 2;
-                    if (is_one_before_last) {
-                        double next_x = filled_lines_[line_index].first[j + 1];
-                        double next_y = filled_lines_[line_index].second[j + 1];
-                        bool is_jump_to_border =
-                            (next_x <= _xmin) || (next_x >= _xmax) ||
-                            (next_y <= _ymin) || (next_y >= _ymax);
-                        // If the polygon starts and ends in the same border,
-                        // the border already closes it. Going around the other
-                        // borders would cover the whole plot.
-                        double first_x =
-                            filled_lines_[line_index].first[begin_index];
-                        double first_y =
-                            filled_lines_[line_index].second[begin_index];
-                        bool border_closes_it =
-                            (first_x <= _xmin && next_x <= _xmin) ||
-                            (first_x >= _xmax && next_x >= _xmax) ||
-                            (first_y <= _ymin && next_y <= _ymin) ||
-                            (first_y >= _ymax && next_y >= _ymax);
-                        if (is_jump_to_border && !border_closes_it) {
-                            // Parents are supposed to go anticlockwise
-                            // Last move cannot be to the left
-                            bool going_anticlockwise = next_x < x;
-                            if (going_anticlockwise) {
-                                // go to closest border and fill the path
-                                std::array<double, 4> border_distances = {
-                                    (_xmax - x), (x - _xmin), (_ymax - y),
-                                    (y - _ymin)};
-                                auto it =
-                                    std::min_element(border_distances.begin(),
-                                                     border_distances.end());
-                                size_t index_closest =
-                                    it - border_distances.begin();
-                                if (index_closest == 0) {
-                                    x = _xmax;
-                                } else if (index_closest == 1) {
-                                    x = _xmin;
-                                } else if (index_closest == 2) {
-                                    y = _ymax;
-                                } else if (index_closest == 3) {
-                                    y = _ymin;
-                                }
-                                ss << "    " << x << "  " << y << "  "
-                                   << segment_z_level << "\n";
-                                auto [xs, ys] = fill_border_jump(
-                                    x, y, next_x, next_y, _xmin, _xmax, _ymin,
-                                    _ymax, true);
-                                for (size_t k = 0; k < xs.size(); ++k) {
-                                    ss << "    " << xs[k] << "  " << ys[k]
-                                       << "  " << segment_z_level << "\n";
-                                }
-                            }
-                        }
-                    }
+                    send_point(xs[j], ys[j], z);
                 }
                 ss << "    e\n";
-                // Send data for child/hole polygons
-                auto &child_segments = std::get<1>(parent_and_children);
-                for (size_t j = 0; j < child_segments.size(); ++j) {
-                    auto &child_segment = child_segments[j];
-                    size_t child_line_index = std::get<0>(child_segment);
-                    size_t child_begin_index = std::get<1>(child_segment);
-                    size_t child_end_index = std::get<2>(child_segment);
-                    // an empty region has a fixed color and no palette value
-                    auto palette_value = [&](bool is_ll) {
-                        return is_empty_region(child_line_index, is_ll)
-                                   ? std::string()
-                                   : "  " + num2str(z_level(child_line_index,
-                                                            is_ll, true));
-                    };
-                    for (size_t k = child_begin_index; k < child_end_index;
-                         ++k) {
-                        double x = filled_lines_[child_line_index].first[k];
-                        double y = filled_lines_[child_line_index].second[k];
-                        bool is_ll =
-                            is_lower_level(child_line_index, child_begin_index,
-                                           child_end_index);
-                        ss << "    " << x << "  " << y << palette_value(is_ll)
-                           << "\n";
-                        if (k != child_end_index - 1) {
-                            double next_x =
-                                filled_lines_[child_line_index].first[k + 1];
-                            double next_y =
-                                filled_lines_[child_line_index].second[k + 1];
-                            if (is_border_jump(x, y, next_x, next_y)) {
-                                auto [xs, ys] = fill_border_jump(
-                                    x, y, next_x, next_y, _xmin, _xmax, _ymin,
-                                    _ymax, true);
-                                for (size_t l = 0; l < xs.size(); ++l) {
-                                    ss << "    " << xs[l] << "  " << ys[l]
-                                       << palette_value(is_ll) << "\n";
-                                }
-                            }
+                // The next polygons cover the holes, unless they are empty
+                if (has_empty_holes(line_index)) {
+                    for (const auto &hole : holes) {
+                        for (size_t j = std::get<1>(hole);
+                             j < std::get<2>(hole); ++j) {
+                            ss << "    " << xs[j] << "  " << ys[j] << "\n";
                         }
-                    }
-                    ss << "    e\n";
-                }
-            }
-
-            // check if there are nans to hide
-            bool z_has_nans = false;
-            for (size_t i = 0; !z_has_nans && i < Z_data_.size(); ++i) {
-                for (size_t j = 0; !z_has_nans && j < Z_data_[i].size(); ++j) {
-                    if (!std::isfinite(Z_data_[i][j])) {
-                        z_has_nans = true;
+                        ss << "    e\n";
                     }
                 }
-            }
-            if (z_has_nans) {
-                std::vector<size_t> nan_columns;
-                std::vector<size_t> nan_lines;
-                // for each line
-                for (size_t i = 0; i < Z_data_.size(); ++i) {
-                    bool all_nan = true;
-                    for (size_t j = 0; j < Z_data_[i].size(); ++j) {
-                        if (std::isfinite(Z_data_[i][j])) {
-                            all_nan = false;
-                            break;
-                        }
-                    }
-                    if (all_nan) {
-                        nan_lines.emplace_back(i);
-                    }
-                }
-                // for each column
-                for (size_t i = 0; i < Z_data_[0].size(); ++i) {
-                    bool all_nan = true;
-                    for (size_t j = 0; j < Z_data_.size(); ++j) {
-                        if (std::isfinite(Z_data_[j][i])) {
-                            all_nan = false;
-                            break;
-                        }
-                    }
-                    if (all_nan) {
-                        nan_columns.emplace_back(i);
-                    }
-                }
-                // draw polygons hiding these nans
-                for (size_t i = 0; i < nan_lines.size(); ++i) {
-                    size_t first_line = nan_lines[i];
-                    size_t end_line = nan_lines[i];
-                    // find contiguous elements
-                    for (size_t j = i + 1; j < nan_lines.size(); ++j) {
-                        if (nan_lines[j] == end_line + 1) {
-                            end_line = j;
-                        } else {
-                            break;
-                        }
-                    }
-                    // plot a square hiding lines [first_line, end_line]
-                    double ybegin = Y_data_[first_line][0];
-                    double yend = end_line < Y_data_.size() - 1
-                                      ? Y_data_[end_line + 1][0]
-                                      : _ymax;
-                    ss << "    " << _xmin << "  " << ybegin << "\n";
-                    ss << "    " << _xmin << "  " << yend << "\n";
-                    ss << "    " << _xmax << "  " << yend << "\n";
-                    ss << "    " << _xmax << "  " << ybegin << "\n";
-                    ss << "    " << _xmin << "  " << ybegin << "\n";
-                    // jump the lines we are plotting already
-                    i = end_line;
-                }
-
-                for (size_t i = 0; i < nan_columns.size(); ++i) {
-                    size_t first_col = nan_columns[i];
-                    size_t end_col = nan_columns[i];
-                    // find contiguous elements
-                    for (size_t j = i + 1; j < nan_columns.size(); ++j) {
-                        if (nan_columns[j] == end_col + 1) {
-                            end_col = j;
-                        } else {
-                            break;
-                        }
-                    }
-                    // plot a square hiding cols [first_col, end_col]
-                    double xbegin = X_data_[0][first_col];
-                    double xend = end_col < X_data_[0].size() - 1
-                                      ? X_data_[0][end_col + 1]
-                                      : _xmax;
-                    ss << "    " << xbegin << "  " << _ymin << "\n";
-                    ss << "    " << xbegin << "  " << _ymax << "\n";
-                    ss << "    " << xend << "  " << _ymax << "\n";
-                    ss << "    " << xend << "  " << _ymin << "\n";
-                    ss << "    " << xbegin << "  " << _ymin << "\n";
-                    // jump the lines we are plotting already
-                    i = end_col;
-                }
-                ss << "    e\n";
             }
         }
 
@@ -1664,16 +1081,18 @@ namespace matplot {
         } else {
             check_xyz();
         }
-        zmin_ = Z_data_[0][0];
-        zmax_ = Z_data_[0][0];
-        for (size_t i = 0; i < Z_data_.size(); ++i) {
-            auto [row_min, row_max] =
-                std::minmax_element(Z_data_[i].begin(), Z_data_[i].end());
-            if (*row_min < zmin_) {
-                zmin_ = *row_min;
-            }
-            if (*row_max > zmax_) {
-                zmax_ = *row_max;
+        zmin_ = NaN;
+        zmax_ = NaN;
+        has_missing_values_ = false;
+        for (const auto &row : Z_data_) {
+            for (const double z : row) {
+                if (!std::isfinite(z)) {
+                    has_missing_values_ = true;
+                    continue;
+                }
+                // fmin and fmax ignore the initial NaN
+                zmin_ = std::fmin(zmin_, z);
+                zmax_ = std::fmax(zmax_, z);
             }
         }
     }

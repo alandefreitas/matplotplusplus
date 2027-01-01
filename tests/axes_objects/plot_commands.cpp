@@ -109,9 +109,8 @@ std::vector<double> polygon_colors(const std::string &data_string) {
     return colors;
 }
 
-// A hole in a band has the color of the band above it, around a peak, or
-// below it, around a bowl
-void check_contourf_hole_colors() {
+// Each band is drawn once, and covers the hole of the band around it
+void check_contourf_band_colors() {
     auto [x, y] = matplot::meshgrid(matplot::iota(0., 1., 10.));
     for (bool bowl : {false, true}) {
         auto f = matplot::figure_no_backend(true);
@@ -125,22 +124,18 @@ void check_contourf_hole_colors() {
         }
         auto c = f->current_axes()->contourf(x, y, z,
                                              matplot::iota(0., 10., 100.));
-        // the background, then each band, the largest first, and its hole.
-        // The smallest band has no hole.
-        std::vector<double> expected = {0};
-        for (int i = 0; i < 9; ++i) {
-            const double level = bowl ? 90 - 10 * i : 10 * i;
-            expected.push_back(level);
-            expected.push_back(bowl ? level - 10 : level + 10);
+        // the background, then each band, the largest first
+        std::vector<double> expected = {bowl ? 90. : 0.};
+        for (int i = 0; i < 10; ++i) {
+            expected.push_back(bowl ? 90 - 10 * i : 10 * i);
         }
-        expected.push_back(bowl ? 0 : 90);
         const std::vector<double> colors = polygon_colors(c->data_string());
         std::string got;
         for (double color : colors) {
             got += std::to_string(static_cast<int>(color)) + " ";
         }
         check(colors == expected,
-              bowl ? "contourf holes of a bowl" : "contourf holes of a peak",
+              bowl ? "contourf bands of a bowl" : "contourf bands of a peak",
               got);
     }
 }
@@ -292,7 +287,7 @@ void check_annotation_legends() {
 int main() {
     check_contourf_data();
     check_contourf_colors();
-    check_contourf_hole_colors();
+    check_contourf_band_colors();
     check_axis_square();
 
     auto f = matplot::figure(true);

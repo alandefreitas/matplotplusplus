@@ -7,7 +7,7 @@
 // Changes from the original:
 // - NumPy arrays and Python objects are replaced by C++ standard containers
 // - Unscoped enums are scoped, and the code is in namespace matplot
-// - Masked data is not supported: every quad exists
+// - There is no mask: a quad with a value that is not finite does not exist
 // - The functions contour_line, contourc and find_closest_point_on_path are
 //   added, the last one after a function of contour.py
 //
@@ -343,37 +343,15 @@ namespace matplot {
 
     void QuadContourGenerator::append_contour_line_to_vertices(
         ContourLine &contour_line, vertices_list_type &vertices_list) const {
-        double x_diff = std::abs(_x[0][1] - _x[0][0]);
-        double y_diff = std::abs(_y[1][0] - _y[0][0]);
         // Convert ContourLine to vertices_list
-        size_t inserted = 0;
-        for (ContourLine::const_iterator point = contour_line.begin();
-             point != contour_line.end(); ++point) {
-            bool is_origin = point->x == 0. && point->y == 0.;
-            bool is_x_jump_to_origin =
-                is_origin && inserted != 0 &&
-                std::abs(vertices_list.first.back()) > 3 * x_diff;
-            bool is_y_jump_to_origin =
-                is_origin && inserted != 0 &&
-                std::abs(vertices_list.second.back()) > 3 * y_diff;
-            bool is_end_of_segment = is_x_jump_to_origin && is_y_jump_to_origin;
-            if (!is_end_of_segment) {
-                vertices_list.first.emplace_back(point->x);
-                vertices_list.second.emplace_back(point->y);
-                ++inserted;
-            } else {
-                bool last_segment_is_not_empty =
-                    inserted > 0 && std::isfinite(vertices_list.first.back()) &&
-                    std::isfinite(vertices_list.first.back());
-                if (last_segment_is_not_empty) {
-                    vertices_list.first.emplace_back(NaN);
-                    vertices_list.second.emplace_back(NaN);
-                }
-            }
+        for (const auto &point : contour_line) {
+            vertices_list.first.emplace_back(point.x);
+            vertices_list.second.emplace_back(point.y);
         }
         bool last_segment_is_not_empty =
-            inserted > 0 && std::isfinite(vertices_list.first.back()) &&
-            std::isfinite(vertices_list.first.back());
+            !contour_line.empty() &&
+            std::isfinite(vertices_list.first.back()) &&
+            std::isfinite(vertices_list.second.back());
         if (last_segment_is_not_empty) {
             vertices_list.first.emplace_back(NaN);
             vertices_list.second.emplace_back(NaN);
@@ -412,8 +390,7 @@ namespace matplot {
                 // }
 
                 auto is_valid_point = [](double x, double y) {
-                    return std::isfinite(x) && std::isfinite(y) && x != 0. &&
-                           y != 0.;
+                    return std::isfinite(x) && std::isfinite(y);
                 };
 
                 // for each point in this line
@@ -1312,21 +1289,36 @@ namespace matplot {
     }
 
     void QuadContourGenerator::init_cache_grid() {
-        long i, j, quad;
+        // quads with a missing value do not exist
+        auto is_finite_point = [this](long j, long i) {
+            return std::isfinite(_x[j][i]) && std::isfinite(_y[j][i]) &&
+                   std::isfinite(_z[j][i]);
+        };
+        long quad = 0;
+        for (long j = 0; j < _ny; ++j) {
+            for (long i = 0; i < _nx; ++i, ++quad) {
+                const bool exists =
+                    i < _nx - 1 && j < _ny - 1 && is_finite_point(j, i) &&
+                    is_finite_point(j, i + 1) && is_finite_point(j + 1, i) &&
+                    is_finite_point(j + 1, i + 1);
+                _cache[quad] = exists ? MASK_EXISTS_QUAD : 0;
+            }
+        }
 
+        // the boundaries are between a quad that exists and one that does
+        // not, and between chunks
         quad = 0;
-        for (j = 0; j < _ny; ++j) {
-            for (i = 0; i < _nx; ++i, ++quad) {
-                _cache[quad] = 0;
-
-                if (i < _nx - 1 && j < _ny - 1)
-                    _cache[quad] |= MASK_EXISTS_QUAD;
-
-                if ((i % _chunk_size == 0 || i == _nx - 1) && j < _ny - 1)
+        for (long j = 0; j < _ny; ++j) {
+            for (long i = 0; i < _nx; ++i, ++quad) {
+                const bool exists = EXISTS_QUAD(quad);
+                const bool w_exists = i > 0 && EXISTS_QUAD(quad - 1);
+                const bool s_exists = j > 0 && EXISTS_QUAD(quad - _nx);
+                if (exists != w_exists || (exists && i % _chunk_size == 0)) {
                     _cache[quad] |= MASK_BOUNDARY_W;
-
-                if ((j % _chunk_size == 0 || j == _ny - 1) && i < _nx - 1)
+                }
+                if (exists != s_exists || (exists && j % _chunk_size == 0)) {
                     _cache[quad] |= MASK_BOUNDARY_S;
+                }
             }
         }
     }

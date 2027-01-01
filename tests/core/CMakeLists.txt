@@ -49,6 +49,11 @@ target_link_libraries(matplot_title_room_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_title_room_test)
 add_test(NAME title_room COMMAND matplot_title_room_test)
 
+add_executable(matplot_filled_contours_test filled_contours.cpp)
+target_link_libraries(matplot_filled_contours_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_filled_contours_test)
+add_test(NAME filled_contours COMMAND matplot_filled_contours_test)
+
 add_executable(matplot_datablocks_test datablocks.cpp)
 target_link_libraries(matplot_datablocks_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_datablocks_test)

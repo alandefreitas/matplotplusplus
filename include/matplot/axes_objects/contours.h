@@ -525,59 +525,32 @@ namespace matplot {
         */
         void clear_preprocessed_data();
 
-        /** Check whether a filled contour segment is a lower level
-
-            Compares the Z values on both sides of the segment to find
-            whether higher values are on the left, which makes it a lower
-            level.
-
-            @param line_index Index into the filled contour lines
-            @param segment_begin Index of the first point of the segment
-            @param segment_end Index after the last point of the segment
-            @return True for a lower level, false for an upper level or
-            when the segment is outside the grid
-        */
-        bool is_lower_level(size_t line_index, size_t segment_begin,
-                            size_t segment_end);
-
-        /** Check whether a hole of a filled polygon stays empty
+        /** Check whether the holes of a filled polygon stay empty
 
             The region below the first level has no color when the user sets
-            the levels.
+            the levels. The cells with a missing value have no color either.
 
             @param line_index Index into the filled contour lines
-            @param is_lower True when the values in the hole are lower than
-            the values around it
 
-            @return True when the hole has the color of the axes
+            @return True when the holes have the color of the axes, except
+            where another polygon covers them
         */
-        bool is_empty_region(size_t line_index, bool is_lower) const;
+        bool has_empty_holes(size_t line_index) const;
 
-        /** Generate border points to close a filled polygon across borders
+        /** Check whether the data has any level to plot
 
-            When a filled polygon starts and ends on different borders of
-            the plot, the polygon is completed by going around the corners
-            of the plot border.
-
-            @param start_x X of the first point of the segment
-            @param start_y Y of the first point of the segment
-            @param end_x X of the last point of the segment
-            @param end_y Y of the last point of the segment
-            @param x_min Left border of the plot
-            @param x_max Right border of the plot
-            @param y_min Bottom border of the plot
-            @param y_max Top border of the plot
-            @param is_parent True for a parent polygon, false for a hole;
-            parents go anticlockwise and holes go clockwise
-
-            @return Pair of x and y coordinates of the border corners, empty
-            when a point is not on a border or both points are on the same
-            border
+            @return False when there are no values, and when they are all the
+            same and the user did not set the levels
         */
-        std::pair<vector_1d, vector_1d>
-        fill_border_jump(double start_x, double start_y, double end_x,
-                         double end_y, double x_min, double x_max, double y_min,
-                         double y_max, bool is_parent);
+        bool has_contours();
+
+        /** Check whether there is a polygon with the whole grid
+
+            There is one when the filled polygons cover all the grid.
+
+            @return True when a polygon goes behind the other ones
+        */
+        bool has_background();
 
       public:
         /** Levels added outside the data range for filled contours
@@ -789,6 +762,8 @@ namespace matplot {
         size_t nchunk_ = 0;
         double zmin_{NaN};
         double zmax_{NaN};
+        /** True if a value of Z is not finite */
+        bool has_missing_values_{false};
 
         /** Text around the lines */
         bool contour_text_{false};
