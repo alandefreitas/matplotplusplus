@@ -19,3 +19,9 @@ add_executable(matplot_uneven_rows_test uneven_rows.cpp)
 target_link_libraries(matplot_uneven_rows_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_uneven_rows_test)
 add_test(NAME uneven_rows COMMAND matplot_uneven_rows_test)
+
+add_executable(matplot_command_output_test command_output.cpp)
+target_link_libraries(matplot_command_output_test PRIVATE matplot)
+maybe_target_pedantic_warnings(matplot_command_output_test)
+add_test(NAME command_output
+         COMMAND matplot_command_output_test ${CMAKE_COMMAND})

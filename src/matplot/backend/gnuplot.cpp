@@ -86,11 +86,21 @@ struct gnuplot_info {
     std::tuple<int, int, int> version{0, 0, 0};
 };
 
+// Both outputs of gnuplot with these arguments
+static std::string output_of_gnuplot(const std::string &executable,
+                                     const std::string &arguments) {
+    std::string command = shell_word(executable) + " " + arguments;
+#ifndef _WIN32
+    // On Windows, there is no shell, and both outputs are read anyway
+    command += " 2>&1";
+#endif
+    return matplot::run_and_get_output(command);
+}
+
 static gnuplot_info read_gnuplot_info(const std::string &executable) {
     gnuplot_info info;
     info.executable = executable;
-    info.version_output =
-        matplot::run_and_get_output(shell_word(executable) + " --version 2>&1");
+    info.version_output = output_of_gnuplot(executable, "--version");
     return info;
 }
 
@@ -453,6 +463,13 @@ namespace matplot::backend {
         // proc_write(&pipe_, "; ");
         pipe_.write("\n");
         bytes_in_pipe_ += command_bytes;
+        // On Windows, Gnuplot 5.4 breaks the line that comes after these
+        // commands, such as "se" and "t output", so this line is empty
+        if (command.rfind("set terminal", 0) == 0 ||
+            command.rfind("set output", 0) == 0) {
+            pipe_.write("\n");
+            ++bytes_in_pipe_;
+        }
         if constexpr (trace_commands) {
             std::cout << command << std::endl;
         }
@@ -463,13 +480,6 @@ namespace matplot::backend {
             run_command("# " + comment);
         }
     }
-        // On Windows, Gnuplot 5.4 breaks the line that comes after these
-        // commands, such as "se" and "t output", so this line is empty
-        if (command.rfind("set terminal", 0) == 0 ||
-            command.rfind("set output", 0) == 0) {
-            pipe_.write("\n");
-            ++bytes_in_pipe_;
-        }
 
     /** returns the next word in text after prefix terminated with white space.
     */
@@ -501,8 +511,8 @@ namespace matplot::backend {
         std::string &terminal_type = current_gnuplot().default_terminal;
         const bool dont_know_term_type = terminal_type.empty();
         if (dont_know_term_type) {
-            const std::string output = run_and_get_output(
-                gnuplot_command() + " -e \"show terminal\" 2>&1");
+            const std::string output =
+                output_of_gnuplot(executable(), "-e \"show terminal\"");
             terminal_type = word_after(output, "terminal type is ");
             const bool still_dont_know_term_type = terminal_type.empty();
             if (still_dont_know_term_type) {
@@ -516,9 +526,9 @@ namespace matplot::backend {
         // Other output, such as a warning of the shell, does not matter. The
         // text to find is in two parts because the output of an error repeats
         // the commands.
-        const std::string msg = run_and_get_output(
-            gnuplot_command() + " -e \"set terminal " + std::string{term} +
-            "; print 'terminal_is_'.'available'\" 2>&1");
+        const std::string msg = output_of_gnuplot(
+            executable(), "-e \"set terminal " + std::string{term} +
+                              "; print 'terminal_is_'.'available'\"");
         return msg.find("terminal_is_available") != std::string::npos &&
                msg.find("unknown or ambiguous terminal") == std::string::npos;
     }

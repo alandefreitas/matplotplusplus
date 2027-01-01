@@ -7,90 +7,95 @@
 
 #ifdef _WIN32
 
+#include <fcntl.h> // _O_RDONLY
 #include <io.h>
+
+/// The NUL file, which a child process can inherit
+static HANDLE open_nul(DWORD access) {
+    SECURITY_ATTRIBUTES attributes{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
+    return CreateFileA("NUL", access, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                       &attributes, OPEN_EXISTING, 0, nullptr);
+}
+
+/// Copy of the output or error output of this program, which a child process
+/// can inherit. A program without a console may have none, and then it is NUL.
+static HANDLE inheritable_output(DWORD id) {
+    const HANDLE handle = GetStdHandle(id);
+    HANDLE copy = nullptr;
+    if (handle != nullptr && handle != INVALID_HANDLE_VALUE &&
+        DuplicateHandle(GetCurrentProcess(), handle, GetCurrentProcess(), &copy,
+                        0, TRUE, DUPLICATE_SAME_ACCESS))
+        return copy;
+    return open_nul(GENERIC_WRITE);
+}
 
 int common_pipe::open(const std::string& cmd, char mode)
 {
     if (opened())
         close(); // prevent resource leak
-    HANDLE hChildStdinRd, hChildStdinWr, hStdin, hStdout;
-    SECURITY_ATTRIBUTES saAttr{};
-    // Set up security attributes for inheritable handles
-    saAttr.nLength = sizeof(SECURITY_ATTRIBUTES);
-    saAttr.bInheritHandle = TRUE;
-    saAttr.lpSecurityDescriptor = NULL;
+    const bool reads = mode == 'r';
 
-    // Create a pipe for the child process's input
-    if (!CreatePipe(&hChildStdinRd, &hChildStdinWr, &saAttr, 0))
+    SECURITY_ATTRIBUTES attributes{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
+    HANDLE read_end = nullptr;
+    HANDLE write_end = nullptr;
+    if (!CreatePipe(&read_end, &write_end, &attributes, 0))
         return report(GetLastError(), "CreatePipe");
+    const HANDLE our_end = reads ? read_end : write_end;
+    const HANDLE child_end = reads ? write_end : read_end;
 
-    // Ensure the write handle to the pipe is not inherited by child
-    // processes
-    if (!SetHandleInformation(hChildStdinWr, HANDLE_FLAG_INHERIT, 0)) {
-        auto err = GetLastError();
-        CloseHandle(hChildStdinRd);
-        return report(err, "SetHandleInformation(hChildStdinWr)");
+    // The pipe never ends if the child process also has our end of it
+    if (!SetHandleInformation(our_end, HANDLE_FLAG_INHERIT, 0)) {
+        const auto err = GetLastError();
+        CloseHandle(read_end);
+        CloseHandle(write_end);
+        return report(err, "SetHandleInformation");
     }
 
-    // Create a pipe for the child process's output
-    if (!CreatePipe(&hStdin, &hStdout, &saAttr, 0)) {
-        auto err = GetLastError();
-        CloseHandle(hChildStdinRd);
-        CloseHandle(hChildStdinWr);
-        return report(err, "CreatePipe");
+    // We read both outputs of the child process. When we write to it, its
+    // messages go to the outputs of this program.
+    STARTUPINFOA si{};
+    si.cb = sizeof(si);
+    si.dwFlags = STARTF_USESTDHANDLES;
+    si.hStdInput = reads ? open_nul(GENERIC_READ) : child_end;
+    si.hStdOutput = reads ? child_end : inheritable_output(STD_OUTPUT_HANDLE);
+    si.hStdError = reads ? child_end : inheritable_output(STD_ERROR_HANDLE);
+
+    // Share the console of this program, where the messages go. Without one, do
+    // not open a window for it.
+    const DWORD flags = GetConsoleCP() != 0 ? 0 : CREATE_NO_WINDOW;
+    PROCESS_INFORMATION pi{};
+    std::string command = cmd; // CreateProcess may change it
+    const BOOL created =
+        CreateProcessA(nullptr, command.data(), nullptr, nullptr, TRUE, flags,
+                       nullptr, nullptr, &si, &pi);
+    const auto create_error = GetLastError();
+
+    // The child process has its own copies
+    CloseHandle(si.hStdInput);
+    CloseHandle(si.hStdOutput);
+    if (!reads)
+        CloseHandle(si.hStdError);
+    if (!created) {
+        CloseHandle(our_end);
+        return report(create_error, "CreateProcess");
     }
 
-    // Ensure the read handle to the output pipe is not inherited by child
-    // processes
-    if (!SetHandleInformation(hStdout, HANDLE_FLAG_INHERIT, 0)) {
-        auto err = GetLastError();
-        CloseHandle(hChildStdinRd);
-        CloseHandle(hChildStdinWr);
-        CloseHandle(hStdin);
-        return report(err, "SetHandleInformation(hStdout)");
-    }
-
-    // Configure STARTUPINFO structure for the new process
-    STARTUPINFO si{};
-    ZeroMemory(&si, sizeof(STARTUPINFO));
-    si.cb = sizeof(STARTUPINFO);
-    si.hStdError = hStdout;
-    si.hStdOutput = hStdout;
-    si.hStdInput = hChildStdinRd;
-    si.dwFlags |= STARTF_USESTDHANDLES;
-    PROCESS_INFORMATION pi;
-
-    // Create the child process, while hiding the window
-    if (!CreateProcess(NULL, const_cast<char *>(cmd.c_str()), NULL, NULL, TRUE,
-                       CREATE_NO_WINDOW, NULL, NULL, &si, &pi)) {
-        auto err = GetLastError();
-        CloseHandle(hChildStdinRd);
-        CloseHandle(hChildStdinWr);
-        CloseHandle(hStdin);
-        CloseHandle(hStdout);
-        return report(err, "CreateProcess");
-    }
-    hProcess = pi.hProcess;
-    hThread = pi.hThread;
-
-    // Close unnecessary handles
-    CloseHandle(hChildStdinRd);
-    CloseHandle(hStdout);
-
-    // Create a FILE pointer from the write handle to the child process's
-    // input
-    if (mode == 'r')
-        file_ = _fdopen(_open_osfhandle((intptr_t)hChildStdinWr, 0), "r");
-    else
-        file_ = _fdopen(_open_osfhandle((intptr_t)hChildStdinWr, 0), "w");
+    // The file closes our end of the pipe
+    const int fd = _open_osfhandle(reinterpret_cast<intptr_t>(our_end),
+                                   reads ? _O_RDONLY | _O_TEXT : _O_TEXT);
+    file_ = fd != -1 ? _fdopen(fd, reads ? "r" : "w") : nullptr;
     if (file_ == nullptr) {
-        auto err = GetLastError();
-        CloseHandle(hChildStdinWr);
-        CloseHandle(hStdin);
+        const int err = errno;
+        if (fd != -1)
+            _close(fd);
+        else
+            CloseHandle(our_end);
         CloseHandle(pi.hProcess);
         CloseHandle(pi.hThread);
         return report(err, "_fdopen(_open_osfhandle)");
     }
+    hProcess = pi.hProcess;
+    hThread = pi.hThread;
     return 0;
 }
 
