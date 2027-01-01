@@ -71,7 +71,7 @@ python3 utils/record_gif.py build/examples/scenarios/example_scenario_simulation
 
 * **Frames**: each `draw()` of one figure is one frame, and the figure must be quiet.
 * **Options**: `--help` lists the ones for the speed, size and colors.
-* **Pauses**: a program that pauses between frames skips the pause when the output format of its backend is `dumb`, as in the tests.
+* **Pauses**: a program that pauses between frames skips the pause when its backend is not interactive, as in the tests.
 * **Size**: keep each file under about 500 kB.
 
 ## Gallery

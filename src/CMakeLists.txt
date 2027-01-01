@@ -27,11 +27,6 @@ target_compile_features(matplot_headers INTERFACE cxx_std_17)
 if (WIN32)
     target_compile_definitions(matplot_headers INTERFACE NOMINMAX)
 endif ()
-# Figures ignore wait() and save their files when they are destroyed.
-if (MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES)
-    target_compile_definitions(matplot_headers INTERFACE
-            MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES)
-endif ()
 # The binary includes the high resolution maps for geoplots.
 if (MATPLOTPP_BUILD_HIGH_RESOLUTION_WORLD_MAP)
     target_compile_definitions(matplot_headers INTERFACE
@@ -41,9 +36,6 @@ endif ()
 if (MATPLOT_TRACE_GNUPLOT_COMMANDS)
     target_compile_definitions(matplot_headers INTERFACE
             MATPLOT_TRACE_GNUPLOT_COMMANDS)
-endif ()
-if (MATPLOT_TRACE_GNUPLOT_COMMANDS AND MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES)
-    message(FATAL_ERROR "MATPLOT_TRACE_GNUPLOT_COMMANDS is not compatible with MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES")
 endif ()
 
 #-------------------------------------------------

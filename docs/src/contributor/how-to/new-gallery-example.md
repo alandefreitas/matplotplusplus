@@ -23,18 +23,18 @@ Keep the program short, with `#include <matplot/matplot.h>`, `using namespace ma
 --8<-- "tests/documentation/new_gallery_example.cpp:program"
 ```
 
-The line of the `CMakeLists.txt`, with a test that runs with `GNUTERM=dumb`, so no window opens:
+The line of the `CMakeLists.txt`, with a test that runs with `MATPLOT_BACKEND=headless_gnuplot`, so no window opens:
 
 ```cmake
 add_matplot_example(example_pie_7 pie_7.cpp)
 ```
 
-The picture needs `rsvg-convert`, from `librsvg` in Homebrew or `librsvg2-bin` in Ubuntu. Use a build directory of its own, in which `show()` does not wait:
+The picture needs `rsvg-convert`, from `librsvg` in Homebrew or `librsvg2-bin` in Ubuntu. The program `generate_examples` runs the example with the [headless backend](../../user/backends.md#pictures), so no window opens:
 
 ```bash
-cmake --preset debug -B build/pictures -D MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES=ON
-cmake --build build/pictures --parallel 4 --target example_pie_7 generate_examples
-build/pictures/utils/generate_examples/generate_examples
+cmake --preset debug
+cmake --build build/debug --parallel 4 --target example_pie_7 generate_examples
+build/debug/utils/generate_examples/generate_examples
 ```
 
 * **Existing pictures**: an example with a picture is not run. Delete the picture and its thumbnail for a new version.

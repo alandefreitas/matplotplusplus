@@ -5,16 +5,21 @@
 #ifndef MATPLOTPLUSPLUS_BACKEND_REGISTRY_H
 #define MATPLOTPLUSPLUS_BACKEND_REGISTRY_H
 
-#include <matplot/detail/config.h>
 #include <matplot/backend/backend_interface.h>
+#include <matplot/backend/default_backend.h>
 #include <matplot/backend/gnuplot.h>
-#include <stdexcept>
+#include <matplot/backend/headless_gnuplot.h>
+#include <matplot/backend/noop.h>
+#include <matplot/detail/config.h>
+#include <memory>
+#include <type_traits>
+#include <utility>
 
 namespace matplot {
     /** Create a backend of the given type as a shared backend interface
 
-        The backend is constructed from the forwarded arguments. Throws
-        std::invalid_argument when BACKEND_TYPE does not derive from
+        The backend is constructed from the forwarded arguments. The program
+        does not compile when BACKEND_TYPE does not derive from
         backend::backend_interface.
 
         @tparam BACKEND_TYPE Type of the backend, derived from
@@ -23,25 +28,30 @@ namespace matplot {
         @param args Arguments forwarded to the backend constructor
         @return Shared pointer to the new backend as a backend_interface
     */
-    template <class BACKEND_TYPE, class ... Args>
-    std::shared_ptr<backend::backend_interface> create_backend(Args&&... args) {
-        if constexpr (std::is_base_of_v<backend::backend_interface,
-                                        BACKEND_TYPE>) {
-            std::shared_ptr<BACKEND_TYPE> dp = std::make_shared<BACKEND_TYPE>(std::forward<Args>(args)...);
-            std::shared_ptr<backend::backend_interface> bp =
-                std::dynamic_pointer_cast<backend::backend_interface>(dp);
-            return bp;
-        } else {
-            throw std::invalid_argument(
-                std::string("The class ") + typeid(BACKEND_TYPE).name() +
-                " does not derive from backend::backend_interface");
-        }
+    template <class BACKEND_TYPE, class... Args>
+    std::shared_ptr<backend::backend_interface> create_backend(Args &&...args) {
+        static_assert(
+            std::is_base_of_v<backend::backend_interface, BACKEND_TYPE>,
+            "A backend derives from matplot::backend::backend_interface");
+        return std::make_shared<BACKEND_TYPE>(std::forward<Args>(args)...);
     }
 
-    /** Create the default backend, which is a gnuplot backend
+    /** Create the backend that the environment chooses
 
-        @return Shared pointer to the default backend as a
-        backend_interface
+        backend::default_backend routes to this backend. The first rule that
+        applies chooses it:
+
+        - The environment variable MATPLOT_BACKEND has its name: "gnuplot",
+          "headless_gnuplot" or "noop". Throws std::invalid_argument for any
+          other value.
+        - The environment variable GNUTERM has a gnuplot terminal: the backend
+          is backend::gnuplot, which uses that terminal.
+        - The program runs in a CI job, from the variables CI, TF_BUILD,
+          JENKINS_URL or TEAMCITY_VERSION: the backend is
+          backend::headless_gnuplot, because nobody sees a window there.
+        - The backend is backend::gnuplot.
+
+        @return Shared pointer to the backend as a backend_interface
     */
     MATPLOT_EXPORTS
     std::shared_ptr<backend::backend_interface> create_default_backend();

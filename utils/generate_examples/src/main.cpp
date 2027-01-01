@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -8,9 +9,9 @@
 
 // Pictures of the gallery examples for the documentation.
 //
-// When MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES is on, the figure of an example
-// saves itself as example.svg. This program runs the examples that have no
-// picture yet, moves the file of the figure to
+// The headless backend draws the figure of an example to example.svg instead of
+// a window. This program runs the examples that have no picture yet, moves the
+// file of the figure to
 // docs/src/user/examples/<example>.svg, and writes its thumbnail with
 // rsvg-convert. An example that has a picture is not run and a picture that
 // exists is not changed, so pictures of the examples we add can be made
@@ -19,11 +20,9 @@
 // Configure and build a directory with the examples, then run this program
 // from the root of the repository:
 //
-//     cmake -S . -B build/pictures -DMATPLOTPP_BUILD_EXAMPLES=ON \
-//           -DMATPLOTPP_BUILD_TESTS=ON \
-//           -DMATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES=ON
-//     cmake --build build/pictures --parallel 4
-//     build/pictures/utils/generate_examples/generate_examples
+//     cmake --preset debug
+//     cmake --build build/debug --parallel 4
+//     build/debug/utils/generate_examples/generate_examples
 int main() {
     using namespace std;
     namespace fs = filesystem;
@@ -41,13 +40,7 @@ int main() {
     const fs::path pictures_path = root_path / "docs" / "src" / "user" / "examples";
 
     // A build directory holds the programs of the gallery in the layout of the
-    // source tree, and the library writes the picture of an example only when
-    // it was built for the documentation images
-    const auto builds_the_pictures = [](const fs::path &candidate) {
-        ifstream cmake_cache(candidate / "CMakeCache.txt");
-        const string content((istreambuf_iterator<char>(cmake_cache)), istreambuf_iterator<char>());
-        return content.find("MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES:BOOL=ON") != string::npos;
-    };
+    // source tree
     const auto build_directory = [&]() -> fs::path {
         vector<fs::path> candidates = {root_path / "cmake-build-debug",
                                        root_path / "build" / "debug",
@@ -60,15 +53,15 @@ int main() {
         }
         candidates.push_back(root_path / "build");
         for (const auto &candidate : candidates) {
-            if (fs::exists(candidate / "examples" / "gallery") && builds_the_pictures(candidate)) {
+            if (fs::exists(candidate / "examples" / "gallery")) {
                 return candidate;
             }
         }
         return {};
     }();
     if (build_directory.empty()) {
-        cerr << "No build directory holds the examples built with "
-                "MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES" << endl;
+        cerr << "No build directory holds the examples. Build them with "
+                "MATPLOTPP_BUILD_EXAMPLES" << endl;
         return 1;
     }
     cout << "Build directory: " << build_directory.lexically_relative(root_path).string() << endl;
@@ -93,6 +86,30 @@ int main() {
         }
     }
     sort(programs.begin(), programs.end());
+
+    // The programs take their backend from the environment
+    const auto set_variable = [](const char *name, const char *value) {
+#ifdef _WIN32
+        _putenv_s(name, value);
+#else
+        setenv(name, value, 1);
+#endif
+    };
+    set_variable("MATPLOT_BACKEND", "headless_gnuplot");
+    set_variable("MATPLOT_HEADLESS_OUTPUT", "example.svg");
+
+    // The images of the figures of a program: example.svg, example_2.svg, ...
+    const auto figures_in = [](const fs::path &directory) {
+        vector<fs::path> figures;
+        for (const auto &entry : fs::directory_iterator(directory)) {
+            const string stem = entry.path().stem().string();
+            if (entry.path().extension() == ".svg" &&
+                (stem == "example" || stem.rfind("example_", 0) == 0)) {
+                figures.push_back(entry.path());
+            }
+        }
+        return figures;
+    };
 
     size_t made = 0;
     size_t kept = 0;
@@ -123,8 +140,9 @@ int main() {
 
         // The build copies the data files of an example next to its program
         const fs::path working_directory = program_in_build.parent_path();
-        const fs::path produced = working_directory / "example.svg";
-        fs::remove(produced);
+        for (const fs::path &file : figures_in(working_directory)) {
+            fs::remove(file);
+        }
         const int status = system(("cd \"" + working_directory.string() + "\" && \"" +
                                    program_in_build.string() + "\"")
                                       .c_str());
@@ -133,11 +151,17 @@ int main() {
             failed = true;
             continue;
         }
-        if (!fs::exists(produced)) {
-            cerr << ": the program wrote no example.svg" << endl;
+        const vector<fs::path> figures = figures_in(working_directory);
+        if (figures.empty()) {
+            cerr << ": the program shows no figure" << endl;
             failed = true;
             continue;
         }
+        // The documentation has the figure that the program showed last
+        const fs::path produced =
+            *max_element(figures.begin(), figures.end(), [](const fs::path &a, const fs::path &b) {
+                return fs::last_write_time(a) < fs::last_write_time(b);
+            });
 
         // The bitmaps are made first, so a failure leaves no picture behind and
         // the next run tries the example again

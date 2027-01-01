@@ -225,8 +225,8 @@ int main() {
         f->draw();
 
         // This network is small and fast, so wait to make the changes
-        // visible. A text terminal has no motion to see.
-        if (f->backend()->output_format() != "dumb") {
+        // visible. A file has no motion to see.
+        if (f->backend()->is_interactive()) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
     };

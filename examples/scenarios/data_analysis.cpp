@@ -147,8 +147,8 @@ int main() {
         f->draw();
 
         // These records are instant, so wait to make the changes visible.
-        // A text terminal has no motion to see.
-        if (f->backend()->output_format() != "dumb") {
+        // A file has no motion to see.
+        if (f->backend()->is_interactive()) {
             std::this_thread::sleep_for(std::chrono::milliseconds(60));
         }
     };

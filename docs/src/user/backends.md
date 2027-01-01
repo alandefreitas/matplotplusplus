@@ -16,6 +16,8 @@ flowchart TD
 | Technology | State in Matplot++ | Good at | Drawbacks |
 | --- | --- | --- | --- |
 | Gnuplot | The default. Install Gnuplot 5.2.6+ on the machine that runs your program | All plot types, windows, and many file formats | Pipes are comparatively slow and unidirectional |
+| Headless Gnuplot | Gnuplot without windows. The default in a CI job | Tests and examples that draw every plot | It needs Gnuplot |
+| No-op | Draws nothing | Tests without Gnuplot | No windows and no files |
 | OpenGL | Experimental | Many frames per second | Blocks the main thread on some operating systems |
 
 The experimental OpenGL backend is not the default, and CI does not build it. To use it:
@@ -43,7 +45,7 @@ In practice, of the plot types, only line plots, and the types built on them, se
 | A plot inside your window (Qt, MFC, wxWidgets, a game engine) | There is no backend for that. Save to a file and load it once it is written, or use the plotting library of your GUI toolkit |
 | Live plots | Use [quiet mode][glossary] and [call `draw` less often](figures/drawing-modes.md#drawing-rate-limit). Gnuplot is not made for many frames per second, so the window can flicker |
 | A plot inside your own OpenGL window | Try the [`opengl_embed`](https://github.com/alandefreitas/matplotplusplus/blob/master/examples/backends/opengl_embed/main.cpp) example, with the limits of the OpenGL backend |
-| Plots without Gnuplot | There is no way today: the only other backend, OpenGL, is experimental and cannot save |
+| Plots without Gnuplot | There is no way today to get a picture: the OpenGL backend is experimental and cannot save. For tests, see [Tests without Gnuplot](#tests-without-gnuplot) |
 
 === "Live Plot"
 
@@ -60,6 +62,46 @@ In practice, of the plot types, only line plots, and the types built on them, se
     `save` returns before Gnuplot writes the file. The figure waits for Gnuplot when it is destroyed. Figures from `figure()` are kept until your program ends or you [close them](figures/figure-window.md#closed-figures), so this example creates its own figure.
 
 To keep the objects of a plot and only change their data, see [Data of an Existing Plot](data/plot-updates.md#data-of-an-existing-plot).
+
+## Programs Without Windows
+
+A program opens a window for each figure, and `show` waits for a key. This is a problem for a program that runs with nobody in front of it, such as a test, a CI job or a script that only makes pictures. An environment variable changes the backend of the program, with no change in its code or its build.
+
+### Pictures
+
+With the headless backend, the plots that would go to a window go to a file. This command runs a program that calls `plot` and `show`, and leaves its plot in `chart.png`:
+
+```bash
+MATPLOT_BACKEND=headless_gnuplot MATPLOT_HEADLESS_OUTPUT=chart.png ./my_program
+```
+
+* **Format**: the extension of the file is the format, with the same ones as [`save`](figures/figure-files.md): `chart.svg`, `chart.pdf`.
+* **More figures**: the second figure of the program goes to `chart_2.png`, and the third one to `chart_3.png`.
+* **No file**: without `MATPLOT_HEADLESS_OUTPUT`, Gnuplot still draws the plots, and the pictures are discarded.
+
+### Tests Without Gnuplot
+
+With the no-op backend, a program draws nothing and does not need Gnuplot. Your tests can call the functions that make plots on a machine without Gnuplot:
+
+```bash
+MATPLOT_BACKEND=noop ./my_tests
+```
+
+For one figure, name the backend in the code:
+
+```cpp
+--8<-- "tests/documentation/backends.cpp:noop"
+```
+
+### All Backends
+
+| `MATPLOT_BACKEND` | Window | `save` | `show` | Gnuplot |
+| --- | --- | --- | --- | --- |
+| `gnuplot` | Yes | Writes the file | Waits for a key | Needed |
+| `headless_gnuplot` | No, a file instead | Writes the file | Does not wait | Needed |
+| `noop` | No | Writes no file and returns `true` | Does not wait | Not needed |
+
+Without this variable, the backend is `gnuplot` on your computer and `headless_gnuplot` in a CI job, which most services mark with the variable `CI`. If you set `GNUTERM`, the backend is `gnuplot` with that terminal, also in CI.
 
 ## Path of Gnuplot
 

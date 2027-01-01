@@ -267,9 +267,6 @@ namespace matplot {
 #undef max
 #endif
     void wait() {
-#ifdef MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES
-        return;
-#endif
         // http://www.cplusplus.com/forum/beginner/106769/#msg578325
         // Clear failed/error states of the stream if they are set
         std::cin.clear();

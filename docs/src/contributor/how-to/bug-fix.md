@@ -45,7 +45,7 @@ target_include_directories(matplot_coffee_test
                            PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../core)
 maybe_target_pedantic_warnings(matplot_coffee_test)
 add_test(NAME coffee COMMAND matplot_coffee_test)
-set_tests_properties(coffee PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+set_tests_properties(coffee PROPERTIES ENVIRONMENT "MATPLOT_BACKEND=noop")
 ```
 
 The test fails, so the bug is in the code. The cause is a first cup that nobody poured:

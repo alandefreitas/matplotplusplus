@@ -15,7 +15,7 @@ macro(add_matplot_example TARGET_NAME)
                 -D EXAMPLE=$<TARGET_FILE:${TARGET_NAME}>
                 -D INPUT=${MATPLOTPP_EXAMPLE_INPUT}
                 -P ${MATPLOTPP_RUN_EXAMPLE_SCRIPT})
-        set_tests_properties(${TARGET_NAME} PROPERTIES ENVIRONMENT "GNUTERM=dumb")
+        set_tests_properties(${TARGET_NAME} PROPERTIES ENVIRONMENT "MATPLOT_BACKEND=headless_gnuplot")
     endif()
 endmacro()
 

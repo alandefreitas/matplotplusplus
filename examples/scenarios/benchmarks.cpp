@@ -143,9 +143,9 @@ int main() {
         top->title("Time of one sort (µs): " + std::to_string(n) + " values");
         f->draw();
 
-        // Let gnuplot draw before the next measurement. A text terminal
-        // needs no such wait.
-        if (f->backend()->output_format() != "dumb") {
+        // Let gnuplot draw before the next measurement. A file needs
+        // no such wait.
+        if (f->backend()->is_interactive()) {
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
     };

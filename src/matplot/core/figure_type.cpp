@@ -50,9 +50,6 @@ namespace matplot {
     }
 
     figure_type::~figure_type() {
-#ifdef MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES
-        save("example.svg", "svg");
-#endif
         // Axes can live longer than the figure, for example to be copied. They
         // keep the font size they had here.
         for (const auto &child : children_) {
@@ -74,7 +71,7 @@ namespace matplot {
 
     void figure_type::require_backend() {
         if (backend_ == nullptr) {
-            backend(create_default_backend());
+            backend(create_backend<backend::default_backend>());
         }
     }
 

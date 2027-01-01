@@ -5,8 +5,8 @@
 #ifndef MATPLOTPLUSPLUS_FIGURE_REGISTRY_H
 #define MATPLOTPLUSPLUS_FIGURE_REGISTRY_H
 
-#include <matplot/detail/config.h>
 #include <matplot/core/figure_type.h>
+#include <matplot/detail/config.h>
 
 namespace matplot {
     /** Shared pointer to a figure window
@@ -41,13 +41,14 @@ namespace matplot {
         figure.
 
         @tparam BACKEND Type of the backend, derived from
-        backend::backend_interface (default backend::gnuplot)
+        backend::backend_interface (default backend::default_backend, which
+        routes to the backend that the environment chooses)
         @param quiet_mode True for quiet mode, where changes do not
         redraw the figure until draw or show is called; false for
         reactive mode, where each change redraws the figure
         @return Handle to the new figure
     */
-    template <class BACKEND = backend::gnuplot>
+    template <class BACKEND = backend::default_backend>
     figure_handle figure(bool quiet_mode) {
         std::shared_ptr<backend::backend_interface> b =
             create_backend<BACKEND>();
@@ -62,10 +63,11 @@ namespace matplot {
         constructed with create_backend<BACKEND>().
 
         @tparam BACKEND Type of the backend, derived from
-        backend::backend_interface (default backend::gnuplot)
+        backend::backend_interface (default backend::default_backend, which
+        routes to the backend that the environment chooses)
         @return Handle to the new figure
     */
-    template <class BACKEND = backend::gnuplot> figure_handle figure() {
+    template <class BACKEND = backend::default_backend> figure_handle figure() {
         /** Take default mode from backend? */
         return figure<BACKEND>(false);
     }

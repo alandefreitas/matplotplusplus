@@ -113,8 +113,8 @@ int main() {
         f->draw();
 
         // This model is instant, so wait to make the motion visible.
-        // A text terminal has no motion to see.
-        if (f->backend()->output_format() != "dumb") {
+        // A file has no motion to see.
+        if (f->backend()->is_interactive()) {
             std::this_thread::sleep_for(std::chrono::milliseconds(60));
         }
     };

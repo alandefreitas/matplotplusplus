@@ -22,12 +22,12 @@
 
 ## Build Integration
 
-`examples/CMakeLists.txt` defines `add_matplot_example`, which builds the program, links `matplot`, applies the pedantic warnings when `MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS` is on and, under `MATPLOTPP_BUILD_TESTS`, registers a test that runs the program with `GNUTERM=dumb` and an empty standard input, because `show()` waits for the ENTER of a reader.
+`examples/CMakeLists.txt` defines `add_matplot_example`, which builds the program, links `matplot`, applies the pedantic warnings when `MATPLOTPP_BUILD_WITH_PEDANTIC_WARNINGS` is on and, under `MATPLOTPP_BUILD_TESTS`, registers a test that runs the program with `MATPLOT_BACKEND=headless_gnuplot`, so Gnuplot draws every plot with no window, and with an empty standard input, because a program may wait for the ENTER of a reader.
 
 * Every program has a line in the `CMakeLists.txt` of its directory: `add_matplot_example(<target> <file>.cpp)` in `gallery/`, `scenarios/` and `utilities/`, and `add_executable` with `target_link_libraries(<target> PRIVATE matplot_opengl)` in `backends/`. No glob picks a program up, so a new example needs its line.
 * `examples/gallery/CMakeLists.txt` adds one directory for each plot category, and the `CMakeLists.txt` of a category one directory for each example. The target of `plot_1.cpp` under `line_plot/plot/` is `example_plot_1`.
 * An example of `gallery/` also needs a page in `docs/src/gallery/`, and the page includes the file with `--8<--`. The scenarios of `scenarios/` need no page by a check, but each one is shown by a page of the User Guide.
-* The pictures of the gallery come from `utils/generate_examples`. It reads the `add_matplot_example` lines of `examples/gallery`, runs each example that has no picture in a build with `MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES=ON`, and writes the picture and its thumbnail. A picture that exists is never changed. See [New Gallery Example](../how-to/new-gallery-example.md).
+* The pictures of the gallery come from `utils/generate_examples`. It reads the `add_matplot_example` lines of `examples/gallery`, runs each example that has no picture with the headless backend, which draws to `MATPLOT_HEADLESS_OUTPUT` instead of a window, and writes the picture and its thumbnail. A picture that exists is never changed. See [New Gallery Example](../how-to/new-gallery-example.md).
 * The root build adds `examples/` when `MATPLOTPP_BUILD_EXAMPLES` is on, and `examples/backends/CMakeLists.txt` adds its two directories only when `MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND` is on.
 
 !!! guard "Guard"

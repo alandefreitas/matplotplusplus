@@ -49,4 +49,12 @@ void choose_gnuplot() {
     // --8<-- [end:executable]
 }
 
+void noop_figure() {
+    // --8<-- [start:noop]
+    auto f = figure<backend::noop>(true);
+    f->current_axes()->plot({1, 3, 2});
+    f->save("chart.svg"); // returns true and writes no file
+    // --8<-- [end:noop]
+}
+
 int main() {}

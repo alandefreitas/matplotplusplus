@@ -374,15 +374,13 @@ namespace matplot::backend {
         */
         static constexpr bool allow_using_mouse = true;
 
-#if defined(MATPLOT_TRACE_GNUPLOT_COMMANDS) &&                                 \
-    !defined(MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES)
+#if defined(MATPLOT_TRACE_GNUPLOT_COMMANDS)
         /** True if gnuplot commands are printed to standard output
 
             When true, run_command() prints each command to std::cout,
             flush_commands() prints blank lines between frames, and
             include_comment() writes comments. It is true when the project
-            is built with the MATPLOT_TRACE_GNUPLOT_COMMANDS option and
-            not for documentation images.
+            is built with the MATPLOT_TRACE_GNUPLOT_COMMANDS option.
         */
         static constexpr bool trace_commands = true;
 #else
@@ -391,8 +389,7 @@ namespace matplot::backend {
             When true, run_command() prints each command to std::cout,
             flush_commands() prints blank lines between frames, and
             include_comment() writes comments. It is true when the project
-            is built with the MATPLOT_TRACE_GNUPLOT_COMMANDS option and
-            not for documentation images.
+            is built with the MATPLOT_TRACE_GNUPLOT_COMMANDS option.
         */
         static constexpr bool trace_commands = false;
 #endif

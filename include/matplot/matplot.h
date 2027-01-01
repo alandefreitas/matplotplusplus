@@ -15,7 +15,10 @@
 // Backends
 #include <matplot/backend/backend_interface.h>
 #include <matplot/backend/backend_registry.h>
+#include <matplot/backend/default_backend.h>
 #include <matplot/backend/gnuplot.h>
+#include <matplot/backend/headless_gnuplot.h>
+#include <matplot/backend/noop.h>
 // #include <matplot/backend/opengl_3.h> // Don't include opengl by default
 
 // Figure and axes

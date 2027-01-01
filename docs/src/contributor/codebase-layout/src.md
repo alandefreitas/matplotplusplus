@@ -16,7 +16,7 @@
 | --- | --- |
 | `core/` | The figure and its registry, the axes, which are one subplot, the axis, the legend and the line spec |
 | `axes_objects/` | One file for each object a plot draws, and `internal.h` for what they share |
-| `backend/` | The interface of a backend, the gnuplot backend and the two OpenGL backends |
+| `backend/` | The interface of a backend, the default backend that chooses one, the gnuplot, headless and no-op backends, and the two OpenGL backends |
 | `freestanding/` | The free functions, such as the ones of the current axes |
 | `util/` | Colors, the common helpers, the contour algorithm, the process pipe and the world data |
 

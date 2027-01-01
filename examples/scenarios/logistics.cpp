@@ -222,8 +222,8 @@ int main() {
         f->draw();
 
         // The search is instant for so few cities, so wait to make the
-        // changes visible. A text terminal has no motion to see.
-        if (f->backend()->output_format() != "dumb") {
+        // changes visible. A file has no motion to see.
+        if (f->backend()->is_interactive()) {
             std::this_thread::sleep_for(std::chrono::milliseconds(150));
         }
     };

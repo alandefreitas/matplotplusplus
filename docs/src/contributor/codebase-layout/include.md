@@ -18,7 +18,7 @@
 | --- | --- |
 | `core/` | The types a program keeps: the figure, the axes, the axis and the legend |
 | `axes_objects/` | The class of each object a plot draws |
-| `backend/` | The interface a backend implements, and the gnuplot and OpenGL backends |
+| `backend/` | The interface a backend implements, and the default, gnuplot, headless, no-op and OpenGL backends |
 | `freestanding/` | The free functions that act on the current figure and the current axes |
 | `util/` | The helpers of the templates, the colors, the concepts and the geodata |
 | `detail/` | The configuration that is not part of the API |
