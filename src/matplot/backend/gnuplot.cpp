@@ -444,7 +444,7 @@ namespace matplot::backend {
         size_t pipe_capacity = gnuplot_pipe_capacity(pipe_.file());
         // the command and its end of line
         const size_t command_bytes = command.size() + 1;
-        if (command_bytes + bytes_in_pipe_ > pipe_capacity) {
+        if (command_bytes + 1 + bytes_in_pipe_ > pipe_capacity) {
             flush_commands();
         }
         if (!command.empty()) {
@@ -463,6 +463,13 @@ namespace matplot::backend {
             run_command("# " + comment);
         }
     }
+        // On Windows, Gnuplot 5.4 breaks the line that comes after these
+        // commands, such as "se" and "t output", so this line is empty
+        if (command.rfind("set terminal", 0) == 0 ||
+            command.rfind("set output", 0) == 0) {
+            pipe_.write("\n");
+            ++bytes_in_pipe_;
+        }
 
     /** returns the next word in text after prefix terminated with white space.
     */
