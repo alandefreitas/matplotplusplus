@@ -27,6 +27,7 @@ A source is named `src/matplot/<dir>/<name>.cpp`, and its header is `include/mat
 * `src/CMakeLists.txt` collects every `.cpp` under `src/matplot/` and every `.h` under `include/matplot/` with `GLOB_RECURSE CONFIGURE_DEPENDS`. A new file needs no edit of the build.
 * A private header stays beside the sources that use it, such as `src/matplot/axes_objects/internal.h`.
 * The build installs the `matplot` and `matplot_headers` targets and the public headers, never a source. `matplot` is static, or shared when `MATPLOTPP_BUILD_SHARED_LIBS` is on.
+* With CMake 4.3+, a shared library is also installed with a [CPS](https://cps-org.github.io/cps/) file, `lib/cps/Matplot++/Matplot++.cps`, which describes the targets for other build systems.
 * The filter `/backend/opengl[^/]*$` removes the OpenGL backend sources and headers from that glob. `src/opengl.cmake` builds them into the `matplot_opengl` target, when `MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND` is on.
 
 !!! guard "Guard"

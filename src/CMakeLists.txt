@@ -21,18 +21,27 @@ target_include_directories(matplot_headers INTERFACE
         "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>"
         "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>")
 target_compile_features(matplot_headers INTERFACE cxx_std_17)
+# These definitions have no generator expressions, which the CPS file below does
+# not accept.
 # Windows.h defines min and max as macros without this.
-target_compile_definitions(matplot_headers INTERFACE
-        $<$<PLATFORM_ID:Windows>:NOMINMAX>)
+if (WIN32)
+    target_compile_definitions(matplot_headers INTERFACE NOMINMAX)
+endif ()
 # Figures ignore wait() and save their files when they are destroyed.
-target_compile_definitions(matplot_headers INTERFACE
-        $<$<BOOL:${MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES}>:MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES>)
+if (MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES)
+    target_compile_definitions(matplot_headers INTERFACE
+            MATPLOT_BUILD_FOR_DOCUMENTATION_IMAGES)
+endif ()
 # The binary includes the high resolution maps for geoplots.
-target_compile_definitions(matplot_headers INTERFACE
-        $<$<BOOL:${MATPLOTPP_BUILD_HIGH_RESOLUTION_WORLD_MAP}>:MATPLOT_BUILD_HIGH_RESOLUTION_WORLD_MAP>)
+if (MATPLOTPP_BUILD_HIGH_RESOLUTION_WORLD_MAP)
+    target_compile_definitions(matplot_headers INTERFACE
+            MATPLOT_BUILD_HIGH_RESOLUTION_WORLD_MAP)
+endif ()
 # The gnuplot backend, which is partly in a header, prints its commands.
-target_compile_definitions(matplot_headers INTERFACE
-        $<$<BOOL:${MATPLOT_TRACE_GNUPLOT_COMMANDS}>:MATPLOT_TRACE_GNUPLOT_COMMANDS>)
+if (MATPLOT_TRACE_GNUPLOT_COMMANDS)
+    target_compile_definitions(matplot_headers INTERFACE
+            MATPLOT_TRACE_GNUPLOT_COMMANDS)
+endif ()
 if (MATPLOT_TRACE_GNUPLOT_COMMANDS AND MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES)
     message(FATAL_ERROR "MATPLOT_TRACE_GNUPLOT_COMMANDS is not compatible with MATPLOTPP_BUILD_FOR_DOCUMENTATION_IMAGES")
 endif ()
@@ -110,4 +119,19 @@ if (MATPLOTPP_BUILD_INSTALLER)
             FILE Matplot++Targets.cmake
             NAMESPACE Matplot++::
             DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Matplot++)
+
+    # The same targets for other build systems, in the Common Package
+    # Specification (https://cps-org.github.io/cps). A static library needs the
+    # packages that Matplot++Config.cmake looks for, and the OpenGL backend needs
+    # glad and glfw, which this file cannot describe.
+    if (CMAKE_VERSION VERSION_GREATER_EQUAL 4.3
+            AND MATPLOTPP_BUILD_SHARED_LIBS
+            AND NOT MATPLOTPP_BUILD_EXPERIMENTAL_OPENGL_BACKEND)
+        install(PACKAGE_INFO Matplot++
+                EXPORT Matplot++Targets
+                VERSION ${PROJECT_VERSION}
+                COMPAT_VERSION ${PROJECT_VERSION_MAJOR}.0.0
+                LICENSE MIT
+                DEFAULT_TARGETS matplot)
+    endif ()
 endif ()
