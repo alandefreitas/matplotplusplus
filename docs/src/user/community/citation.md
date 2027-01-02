@@ -7,8 +7,8 @@ Matplot++ has no paper, DOI, or citation file. You can cite the repository, with
   author  = {Alan de Freitas},
   title   = {{Matplot++}: A {C++} Graphics Library for Data Visualization},
   url     = {https://github.com/alandefreitas/matplotplusplus},
-  version = {1.2.2},
-  year    = {2025}
+  version = {1.3.0},
+  year    = {2027}
 }
 ```
 
