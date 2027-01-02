@@ -6,7 +6,8 @@
 //   "Draw a line in a given axes" and "...the current"  "Draw a line"
 //
 // The others are in `written`. A new overloaded function that needs a line there is a
-// warning, and `check_reference.py` fails on any warning.
+// warning, and `check_reference.py` fails on any warning. A line for overloads that
+// do not exist is an error.
 
 const written = {
     "matplot::axes": "Create axes, or make existing axes the current ones",
@@ -208,9 +209,9 @@ mrdocs.register_transform("overloads", function (ctx) {
             ctx.report.warn(name + ": its overloads need one summary in docs/mrdocs/extensions/overloads.js");
         }
     }
-    Object.keys(written).forEach(function (name) {
-        if (!used[name]) {
-            ctx.report.warn(name + ": docs/mrdocs/extensions/overloads.js has a summary for overloads that do not exist");
-        }
-    });
+    const unused = Object.keys(written).filter(function (name) { return !used[name]; });
+    if (unused.length) {
+        throw new Error("docs/mrdocs/extensions/overloads.js has summaries for overloads that do not exist: "
+            + unused.join(", "));
+    }
 });
