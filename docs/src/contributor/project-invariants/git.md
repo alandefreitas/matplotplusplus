@@ -90,7 +90,7 @@ The **Release Notes** page of the website comes from the releases on GitHub, whi
 
 !!! guard "Guard"
 
-    The `changelog` and `releases` jobs of `.github/workflows/ci.yml`, with `alandefreitas/cpp-actions/create-changelog`. The `changelog` job writes the summary of a push, and the `releases` job creates a release for a tag. Both read the last 150 commits, so an older message never reaches a note. Neither judges a message.
+    The `changelog` and `releases` jobs of `.github/workflows/ci.yml`, with `alandefreitas/cpp-actions/create-changelog`. The `changelog` job writes the summary of a push, and the `releases` job creates a release for a tag. Both read every commit since the last release. Neither judges a message.
 
 ## Generated Files { #generated }
 

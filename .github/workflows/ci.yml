@@ -331,14 +331,13 @@ jobs:
       - name: Clone matplot++
         uses: actions/checkout@v7
         with:
-          fetch-depth: 150
+          fetch-depth: 0
 
       - name: Create changelog
         uses: alandefreitas/cpp-actions/create-changelog@v1.9.7
         with:
           thank-non-regular: ${{ startsWith(github.ref, 'refs/tags/') }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          limit: 150
           trace-commands: true
 
   docs:
@@ -429,7 +428,6 @@ jobs:
           thank-non-regular: ${{ startsWith(github.ref, 'refs/tags/') }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           link-commits: ${{ ! (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')) }}
-          limit: 150
 
       - name: Create GitHub Release
         if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') }}
