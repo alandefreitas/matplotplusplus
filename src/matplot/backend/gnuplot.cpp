@@ -4,6 +4,8 @@
 
 #include <matplot/backend/gnuplot.h>
 
+#include "environment.h"
+
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
@@ -78,6 +80,18 @@ static std::string shell_word(const std::string &path) {
 #endif
 }
 
+// The command that starts this gnuplot. With an empty GNUTERM, gnuplot lists
+// its terminals and waits for a key, so it starts without the variable.
+static std::string start_command(const std::string &executable) {
+#ifndef _WIN32
+    const char *terminal = std::getenv("GNUTERM");
+    if (terminal != nullptr && *terminal == '\0') {
+        return "unset GNUTERM; exec " + shell_word(executable);
+    }
+#endif
+    return shell_word(executable);
+}
+
 // What we know about the gnuplot in use, read once for each executable
 struct gnuplot_info {
     std::string executable;
@@ -89,7 +103,7 @@ struct gnuplot_info {
 // Both outputs of gnuplot with these arguments
 static std::string output_of_gnuplot(const std::string &executable,
                                      const std::string &arguments) {
-    std::string command = shell_word(executable) + " " + arguments;
+    std::string command = start_command(executable) + " " + arguments;
 #ifndef _WIN32
     // On Windows, there is no shell, and both outputs are read anyway
     command += " 2>&1";
@@ -131,7 +145,7 @@ static gnuplot_info &current_gnuplot() {
 }
 
 static std::string gnuplot_command() {
-    return shell_word(current_gnuplot().executable);
+    return start_command(current_gnuplot().executable);
 }
 
 static std::string_view gnuplot_version_text() {
@@ -168,16 +182,9 @@ namespace matplot::backend {
 
     gnuplot::gnuplot() {
         // 1st option: terminal in GNUTERM environment variable
-#if defined(_MSC_VER)
-        char *environment_terminal;
-        size_t len;
-        errno_t err = _dupenv_s(&environment_terminal, &len, "GNUTERM");
-        const bool env_found = err == 0 && environment_terminal != nullptr;
-#else
-        char *environment_terminal = std::getenv("GNUTERM");
-        bool env_found = environment_terminal != nullptr;
-#endif
-        if (env_found) {
+        const std::string environment_terminal =
+            detail::environment_variable("GNUTERM");
+        if (!environment_terminal.empty()) {
             if (terminal_is_available(environment_terminal)) {
                 terminal_ = environment_terminal;
             }
@@ -523,6 +530,10 @@ namespace matplot::backend {
     }
 
     bool gnuplot::terminal_is_available(std::string_view term) {
+        if (term.empty()) {
+            // gnuplot would list its terminals and wait for a key
+            return false;
+        }
         // Other output, such as a warning of the shell, does not matter. The
         // text to find is in two parts because the output of an error repeats
         // the commands.

@@ -51,15 +51,16 @@ set_tests_properties(unknown_backend PROPERTIES
         ENVIRONMENT "MATPLOT_BACKEND=missing")
 
 # The backend that the environment chooses. CTest keeps the variables of the
-# machine, so each test sets all the ones of the choice.
+# machine, so each test sets all the ones of the choice. Without a pager, gnuplot
+# waits for a key when it lists its terminals, as it does with an empty GNUTERM.
 add_executable(matplot_backend_choice_test backend_choice.cpp)
 target_link_libraries(matplot_backend_choice_test PRIVATE matplot)
 maybe_target_pedantic_warnings(matplot_backend_choice_test)
 function(add_backend_choice_test NAME EXPECTED BACKEND CI TERMINAL)
     add_test(NAME backend_choice_${NAME}
             COMMAND matplot_backend_choice_test ${EXPECTED})
-    set_tests_properties(backend_choice_${NAME} PROPERTIES ENVIRONMENT
-            "MATPLOT_BACKEND=${BACKEND};CI=${CI};GNUTERM=${TERMINAL};TF_BUILD=;JENKINS_URL=;TEAMCITY_VERSION=")
+    set_tests_properties(backend_choice_${NAME} PROPERTIES TIMEOUT 120 ENVIRONMENT
+            "MATPLOT_BACKEND=${BACKEND};CI=${CI};GNUTERM=${TERMINAL};TF_BUILD=;JENKINS_URL=;TEAMCITY_VERSION=;PAGER=")
 endfunction()
 add_backend_choice_test(ci headless_gnuplot "" true "")
 add_backend_choice_test(ci_false gnuplot "" false "")
