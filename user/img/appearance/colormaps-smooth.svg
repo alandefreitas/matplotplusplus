@@ -1,0 +1,3101 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="700" height="448"
+ viewBox="0 0 700 448"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="700" height="448" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.267' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.267' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.267' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.267' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.267' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.267' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.267' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.267' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1a" ><title>'-'</title>
+<g fill="none" color="white" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 68,   1,  84)' points = '214.29,54.84 231.75,54.84 231.75,37.86 214.29,37.86 214.29,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_2a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 71,  17, 100)' points = '231.41,54.84 248.88,54.84 248.88,37.86 231.41,37.86 231.41,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_3a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 72,  32, 113)' points = '248.53,54.84 266.00,54.84 266.00,37.86 248.53,37.86 248.53,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_4a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 70,  46, 124)' points = '265.66,54.84 283.13,54.84 283.13,37.86 265.66,37.86 265.66,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_5a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 67,  59, 131)' points = '282.78,54.84 300.25,54.84 300.25,37.86 282.78,37.86 282.78,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_6a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 62,  72, 136)' points = '299.91,54.84 317.37,54.84 317.37,37.86 299.91,37.86 299.91,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_7a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57,  84, 139)' points = '317.03,54.84 334.50,54.84 334.50,37.86 317.03,37.86 317.03,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_8a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 51,  96, 141)' points = '334.16,54.84 351.62,54.84 351.62,37.86 334.16,37.86 334.16,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_9a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 47, 107, 142)' points = '351.28,54.84 368.75,54.84 368.75,37.86 351.28,37.86 351.28,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_10a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 42, 118, 142)' points = '368.40,54.84 385.87,54.84 385.87,37.86 368.40,37.86 368.40,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_11a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 38, 128, 142)' points = '385.53,54.84 403.00,54.84 403.00,37.86 385.53,37.86 385.53,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_12a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 34, 138, 141)' points = '402.65,54.84 420.12,54.84 420.12,37.86 402.65,37.86 402.65,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_13a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 149, 139)' points = '419.78,54.84 437.24,54.84 437.24,37.86 419.78,37.86 419.78,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_14a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 30, 159, 135)' points = '436.90,54.84 454.37,54.84 454.37,37.86 436.90,37.86 436.90,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_15a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 35, 169, 130)' points = '454.03,54.84 471.49,54.84 471.49,37.86 454.03,37.86 454.03,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_16a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 47, 180, 123)' points = '471.15,54.84 488.62,54.84 488.62,37.86 471.15,37.86 471.15,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_17a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 65, 189, 113)' points = '488.28,54.84 505.74,54.84 505.74,37.86 488.28,37.86 488.28,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_18a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 86, 198, 101)' points = '505.40,54.84 522.87,54.84 522.87,37.86 505.40,37.86 505.40,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_19a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(111, 206,  87)' points = '522.52,54.84 539.99,54.84 539.99,37.86 522.52,37.86 522.52,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_20a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(138, 213,  70)' points = '539.65,54.84 557.12,54.84 557.12,37.86 539.65,37.86 539.65,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_21a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(167, 219,  52)' points = '556.77,54.84 574.24,54.84 574.24,37.86 556.77,37.86 556.77,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_22a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(196, 223,  33)' points = '573.90,54.84 591.36,54.84 591.36,37.86 573.90,37.86 573.90,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_23a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(225, 227,  24)' points = '591.02,54.84 608.49,54.84 608.49,37.86 591.02,37.86 591.02,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_24a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 231,  36)' points = '608.15,54.84 625.61,54.84 625.61,37.86 608.15,37.86 608.15,54.84 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_25a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(253, 231,  36)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,49.60)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >viridis</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_26a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   3)' points = '214.29,76.07 231.75,76.07 231.75,59.08 214.29,59.08 214.29,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_27a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  5,   4,  25)' points = '231.41,76.07 248.88,76.07 248.88,59.08 231.41,59.08 231.41,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_28a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18,  10,  50)' points = '248.53,76.07 266.00,76.07 266.00,59.08 248.53,59.08 248.53,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_29a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 35,  11,  77)' points = '265.66,76.07 283.13,76.07 283.13,59.08 265.66,59.08 265.66,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_30a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 54,   9,  96)' points = '282.78,76.07 300.25,76.07 300.25,59.08 282.78,59.08 282.78,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_31a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 73,  11, 106)' points = '299.91,76.07 317.37,76.07 317.37,59.08 299.91,59.08 299.91,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_32a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 91,  17, 109)' points = '317.03,76.07 334.50,76.07 334.50,59.08 317.03,59.08 317.03,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_33a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(108,  23, 110)' points = '334.16,76.07 351.62,76.07 351.62,59.08 334.16,59.08 334.16,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_34a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(126,  30, 108)' points = '351.28,76.07 368.75,76.07 368.75,59.08 351.28,59.08 351.28,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_35a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(143,  36, 104)' points = '368.40,76.07 385.87,76.07 385.87,59.08 368.40,59.08 368.40,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_36a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(161,  43,  97)' points = '385.53,76.07 403.00,76.07 403.00,59.08 385.53,59.08 385.53,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_37a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(178,  50,  89)' points = '402.65,76.07 420.12,76.07 420.12,59.08 402.65,59.08 402.65,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_38a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(194,  59,  79)' points = '419.78,76.07 437.24,76.07 437.24,59.08 419.78,59.08 419.78,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_39a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(209,  70,  67)' points = '436.90,76.07 454.37,76.07 454.37,59.08 436.90,59.08 436.90,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_40a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(223,  83,  55)' points = '454.03,76.07 471.49,76.07 471.49,59.08 454.03,59.08 454.03,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_41a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(233,  99,  41)' points = '471.15,76.07 488.62,76.07 488.62,59.08 471.15,59.08 471.15,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_42a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(242, 116,  27)' points = '488.28,76.07 505.74,76.07 505.74,59.08 488.28,59.08 488.28,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_43a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(248, 135,  12)' points = '505.40,76.07 522.87,76.07 522.87,59.08 505.40,59.08 505.40,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_44a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(251, 156,   6)' points = '522.52,76.07 539.99,76.07 539.99,59.08 522.52,59.08 522.52,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_45a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(251, 177,  21)' points = '539.65,76.07 557.12,76.07 557.12,59.08 539.65,59.08 539.65,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_46a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(249, 198,  46)' points = '556.77,76.07 574.24,76.07 574.24,59.08 556.77,59.08 556.77,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_47a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(244, 220,  78)' points = '573.90,76.07 591.36,76.07 591.36,59.08 573.90,59.08 573.90,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_48a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(241, 240, 120)' points = '591.02,76.07 608.49,76.07 608.49,59.08 591.02,59.08 591.02,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_49a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(252, 254, 164)' points = '608.15,76.07 625.61,76.07 625.61,59.08 608.15,59.08 608.15,76.07 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_50a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(252, 254, 164)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,70.82)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >inferno</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_51a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   3)' points = '214.29,97.29 231.75,97.29 231.75,80.31 214.29,80.31 214.29,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_52a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  5,   4,  23)' points = '231.41,97.29 248.88,97.29 248.88,80.31 231.41,80.31 231.41,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_53a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 16,  12,  47)' points = '248.53,97.29 266.00,97.29 266.00,80.31 248.53,80.31 248.53,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_54a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 30,  17,  73)' points = '265.66,97.29 283.13,97.29 283.13,80.31 265.66,80.31 265.66,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_55a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 47,  16,  99)' points = '282.78,97.29 300.25,97.29 300.25,80.31 282.78,80.31 282.78,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_56a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 66,  15, 117)' points = '299.91,97.29 317.37,97.29 317.37,80.31 299.91,80.31 299.91,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_57a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 84,  19, 124)' points = '317.03,97.29 334.50,97.29 334.50,80.31 317.03,80.31 317.03,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_58a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(102,  26, 128)' points = '334.16,97.29 351.62,97.29 351.62,80.31 334.16,80.31 334.16,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_59a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(119,  33, 129)' points = '351.28,97.29 368.75,97.29 368.75,80.31 351.28,80.31 351.28,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_60a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(136,  39, 129)' points = '368.40,97.29 385.87,97.29 385.87,80.31 368.40,80.31 368.40,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_61a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(154,  45, 127)' points = '385.53,97.29 403.00,97.29 403.00,80.31 385.53,80.31 385.53,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_62a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(172,  51, 123)' points = '402.65,97.29 420.12,97.29 420.12,80.31 402.65,80.31 402.65,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_63a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(190,  57, 118)' points = '419.78,97.29 437.24,97.29 437.24,80.31 419.78,80.31 419.78,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_64a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(208,  65, 111)' points = '436.90,97.29 454.37,97.29 454.37,80.31 436.90,80.31 436.90,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_65a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(224,  75, 102)' points = '454.03,97.29 471.49,97.29 471.49,80.31 454.03,80.31 454.03,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_66a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(237,  90,  94)' points = '471.15,97.29 488.62,97.29 488.62,80.31 471.15,80.31 471.15,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_67a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(245, 109,  91)' points = '488.28,97.29 505.74,97.29 505.74,80.31 488.28,80.31 488.28,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_68a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(250, 129,  95)' points = '505.40,97.29 522.87,97.29 522.87,80.31 505.40,80.31 505.40,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_69a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 150, 104)' points = '522.52,97.29 539.99,97.29 539.99,80.31 522.52,80.31 522.52,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_70a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 171, 117)' points = '539.65,97.29 557.12,97.29 557.12,80.31 539.65,80.31 539.65,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_71a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 192, 132)' points = '556.77,97.29 574.24,97.29 574.24,80.31 556.77,80.31 556.77,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_72a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 212, 150)' points = '573.90,97.29 591.36,97.29 591.36,80.31 573.90,80.31 573.90,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_73a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(252, 232, 170)' points = '591.02,97.29 608.49,97.29 608.49,80.31 591.02,80.31 591.02,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_74a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(251, 252, 191)' points = '608.15,97.29 625.61,97.29 625.61,80.31 608.15,80.31 608.15,97.29 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_75a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(251, 252, 191)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,92.05)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >magma</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_76a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 12,   7, 134)' points = '214.29,118.52 231.75,118.52 231.75,101.54 214.29,101.54 214.29,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_77a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 40,   5, 146)' points = '231.41,118.52 248.88,118.52 248.88,101.54 231.41,101.54 231.41,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_78a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 60,   3, 155)' points = '248.53,118.52 266.00,118.52 266.00,101.54 248.53,101.54 248.53,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_79a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 78,   2, 161)' points = '265.66,118.52 283.13,118.52 283.13,101.54 265.66,101.54 265.66,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_80a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 96,   0, 166)' points = '282.78,118.52 300.25,118.52 300.25,101.54 282.78,101.54 282.78,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_81a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(113,   0, 168)' points = '299.91,118.52 317.37,118.52 317.37,101.54 299.91,101.54 299.91,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_82a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(129,   4, 167)' points = '317.03,118.52 334.50,118.52 334.50,101.54 317.03,101.54 317.03,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_83a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(145,  14, 162)' points = '334.16,118.52 351.62,118.52 351.62,101.54 334.16,101.54 334.16,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_84a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(160,  27, 155)' points = '351.28,118.52 368.75,118.52 368.75,101.54 351.28,101.54 351.28,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_85a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(174,  39, 145)' points = '368.40,118.52 385.87,118.52 385.87,101.54 368.40,101.54 368.40,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_86a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(186,  52, 135)' points = '385.53,118.52 403.00,118.52 403.00,101.54 385.53,101.54 385.53,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_87a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(197,  64, 125)' points = '402.65,118.52 420.12,118.52 420.12,101.54 402.65,101.54 402.65,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_88a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(208,  77, 115)' points = '419.78,118.52 437.24,118.52 437.24,101.54 419.78,101.54 419.78,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_89a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(217,  89, 105)' points = '436.90,118.52 454.37,118.52 454.37,101.54 436.90,101.54 436.90,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_90a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(226, 102,  95)' points = '454.03,118.52 471.49,118.52 471.49,101.54 454.03,101.54 454.03,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_91a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(234, 116,  86)' points = '471.15,118.52 488.62,118.52 488.62,101.54 471.15,101.54 471.15,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_92a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(241, 129,  76)' points = '488.28,118.52 505.74,118.52 505.74,101.54 488.28,101.54 488.28,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_93a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(246, 144,  67)' points = '505.40,118.52 522.87,118.52 522.87,101.54 505.40,101.54 505.40,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_94a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(250, 159,  57)' points = '522.52,118.52 539.99,118.52 539.99,101.54 522.52,101.54 522.52,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_95a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 176,  48)' points = '539.65,118.52 557.12,118.52 557.12,101.54 539.65,101.54 539.65,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_96a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 193,  40)' points = '556.77,118.52 574.24,118.52 574.24,101.54 556.77,101.54 556.77,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_97a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(251, 211,  36)' points = '573.90,118.52 591.36,118.52 591.36,101.54 573.90,101.54 573.90,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_98a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(246, 229,  37)' points = '591.02,118.52 608.49,118.52 608.49,101.54 591.02,101.54 591.02,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_99a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(239, 248,  33)' points = '608.15,118.52 625.61,118.52 625.61,101.54 608.15,101.54 608.15,118.52 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_100a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(239, 248,  33)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,113.28)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >plasma</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_101a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 61,  38, 168)' points = '214.29,139.75 231.75,139.75 231.75,122.77 214.29,122.77 214.29,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_102a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 67,  49, 199)' points = '231.41,139.75 248.88,139.75 248.88,122.77 231.41,122.77 231.41,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_103a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 70,  62, 225)' points = '248.53,139.75 266.00,139.75 266.00,122.77 248.53,122.77 248.53,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_104a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 71,  77, 240)' points = '265.66,139.75 283.13,139.75 283.13,122.77 265.66,122.77 265.66,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_105a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 70,  93, 250)' points = '282.78,139.75 300.25,139.75 300.25,122.77 282.78,122.77 282.78,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_106a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 63, 109, 254)' points = '299.91,139.75 317.37,139.75 317.37,122.77 299.91,122.77 299.91,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_107a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 126, 251)' points = '317.03,139.75 334.50,139.75 334.50,122.77 317.03,122.77 317.03,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_108a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 44, 141, 242)' points = '334.16,139.75 351.62,139.75 351.62,122.77 334.16,122.77 334.16,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_109a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 37, 154, 231)' points = '351.28,139.75 368.75,139.75 368.75,122.77 351.28,122.77 351.28,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_110a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29, 167, 224)' points = '368.40,139.75 385.87,139.75 385.87,122.77 368.40,122.77 368.40,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_111a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13, 178, 211)' points = '385.53,139.75 403.00,139.75 403.00,122.77 385.53,122.77 385.53,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_112a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 186, 194)' points = '402.65,139.75 420.12,139.75 420.12,122.77 402.65,122.77 402.65,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_113a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 34, 193, 175)' points = '419.78,139.75 437.24,139.75 437.24,122.77 419.78,122.77 419.78,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_114a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 52, 199, 154)' points = '436.90,139.75 454.37,139.75 454.37,122.77 436.90,122.77 436.90,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_115a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 78, 203, 128)' points = '454.03,139.75 471.49,139.75 471.49,122.77 454.03,122.77 454.03,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_116a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(114, 204,  98)' points = '471.15,139.75 488.62,139.75 488.62,122.77 471.15,122.77 471.15,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_117a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(154, 201,  68)' points = '488.28,139.75 505.74,139.75 505.74,122.77 488.28,122.77 488.28,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_118a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(191, 194,  44)' points = '505.40,139.75 522.87,139.75 522.87,122.77 505.40,122.77 505.40,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_119a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(223, 188,  42)' points = '522.52,139.75 539.99,139.75 539.99,122.77 522.52,122.77 522.52,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_120a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(248, 186,  61)' points = '539.65,139.75 557.12,139.75 557.12,122.77 539.65,122.77 539.65,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_121a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 199,  52)' points = '556.77,139.75 574.24,139.75 574.24,122.77 556.77,122.77 556.77,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_122a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(248, 217,  43)' points = '573.90,139.75 591.36,139.75 591.36,122.77 573.90,122.77 573.90,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_123a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(244, 234,  35)' points = '591.02,139.75 608.49,139.75 608.49,122.77 591.02,122.77 591.02,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_124a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(249, 250,  20)' points = '608.15,139.75 625.61,139.75 625.61,122.77 608.15,122.77 608.15,139.75 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_125a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(249, 250,  20)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,134.51)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >parula</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_126a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 61,  38, 168)' points = '214.29,160.98 231.75,160.98 231.75,144.00 214.29,144.00 214.29,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_127a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 67,  49, 199)' points = '231.41,160.98 248.88,160.98 248.88,144.00 231.41,144.00 231.41,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_128a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 70,  62, 225)' points = '248.53,160.98 266.00,160.98 266.00,144.00 248.53,144.00 248.53,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_129a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 71,  77, 240)' points = '265.66,160.98 283.13,160.98 283.13,144.00 265.66,144.00 265.66,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_130a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 70,  93, 250)' points = '282.78,160.98 300.25,160.98 300.25,144.00 282.78,144.00 282.78,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_131a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 63, 109, 254)' points = '299.91,160.98 317.37,160.98 317.37,144.00 299.91,144.00 299.91,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_132a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 126, 251)' points = '317.03,160.98 334.50,160.98 334.50,144.00 317.03,144.00 317.03,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_133a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 44, 141, 242)' points = '334.16,160.98 351.62,160.98 351.62,144.00 334.16,144.00 334.16,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_134a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 37, 154, 231)' points = '351.28,160.98 368.75,160.98 368.75,144.00 351.28,144.00 351.28,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_135a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29, 167, 224)' points = '368.40,160.98 385.87,160.98 385.87,144.00 368.40,144.00 368.40,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_136a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13, 178, 211)' points = '385.53,160.98 403.00,160.98 403.00,144.00 385.53,144.00 385.53,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_137a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 186, 194)' points = '402.65,160.98 420.12,160.98 420.12,144.00 402.65,144.00 402.65,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_138a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 34, 193, 175)' points = '419.78,160.98 437.24,160.98 437.24,144.00 419.78,144.00 419.78,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_139a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 52, 199, 154)' points = '436.90,160.98 454.37,160.98 454.37,144.00 436.90,144.00 436.90,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_140a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 78, 203, 128)' points = '454.03,160.98 471.49,160.98 471.49,144.00 454.03,144.00 454.03,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_141a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(114, 204,  98)' points = '471.15,160.98 488.62,160.98 488.62,144.00 471.15,144.00 471.15,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_142a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(154, 201,  68)' points = '488.28,160.98 505.74,160.98 505.74,144.00 488.28,144.00 488.28,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_143a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(191, 194,  44)' points = '505.40,160.98 522.87,160.98 522.87,144.00 505.40,144.00 505.40,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_144a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(223, 188,  42)' points = '522.52,160.98 539.99,160.98 539.99,144.00 522.52,144.00 522.52,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_145a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(248, 186,  61)' points = '539.65,160.98 557.12,160.98 557.12,144.00 539.65,144.00 539.65,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_146a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 199,  52)' points = '556.77,160.98 574.24,160.98 574.24,144.00 556.77,144.00 556.77,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_147a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(248, 217,  43)' points = '573.90,160.98 591.36,160.98 591.36,144.00 573.90,144.00 573.90,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_148a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(244, 234,  35)' points = '591.02,160.98 608.49,160.98 608.49,144.00 591.02,144.00 591.02,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_149a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(249, 250,  20)' points = '608.15,160.98 625.61,160.98 625.61,144.00 608.15,144.00 608.15,160.98 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_150a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(249, 250,  20)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,155.74)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >default_map</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_151a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '214.29,182.21 231.75,182.21 231.75,165.22 214.29,165.22 214.29,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_152a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11,  11,  11)' points = '231.41,182.21 248.88,182.21 248.88,165.22 231.41,165.22 231.41,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_153a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22,  22,  22)' points = '248.53,182.21 266.00,182.21 266.00,165.22 248.53,165.22 248.53,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_154a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 33,  33,  33)' points = '265.66,182.21 283.13,182.21 283.13,165.22 265.66,165.22 265.66,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_155a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 44,  44,  44)' points = '282.78,182.21 300.25,182.21 300.25,165.22 282.78,165.22 282.78,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_156a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 55,  55,  55)' points = '299.91,182.21 317.37,182.21 317.37,165.22 299.91,165.22 299.91,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_157a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 66,  66,  66)' points = '317.03,182.21 334.50,182.21 334.50,165.22 317.03,165.22 317.03,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_158a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 77,  77,  77)' points = '334.16,182.21 351.62,182.21 351.62,165.22 334.16,165.22 334.16,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_159a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 88,  88,  88)' points = '351.28,182.21 368.75,182.21 368.75,165.22 351.28,165.22 351.28,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_160a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 99,  99,  99)' points = '368.40,182.21 385.87,182.21 385.87,165.22 368.40,165.22 368.40,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_161a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(110, 110, 110)' points = '385.53,182.21 403.00,182.21 403.00,165.22 385.53,165.22 385.53,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_162a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(121, 121, 121)' points = '402.65,182.21 420.12,182.21 420.12,165.22 402.65,165.22 402.65,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_163a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(133, 133, 133)' points = '419.78,182.21 437.24,182.21 437.24,165.22 419.78,165.22 419.78,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_164a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(144, 144, 144)' points = '436.90,182.21 454.37,182.21 454.37,165.22 436.90,165.22 436.90,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_165a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(155, 155, 155)' points = '454.03,182.21 471.49,182.21 471.49,165.22 454.03,165.22 454.03,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_166a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(166, 166, 166)' points = '471.15,182.21 488.62,182.21 488.62,165.22 471.15,165.22 471.15,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_167a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(177, 177, 177)' points = '488.28,182.21 505.74,182.21 505.74,165.22 488.28,165.22 488.28,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_168a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(188, 188, 188)' points = '505.40,182.21 522.87,182.21 522.87,165.22 505.40,165.22 505.40,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_169a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(199, 199, 199)' points = '522.52,182.21 539.99,182.21 539.99,165.22 522.52,165.22 522.52,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_170a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(210, 210, 210)' points = '539.65,182.21 557.12,182.21 557.12,165.22 539.65,165.22 539.65,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_171a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(221, 221, 221)' points = '556.77,182.21 574.24,182.21 574.24,165.22 556.77,165.22 556.77,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_172a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(232, 232, 232)' points = '573.90,182.21 591.36,182.21 591.36,165.22 573.90,165.22 573.90,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_173a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(243, 243, 243)' points = '591.02,182.21 608.49,182.21 608.49,165.22 591.02,165.22 591.02,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_174a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '608.15,182.21 625.61,182.21 625.61,165.22 608.15,165.22 608.15,182.21 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_175a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 255, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,176.96)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >gray</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_176a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   1)' points = '214.29,203.43 231.75,203.43 231.75,186.45 214.29,186.45 214.29,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_177a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  9,   9,  14)' points = '231.41,203.43 248.88,203.43 248.88,186.45 231.41,186.45 231.41,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_178a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19,  19,  28)' points = '248.53,203.43 266.00,203.43 266.00,186.45 248.53,186.45 248.53,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_179a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29,  29,  41)' points = '265.66,203.43 283.13,203.43 283.13,186.45 265.66,186.45 265.66,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_180a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 38,  38,  54)' points = '282.78,203.43 300.25,203.43 300.25,186.45 282.78,186.45 282.78,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_181a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48,  48,  68)' points = '299.91,203.43 317.37,203.43 317.37,186.45 299.91,186.45 299.91,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_182a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 58,  58,  81)' points = '317.03,203.43 334.50,203.43 334.50,186.45 317.03,186.45 317.03,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_183a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 67,  67,  94)' points = '334.16,203.43 351.62,203.43 351.62,186.45 334.16,186.45 334.16,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_184a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 77,  77, 108)' points = '351.28,203.43 368.75,203.43 368.75,186.45 351.28,186.45 351.28,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_185a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 87,  89, 119)' points = '368.40,203.43 385.87,203.43 385.87,186.45 368.40,186.45 368.40,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_186a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 97, 102, 128)' points = '385.53,203.43 403.00,203.43 403.00,186.45 385.53,186.45 385.53,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_187a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(106, 116, 138)' points = '402.65,203.43 420.12,203.43 420.12,186.45 402.65,186.45 402.65,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_188a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(116, 129, 148)' points = '419.78,203.43 437.24,203.43 437.24,186.45 419.78,186.45 419.78,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_189a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(126, 142, 157)' points = '436.90,203.43 454.37,203.43 454.37,186.45 436.90,186.45 436.90,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_190a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(135, 156, 167)' points = '454.03,203.43 471.49,203.43 471.49,186.45 454.03,186.45 454.03,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_191a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(145, 169, 177)' points = '471.15,203.43 488.62,203.43 488.62,186.45 471.15,186.45 471.15,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_192a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(155, 182, 187)' points = '488.28,203.43 505.74,203.43 505.74,186.45 488.28,186.45 488.28,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_193a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(164, 196, 196)' points = '505.40,203.43 522.87,203.43 522.87,186.45 505.40,186.45 505.40,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_194a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(179, 206, 206)' points = '522.52,203.43 539.99,203.43 539.99,186.45 522.52,186.45 522.52,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_195a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(194, 216, 216)' points = '539.65,203.43 557.12,203.43 557.12,186.45 539.65,186.45 539.65,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_196a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(209, 225, 225)' points = '556.77,203.43 574.24,203.43 574.24,186.45 556.77,186.45 556.77,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_197a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(224, 235, 235)' points = '573.90,203.43 591.36,203.43 591.36,186.45 573.90,186.45 573.90,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_198a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(239, 245, 245)' points = '591.02,203.43 608.49,203.43 608.49,186.45 591.02,186.45 591.02,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_199a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '608.15,203.43 625.61,203.43 625.61,186.45 608.15,186.45 608.15,203.43 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_200a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 255, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,198.19)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >bone</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_201a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0,   0)' points = '214.29,224.66 231.75,224.66 231.75,207.68 214.29,207.68 214.29,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_202a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13,   8,   5)' points = '231.41,224.66 248.88,224.66 248.88,207.68 231.41,207.68 231.41,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_203a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 27,  17,  11)' points = '248.53,224.66 266.00,224.66 266.00,207.68 248.53,207.68 248.53,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_204a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 41,  25,  16)' points = '265.66,224.66 283.13,224.66 283.13,207.68 265.66,207.68 265.66,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_205a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 55,  34,  22)' points = '282.78,224.66 300.25,224.66 300.25,207.68 282.78,207.68 282.78,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_206a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 69,  43,  27)' points = '299.91,224.66 317.37,224.66 317.37,207.68 299.91,207.68 299.91,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_207a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 83,  51,  33)' points = '317.03,224.66 334.50,224.66 334.50,207.68 317.03,207.68 317.03,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_208a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 97,  60,  38)' points = '334.16,224.66 351.62,224.66 351.62,207.68 334.16,207.68 334.16,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_209a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(110,  69,  44)' points = '351.28,224.66 368.75,224.66 368.75,207.68 351.28,207.68 351.28,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_210a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(124,  77,  49)' points = '368.40,224.66 385.87,224.66 385.87,207.68 368.40,207.68 368.40,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_211a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(138,  86,  55)' points = '385.53,224.66 403.00,224.66 403.00,207.68 385.53,207.68 385.53,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_212a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(152,  95,  60)' points = '402.65,224.66 420.12,224.66 420.12,207.68 402.65,207.68 402.65,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_213a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(166, 103,  66)' points = '419.78,224.66 437.24,224.66 437.24,207.68 419.78,207.68 419.78,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_214a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(180, 112,  71)' points = '436.90,224.66 454.37,224.66 454.37,207.68 436.90,207.68 436.90,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_215a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(194, 121,  77)' points = '454.03,224.66 471.49,224.66 471.49,207.68 454.03,207.68 454.03,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_216a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(207, 129,  82)' points = '471.15,224.66 488.62,224.66 488.62,207.68 471.15,207.68 471.15,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_217a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(221, 138,  88)' points = '488.28,224.66 505.74,224.66 505.74,207.68 488.28,207.68 488.28,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_218a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(235, 147,  93)' points = '505.40,224.66 522.87,224.66 522.87,207.68 505.40,207.68 505.40,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_219a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(249, 155,  99)' points = '522.52,224.66 539.99,224.66 539.99,207.68 522.52,207.68 522.52,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_220a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 164, 104)' points = '539.65,224.66 557.12,224.66 557.12,207.68 539.65,207.68 539.65,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_221a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 173, 110)' points = '556.77,224.66 574.24,224.66 574.24,207.68 556.77,207.68 556.77,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_222a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 181, 115)' points = '573.90,224.66 591.36,224.66 591.36,207.68 573.90,207.68 573.90,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_223a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 190, 121)' points = '591.02,224.66 608.49,224.66 608.49,207.68 591.02,207.68 591.02,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_224a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 199, 126)' points = '608.15,224.66 625.61,224.66 625.61,207.68 608.15,207.68 608.15,224.66 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_225a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 199, 126)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,219.42)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >copper</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_226a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 30,   0,   0)' points = '214.29,245.89 231.75,245.89 231.75,228.91 214.29,228.91 214.29,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_227a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 72,  43,  43)' points = '231.41,245.89 248.88,245.89 248.88,228.91 231.41,228.91 231.41,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_228a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 97,  61,  61)' points = '248.53,245.89 266.00,245.89 266.00,228.91 248.53,228.91 248.53,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_229a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(118,  75,  75)' points = '265.66,245.89 283.13,245.89 283.13,228.91 265.66,228.91 265.66,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_230a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(135,  86,  86)' points = '282.78,245.89 300.25,245.89 300.25,228.91 282.78,228.91 282.78,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_231a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(150,  97,  97)' points = '299.91,245.89 317.37,245.89 317.37,228.91 299.91,228.91 299.91,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_232a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(164, 106, 106)' points = '317.03,245.89 334.50,245.89 334.50,228.91 317.03,228.91 317.03,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_233a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(177, 114, 114)' points = '334.16,245.89 351.62,245.89 351.62,228.91 334.16,228.91 334.16,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_234a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(189, 122, 122)' points = '351.28,245.89 368.75,245.89 368.75,228.91 351.28,228.91 351.28,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_235a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(196, 135, 130)' points = '368.40,245.89 385.87,245.89 385.87,228.91 368.40,228.91 368.40,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_236a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(201, 151, 137)' points = '385.53,245.89 403.00,245.89 403.00,228.91 385.53,228.91 385.53,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_237a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(205, 164, 143)' points = '402.65,245.89 420.12,245.89 420.12,228.91 402.65,228.91 402.65,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_238a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(210, 177, 150)' points = '419.78,245.89 437.24,245.89 437.24,228.91 419.78,228.91 419.78,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_239a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(214, 189, 156)' points = '436.90,245.89 454.37,245.89 454.37,228.91 436.90,228.91 436.90,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_240a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(219, 200, 162)' points = '454.03,245.89 471.49,245.89 471.49,228.91 454.03,228.91 454.03,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_241a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(223, 211, 168)' points = '471.15,245.89 488.62,245.89 488.62,228.91 471.15,228.91 471.15,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_242a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(227, 221, 173)' points = '488.28,245.89 505.74,245.89 505.74,228.91 488.28,228.91 488.28,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_243a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(231, 230, 178)' points = '505.40,245.89 522.87,245.89 522.87,228.91 505.40,228.91 505.40,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_244a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(235, 235, 192)' points = '522.52,245.89 539.99,245.89 539.99,228.91 522.52,228.91 522.52,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_245a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(239, 239, 206)' points = '539.65,245.89 557.12,245.89 557.12,228.91 539.65,228.91 539.65,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_246a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(243, 243, 219)' points = '556.77,245.89 574.24,245.89 574.24,228.91 556.77,228.91 556.77,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_247a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(247, 247, 232)' points = '573.90,245.89 591.36,245.89 591.36,228.91 573.90,228.91 573.90,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_248a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(251, 251, 243)' points = '591.02,245.89 608.49,245.89 608.49,228.91 591.02,228.91 591.02,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_249a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '608.15,245.89 625.61,245.89 625.61,228.91 608.15,228.91 608.15,245.89 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_250a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 255, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,240.65)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >pink</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_251a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 96,  72,  96)' points = '214.29,267.12 231.75,267.12 231.75,250.13 214.29,250.13 214.29,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_252a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(105,  72,  96)' points = '231.41,267.12 248.88,267.12 248.88,250.13 231.41,250.13 231.41,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_253a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(114,  72,  96)' points = '248.53,267.12 266.00,267.12 266.00,250.13 248.53,250.13 248.53,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_254a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(128,  76,  96)' points = '265.66,267.12 283.13,267.12 283.13,250.13 265.66,250.13 265.66,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_255a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(147,  85,  96)' points = '282.78,267.12 300.25,267.12 300.25,250.13 282.78,250.13 282.78,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_256a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(165,  94,  96)' points = '299.91,267.12 317.37,267.12 317.37,250.13 299.91,250.13 299.91,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_257a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(176, 104,  96)' points = '317.03,267.12 334.50,267.12 334.50,250.13 317.03,250.13 317.03,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_258a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(185, 113,  96)' points = '334.16,267.12 351.62,267.12 351.62,250.13 334.16,250.13 334.16,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_259a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(198, 126,  92)' points = '351.28,267.12 368.75,267.12 368.75,250.13 351.28,250.13 351.28,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_260a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(217, 145,  83)' points = '368.40,267.12 385.87,267.12 385.87,250.13 368.40,250.13 368.40,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_261a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(235, 163,  74)' points = '385.53,267.12 403.00,267.12 403.00,250.13 385.53,250.13 385.53,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_262a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(242, 178,  92)' points = '402.65,267.12 420.12,267.12 420.12,250.13 402.65,250.13 402.65,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_263a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(245, 191, 119)' points = '419.78,267.12 437.24,267.12 437.24,250.13 419.78,250.13 419.78,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_264a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(248, 204, 142)' points = '436.90,267.12 454.37,267.12 454.37,250.13 436.90,250.13 436.90,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_265a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(250, 218, 156)' points = '454.03,267.12 471.49,267.12 471.49,250.13 454.03,250.13 454.03,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_266a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 231, 169)' points = '471.15,267.12 488.62,267.12 488.62,250.13 471.15,250.13 471.15,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_267a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 238, 179)' points = '488.28,267.12 505.74,267.12 505.74,250.13 488.28,250.13 488.28,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_268a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 241, 187)' points = '505.40,267.12 522.87,267.12 522.87,250.13 505.40,250.13 505.40,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_269a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 244, 195)' points = '522.52,267.12 539.99,267.12 539.99,250.13 522.52,250.13 522.52,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_270a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 245, 204)' points = '539.65,267.12 557.12,267.12 557.12,250.13 539.65,250.13 539.65,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_271a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 246, 214)' points = '556.77,267.12 574.24,267.12 574.24,250.13 556.77,250.13 556.77,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_272a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 248, 224)' points = '573.90,267.12 591.36,267.12 591.36,250.13 573.90,250.13 573.90,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_273a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 250, 235)' points = '591.02,267.12 608.49,267.12 608.49,250.13 591.02,250.13 591.02,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_274a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 251, 246)' points = '608.15,267.12 625.61,267.12 625.61,250.13 608.15,250.13 608.15,267.12 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_275a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 251, 246)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,261.88)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >sand</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_276a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 10,   0,   0)' points = '214.29,288.34 231.75,288.34 231.75,271.36 214.29,271.36 214.29,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_277a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 39,   0,   0)' points = '231.41,288.34 248.88,288.34 248.88,271.36 231.41,271.36 231.41,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_278a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 68,   0,   0)' points = '248.53,288.34 266.00,288.34 266.00,271.36 248.53,271.36 248.53,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_279a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 97,   0,   0)' points = '265.66,288.34 283.13,288.34 283.13,271.36 265.66,271.36 265.66,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_280a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(127,   0,   0)' points = '282.78,288.34 300.25,288.34 300.25,271.36 282.78,271.36 282.78,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_281a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156,   0,   0)' points = '299.91,288.34 317.37,288.34 317.37,271.36 299.91,271.36 299.91,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_282a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(185,   0,   0)' points = '317.03,288.34 334.50,288.34 334.50,271.36 317.03,271.36 317.03,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_283a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(214,   0,   0)' points = '334.16,288.34 351.62,288.34 351.62,271.36 334.16,271.36 334.16,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_284a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(243,   0,   0)' points = '351.28,288.34 368.75,288.34 368.75,271.36 351.28,271.36 351.28,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_285a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  17,   0)' points = '368.40,288.34 385.87,288.34 385.87,271.36 368.40,271.36 368.40,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_286a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  46,   0)' points = '385.53,288.34 403.00,288.34 403.00,271.36 385.53,271.36 385.53,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_287a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  75,   0)' points = '402.65,288.34 420.12,288.34 420.12,271.36 402.65,271.36 402.65,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_288a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 104,   0)' points = '419.78,288.34 437.24,288.34 437.24,271.36 419.78,271.36 419.78,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_289a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 133,   0)' points = '436.90,288.34 454.37,288.34 454.37,271.36 436.90,271.36 436.90,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_290a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 163,   0)' points = '454.03,288.34 471.49,288.34 471.49,271.36 454.03,271.36 454.03,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_291a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 192,   0)' points = '471.15,288.34 488.62,288.34 488.62,271.36 471.15,271.36 471.15,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_292a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 221,   0)' points = '488.28,288.34 505.74,288.34 505.74,271.36 488.28,271.36 488.28,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_293a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 250,   0)' points = '505.40,288.34 522.87,288.34 522.87,271.36 505.40,271.36 505.40,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_294a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255,  36)' points = '522.52,288.34 539.99,288.34 539.99,271.36 522.52,271.36 522.52,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_295a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255,  80)' points = '539.65,288.34 557.12,288.34 557.12,271.36 539.65,271.36 539.65,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_296a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 124)' points = '556.77,288.34 574.24,288.34 574.24,271.36 556.77,271.36 556.77,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_297a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 167)' points = '573.90,288.34 591.36,288.34 591.36,271.36 573.90,271.36 573.90,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_298a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 211)' points = '591.02,288.34 608.49,288.34 608.49,271.36 591.02,271.36 591.02,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_299a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 255)' points = '608.15,288.34 625.61,288.34 625.61,271.36 608.15,271.36 608.15,288.34 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_300a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 255, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,283.10)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >hot</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_301a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 255, 255)' points = '214.29,309.57 231.75,309.57 231.75,292.59 214.29,292.59 214.29,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_302a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11, 243, 255)' points = '231.41,309.57 248.88,309.57 248.88,292.59 231.41,292.59 231.41,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_303a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 232, 255)' points = '248.53,309.57 266.00,309.57 266.00,292.59 248.53,292.59 248.53,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_304a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 33, 221, 255)' points = '265.66,309.57 283.13,309.57 283.13,292.59 265.66,292.59 265.66,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_305a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 44, 210, 255)' points = '282.78,309.57 300.25,309.57 300.25,292.59 282.78,292.59 282.78,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_306a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 55, 199, 255)' points = '299.91,309.57 317.37,309.57 317.37,292.59 299.91,292.59 299.91,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_307a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 66, 188, 255)' points = '317.03,309.57 334.50,309.57 334.50,292.59 317.03,292.59 317.03,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_308a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 77, 177, 255)' points = '334.16,309.57 351.62,309.57 351.62,292.59 334.16,292.59 334.16,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_309a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 88, 166, 255)' points = '351.28,309.57 368.75,309.57 368.75,292.59 351.28,292.59 351.28,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_310a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 99, 155, 255)' points = '368.40,309.57 385.87,309.57 385.87,292.59 368.40,292.59 368.40,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_311a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(110, 144, 255)' points = '385.53,309.57 403.00,309.57 403.00,292.59 385.53,292.59 385.53,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_312a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(121, 133, 255)' points = '402.65,309.57 420.12,309.57 420.12,292.59 402.65,292.59 402.65,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_313a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(133, 121, 255)' points = '419.78,309.57 437.24,309.57 437.24,292.59 419.78,292.59 419.78,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_314a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(144, 110, 255)' points = '436.90,309.57 454.37,309.57 454.37,292.59 436.90,292.59 436.90,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_315a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(155,  99, 255)' points = '454.03,309.57 471.49,309.57 471.49,292.59 454.03,292.59 454.03,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_316a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(166,  88, 255)' points = '471.15,309.57 488.62,309.57 488.62,292.59 471.15,292.59 471.15,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_317a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(177,  77, 255)' points = '488.28,309.57 505.74,309.57 505.74,292.59 488.28,292.59 488.28,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_318a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(188,  66, 255)' points = '505.40,309.57 522.87,309.57 522.87,292.59 505.40,292.59 505.40,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_319a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(199,  55, 255)' points = '522.52,309.57 539.99,309.57 539.99,292.59 522.52,292.59 522.52,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_320a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(210,  44, 255)' points = '539.65,309.57 557.12,309.57 557.12,292.59 539.65,292.59 539.65,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_321a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(221,  33, 255)' points = '556.77,309.57 574.24,309.57 574.24,292.59 556.77,292.59 556.77,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_322a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(232,  22, 255)' points = '573.90,309.57 591.36,309.57 591.36,292.59 573.90,292.59 573.90,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_323a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(243,  11, 255)' points = '591.02,309.57 608.49,309.57 608.49,292.59 591.02,292.59 591.02,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_324a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,   0, 255)' points = '608.15,309.57 625.61,309.57 625.61,292.59 608.15,292.59 608.15,309.57 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_325a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255,   0, 255)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,304.33)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >cool</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_326a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,   0, 255)' points = '214.29,330.80 231.75,330.80 231.75,313.82 214.29,313.82 214.29,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_327a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  11, 243)' points = '231.41,330.80 248.88,330.80 248.88,313.82 231.41,313.82 231.41,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_328a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  22, 232)' points = '248.53,330.80 266.00,330.80 266.00,313.82 248.53,313.82 248.53,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_329a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  33, 221)' points = '265.66,330.80 283.13,330.80 283.13,313.82 265.66,313.82 265.66,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_330a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  44, 210)' points = '282.78,330.80 300.25,330.80 300.25,313.82 282.78,313.82 282.78,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_331a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  55, 199)' points = '299.91,330.80 317.37,330.80 317.37,313.82 299.91,313.82 299.91,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_332a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  66, 188)' points = '317.03,330.80 334.50,330.80 334.50,313.82 317.03,313.82 317.03,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_333a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  77, 177)' points = '334.16,330.80 351.62,330.80 351.62,313.82 334.16,313.82 334.16,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_334a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  88, 166)' points = '351.28,330.80 368.75,330.80 368.75,313.82 351.28,313.82 351.28,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_335a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  99, 155)' points = '368.40,330.80 385.87,330.80 385.87,313.82 368.40,313.82 368.40,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_336a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 110, 144)' points = '385.53,330.80 403.00,330.80 403.00,313.82 385.53,313.82 385.53,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_337a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 121, 133)' points = '402.65,330.80 420.12,330.80 420.12,313.82 402.65,313.82 402.65,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_338a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 133, 121)' points = '419.78,330.80 437.24,330.80 437.24,313.82 419.78,313.82 419.78,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_339a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 144, 110)' points = '436.90,330.80 454.37,330.80 454.37,313.82 436.90,313.82 436.90,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_340a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 155,  99)' points = '454.03,330.80 471.49,330.80 471.49,313.82 454.03,313.82 454.03,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_341a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 166,  88)' points = '471.15,330.80 488.62,330.80 488.62,313.82 471.15,313.82 471.15,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_342a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 177,  77)' points = '488.28,330.80 505.74,330.80 505.74,313.82 488.28,313.82 488.28,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_343a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 188,  66)' points = '505.40,330.80 522.87,330.80 522.87,313.82 505.40,313.82 505.40,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_344a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 199,  55)' points = '522.52,330.80 539.99,330.80 539.99,313.82 522.52,313.82 522.52,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_345a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 210,  44)' points = '539.65,330.80 557.12,330.80 557.12,313.82 539.65,313.82 539.65,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_346a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 221,  33)' points = '556.77,330.80 574.24,330.80 574.24,313.82 556.77,313.82 556.77,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_347a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 232,  22)' points = '573.90,330.80 591.36,330.80 591.36,313.82 573.90,313.82 573.90,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_348a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 243,  11)' points = '591.02,330.80 608.49,330.80 608.49,313.82 591.02,313.82 591.02,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_349a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255,   0)' points = '608.15,330.80 625.61,330.80 625.61,313.82 608.15,313.82 608.15,330.80 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_350a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 255,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,325.56)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >spring</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_351a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 127, 102)' points = '214.29,352.03 231.75,352.03 231.75,335.05 214.29,335.05 214.29,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_352a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11, 133, 102)' points = '231.41,352.03 248.88,352.03 248.88,335.05 231.41,335.05 231.41,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_353a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 138, 102)' points = '248.53,352.03 266.00,352.03 266.00,335.05 248.53,335.05 248.53,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_354a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 33, 144, 102)' points = '265.66,352.03 283.13,352.03 283.13,335.05 265.66,335.05 265.66,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_355a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 44, 149, 102)' points = '282.78,352.03 300.25,352.03 300.25,335.05 282.78,335.05 282.78,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_356a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 55, 155, 102)' points = '299.91,352.03 317.37,352.03 317.37,335.05 299.91,335.05 299.91,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_357a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 66, 160, 102)' points = '317.03,352.03 334.50,352.03 334.50,335.05 317.03,335.05 317.03,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_358a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 77, 166, 102)' points = '334.16,352.03 351.62,352.03 351.62,335.05 334.16,335.05 334.16,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_359a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 88, 171, 102)' points = '351.28,352.03 368.75,352.03 368.75,335.05 351.28,335.05 351.28,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_360a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 99, 177, 102)' points = '368.40,352.03 385.87,352.03 385.87,335.05 368.40,335.05 368.40,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_361a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(110, 182, 102)' points = '385.53,352.03 403.00,352.03 403.00,335.05 385.53,335.05 385.53,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_362a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(121, 188, 102)' points = '402.65,352.03 420.12,352.03 420.12,335.05 402.65,335.05 402.65,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_363a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(133, 194, 102)' points = '419.78,352.03 437.24,352.03 437.24,335.05 419.78,335.05 419.78,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_364a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(144, 199, 102)' points = '436.90,352.03 454.37,352.03 454.37,335.05 436.90,335.05 436.90,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_365a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(155, 205, 102)' points = '454.03,352.03 471.49,352.03 471.49,335.05 454.03,335.05 454.03,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_366a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(166, 210, 102)' points = '471.15,352.03 488.62,352.03 488.62,335.05 471.15,335.05 471.15,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_367a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(177, 216, 101)' points = '488.28,352.03 505.74,352.03 505.74,335.05 488.28,335.05 488.28,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_368a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(188, 221, 102)' points = '505.40,352.03 522.87,352.03 522.87,335.05 505.40,335.05 505.40,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_369a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(199, 227, 102)' points = '522.52,352.03 539.99,352.03 539.99,335.05 522.52,335.05 522.52,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_370a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(210, 232, 102)' points = '539.65,352.03 557.12,352.03 557.12,335.05 539.65,335.05 539.65,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_371a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(221, 238, 102)' points = '556.77,352.03 574.24,352.03 574.24,335.05 556.77,335.05 556.77,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_372a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(232, 243, 102)' points = '573.90,352.03 591.36,352.03 591.36,335.05 573.90,335.05 573.90,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_373a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(243, 249, 102)' points = '591.02,352.03 608.49,352.03 608.49,335.05 591.02,335.05 591.02,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_374a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255, 102)' points = '608.15,352.03 625.61,352.03 625.61,335.05 608.15,335.05 608.15,352.03 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_375a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 255, 102)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,346.79)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >summer</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_376a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,   0,   0)' points = '214.29,373.26 231.75,373.26 231.75,356.27 214.29,356.27 214.29,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_377a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  11,   0)' points = '231.41,373.26 248.88,373.26 248.88,356.27 231.41,356.27 231.41,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_378a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  22,   0)' points = '248.53,373.26 266.00,373.26 266.00,356.27 248.53,356.27 248.53,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_379a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  33,   0)' points = '265.66,373.26 283.13,373.26 283.13,356.27 265.66,356.27 265.66,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_380a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  44,   0)' points = '282.78,373.26 300.25,373.26 300.25,356.27 282.78,356.27 282.78,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_381a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  55,   0)' points = '299.91,373.26 317.37,373.26 317.37,356.27 299.91,356.27 299.91,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_382a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  66,   0)' points = '317.03,373.26 334.50,373.26 334.50,356.27 317.03,356.27 317.03,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_383a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  77,   0)' points = '334.16,373.26 351.62,373.26 351.62,356.27 334.16,356.27 334.16,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_384a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  88,   0)' points = '351.28,373.26 368.75,373.26 368.75,356.27 351.28,356.27 351.28,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_385a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255,  99,   0)' points = '368.40,373.26 385.87,373.26 385.87,356.27 368.40,356.27 368.40,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_386a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 110,   0)' points = '385.53,373.26 403.00,373.26 403.00,356.27 385.53,356.27 385.53,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_387a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 121,   0)' points = '402.65,373.26 420.12,373.26 420.12,356.27 402.65,356.27 402.65,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_388a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 133,   0)' points = '419.78,373.26 437.24,373.26 437.24,356.27 419.78,356.27 419.78,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_389a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 144,   0)' points = '436.90,373.26 454.37,373.26 454.37,356.27 436.90,356.27 436.90,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_390a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 155,   0)' points = '454.03,373.26 471.49,373.26 471.49,356.27 454.03,356.27 454.03,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_391a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 166,   0)' points = '471.15,373.26 488.62,373.26 488.62,356.27 471.15,356.27 471.15,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_392a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 177,   0)' points = '488.28,373.26 505.74,373.26 505.74,356.27 488.28,356.27 488.28,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_393a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 188,   0)' points = '505.40,373.26 522.87,373.26 522.87,356.27 505.40,356.27 505.40,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_394a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 199,   0)' points = '522.52,373.26 539.99,373.26 539.99,356.27 522.52,356.27 522.52,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_395a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 210,   0)' points = '539.65,373.26 557.12,373.26 557.12,356.27 539.65,356.27 539.65,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_396a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 221,   0)' points = '556.77,373.26 574.24,373.26 574.24,356.27 556.77,356.27 556.77,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_397a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 232,   0)' points = '573.90,373.26 591.36,373.26 591.36,356.27 573.90,356.27 573.90,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_398a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 243,   0)' points = '591.02,373.26 608.49,373.26 608.49,356.27 591.02,356.27 591.02,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_399a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(255, 255,   0)' points = '608.15,373.26 625.61,373.26 625.61,356.27 608.15,356.27 608.15,373.26 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_400a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(255, 255,   0)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,368.02)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >autumn</tspan></text>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_401a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,   0, 255)' points = '214.29,394.48 231.75,394.48 231.75,377.50 214.29,377.50 214.29,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_402a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  11, 249)' points = '231.41,394.48 248.88,394.48 248.88,377.50 231.41,377.50 231.41,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_403a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  22, 243)' points = '248.53,394.48 266.00,394.48 266.00,377.50 248.53,377.50 248.53,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_404a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  33, 238)' points = '265.66,394.48 283.13,394.48 283.13,377.50 265.66,377.50 265.66,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_405a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  44, 232)' points = '282.78,394.48 300.25,394.48 300.25,377.50 282.78,377.50 282.78,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_406a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  55, 227)' points = '299.91,394.48 317.37,394.48 317.37,377.50 299.91,377.50 299.91,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_407a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  66, 221)' points = '317.03,394.48 334.50,394.48 334.50,377.50 317.03,377.50 317.03,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_408a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  77, 216)' points = '334.16,394.48 351.62,394.48 351.62,377.50 334.16,377.50 334.16,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_409a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  88, 210)' points = '351.28,394.48 368.75,394.48 368.75,377.50 351.28,377.50 351.28,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_410a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0,  99, 205)' points = '368.40,394.48 385.87,394.48 385.87,377.50 368.40,377.50 368.40,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_411a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 110, 199)' points = '385.53,394.48 403.00,394.48 403.00,377.50 385.53,377.50 385.53,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_412a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 121, 194)' points = '402.65,394.48 420.12,394.48 420.12,377.50 402.65,377.50 402.65,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_413a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 133, 188)' points = '419.78,394.48 437.24,394.48 437.24,377.50 419.78,377.50 419.78,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_414a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 144, 182)' points = '436.90,394.48 454.37,394.48 454.37,377.50 436.90,377.50 436.90,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_415a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 155, 177)' points = '454.03,394.48 471.49,394.48 471.49,377.50 454.03,377.50 454.03,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_416a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 166, 171)' points = '471.15,394.48 488.62,394.48 488.62,377.50 471.15,377.50 471.15,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_417a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 177, 166)' points = '488.28,394.48 505.74,394.48 505.74,377.50 488.28,377.50 488.28,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_418a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 188, 160)' points = '505.40,394.48 522.87,394.48 522.87,377.50 505.40,377.50 505.40,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_419a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 199, 155)' points = '522.52,394.48 539.99,394.48 539.99,377.50 522.52,377.50 522.52,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_420a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 210, 149)' points = '539.65,394.48 557.12,394.48 557.12,377.50 539.65,377.50 539.65,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_421a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 221, 144)' points = '556.77,394.48 574.24,394.48 574.24,377.50 556.77,377.50 556.77,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_422a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 232, 138)' points = '573.90,394.48 591.36,394.48 591.36,377.50 573.90,377.50 573.90,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_423a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 243, 133)' points = '591.02,394.48 608.49,394.48 608.49,377.50 591.02,377.50 591.02,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_424a" ><title>'-'</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 255, 127)' points = '608.15,394.48 625.61,394.48 625.61,377.50 608.15,377.50 608.15,394.48 '/>
+	</g>
+</g>
+	</g>
+	<g id="gnuplot_plot_425a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb(  0, 255, 127)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(206.07,389.24)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >winter</tspan></text>
+	</g>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

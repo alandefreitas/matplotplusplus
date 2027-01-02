@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A drawing of a figure window, not a screenshot -->
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" role="img">
+<title>A figure window whose title bar has a name</title>
+<rect x="0.5" y="0.5" width="519" height="299" rx="7" fill="#ffffff" stroke="#c9d2de"/>
+<path d="M0.5 7.5 A7 7 0 0 1 7.5 0.5 H512.5 A7 7 0 0 1 519.5 7.5 V30 H0.5 Z" fill="#edf2f7" stroke="#c9d2de"/>
+<text x="260" y="20.5" text-anchor="middle" font-family="Archivo, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#16203a">Measured Data</text>
+<rect x="62.5" y="62.5" width="437" height="205" fill="#ffffff" stroke="#16203a"/>
+<g font-family="Archivo, Helvetica, sans-serif" font-size="9" fill="#66788f">
+<text x="56" y="271" text-anchor="end">0</text>
+<text x="56" y="219.5" text-anchor="end">4</text>
+<text x="56" y="168" text-anchor="end">8</text>
+<text x="56" y="116.5" text-anchor="end">12</text>
+<text x="56" y="65" text-anchor="end">16</text>
+<text x="62" y="284" text-anchor="middle">1</text>
+<text x="208" y="284" text-anchor="middle">2</text>
+<text x="354" y="284" text-anchor="middle">3</text>
+<text x="500" y="284" text-anchor="middle">4</text>
+</g>
+<g stroke="#16203a" stroke-width="0.5">
+<path d="M62 268 H56 M62 216.5 H56 M62 165 H56 M62 113.5 H56 M62 62 H56"/>
+<path d="M62 268 V274 M208 268 V274 M354 268 V274 M500 268 V274"/>
+</g>
+<polyline points="62,255.1 208,216.5 354,152.1 500,62" fill="none" stroke="#0072bd"/>
+</svg>

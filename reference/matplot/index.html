@@ -1,0 +1,1454 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The C++ graphics library for data visualization">
+      
+      
+      
+        <link rel="canonical" href="https://alandefreitas.github.io/matplotplusplus/reference/matplot/">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.svg">
+      <meta name="generator" content="zensical-0.1.9">
+    
+    
+      
+        <title>matplot - Matplot++</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100,400..700&amp;family=Red+Hat+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap">
+
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  <!-- Versions and their hashes: https://www.goatcounter.com/help/countjs-versions -->
+<script data-goatcounter="https://matplotplusplus.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="matplot - Matplot++">
+  <meta property="og:description" content="The C++ graphics library for data visualization">
+  <meta property="og:image" content="https://alandefreitas.github.io/matplotplusplus/img/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Matplot++" class="md-header__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Matplot++
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              matplot
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../gallery/" class="md-tabs__link">
+          
+  
+  Gallery
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user/getting-started/" class="md-tabs__link">
+          
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributor/getting-started/contribution-steps/" class="md-tabs__link">
+          
+  
+  Contributor Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Matplot++" class="md-nav__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    Matplot++
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../gallery/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gallery
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../user/getting-started/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../contributor/getting-started/contribution-steps/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributor Guide
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#description" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Description
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Namespaces
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Types
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Type Aliases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enums" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Enums
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Functions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+  
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="matplot">matplot<a class="headerlink" href="#matplot" title="Permanent link">&para;</a></h1>
+<p>Plotting library: figures, axes, plot objects and drawing functions</p>
+
+<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
+<p>These are the freestanding plot functions. They call the matching functions in the axes handle. If no axes handle is given, they call the function in the current axes handle of the current figure. If there is no current axes handle, one is created in the current figure. If there is no current figure, one is created.</p>
+<p>They forward the arguments as a parameter pack class ...Args. One problem with this is that the functions cannot infer what to do with initializer lists. So one needs to pass an explicit vector or array to the functions. In some cases, we define these shortcut functions without templates to make the use of initializer lists possible.</p>
+
+<h2 id="namespaces">Namespaces<a class="headerlink" href="#namespaces" title="Permanent link">&para;</a></h2>
+<table style="table-layout: fixed; width: 100%;">
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><a href=".././matplot/backend/"><code>backend</code></a> </td><td>Programs that draw the figures, such as gnuplot (not a stable API)</td></tr>
+<tr><td><a href=".././matplot/palette/"><code>palette</code></a> </td><td>Named color palettes for plots and images</td></tr>
+</tbody>
+</table>
+
+<h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
+<table style="table-layout: fixed; width: 100%;">
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><a href=".././matplot/axes_object/"><code>axes&#95;object</code></a> </td><td>Abstract class for the objects we put in the xlim</td></tr>
+<tr><td><a href=".././matplot/axes_silencer/"><code>axes&#95;silencer</code></a> </td><td>Makes one redraw for all the changes of a plot function</td></tr>
+<tr><td><a href=".././matplot/axes_type/"><code>axes&#95;type</code></a> </td><td>Axes in a figure that holds and draws plot objects</td></tr>
+<tr><td><a href=".././matplot/axis_type/"><code>axis&#95;type</code></a> </td><td>A two dimensional axis</td></tr>
+<tr><td><a href=".././matplot/bars/"><code>bars</code></a> </td><td>Bar plot with one or more groups of vertical bars</td></tr>
+<tr><td><a href=".././matplot/box_chart/"><code>box&#95;chart</code></a> </td><td>Box plot with one box and whiskers for each group of data</td></tr>
+<tr><td><a href=".././matplot/candlesticks/"><code>candlesticks</code></a> </td><td>Candlestick chart of prices</td></tr>
+<tr><td><a href=".././matplot/circles/"><code>circles</code></a> </td><td>Circles, arcs and pie slices in a 2D axes</td></tr>
+<tr><td><a href=".././matplot/contours/"><code>contours</code></a> </td><td>Contour plot with lines or filled regions at several heights</td></tr>
+<tr><td><a href=".././matplot/error_bar/"><code>error&#95;bar</code></a> </td><td>Error bar plot with a line through x and y values</td></tr>
+<tr><td><a href=".././matplot/figure_type/"><code>figure&#95;type</code></a> </td><td>Plot window that contains axes and figure properties</td></tr>
+<tr><td><a href=".././matplot/filled_area/"><code>filled&#95;area</code></a> </td><td>Filled area plot between a line and a base line</td></tr>
+<tr><td><a href=".././matplot/function_line/"><code>function&#95;line</code></a> </td><td>Line plot of a function of one variable or of a parametric curve</td></tr>
+<tr><td><a href=".././matplot/histogram/"><code>histogram</code></a> </td><td>Histogram of one data series drawn with bars, stairs or petals</td></tr>
+<tr><td><a href=".././matplot/is_text/"><code>is&#95;text</code></a> </td><td>Whether a type is text of any character type</td></tr>
+<tr><td><a href=".././matplot/keyword_automatic_type/"><code>keyword&#95;automatic&#95;type</code></a> </td><td>Empty type for the <code>automatic</code> keyword</td></tr>
+<tr><td><a href=".././matplot/keyword_equal_type/"><code>keyword&#95;equal&#95;type</code></a> </td><td>Empty type for the <code>equal</code> keyword</td></tr>
+<tr><td><a href=".././matplot/keyword_ij_type/"><code>keyword&#95;ij&#95;type</code></a> </td><td>Empty type for the <code>ij</code> keyword</td></tr>
+<tr><td><a href=".././matplot/keyword_manual_type/"><code>keyword&#95;manual&#95;type</code></a> </td><td>Empty type for the <code>manual</code> keyword</td></tr>
+<tr><td><a href=".././matplot/keyword_minor_type/"><code>keyword&#95;minor&#95;type</code></a> </td><td>Empty type for the <code>minor</code> keyword</td></tr>
+<tr><td><a href=".././matplot/keyword_square_type/"><code>keyword&#95;square&#95;type</code></a> </td><td>Empty type for the <code>square</code> keyword</td></tr>
+<tr><td><a href=".././matplot/keyword_tight_type/"><code>keyword&#95;tight&#95;type</code></a> </td><td>Empty type for the <code>tight</code> keyword</td></tr>
+<tr><td><a href=".././matplot/labels/"><code>labels</code></a> </td><td>Text labels at given positions in a 2D axes</td></tr>
+<tr><td><a href=".././matplot/legend/"><code>legend</code></a> </td><td>Legend that names the plot objects in an axes</td></tr>
+<tr><td><a href=".././matplot/line/"><code>line</code></a> </td><td>Line plot through data points with a line and optional markers</td></tr>
+<tr><td><a href=".././matplot/line_spec/"><code>line&#95;spec</code></a> </td><td>Line, marker and color style of a line in a plot</td></tr>
+<tr><td><a href=".././matplot/matrix/"><code>matrix</code></a> </td><td>Heatmap or image drawn from a matrix of values or color channels</td></tr>
+<tr><td><a href=".././matplot/network/"><code>network</code></a> </td><td>Network graph of vertices and edges drawn in 2D or 3D axes</td></tr>
+<tr><td><a href=".././matplot/parallel_lines/"><code>parallel&#95;lines</code></a> </td><td>Parallel coordinates plot with one axis per variable</td></tr>
+<tr><td><a href=".././matplot/stair/"><code>stair</code></a> </td><td>Stairs plot through data points with steps between them</td></tr>
+<tr><td><a href=".././matplot/string_function/"><code>string&#95;function</code></a> </td><td>Line plot of a function given as a gnuplot expression string</td></tr>
+<tr><td><a href=".././matplot/surface/"><code>surface</code></a> </td><td>Surface plot with lines, solid faces or contour lines</td></tr>
+<tr><td><a href=".././matplot/value_type_of/"><code>value&#95;type&#95;of</code></a> </td><td>The type of the elements of a range, or <code>void</code></td></tr>
+<tr><td><a href=".././matplot/vectors/"><code>vectors</code></a> </td><td>Arrow plot with a start point and components for each vector</td></tr>
+</tbody>
+</table>
+
+<h2 id="type-aliases">Type Aliases<a class="headerlink" href="#type-aliases" title="Permanent link">&para;</a></h2>
+<table style="table-layout: fixed; width: 100%;">
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><a href=".././matplot/Arithmetic/"><code>Arithmetic</code></a> </td><td>Any number type, such as <code>int</code> or <code>double</code></td></tr>
+<tr><td><a href=".././matplot/IterableIterables/"><code>IterableIterables</code></a> </td><td>Any list of lists, such as <code>std::vector&lt;std::vector&lt;double&gt;&gt;</code></td></tr>
+<tr><td><a href=".././matplot/IterableValues/"><code>IterableValues</code></a> </td><td>Any range of values, such as <code>std::vector&lt;double&gt;</code>, <code>std::set&lt;int&gt;</code>, <code>double&#91;3&#93;</code>, <code>std::span&lt;double&gt;</code> or a view of C++20</td></tr>
+<tr><td><a href=".././matplot/NotAxesHandle/"><code>NotAxesHandle</code></a> </td><td>Any type except an axes handle</td></tr>
+<tr><td><a href=".././matplot/NotFigureHandle/"><code>NotFigureHandle</code></a> </td><td>Any type except a figure handle</td></tr>
+<tr><td><a href=".././matplot/Pointer/"><code>Pointer</code></a> </td><td>Any pointer, such as <code>line &#42;</code></td></tr>
+<tr><td><a href=".././matplot/axes_handle/"><code>axes&#95;handle</code></a> </td><td>Shared pointer to an axes</td></tr>
+<tr><td><a href=".././matplot/axes_object_handle/"><code>axes&#95;object&#95;handle</code></a> </td><td>Shared pointer to an axes object</td></tr>
+<tr><td><a href=".././matplot/bars_handle/"><code>bars&#95;handle</code></a> </td><td>Shared pointer to a bar plot</td></tr>
+<tr><td><a href=".././matplot/box_chart_handle/"><code>box&#95;chart&#95;handle</code></a> </td><td>Shared pointer to a box chart</td></tr>
+<tr><td><a href=".././matplot/candlesticks_handle/"><code>candlesticks&#95;handle</code></a> </td><td>Shared pointer to a candlestick chart</td></tr>
+<tr><td><a href=".././matplot/circles_handle/"><code>circles&#95;handle</code></a> </td><td>Shared pointer to a plot of circles</td></tr>
+<tr><td><a href=".././matplot/color_array/"><code>color&#95;array</code></a> </td><td>Color with alpha, red, green and blue values from 0 to 1</td></tr>
+<tr><td><a href=".././matplot/contours_handle/"><code>contours&#95;handle</code></a> </td><td>Shared pointer to a contour plot</td></tr>
+<tr><td><a href=".././matplot/error_bar_handle/"><code>error&#95;bar&#95;handle</code></a> </td><td>Shared pointer to a line with error bars</td></tr>
+<tr><td><a href=".././matplot/figure_handle/"><code>figure&#95;handle</code></a> </td><td>Shared pointer to a figure window</td></tr>
+<tr><td><a href=".././matplot/filled_area_handle/"><code>filled&#95;area&#95;handle</code></a> </td><td>Shared pointer to a filled area plot</td></tr>
+<tr><td><a href=".././matplot/function_line_handle/"><code>function&#95;line&#95;handle</code></a> </td><td>Shared pointer to a line computed from a function</td></tr>
+<tr><td><a href=".././matplot/histogram_handle/"><code>histogram&#95;handle</code></a> </td><td>Shared pointer to a histogram</td></tr>
+<tr><td><a href=".././matplot/image_channel_t/"><code>image&#95;channel&#95;t</code></a> </td><td>One color channel of an image as a list of rows</td></tr>
+<tr><td><a href=".././matplot/image_channels_t/"><code>image&#95;channels&#95;t</code></a> </td><td>Image as a list of color channels</td></tr>
+<tr><td><a href=".././matplot/image_row_t/"><code>image&#95;row&#95;t</code></a> </td><td>One row of pixel values in an image channel</td></tr>
+<tr><td><a href=".././matplot/labels_handle/"><code>labels&#95;handle</code></a> </td><td>Shared pointer to a plot of text labels</td></tr>
+<tr><td><a href=".././matplot/legend_handle/"><code>legend&#95;handle</code></a> </td><td>Shared pointer to an axes legend</td></tr>
+<tr><td><a href=".././matplot/line_handle/"><code>line&#95;handle</code></a> </td><td>Shared pointer to a line plot</td></tr>
+<tr><td><a href=".././matplot/matrix_handle/"><code>matrix&#95;handle</code></a> </td><td>Shared pointer to a heatmap or image</td></tr>
+<tr><td><a href=".././matplot/network_handle/"><code>network&#95;handle</code></a> </td><td>Shared pointer to a network graph</td></tr>
+<tr><td><a href=".././matplot/parallel_lines_handle/"><code>parallel&#95;lines&#95;handle</code></a> </td><td>Shared pointer to a parallel coordinates plot</td></tr>
+<tr><td><a href=".././matplot/scatter_handle/"><code>scatter&#95;handle</code></a> </td><td>Shared pointer to a scatter plot</td></tr>
+<tr><td><a href=".././matplot/stair_handle/"><code>stair&#95;handle</code></a> </td><td>Shared pointer to a stair plot</td></tr>
+<tr><td><a href=".././matplot/string_function_handle/"><code>string&#95;function&#95;handle</code></a> </td><td>Shared pointer to a line from an equation string</td></tr>
+<tr><td><a href=".././matplot/surface_handle/"><code>surface&#95;handle</code></a> </td><td>Shared pointer to a 3D surface</td></tr>
+<tr><td><a href=".././matplot/vector_1d/"><code>vector&#95;1d</code></a> </td><td>One-dimensional array of doubles</td></tr>
+<tr><td><a href=".././matplot/vector_2d/"><code>vector&#95;2d</code></a> </td><td>Matrix as rows of doubles</td></tr>
+<tr><td><a href=".././matplot/vectors_handle/"><code>vectors&#95;handle</code></a> </td><td>Shared pointer to a vector field plot</td></tr>
+</tbody>
+</table>
+
+<h2 id="enums">Enums<a class="headerlink" href="#enums" title="Permanent link">&para;</a></h2>
+<table style="table-layout: fixed; width: 100%;">
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><a href=".././matplot/bin_scatter_style/"><code>bin&#95;scatter&#95;style</code></a> </td><td>Bin scatter style</td></tr>
+<tr><td><a href=".././matplot/color/"><code>color</code></a> </td><td>Named colors for plots and axes</td></tr>
+<tr><td><a href=".././matplot/image_interpolation/"><code>image&#95;interpolation</code></a> </td><td>Interpolation method used to resize an image</td></tr>
+</tbody>
+</table>
+
+<h2 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h2>
+<table style="table-layout: fixed; width: 100%;">
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><a href=".././matplot/area/"><code>area</code></a> </td><td>Draw a filled area plot</td></tr>
+<tr><td><a href=".././matplot/arrow/"><code>arrow</code></a> </td><td>Draw an arrow</td></tr>
+<tr><td><a href=".././matplot/axes/"><code>axes</code></a> </td><td>Create axes, or make existing axes the current ones</td></tr>
+<tr><td><a href=".././matplot/axis/"><code>axis</code></a> </td><td>Set the axis limits, the scale or the visibility of the axes lines</td></tr>
+<tr><td><a href=".././matplot/bar/"><code>bar</code></a> </td><td>Draw a bar plot</td></tr>
+<tr><td><a href=".././matplot/barstacked/"><code>barstacked</code></a> </td><td>Draw stacked bars</td></tr>
+<tr><td><a href=".././matplot/binscatter/"><code>binscatter</code></a> </td><td>Draw a binned scatter plot</td></tr>
+<tr><td><a href=".././matplot/box/"><code>box</code></a> </td><td>Show or hide the box around the axes</td></tr>
+<tr><td><a href=".././matplot/boxchart/"><code>boxchart</code></a> </td><td>Draw a box plot</td></tr>
+<tr><td><a href=".././matplot/boxplot/"><code>boxplot</code></a> </td><td>Draw a box plot</td></tr>
+<tr><td><a href=".././matplot/candle/"><code>candle</code></a> </td><td>Draw a candlestick chart</td></tr>
+<tr><td><a href=".././matplot/caxis/"><code>caxis</code></a> </td><td>Get or set the colorbar axis limits</td></tr>
+<tr><td><a href=".././matplot/cblim/"><code>cblim</code></a> </td><td>Get or set the colorbar axis limits</td></tr>
+<tr><td><a href=".././matplot/char_to_color/"><code>char&#95;to&#95;color</code></a> </td><td>Color from a single-letter color code</td></tr>
+<tr><td><a href=".././matplot/cla/"><code>cla</code></a> </td><td>Clear the axes</td></tr>
+<tr><td><a href=".././matplot/clear_overlapping_labels/"><code>clear&#95;overlapping&#95;labels</code></a> </td><td>Labels that do not overlap the ones before them</td></tr>
+<tr><td><a href=".././matplot/close/"><code>close</code></a> </td><td>Close a figure</td></tr>
+<tr><td><a href=".././matplot/colorbar/"><code>colorbar</code></a> </td><td>Show or hide the color bar</td></tr>
+<tr><td><a href=".././matplot/colormap/"><code>colormap</code></a> </td><td>Get or set the colormap</td></tr>
+<tr><td><a href=".././matplot/colormap_interpolation/"><code>colormap&#95;interpolation</code></a> </td><td>Color at a value interpolated from a colormap</td></tr>
+<tr><td><a href=".././matplot/colororder/"><code>colororder</code></a> </td><td>Set the colors for successive objects</td></tr>
+<tr><td><a href=".././matplot/compass/"><code>compass</code></a> </td><td>Draw a compass plot</td></tr>
+<tr><td><a href=".././matplot/concat/"><code>concat</code></a> </td><td>Vector with the elements of two or more vectors joined</td></tr>
+<tr><td><a href=".././matplot/contour/"><code>contour</code></a> </td><td>Draw contour lines</td></tr>
+<tr><td><a href=".././matplot/contourf/"><code>contourf</code></a> </td><td>Draw filled contours</td></tr>
+<tr><td><a href=".././matplot/cosd/"><code>cosd</code></a> </td><td>Cosine of an angle in degrees</td></tr>
+<tr><td><a href=".././matplot/create_backend/"><code>create&#95;backend</code></a> </td><td>Create a backend of the given type as a shared backend interface</td></tr>
+<tr><td><a href=".././matplot/create_default_backend/"><code>create&#95;default&#95;backend</code></a> </td><td>Create the backend that the environment chooses</td></tr>
+<tr><td><a href=".././matplot/default_color/"><code>default&#95;color</code></a> </td><td>Color from the cycle of seven default line colors</td></tr>
+<tr><td><a href=".././matplot/deg2rad/"><code>deg2rad</code></a> </td><td>Angles in radians from angles in degrees</td></tr>
+<tr><td><a href=".././matplot/digraph/"><code>digraph</code></a> </td><td>Draw a directed graph</td></tr>
+<tr><td><a href=".././matplot/distance/"><code>distance</code></a> </td><td>Euclidean distance between two points</td></tr>
+<tr><td><a href=".././matplot/ellipse/"><code>ellipse</code></a> </td><td>Draw an ellipse</td></tr>
+<tr><td><a href=".././matplot/elliptic2cart/"><code>elliptic2cart</code></a> </td><td>Cartesian coordinates from elliptical angles and radii</td></tr>
+<tr><td><a href=".././matplot/enhanced_group/"><code>enhanced&#95;group</code></a> </td><td>Put each line of an escaped text in its own group</td></tr>
+<tr><td><a href=".././matplot/eps/"><code>eps</code></a> </td><td>Difference from x to the next larger floating point number</td></tr>
+<tr><td><a href=".././matplot/errorbar/"><code>errorbar</code></a> </td><td>Draw an error bar plot</td></tr>
+<tr><td><a href=".././matplot/eye/"><code>eye</code></a> </td><td>Identity matrix</td></tr>
+<tr><td><a href=".././matplot/ezpolar/"><code>ezpolar</code></a> </td><td>Draw a polar plot of a function</td></tr>
+<tr><td><a href=".././matplot/fcontour/"><code>fcontour</code></a> </td><td>Draw contour lines of a function</td></tr>
+<tr><td><a href=".././matplot/feather/"><code>feather</code></a> </td><td>Draw feather vectors</td></tr>
+<tr><td><a href=".././matplot/fence/"><code>fence</code></a> </td><td>Draw a fence plot</td></tr>
+<tr><td><a href=".././matplot/fewerbins/"><code>fewerbins</code></a> </td><td>Decrease the number of bins of a histogram</td></tr>
+<tr><td><a href=".././matplot/figure/"><code>figure</code></a> </td><td>Create a new figure, or set the current one</td></tr>
+<tr><td><a href=".././matplot/figure_no_backend/"><code>figure&#95;no&#95;backend</code></a> </td><td>Create a new figure without a backend</td></tr>
+<tr><td><a href=".././matplot/fileread/"><code>fileread</code></a> </td><td>Read the whole contents of a text file</td></tr>
+<tr><td><a href=".././matplot/fill/"><code>fill</code></a> </td><td>Draw a filled polygon</td></tr>
+<tr><td><a href=".././matplot/fimplicit/"><code>fimplicit</code></a> </td><td>Draw the zero contour of an implicit function</td></tr>
+<tr><td><a href=".././matplot/flatten/"><code>flatten</code></a> </td><td>Vector with all rows of a matrix joined in order</td></tr>
+<tr><td><a href=".././matplot/fmesh/"><code>fmesh</code></a> </td><td>Draw a function mesh</td></tr>
+<tr><td><a href=".././matplot/fplot/"><code>fplot</code></a> </td><td>Draw a line plot of a function</td></tr>
+<tr><td><a href=".././matplot/fplot3/"><code>fplot3</code></a> </td><td>Draw a 3D parametric line plot</td></tr>
+<tr><td><a href=".././matplot/fsurf/"><code>fsurf</code></a> </td><td>Draw the surface of a function</td></tr>
+<tr><td><a href=".././matplot/gca/"><code>gca</code></a> </td><td>Get the current axes</td></tr>
+<tr><td><a href=".././matplot/gcf/"><code>gcf</code></a> </td><td>Get the current figure</td></tr>
+<tr><td><a href=".././matplot/geobubble/"><code>geobubble</code></a> </td><td>Draw a bubble chart on a world map</td></tr>
+<tr><td><a href=".././matplot/geodensityplot/"><code>geodensityplot</code></a> </td><td>Draw a density plot on a world map</td></tr>
+<tr><td><a href=".././matplot/geolimits/"><code>geolimits</code></a> </td><td>Set the map limits</td></tr>
+<tr><td><a href=".././matplot/geoplot/"><code>geoplot</code></a> </td><td>Draw a line plot on a world map</td></tr>
+<tr><td><a href=".././matplot/geoscatter/"><code>geoscatter</code></a> </td><td>Draw a scatter plot on a world map</td></tr>
+<tr><td><a href=".././matplot/gradient/"><code>gradient</code></a> </td><td>Numerical gradient of a vector or a matrix</td></tr>
+<tr><td><a href=".././matplot/graph/"><code>graph</code></a> </td><td>Draw a graph</td></tr>
+<tr><td><a href=".././matplot/gray2rgb/"><code>gray2rgb</code></a> </td><td>Color image from a grayscale image</td></tr>
+<tr><td><a href=".././matplot/greedy_tsp/"><code>greedy&#95;tsp</code></a> </td><td>Short route through all cities</td></tr>
+<tr><td><a href=".././matplot/greedy_tsp_with_idx/"><code>greedy&#95;tsp&#95;with&#95;idx</code></a> </td><td>Short route through all cities, with the index of each city</td></tr>
+<tr><td><a href=".././matplot/grid/"><code>grid</code></a> </td><td>Show or hide the grid lines or the minor grid lines</td></tr>
+<tr><td><a href=".././matplot/heatmap/"><code>heatmap</code></a> </td><td>Draw a heatmap</td></tr>
+<tr><td><a href=".././matplot/hist/"><code>hist</code></a> </td><td>Draw a histogram</td></tr>
+<tr><td><a href=".././matplot/hist2/"><code>hist2</code></a> </td><td>Draw a 2D histogram</td></tr>
+<tr><td><a href=".././matplot/histcounts/"><code>histcounts</code></a> </td><td>Number of values in each bin of a histogram</td></tr>
+<tr><td><a href=".././matplot/histcounts2/"><code>histcounts2</code></a> </td><td>Count the points of two data series in bins defined by x and y edges</td></tr>
+<tr><td><a href=".././matplot/histnormalize2/"><code>histnormalize2</code></a> </td><td>Normalize the counts of a two dimensional histogram</td></tr>
+<tr><td><a href=".././matplot/hold/"><code>hold</code></a> </td><td>Keep or remove plotted objects when a new object is added</td></tr>
+<tr><td><a href=".././matplot/image/"><code>image</code></a> </td><td>Draw a matrix as an image</td></tr>
+<tr><td><a href=".././matplot/imagesc/"><code>imagesc</code></a> </td><td>Draw an array as an image with a scaled color bar</td></tr>
+<tr><td><a href=".././matplot/imread/"><code>imread</code></a> </td><td>Read an image file into a list of color channels</td></tr>
+<tr><td><a href=".././matplot/imresize/"><code>imresize</code></a> </td><td>Resize an image by a scale factor or to a given size</td></tr>
+<tr><td><a href=".././matplot/imshow/"><code>imshow</code></a> </td><td>Draw an image</td></tr>
+<tr><td><a href=".././matplot/imvignette/"><code>imvignette</code></a> </td><td>Add a vignette that fades pixels from the center to the corners</td></tr>
+<tr><td><a href=".././matplot/imwrite/"><code>imwrite</code></a> </td><td>Save an image to a file</td></tr>
+<tr><td><a href=".././matplot/iota/"><code>iota</code></a> </td><td>Values from a lower bound to an upper bound with a constant step</td></tr>
+<tr><td><a href=".././matplot/is_valid_color_char/"><code>is&#95;valid&#95;color&#95;char</code></a> </td><td>Check whether a character is a single-letter color code</td></tr>
+<tr><td><a href=".././matplot/legend-function/"><code>legend</code></a> </td><td>Create, show or hide the legend, or set its names</td></tr>
+<tr><td><a href=".././matplot/line-function/"><code>line</code></a> </td><td>Draw a line between two points</td></tr>
+<tr><td><a href=".././matplot/linspace/"><code>linspace</code></a> </td><td>Linearly spaced values between two bounds</td></tr>
+<tr><td><a href=".././matplot/loglog/"><code>loglog</code></a> </td><td>Draw a line plot with log scales on both axes</td></tr>
+<tr><td><a href=".././matplot/logspace/"><code>logspace</code></a> </td><td>Powers of 10 at linearly spaced exponents</td></tr>
+<tr><td><a href=".././matplot/max/"><code>max</code></a> </td><td>Largest of two or more values, or of a vector or matrix</td></tr>
+<tr><td><a href=".././matplot/mean/"><code>mean</code></a> </td><td>Arithmetic mean of a vector</td></tr>
+<tr><td><a href=".././matplot/mesh/"><code>mesh</code></a> </td><td>Draw a wireframe mesh</td></tr>
+<tr><td><a href=".././matplot/meshc/"><code>meshc</code></a> </td><td>Draw a mesh with contour lines at the base</td></tr>
+<tr><td><a href=".././matplot/meshgrid/"><code>meshgrid</code></a> </td><td>Grid of coordinates from one or two vectors</td></tr>
+<tr><td><a href=".././matplot/meshz/"><code>meshz</code></a> </td><td>Draw a mesh with a curtain</td></tr>
+<tr><td><a href=".././matplot/min/"><code>min</code></a> </td><td>Smallest of two or more values, or of a vector or matrix</td></tr>
+<tr><td><a href=".././matplot/minmax/"><code>minmax</code></a> </td><td>Smallest and largest values in a vector of doubles</td></tr>
+<tr><td><a href=".././matplot/morebins/"><code>morebins</code></a> </td><td>Increase the number of bins of a histogram</td></tr>
+<tr><td><a href=".././matplot/nexttile/"><code>nexttile</code></a> </td><td>Add a tile to the tiled layout of the current figure</td></tr>
+<tr><td><a href=".././matplot/norm/"><code>norm</code></a> </td><td>Euclidean length of a vector</td></tr>
+<tr><td><a href=".././matplot/num2str/"><code>num2str</code></a> </td><td>Text from a number</td></tr>
+<tr><td><a href=".././matplot/ones/"><code>ones</code></a> </td><td>Matrix of ones with the given number of rows and columns</td></tr>
+<tr><td><a href=".././matplot/parallelplot/"><code>parallelplot</code></a> </td><td>Draw a parallel coordinates plot</td></tr>
+<tr><td><a href=".././matplot/pareto/"><code>pareto</code></a> </td><td>Draw a Pareto chart</td></tr>
+<tr><td><a href=".././matplot/pcolor/"><code>pcolor</code></a> </td><td>Draw a pseudocolor plot</td></tr>
+<tr><td><a href=".././matplot/peaks/"><code>peaks</code></a> </td><td>Values of the MATLAB peaks function, an example surface</td></tr>
+<tr><td><a href=".././matplot/pie/"><code>pie</code></a> </td><td>Draw a pie chart</td></tr>
+<tr><td><a href=".././matplot/plot/"><code>plot</code></a> </td><td>Draw line plots</td></tr>
+<tr><td><a href=".././matplot/plot3/"><code>plot3</code></a> </td><td>Draw 3D line plots</td></tr>
+<tr><td><a href=".././matplot/plotmatrix/"><code>plotmatrix</code></a> </td><td>Draw a matrix of scatter plots</td></tr>
+<tr><td><a href=".././matplot/pol2cart/"><code>pol2cart</code></a> </td><td>Cartesian coordinates from polar coordinates</td></tr>
+<tr><td><a href=".././matplot/polarhistogram/"><code>polarhistogram</code></a> </td><td>Draw a polar histogram</td></tr>
+<tr><td><a href=".././matplot/polarplot/"><code>polarplot</code></a> </td><td>Draw a polar plot</td></tr>
+<tr><td><a href=".././matplot/polarscatter/"><code>polarscatter</code></a> </td><td>Draw a polar scatter plot</td></tr>
+<tr><td><a href=".././matplot/polygon/"><code>polygon</code></a> </td><td>Draw a filled polygon</td></tr>
+<tr><td><a href=".././matplot/quiver/"><code>quiver</code></a> </td><td>Draw 2D vectors</td></tr>
+<tr><td><a href=".././matplot/quiver3/"><code>quiver3</code></a> </td><td>Draw 3D vectors</td></tr>
+<tr><td><a href=".././matplot/rand/"><code>rand</code></a> </td><td>Random values from a uniform distribution</td></tr>
+<tr><td><a href=".././matplot/rande/"><code>rande</code></a> </td><td>Random values from an exponential distribution</td></tr>
+<tr><td><a href=".././matplot/randi/"><code>randi</code></a> </td><td>Random integers from a uniform distribution</td></tr>
+<tr><td><a href=".././matplot/randn/"><code>randn</code></a> </td><td>Random values from a normal distribution</td></tr>
+<tr><td><a href=".././matplot/randp/"><code>randp</code></a> </td><td>Random values from a Pareto distribution</td></tr>
+<tr><td><a href=".././matplot/rank_elements/"><code>rank&#95;elements</code></a> </td><td>Positions of sorted elements written to an output iterator</td></tr>
+<tr><td><a href=".././matplot/rectangle/"><code>rectangle</code></a> </td><td>Draw a rectangle</td></tr>
+<tr><td><a href=".././matplot/repmat/"><code>repmat</code></a> </td><td>Vector with the values of a vector repeated a number of times</td></tr>
+<tr><td><a href=".././matplot/reshape/"><code>reshape</code></a> </td><td>Flat vector with the elements of a matrix</td></tr>
+<tr><td><a href=".././matplot/rgb2gray/"><code>rgb2gray</code></a> </td><td>Grayscale image from the average of the three color channels</td></tr>
+<tr><td><a href=".././matplot/rgbplot/"><code>rgbplot</code></a> </td><td>Plot the color components of a colormap</td></tr>
+<tr><td><a href=".././matplot/ribbon/"><code>ribbon</code></a> </td><td>Draw a ribbon plot</td></tr>
+<tr><td><a href=".././matplot/rlim/"><code>rlim</code></a> </td><td>Get or set the radial axis limits</td></tr>
+<tr><td><a href=".././matplot/rotate/"><code>rotate</code></a> </td><td>Rotate the 3D view</td></tr>
+<tr><td><a href=".././matplot/save/"><code>save</code></a> </td><td>Save a figure to a file</td></tr>
+<tr><td><a href=".././matplot/scatter/"><code>scatter</code></a> </td><td>Draw a scatter plot</td></tr>
+<tr><td><a href=".././matplot/scatter3/"><code>scatter3</code></a> </td><td>Draw a 3D scatter plot</td></tr>
+<tr><td><a href=".././matplot/semilogx/"><code>semilogx</code></a> </td><td>Draw a line plot with a log scale on the x axis</td></tr>
+<tr><td><a href=".././matplot/semilogy/"><code>semilogy</code></a> </td><td>Draw a line plot with a log scale on the y axis</td></tr>
+<tr><td><a href=".././matplot/sgtitle/"><code>sgtitle</code></a> </td><td>Set the title of a figure</td></tr>
+<tr><td><a href=".././matplot/show/"><code>show</code></a> </td><td>Show a figure</td></tr>
+<tr><td><a href=".././matplot/sind/"><code>sind</code></a> </td><td>Sine of an angle in degrees</td></tr>
+<tr><td><a href=".././matplot/stairs/"><code>stairs</code></a> </td><td>Draw a stairs plot</td></tr>
+<tr><td><a href=".././matplot/stddev/"><code>stddev</code></a> </td><td>Sample standard deviation of a vector</td></tr>
+<tr><td><a href=".././matplot/stem/"><code>stem</code></a> </td><td>Draw a stem plot</td></tr>
+<tr><td><a href=".././matplot/stem3/"><code>stem3</code></a> </td><td>Draw a 3D stem plot</td></tr>
+<tr><td><a href=".././matplot/str2num/"><code>str2num</code></a> </td><td>Number parsed from a string</td></tr>
+<tr><td><a href=".././matplot/string_to_color/"><code>string&#95;to&#95;color</code></a> </td><td>Color from its name or a single-letter code</td></tr>
+<tr><td><a href=".././matplot/subplot/"><code>subplot</code></a> </td><td>Create axes in a grid of subplots, or move existing axes to it</td></tr>
+<tr><td><a href=".././matplot/surf/"><code>surf</code></a> </td><td>Draw a solid surface</td></tr>
+<tr><td><a href=".././matplot/surfc/"><code>surfc</code></a> </td><td>Draw a surface with a contour at its base</td></tr>
+<tr><td><a href=".././matplot/text/"><code>text</code></a> </td><td>Draw text at one or more positions</td></tr>
+<tr><td><a href=".././matplot/textarrow/"><code>textarrow</code></a> </td><td>Draw text with an arrow</td></tr>
+<tr><td><a href=".././matplot/textbox/"><code>textbox</code></a> </td><td>Draw text in a box</td></tr>
+<tr><td><a href=".././matplot/tiledlayout/"><code>tiledlayout</code></a> </td><td>Start a tiled layout in the current figure</td></tr>
+<tr><td><a href=".././matplot/title/"><code>title</code></a> </td><td>Set the title of the axes or of a legend</td></tr>
+<tr><td><a href=".././matplot/tlim/"><code>tlim</code></a> </td><td>Get or set the angular axis limits</td></tr>
+<tr><td><a href=".././matplot/to_array/"><code>to&#95;array</code></a> </td><td>Color or fixed-size array from another representation</td></tr>
+<tr><td><a href=".././matplot/to_positive_radian/"><code>to&#95;positive&#95;radian</code></a> </td><td>Equivalent angle in the range from 0 to 2&#42;pi radians</td></tr>
+<tr><td><a href=".././matplot/to_string/"><code>to&#95;string</code></a> </td><td>Name or hex string of a color</td></tr>
+<tr><td><a href=".././matplot/to_vector_1d/"><code>to&#95;vector&#95;1d</code></a> </td><td>Vector of doubles from a range of numbers</td></tr>
+<tr><td><a href=".././matplot/to_vector_2d/"><code>to&#95;vector&#95;2d</code></a> </td><td>Matrix of doubles from a range of ranges of numbers</td></tr>
+<tr><td><a href=".././matplot/to_vector_3d/"><code>to&#95;vector&#95;3d</code></a> </td><td>Three-dimensional array of doubles from nested ranges</td></tr>
+<tr><td><a href=".././matplot/tokenize/"><code>tokenize</code></a> </td><td>Split text into tokens at any delimiter character</td></tr>
+<tr><td><a href=".././matplot/transform/"><code>transform</code></a> </td><td>Vector or matrix with a function applied to each element</td></tr>
+<tr><td><a href=".././matplot/transpose/"><code>transpose</code></a> </td><td>Matrix with rows and columns exchanged</td></tr>
+<tr><td><a href=".././matplot/truncate/"><code>truncate</code></a> </td><td>Value limited to the range between two bounds</td></tr>
+<tr><td><a href=".././matplot/unique/"><code>unique</code></a> </td><td>Sorted vector with duplicate values removed</td></tr>
+<tr><td><a href=".././matplot/vector_magnitude/"><code>vector&#95;magnitude</code></a> </td><td>Length of a vector or of a complex number</td></tr>
+<tr><td><a href=".././matplot/vector_radians/"><code>vector&#95;radians</code></a> </td><td>Angle in radians of a vector or of a complex number</td></tr>
+<tr><td><a href=".././matplot/vectorize/"><code>vectorize</code></a> </td><td>Vector from a single value or from a vector</td></tr>
+<tr><td><a href=".././matplot/view/"><code>view</code></a> </td><td>Get or set the 3D view</td></tr>
+<tr><td><a href=".././matplot/waterfall/"><code>waterfall</code></a> </td><td>Draw a waterfall plot</td></tr>
+<tr><td><a href=".././matplot/wordcloud/"><code>wordcloud</code></a> </td><td>Draw a word cloud</td></tr>
+<tr><td><a href=".././matplot/wordcount/"><code>wordcount</code></a> </td><td>Count the occurrences of each word</td></tr>
+<tr><td><a href=".././matplot/world_cities/"><code>world&#95;cities</code></a> </td><td>Position and name of major world cities</td></tr>
+<tr><td><a href=".././matplot/world_map_10m/"><code>world&#95;map&#95;10m</code></a> </td><td>Borders of the countries at the 1:10m scale</td></tr>
+<tr><td><a href=".././matplot/world_map_110m/"><code>world&#95;map&#95;110m</code></a> </td><td>Borders of the countries at the 1:110m scale</td></tr>
+<tr><td><a href=".././matplot/world_map_50m/"><code>world&#95;map&#95;50m</code></a> </td><td>Borders of the countries at the 1:50m scale</td></tr>
+<tr><td><a href=".././matplot/x2lim/"><code>x2lim</code></a> </td><td>Get or set the top x axis limits</td></tr>
+<tr><td><a href=".././matplot/xlabel/"><code>xlabel</code></a> </td><td>Set the x axis label</td></tr>
+<tr><td><a href=".././matplot/xlim/"><code>xlim</code></a> </td><td>Get or set the x axis limits</td></tr>
+<tr><td><a href=".././matplot/xrange/"><code>xrange</code></a> </td><td>Set the x limits</td></tr>
+<tr><td><a href=".././matplot/xtickangle/"><code>xtickangle</code></a> </td><td>Get or set the rotation angle of the x tick labels</td></tr>
+<tr><td><a href=".././matplot/xtickformat/"><code>xtickformat</code></a> </td><td>Get or set the x tick label format</td></tr>
+<tr><td><a href=".././matplot/xticklabels/"><code>xticklabels</code></a> </td><td>Set the x tick labels, or make them automatic</td></tr>
+<tr><td><a href=".././matplot/xticks/"><code>xticks</code></a> </td><td>Set the x tick positions, or make them automatic</td></tr>
+<tr><td><a href=".././matplot/y2label/"><code>y2label</code></a> </td><td>Set the second y axis label</td></tr>
+<tr><td><a href=".././matplot/y2lim/"><code>y2lim</code></a> </td><td>Get or set the right y axis limits</td></tr>
+<tr><td><a href=".././matplot/y2tickangle/"><code>y2tickangle</code></a> </td><td>Get or set the rotation angle of the second y tick labels</td></tr>
+<tr><td><a href=".././matplot/y2ticklabels/"><code>y2ticklabels</code></a> </td><td>Set the second y tick labels, or make them automatic</td></tr>
+<tr><td><a href=".././matplot/y2ticks/"><code>y2ticks</code></a> </td><td>Set the second y tick positions, or make them automatic</td></tr>
+<tr><td><a href=".././matplot/ylabel/"><code>ylabel</code></a> </td><td>Set the y axis label</td></tr>
+<tr><td><a href=".././matplot/ylim/"><code>ylim</code></a> </td><td>Get or set the y axis limits</td></tr>
+<tr><td><a href=".././matplot/yrange/"><code>yrange</code></a> </td><td>Set the y limits</td></tr>
+<tr><td><a href=".././matplot/ytickangle/"><code>ytickangle</code></a> </td><td>Get or set the rotation angle of the y tick labels</td></tr>
+<tr><td><a href=".././matplot/ytickformat/"><code>ytickformat</code></a> </td><td>Get or set the y tick label format</td></tr>
+<tr><td><a href=".././matplot/yticklabels/"><code>yticklabels</code></a> </td><td>Set the y tick labels, or make them automatic</td></tr>
+<tr><td><a href=".././matplot/yticks/"><code>yticks</code></a> </td><td>Set the y tick positions, or make them automatic</td></tr>
+<tr><td><a href=".././matplot/zeros/"><code>zeros</code></a> </td><td>Matrix of zeros with the given number of rows and columns</td></tr>
+<tr><td><a href=".././matplot/zlabel/"><code>zlabel</code></a> </td><td>Set the z axis label</td></tr>
+<tr><td><a href=".././matplot/zlim/"><code>zlim</code></a> </td><td>Get or set the z axis limits</td></tr>
+<tr><td><a href=".././matplot/ztickangle/"><code>ztickangle</code></a> </td><td>Get or set the rotation angle of the z tick labels</td></tr>
+<tr><td><a href=".././matplot/ztickformat/"><code>ztickformat</code></a> </td><td>Get or set the z tick label format</td></tr>
+<tr><td><a href=".././matplot/zticklabels/"><code>zticklabels</code></a> </td><td>Set the z tick labels, or make them automatic</td></tr>
+<tr><td><a href=".././matplot/zticks/"><code>zticks</code></a> </td><td>Set the z tick positions, or make them automatic</td></tr>
+</tbody>
+</table>
+
+<h2 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h2>
+<table style="table-layout: fixed; width: 100%;">
+<thead>
+<tr><th>Name</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><a href=".././matplot/NaN/"><code>NaN</code></a> </td><td>Quiet NaN value of type double</td></tr>
+<tr><td><a href=".././matplot/automatic/"><code>automatic</code></a> </td><td>Keyword that lets the library choose axis limits, ticks or labels</td></tr>
+<tr><td><a href=".././matplot/equal/"><code>equal</code></a> </td><td>Keyword that gives one unit on the x and y axes the same length</td></tr>
+<tr><td><a href=".././matplot/ij/"><code>ij</code></a> </td><td>Keyword that reverses the y axis</td></tr>
+<tr><td><a href=".././matplot/inf/"><code>inf</code></a> </td><td>Positive infinity, used as an open end of an axis range</td></tr>
+<tr><td><a href=".././matplot/is_text_or_texts_v/"><code>is&#95;text&#95;or&#95;texts&#95;v</code></a> </td><td>Whether a type is text or a list of text, not a list of numbers</td></tr>
+<tr><td><a href=".././matplot/left/"><code>left</code></a> </td><td>Named <code>false</code> value for options that choose the left side</td></tr>
+<tr><td><a href=".././matplot/manual/"><code>manual</code></a> </td><td>Keyword that keeps the axis limits at the values already set</td></tr>
+<tr><td><a href=".././matplot/minor/"><code>minor</code></a> </td><td>Keyword for minor grid lines</td></tr>
+<tr><td><a href=".././matplot/off/"><code>off</code></a> </td><td>Named <code>false</code> value for boolean options</td></tr>
+<tr><td><a href=".././matplot/on/"><code>on</code></a> </td><td>Named <code>true</code> value for boolean options</td></tr>
+<tr><td><a href=".././matplot/pi/"><code>pi</code></a> </td><td>Pi, the ratio of a circle circumference to its diameter</td></tr>
+<tr><td><a href=".././matplot/right/"><code>right</code></a> </td><td>Named <code>true</code> value for options that choose the right side</td></tr>
+<tr><td><a href=".././matplot/square/"><code>square</code></a> </td><td>Keyword that makes the axes square by changing the axes size</td></tr>
+<tr><td><a href=".././matplot/tight/"><code>tight</code></a> </td><td>Keyword that sets the axis limits to the exact range of the data</td></tr>
+</tbody>
+</table>
+
+  
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Alan de Freitas
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.prune","navigation.tabs","navigation.top","search.highlight","toc.follow"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.7ed7bb52.min.js"></script>
+      
+      
+        <script src="../../javascripts/title.js"></script>
+      
+        <script src="../../javascripts/reference.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

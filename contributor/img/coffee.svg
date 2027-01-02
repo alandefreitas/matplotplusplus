@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="700" height="440"
+ viewBox="0 0 700 440"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="700" height="440" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.267' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.267' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.267' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.267' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.267' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.267' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.267' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.267' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="white" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,391.61 L96.61,391.61  '/>	<g transform="translate(83.99,395.84)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,351.77 L96.61,351.77  '/>	<g transform="translate(83.99,356.00)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,311.92 L96.61,311.92  '/>	<g transform="translate(83.99,316.15)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,272.08 L96.61,272.08  '/>	<g transform="translate(83.99,276.31)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,232.23 L96.61,232.23  '/>	<g transform="translate(83.99,236.46)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,192.39 L96.61,192.39  '/>	<g transform="translate(83.99,196.62)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,152.54 L96.61,152.54  '/>	<g transform="translate(83.99,156.77)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,112.70 L96.61,112.70  '/>	<g transform="translate(83.99,116.93)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,72.85 L96.61,72.85  '/>	<g transform="translate(83.99,77.08)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,33.01 L96.61,33.01  '/>	<g transform="translate(83.99,37.24)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >7</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,391.61 L90.99,385.99  '/>	<g transform="translate(90.99,410.84)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M199.49,391.61 L199.49,385.99  '/>	<g transform="translate(199.49,410.84)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M307.99,391.61 L307.99,385.99  '/>	<g transform="translate(307.99,410.84)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M416.49,391.61 L416.49,385.99  '/>	<g transform="translate(416.49,410.84)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M524.99,391.61 L524.99,385.99  '/>	<g transform="translate(524.99,410.84)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M633.49,391.61 L633.49,385.99  '/>	<g transform="translate(633.49,410.84)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="13.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,33.01 L90.99,391.61 L633.49,391.61 L633.49,33.01 L90.99,33.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M519.02,90.01 L519.02,40.51 L626.49,40.51 L626.49,90.01 L519.02,90.01 Z  '/></g>
+	<g id="gnuplot_plot_1a"  fill="none"><title>gnuplot_plot_1a</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0, 113, 188)'  d='M90.99,311.92 L93.72,309.92 L96.44,307.92 L99.17,305.94 L101.89,303.97 L104.62,302.01 L107.35,300.09 L110.07,298.19
+		L112.80,296.33 L115.53,294.51 L118.25,292.73 L120.98,291.00 L123.70,289.32 L126.43,287.70 L129.16,286.15 L131.88,284.65
+		L134.61,283.23 L137.33,281.87 L140.06,280.60 L142.79,279.40 L145.51,278.29 L148.24,277.25 L150.96,276.31 L153.69,275.46
+		L156.42,274.70 L159.14,274.03 L161.87,273.46 L164.60,272.99 L167.32,272.61 L170.05,272.33 L172.77,272.16 L175.50,272.08
+		L178.23,272.10 L180.95,272.23 L183.68,272.45 L186.40,272.78 L189.13,273.20 L191.86,273.72 L194.58,274.34 L197.31,275.05
+		L200.04,275.86 L202.76,276.76 L205.49,277.74 L208.21,278.81 L210.94,279.97 L213.67,281.20 L216.39,282.52 L219.12,283.91
+		L221.84,285.36 L224.57,286.89 L227.30,288.48 L230.02,290.13 L232.75,291.83 L235.47,293.58 L238.20,295.38 L240.93,297.22
+		L243.65,299.10 L246.38,301.01 L249.11,302.95 L251.83,304.91 L254.56,306.89 L257.28,308.89 L260.01,310.88 L262.74,312.89
+		L265.46,314.89 L268.19,316.88 L270.91,318.86 L273.64,320.82 L276.37,322.76 L279.09,324.67 L281.82,326.55 L284.55,328.40
+		L287.27,330.20 L290.00,331.95 L292.72,333.66 L295.45,335.31 L298.18,336.90 L300.90,338.43 L303.63,339.89 L306.35,341.28
+		L309.08,342.59 L311.81,343.83 L314.53,344.99 L317.26,346.06 L319.98,347.05 L322.71,347.95 L325.44,348.76 L328.16,349.48
+		L330.89,350.10 L333.62,350.62 L336.34,351.05 L339.07,351.38 L341.79,351.61 L344.52,351.74 L347.25,351.76 L349.97,351.69
+		L352.70,351.52 L355.42,351.24 L358.15,350.87 L360.88,350.40 L363.60,349.83 L366.33,349.17 L369.06,348.41 L371.78,347.56
+		L374.51,346.62 L377.23,345.59 L379.96,344.48 L382.69,343.29 L385.41,342.01 L388.14,340.66 L390.86,339.24 L393.59,337.75
+		L396.32,336.19 L399.04,334.58 L401.77,332.90 L404.50,331.17 L407.22,329.40 L409.95,327.58 L412.67,325.72 L415.40,323.82
+		L418.13,321.90 L420.85,319.95 L423.58,317.98 L426.30,315.99 L429.03,313.99 L431.76,311.99 L434.48,309.99 L437.21,307.99
+		L439.93,306.01 L442.66,304.04 L445.39,302.08 L448.11,300.16 L450.84,298.26 L453.57,296.40 L456.29,294.57 L459.02,292.79
+		L461.74,291.06 L464.47,289.38 L467.20,287.76 L469.92,286.20 L472.65,284.70 L475.37,283.28 L478.10,281.92 L480.83,280.64
+		L483.55,279.44 L486.28,278.32 L489.01,277.29 L491.73,276.34 L494.46,275.49 L497.18,274.72 L499.91,274.05 L502.64,273.48
+		L505.36,273.00 L508.09,272.62 L510.81,272.34 L513.54,272.16 L516.27,272.08 L518.99,272.10 L521.72,272.22 L524.44,272.44
+		L527.17,272.77 L529.90,273.19 L532.62,273.70 L535.35,274.32 L538.08,275.03 L540.80,275.83 L543.53,276.72 L546.25,277.70
+		L548.98,278.77 L551.71,279.93 L554.43,281.16 L557.16,282.47 L559.88,283.86 L562.61,285.31 L565.34,286.83 L568.06,288.42
+		L570.79,290.07 L573.52,291.77 L576.24,293.52 L578.97,295.32 L581.69,297.16 L584.42,299.04 L587.15,300.95 L589.87,302.88
+		L592.60,304.84 L595.32,306.82 L598.05,308.81 L600.78,310.81 L603.50,312.82 L606.23,314.82 L608.95,316.81 L611.68,318.79
+		L614.41,320.75 L617.13,322.69 L619.86,324.60 L622.59,326.49 L625.31,328.33 L628.04,330.13 L630.76,331.89 L633.49,333.60
+		 '/></g>
+	</g>
+	<g id="gnuplot_plot_2a"  fill="none"><title>gnuplot_plot_2a</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(216,  82,  24)'  d='M90.99,264.11 L93.72,260.57 L96.44,258.01 L99.17,260.00 L101.89,256.92 L104.62,255.52 L107.35,255.65 L110.07,247.79
+		L112.80,250.43 L115.53,243.77 L118.25,247.79 L120.98,242.94 L123.70,244.11 L126.43,243.34 L129.16,234.75 L131.88,233.27
+		L134.61,238.74 L137.33,236.20 L140.06,233.40 L142.79,234.98 L145.51,228.52 L148.24,232.48 L150.96,227.48 L153.69,231.13
+		L156.42,229.96 L159.14,224.47 L161.87,224.78 L164.60,226.02 L167.32,226.49 L170.05,221.50 L172.77,220.83 L175.50,225.48
+		L178.23,221.39 L180.95,226.60 L183.68,221.37 L186.40,224.73 L189.13,222.93 L191.86,222.44 L194.58,230.11 L197.31,230.81
+		L200.04,224.48 L202.76,225.94 L205.49,230.86 L208.21,228.62 L210.94,235.46 L213.67,232.22 L216.39,237.81 L219.12,233.13
+		L221.84,237.16 L224.57,237.37 L227.30,237.99 L230.02,245.18 L232.75,246.48 L235.47,244.61 L238.20,248.83 L240.93,245.95
+		L243.65,249.17 L246.38,250.55 L249.11,253.15 L251.83,253.57 L254.56,260.76 L257.28,260.51 L260.01,264.93 L262.74,267.31
+		L265.46,265.22 L268.19,268.51 L270.91,269.35 L273.64,269.47 L276.37,276.91 L279.09,274.18 L281.82,280.82 L284.55,277.11
+		L287.27,281.07 L290.00,283.05 L292.72,283.43 L295.45,290.32 L298.18,291.70 L300.90,288.99 L303.63,292.56 L306.35,290.44
+		L309.08,291.73 L311.81,294.74 L314.53,293.92 L317.26,295.78 L319.98,298.44 L322.71,297.22 L325.44,304.49 L328.16,305.24
+		L330.89,298.70 L333.62,299.38 L336.34,305.57 L339.07,303.15 L341.79,307.14 L344.52,305.95 L347.25,306.96 L349.97,304.89
+		L352.70,307.17 L355.42,300.30 L358.15,301.17 L360.88,303.66 L363.60,303.12 L366.33,299.40 L369.06,297.40 L371.78,303.16
+		L374.51,299.57 L377.23,300.95 L379.96,298.38 L382.69,298.95 L385.41,293.30 L388.14,294.74 L390.86,288.23 L393.59,286.41
+		L396.32,291.93 L399.04,290.11 L401.77,282.73 L404.50,283.45 L407.22,278.52 L409.95,277.05 L412.67,275.70 L415.40,273.68
+		L418.13,270.60 L420.85,273.79 L423.58,269.77 L426.30,269.71 L429.03,267.94 L431.76,263.02 L434.48,262.58 L437.21,257.57
+		L439.93,254.68 L442.66,256.75 L445.39,250.79 L448.11,252.62 L450.84,247.07 L453.57,245.51 L456.29,248.15 L459.02,245.07
+		L461.74,243.57 L464.47,241.37 L467.20,241.53 L469.92,241.61 L472.65,233.69 L475.37,235.73 L478.10,230.53 L480.83,233.06
+		L483.55,228.39 L486.28,233.68 L489.01,230.92 L491.73,228.52 L494.46,228.22 L497.18,226.73 L499.91,227.34 L502.64,222.78
+		L505.36,221.71 L508.09,225.49 L510.81,221.18 L513.54,225.35 L516.27,220.69 L518.99,222.10 L521.72,224.21 L524.44,222.88
+		L527.17,227.27 L529.90,227.52 L532.62,224.76 L535.35,227.42 L538.08,224.02 L540.80,225.10 L543.53,227.49 L546.25,226.66
+		L548.98,228.51 L551.71,231.19 L554.43,230.30 L557.16,238.24 L559.88,239.57 L562.61,233.95 L565.34,235.46 L568.06,243.42
+		L570.79,242.63 L573.52,246.87 L576.24,248.46 L578.97,249.80 L581.69,251.41 L584.42,254.79 L587.15,250.88 L589.87,254.55
+		L592.60,256.56 L595.32,258.47 L598.05,260.68 L600.78,261.01 L603.50,268.50 L606.23,269.53 L608.95,270.69 L611.68,274.20
+		L614.41,275.17 L617.13,276.34 L619.86,280.20 L622.59,275.21 L625.31,277.51 L628.04,285.20 L630.76,287.33 L633.49,282.20
+		 '/></g>
+	</g>
+	<g id="gnuplot_plot_3a"  fill="none"><title>gnuplot_plot_3a</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(236, 176,  31)'  d='M90.99,168.48 L93.72,161.88 L96.44,158.19 L99.17,168.12 L101.89,162.83 L104.62,162.53 L107.35,166.78 L110.07,146.99
+		L112.80,158.62 L115.53,142.29 L118.25,157.91 L120.98,146.81 L123.70,153.68 L126.43,154.61 L129.16,131.96 L131.88,130.50
+		L134.61,149.77 L137.33,144.84 L140.06,139.00 L142.79,146.14 L145.51,128.99 L148.24,142.92 L150.96,129.81 L153.69,142.46
+		L156.42,140.49 L159.14,125.35 L161.87,127.42 L164.60,132.08 L167.32,134.24 L170.05,119.83 L172.77,118.17 L175.50,132.27
+		L178.23,119.97 L180.95,135.35 L183.68,119.21 L186.40,128.62 L189.13,122.39 L191.86,119.86 L194.58,141.64 L197.31,142.32
+		L200.04,121.73 L202.76,124.32 L205.49,137.08 L208.21,128.24 L210.94,146.44 L213.67,134.26 L216.39,148.40 L219.12,131.57
+		L221.84,140.74 L224.57,138.35 L227.30,137.02 L230.02,155.30 L232.75,155.78 L235.47,146.68 L238.20,155.73 L240.93,143.40
+		L243.65,149.31 L246.38,149.63 L249.11,153.54 L251.83,150.89 L254.56,168.49 L257.28,163.75 L260.01,173.02 L262.74,176.15
+		L265.46,165.89 L268.19,171.79 L270.91,170.33 L273.64,166.78 L276.37,185.21 L279.09,173.20 L281.82,189.35 L284.55,174.53
+		L287.27,182.81 L290.00,185.23 L292.72,182.98 L295.45,200.34 L298.18,201.30 L300.90,190.12 L303.63,197.92 L306.35,188.77
+		L309.08,190.00 L311.81,196.55 L314.53,191.79 L317.26,195.20 L319.98,201.23 L322.71,195.76 L325.44,215.96 L328.16,216.78
+		L330.89,195.90 L333.62,196.90 L336.34,214.60 L339.07,206.68 L341.79,218.19 L344.52,214.38 L347.25,217.36 L349.97,211.29
+		L352.70,218.48 L355.42,198.41 L358.15,201.78 L360.88,210.17 L363.60,209.69 L366.33,199.86 L369.06,195.37 L371.78,214.35
+		L374.51,205.47 L377.23,211.67 L379.96,206.18 L382.69,210.27 L385.41,195.88 L388.14,202.89 L390.86,186.19 L393.59,183.72
+		L396.32,203.40 L399.04,201.17 L401.77,182.38 L404.50,187.99 L407.22,176.76 L409.95,176.00 L412.67,175.68 L415.40,173.41
+		L418.13,168.01 L420.85,181.48 L423.58,173.36 L426.30,177.14 L429.03,175.85 L431.76,165.07 L434.48,167.77 L437.21,156.72
+		L439.93,152.03 L442.66,162.17 L445.39,148.20 L448.11,157.54 L450.84,144.70 L453.57,143.74 L456.29,155.30 L459.02,149.62
+		L461.74,148.58 L464.47,145.35 L467.20,149.07 L469.92,152.44 L472.65,131.66 L475.37,140.64 L478.10,127.74 L480.83,137.89
+		L483.55,126.30 L486.28,144.41 L489.01,138.19 L491.73,132.88 L494.46,133.68 L497.18,130.76 L499.91,133.93 L502.64,121.39
+		L505.36,119.11 L508.09,131.24 L510.81,118.86 L513.54,131.74 L516.27,117.90 L518.99,122.09 L521.72,128.19 L524.44,123.76
+		L527.17,136.29 L529.90,136.18 L532.62,126.88 L535.35,133.64 L538.08,122.01 L540.80,123.65 L543.53,129.02 L546.25,124.58
+		L548.98,127.99 L551.71,133.72 L554.43,128.59 L557.16,149.77 L559.88,151.01 L562.61,131.24 L565.34,132.73 L568.06,153.43
+		L570.79,147.76 L573.52,157.08 L576.24,158.35 L578.97,158.77 L581.69,159.92 L584.42,166.30 L587.15,150.73 L589.87,157.88
+		L592.60,160.00 L595.32,161.78 L598.05,164.41 L600.78,161.40 L603.50,179.86 L606.23,178.95 L608.95,178.45 L611.68,185.02
+		L614.41,184.01 L617.13,183.64 L619.86,191.39 L622.59,172.65 L625.31,175.88 L628.04,195.34 L630.76,198.19 L633.49,179.40
+		 '/></g>
+	</g>
+	<g id="gnuplot_plot_4a" ><title>0 cups</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+	<g id="gnuplot_plot_5a" ><title>3 cups</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+	<g id="gnuplot_plot_6a" ><title>9 cups</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'white' points = '519.02,90.01 626.49,90.01 626.49,40.51 519.02,40.51 '/>
+	</g>
+<g fill="none" color="white" stroke="white" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M519.02,90.01 L519.02,40.51 L626.49,40.51 L626.49,90.01 L519.02,90.01 Z  '/></g>
+	<g id="gnuplot_plot_1a"  fill="none"><title>gnuplot_plot_1a</title>
+<g fill="none" color="white" stroke="rgb(  0,   0,   0)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+	<g id="gnuplot_plot_2a"  fill="none"><title>gnuplot_plot_2a</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+	<g id="gnuplot_plot_3a"  fill="none"><title>gnuplot_plot_3a</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	</g>
+	<g id="gnuplot_plot_4a" ><title>0 cups</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(572.66,52.34)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0 cups</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0, 113, 188)'  d='M526.71,48.76 L564.97,48.76  '/></g>
+	</g>
+	<g id="gnuplot_plot_5a" ><title>3 cups</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(572.66,68.84)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >3 cups</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(216,  82,  24)'  d='M526.71,65.26 L564.97,65.26  '/></g>
+	</g>
+	<g id="gnuplot_plot_6a" ><title>9 cups</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(572.66,85.34)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >9 cups</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(236, 176,  31)'  d='M526.71,81.76 L564.97,81.76  '/></g>
+	</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M90.99,33.01 L90.99,391.61 L633.49,391.61 L633.49,33.01 L90.99,33.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A drawing of where a figure window opens, not a screenshot -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="320" viewBox="0 0 512 320" role="img">
+<title>A figure window at a position on the screen</title>
+<rect x="0.5" y="0.5" width="511" height="319" rx="7" fill="#f7f9fc" stroke="#c9d2de" stroke-dasharray="5 4"/>
+<text x="498" y="22" text-anchor="end" font-family="Archivo, Helvetica, sans-serif" font-size="11" fill="#66788f">Screen</text>
+<rect x="40.5" y="40.5" width="320" height="120" rx="5" fill="#ffffff" stroke="#16203a"/>
+<path d="M40.5 45.5 A5 5 0 0 1 45.5 40.5 H355.5 A5 5 0 0 1 360.5 45.5 V52.5 H40.5 Z" fill="#edf2f7" stroke="#16203a" stroke-width="0.5"/>
+<text x="200.5" y="50" text-anchor="middle" font-family="Archivo, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#16203a">Figure 1</text>
+<rect x="70.5" y="70.5" width="260" height="70" fill="#ffffff" stroke="#16203a" stroke-width="0.5"/>
+<polyline points="70.5,140.5 157,131 244,96 330.5,75" fill="none" stroke="#0072bd"/>
+<g stroke="#00598f" stroke-width="1">
+<path d="M40.5 1 V36" marker-end="url(#a)"/>
+<path d="M1 46.5 H36" marker-end="url(#a)"/>
+</g>
+<defs>
+<marker id="a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+<path d="M0,0 L6,3 L0,6 z" fill="#00598f"/>
+</marker>
+</defs>
+<text x="48" y="24" font-family="Archivo, Helvetica, sans-serif" font-size="10" fill="#00598f">100 px</text>
+<text x="20" y="62" text-anchor="middle" font-family="Archivo, Helvetica, sans-serif" font-size="10" fill="#00598f">100 px</text>
+</svg>

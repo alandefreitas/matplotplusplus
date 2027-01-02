@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="560" height="420"
+ viewBox="0 0 560 420"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="560" height="420" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.267' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.267' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.267' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.267' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.267' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.267' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.267' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.267' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="white" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1a" ><title>'-'</title>
+<g fill="none" color="white" stroke="rgb( 38,  38,  38)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(278.93,203.43)" stroke="none" fill="rgb(134,76,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="147.0" dy="44.10px">love</tspan><tspan font-size="10.0" dy="-44.10"></tspan></text>
+	</g>
+	<g transform="translate(296.30,119.90)" stroke="none" fill="rgb(226,164,43)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="55.0" dy="16.50px">beauty</tspan><tspan font-size="10.0" dy="-16.50"></tspan></text>
+	</g>
+	<g transform="translate(234.79,286.88)" stroke="none" fill="rgb(229,168,40)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="54.0" dy="16.20px">time</tspan><tspan font-size="10.0" dy="-16.20"></tspan></text>
+	</g>
+	<g transform="translate(352.64,291.32)" stroke="none" fill="rgb(230,147,30)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="44.0" dy="13.20px">heart</tspan><tspan font-size="10.0" dy="-13.20"></tspan></text>
+	</g>
+	<g transform="translate(297.09,78.60)" stroke="none" fill="rgb(230,147,30)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="44.0" dy="13.20px">sweet</tspan><tspan font-size="10.0" dy="-13.20"></tspan></text>
+	</g>
+	<g transform="translate(183.35,121.08)" stroke="none" fill="rgb(228,136,29)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="41.0" dy="12.30px">art</tspan><tspan font-size="10.0" dy="-12.30"></tspan></text>
+	</g>
+	<g transform="translate(222.41,326.94)" stroke="none" fill="rgb(227,133,29)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="40.0" dy="12.00px">eyes</tspan><tspan font-size="10.0" dy="-12.00"></tspan></text>
+	</g>
+	<g transform="translate(301.27,335.25)" stroke="none" fill="rgb(223,110,27)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="34.0" dy="10.20px">fair</tspan><tspan font-size="10.0" dy="-10.20"></tspan></text>
+	</g>
+	<g transform="translate(149.05,278.29)" stroke="none" fill="rgb(222,107,27)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="33.0" dy="9.90px">eye</tspan><tspan font-size="10.0" dy="-9.90"></tspan></text>
+	</g>
+	<g transform="translate(419.34,129.48)" stroke="none" fill="rgb(219,93,26)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="29.0" dy="8.70px">true</tspan><tspan font-size="10.0" dy="-8.70"></tspan></text>
+	</g>
+	<g transform="translate(213.05,73.91)" stroke="none" fill="rgb(218,90,26)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="28.0" dy="8.40px">see</tspan><tspan font-size="10.0" dy="-8.40"></tspan></text>
+	</g>
+	<g transform="translate(373.33,328.84)" stroke="none" fill="rgb(208,84,32)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="25.0" dy="7.50px">world</tspan><tspan font-size="10.0" dy="-7.50"></tspan></text>
+	</g>
+	<g transform="translate(169.09,95.26)" stroke="none" fill="rgb(182,88,51)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="22.0" dy="6.60px">live</tspan><tspan font-size="10.0" dy="-6.60"></tspan></text>
+	</g>
+	<g transform="translate(459.02,220.60)" stroke="none" fill="rgb(182,88,51)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="22.0" dy="6.60px">praise</tspan><tspan font-size="10.0" dy="-6.60"></tspan></text>
+	</g>
+	<g transform="translate(443.81,194.15)" stroke="none" fill="rgb(182,88,51)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="22.0" dy="6.60px">say</tspan><tspan font-size="10.0" dy="-6.60"></tspan></text>
+	</g>
+	<g transform="translate(108.64,178.82)" stroke="none" fill="rgb(176,89,56)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="21.0" dy="6.30px">give</tspan><tspan font-size="10.0" dy="-6.30"></tspan></text>
+	</g>
+	<g transform="translate(399.11,107.64)" stroke="none" fill="rgb(169,90,61)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="20.0" dy="6.00px">day</tspan><tspan font-size="10.0" dy="-6.00"></tspan></text>
+	</g>
+	<g transform="translate(373.95,89.50)" stroke="none" fill="rgb(156,92,71)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="19.0" dy="5.70px">life</tspan><tspan font-size="10.0" dy="-5.70"></tspan></text>
+	</g>
+	<g transform="translate(105.58,207.23)" stroke="none" fill="rgb(156,92,71)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="19.0" dy="5.70px">look</tspan><tspan font-size="10.0" dy="-5.70"></tspan></text>
+	</g>
+	<g transform="translate(109.44,235.67)" stroke="none" fill="rgb(156,92,71)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="19.0" dy="5.70px">show</tspan><tspan font-size="10.0" dy="-5.70"></tspan></text>
+	</g>
+	<g transform="translate(435.79,276.68)" stroke="none" fill="rgb(156,92,71)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="19.0" dy="5.70px">truth</tspan><tspan font-size="10.0" dy="-5.70"></tspan></text>
+	</g>
+	<g transform="translate(134.58,126.52)" stroke="none" fill="rgb(150,93,76)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="18.0" dy="5.40px">new</tspan><tspan font-size="10.0" dy="-5.40"></tspan></text>
+	</g>
+	<g transform="translate(147.94,299.48)" stroke="none" fill="rgb(143,93,81)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="17.0" dy="5.10px">best</tspan><tspan font-size="10.0" dy="-5.10"></tspan></text>
+	</g>
+	<g transform="translate(450.80,249.65)" stroke="none" fill="rgb(143,93,81)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="17.0" dy="5.10px">night</tspan><tspan font-size="10.0" dy="-5.10"></tspan></text>
+	</g>
+	<g transform="translate(438.80,167.19)" stroke="none" fill="rgb(143,93,81)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="17.0" dy="5.10px">old</tspan><tspan font-size="10.0" dy="-5.10"></tspan></text>
+	</g>
+	<g transform="translate(313.16,53.24)" stroke="none" fill="rgb(143,93,81)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="17.0" dy="5.10px">well</tspan><tspan font-size="10.0" dy="-5.10"></tspan></text>
+	</g>
+	<g transform="translate(276.30,50.19)" stroke="none" fill="rgb(137,94,86)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="16.0" dy="4.80px">dear</tspan><tspan font-size="10.0" dy="-4.80"></tspan></text>
+	</g>
+	<g transform="translate(106.65,221.52)" stroke="none" fill="rgb(130,95,91)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="16.0" dy="4.80px">better</tspan><tspan font-size="10.0" dy="-4.80"></tspan></text>
+	</g>
+	<g transform="translate(239.34,53.25)" stroke="none" fill="rgb(130,95,91)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="16.0" dy="4.80px">know</tspan><tspan font-size="10.0" dy="-4.80"></tspan></text>
+	</g>
+	<g transform="translate(118.45,151.55)" stroke="none" fill="rgb(130,95,91)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="16.0" dy="4.80px">men</tspan><tspan font-size="10.0" dy="-4.80"></tspan></text>
+	</g>
+	<g transform="translate(170.97,77.12)" stroke="none" fill="rgb(130,95,91)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="16.0" dy="4.80px">part</tspan><tspan font-size="10.0" dy="-4.80"></tspan></text>
+	</g>
+	<g transform="translate(95.95,163.82)" stroke="none" fill="rgb(130,95,91)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="16.0" dy="4.80px">worth</tspan><tspan font-size="10.0" dy="-4.80"></tspan></text>
+	</g>
+	<g transform="translate(99.32,256.42)" stroke="none" fill="rgb(124,96,95)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="15.0" dy="4.50px">alone</tspan><tspan font-size="10.0" dy="-4.50"></tspan></text>
+	</g>
+	<g transform="translate(151.22,321.79)" stroke="none" fill="rgb(124,96,95)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="15.0" dy="4.50px">death</tspan><tspan font-size="10.0" dy="-4.50"></tspan></text>
+	</g>
+	<g transform="translate(129.93,108.69)" stroke="none" fill="rgb(124,96,95)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="15.0" dy="4.50px">face</tspan><tspan font-size="10.0" dy="-4.50"></tspan></text>
+	</g>
+	<g transform="translate(216.82,354.30)" stroke="none" fill="rgb(124,96,95)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="15.0" dy="4.50px">false</tspan><tspan font-size="10.0" dy="-4.50"></tspan></text>
+	</g>
+	<g transform="translate(273.61,363.35)" stroke="none" fill="rgb(124,96,95)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="15.0" dy="4.50px">heaven</tspan><tspan font-size="10.0" dy="-4.50"></tspan></text>
+	</g>
+	<g transform="translate(331.34,358.13)" stroke="none" fill="rgb(124,96,95)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="15.0" dy="4.50px">nothing</tspan><tspan font-size="10.0" dy="-4.50"></tspan></text>
+	</g>
+	<g transform="translate(441.33,294.75)" stroke="none" fill="rgb(124,96,95)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="15.0" dy="4.50px">summer</tspan><tspan font-size="10.0" dy="-4.50"></tspan></text>
+	</g>
+	<g transform="translate(365.06,68.87)" stroke="none" fill="rgb(117,97,100)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="14.0" dy="4.20px">ill</tspan><tspan font-size="10.0" dy="-4.20"></tspan></text>
+	</g>
+	<g transform="translate(472.64,235.54)" stroke="none" fill="rgb(117,97,100)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="14.0" dy="4.20px">thought</tspan><tspan font-size="10.0" dy="-4.20"></tspan></text>
+	</g>
+	<g transform="translate(292.87,37.13)" stroke="none" fill="rgb(117,97,100)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="14.0" dy="4.20px">thoughts</tspan><tspan font-size="10.0" dy="-4.20"></tspan></text>
+	</g>
+	<g transform="translate(207.76,90.79)" stroke="none" fill="rgb(111,98,105)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="13.0" dy="3.90px">age</tspan><tspan font-size="10.0" dy="-3.90"></tspan></text>
+	</g>
+	<g transform="translate(106.25,192.95)" stroke="none" fill="rgb(111,98,105)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="13.0" dy="3.90px">days</tspan><tspan font-size="10.0" dy="-3.90"></tspan></text>
+	</g>
+	<g transform="translate(444.11,263.48)" stroke="none" fill="rgb(111,98,105)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="13.0" dy="3.90px">hand</tspan><tspan font-size="10.0" dy="-3.90"></tspan></text>
+	</g>
+	<g transform="translate(448.17,146.86)" stroke="none" fill="rgb(111,98,105)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="13.0" dy="3.90px">hate</tspan><tspan font-size="10.0" dy="-3.90"></tspan></text>
+	</g>
+	<g transform="translate(106.39,271.04)" stroke="none" fill="rgb(111,98,105)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="13.0" dy="3.90px">mind</tspan><tspan font-size="10.0" dy="-3.90"></tspan></text>
+	</g>
+	<g transform="translate(367.79,346.84)" stroke="none" fill="rgb(111,98,105)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="13.0" dy="3.90px">name</tspan><tspan font-size="10.0" dy="-3.90"></tspan></text>
+	</g>
+	<g transform="translate(429.27,307.53)" stroke="none" fill="rgb(111,98,105)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="13.0" dy="3.90px">sight</tspan><tspan font-size="10.0" dy="-3.90"></tspan></text>
+	</g>
+	<g transform="translate(477.04,203.14)" stroke="none" fill="rgb(104,99,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">dead</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(109.61,134.81)" stroke="none" fill="rgb(104,99,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">far</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(476.27,186.81)" stroke="none" fill="rgb(104,99,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">find</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(473.53,170.59)" stroke="none" fill="rgb(104,99,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">friend</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(443.54,110.17)" stroke="none" fill="rgb(104,99,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">muse</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(418.16,84.74)" stroke="none" fill="rgb(104,99,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">nature</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(431.63,96.94)" stroke="none" fill="rgb(104,99,110)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">youth</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(403.27,73.69)" stroke="none" fill="rgb(98,100,115)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">come</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(369.78,55.51)" stroke="none" fill="rgb(98,100,115)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">good</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(232.50,40.53)" stroke="none" fill="rgb(98,100,115)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">poor</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(193.97,50.99)" stroke="none" fill="rgb(98,100,115)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">seem</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(142.64,78.03)" stroke="none" fill="rgb(98,100,115)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">tell</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(127.95,89.74)" stroke="none" fill="rgb(98,100,115)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">think</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(85.22,146.93)" stroke="none" fill="rgb(98,100,115)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="12.0" dy="3.60px">verse</tspan><tspan font-size="10.0" dy="-3.60"></tspan></text>
+	</g>
+	<g transform="translate(442.12,180.58)" stroke="none" fill="rgb(91,101,120)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="11.0" dy="3.30px">gentle</tspan><tspan font-size="10.0" dy="-3.30"></tspan></text>
+	</g>
+	<g transform="translate(253.48,348.02)" stroke="none" fill="rgb(91,101,120)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="11.0" dy="3.30px">many</tspan><tspan font-size="10.0" dy="-3.30"></tspan></text>
+	</g>
+	<g transform="translate(72.84,196.66)" stroke="none" fill="rgb(91,101,120)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="11.0" dy="3.30px">state</tspan><tspan font-size="10.0" dy="-3.30"></tspan></text>
+	</g>
+	<g transform="translate(102.87,294.54)" stroke="none" fill="rgb(91,101,120)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="11.0" dy="3.30px">things</tspan><tspan font-size="10.0" dy="-3.30"></tspan></text>
+	</g>
+	<g transform="translate(415.74,319.24)" stroke="none" fill="rgb(91,101,120)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="11.0" dy="3.30px">wilt</tspan><tspan font-size="10.0" dy="-3.30"></tspan></text>
+	</g>
+	<g transform="translate(142.85,333.89)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">another</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(103.13,116.53)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">bear</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(114.56,308.72)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">black</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(74.95,179.75)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">full</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(72.79,213.68)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">hold</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(159.17,344.63)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">none</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(176.72,353.98)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">proud</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(214.85,368.14)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">prove</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(255.73,375.79)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">take</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(439.01,234.62)" stroke="none" fill="rgb(85,102,125)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  dy="3.00px">use</tspan><tspan font-size="10.0" dy="-3.00"></tspan></text>
+	</g>
+	<g transform="translate(359.44,269.45)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">call</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(324.93,317.14)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">change</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(443.85,207.77)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">die</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(160.04,309.95)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">first</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(297.74,376.59)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">hours</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(125.77,138.69)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">lie</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(115.20,285.03)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">lies</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(339.21,370.47)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">looks</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(378.48,357.65)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">making</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(396.79,348.86)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">mayst</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(137.73,310.53)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">soul</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(468.84,154.66)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">sun</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(477.19,269.03)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">thing</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(252.47,37.73)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">tis</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(476.02,131.09)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">tongue</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(74.80,230.64)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">whom</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(212.93,44.96)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">woe</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(410.65,61.13)" stroke="none" fill="rgb(78,103,130)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">yourself</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(93.26,131.35)" stroke="none" fill="rgb(72,104,135)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">any</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(373.99,41.99)" stroke="none" fill="rgb(72,104,135)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">bright</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(354.07,34.76)" stroke="none" fill="rgb(72,104,135)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">desire</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(484.39,252.44)" stroke="none" fill="rgb(72,104,135)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">earth</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+	<g transform="translate(276.70,377.06)" stroke="none" fill="rgb(72,104,135)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-size="9.0" dy="2.70px">ever</tspan><tspan font-size="10.0" dy="-2.70"></tspan></text>
+	</g>
+</g>
+	</g>
+<g fill="none" color="white" stroke="rgb( 72, 104, 135)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  0, 114, 189)' points = '494.68,373.81 515.26,373.81 515.26,371.13 494.68,371.13 '/>
+		<polygon fill = 'rgb( 10, 113, 181)' points = '494.68,371.14 515.26,371.14 515.26,368.46 494.68,368.46 '/>
+		<polygon fill = 'rgb( 20, 111, 174)' points = '494.68,368.47 515.26,368.47 515.26,365.78 494.68,365.78 '/>
+		<polygon fill = 'rgb( 30, 110, 166)' points = '494.68,365.79 515.26,365.79 515.26,363.11 494.68,363.11 '/>
+		<polygon fill = 'rgb( 41, 108, 158)' points = '494.68,363.12 515.26,363.12 515.26,360.43 494.68,360.43 '/>
+		<polygon fill = 'rgb( 51, 107, 151)' points = '494.68,360.44 515.26,360.44 515.26,357.76 494.68,357.76 '/>
+		<polygon fill = 'rgb( 61, 105, 143)' points = '494.68,357.77 515.26,357.77 515.26,355.09 494.68,355.09 '/>
+		<polygon fill = 'rgb( 71, 104, 135)' points = '494.68,355.10 515.26,355.10 515.26,352.41 494.68,352.41 '/>
+		<polygon fill = 'rgb( 81, 102, 127)' points = '494.68,352.42 515.26,352.42 515.26,349.74 494.68,349.74 '/>
+		<polygon fill = 'rgb( 91, 101, 120)' points = '494.68,349.75 515.26,349.75 515.26,347.06 494.68,347.06 '/>
+		<polygon fill = 'rgb(102,  99, 112)' points = '494.68,347.07 515.26,347.07 515.26,344.39 494.68,344.39 '/>
+		<polygon fill = 'rgb(112,  98, 104)' points = '494.68,344.40 515.26,344.40 515.26,341.71 494.68,341.71 '/>
+		<polygon fill = 'rgb(122,  96,  97)' points = '494.68,341.72 515.26,341.72 515.26,339.04 494.68,339.04 '/>
+		<polygon fill = 'rgb(132,  95,  89)' points = '494.68,339.05 515.26,339.05 515.26,336.37 494.68,336.37 '/>
+		<polygon fill = 'rgb(142,  94,  81)' points = '494.68,336.38 515.26,336.38 515.26,333.69 494.68,333.69 '/>
+		<polygon fill = 'rgb(152,  92,  74)' points = '494.68,333.70 515.26,333.70 515.26,331.02 494.68,331.02 '/>
+		<polygon fill = 'rgb(163,  91,  66)' points = '494.68,331.03 515.26,331.03 515.26,328.34 494.68,328.34 '/>
+		<polygon fill = 'rgb(173,  89,  58)' points = '494.68,328.35 515.26,328.35 515.26,325.67 494.68,325.67 '/>
+		<polygon fill = 'rgb(183,  88,  51)' points = '494.68,325.68 515.26,325.68 515.26,322.99 494.68,322.99 '/>
+		<polygon fill = 'rgb(193,  86,  43)' points = '494.68,323.00 515.26,323.00 515.26,320.32 494.68,320.32 '/>
+		<polygon fill = 'rgb(203,  85,  35)' points = '494.68,320.33 515.26,320.33 515.26,317.65 494.68,317.65 '/>
+		<polygon fill = 'rgb(213,  83,  28)' points = '494.68,317.66 515.26,317.66 515.26,314.97 494.68,314.97 '/>
+		<polygon fill = 'rgb(217,  86,  25)' points = '494.68,314.98 515.26,314.98 515.26,312.30 494.68,312.30 '/>
+		<polygon fill = 'rgb(218,  90,  26)' points = '494.68,312.31 515.26,312.31 515.26,309.62 494.68,309.62 '/>
+		<polygon fill = 'rgb(219,  95,  26)' points = '494.68,309.63 515.26,309.63 515.26,306.95 494.68,306.95 '/>
+		<polygon fill = 'rgb(220,  99,  26)' points = '494.68,306.96 515.26,306.96 515.26,304.28 494.68,304.28 '/>
+		<polygon fill = 'rgb(221, 103,  26)' points = '494.68,304.29 515.26,304.29 515.26,301.60 494.68,301.60 '/>
+		<polygon fill = 'rgb(222, 108,  27)' points = '494.68,301.61 515.26,301.61 515.26,298.93 494.68,298.93 '/>
+		<polygon fill = 'rgb(223, 112,  27)' points = '494.68,298.94 515.26,298.94 515.26,296.25 494.68,296.25 '/>
+		<polygon fill = 'rgb(224, 117,  27)' points = '494.68,296.26 515.26,296.26 515.26,293.58 494.68,293.58 '/>
+		<polygon fill = 'rgb(225, 121,  28)' points = '494.68,293.59 515.26,293.59 515.26,290.90 494.68,290.90 '/>
+		<polygon fill = 'rgb(226, 126,  28)' points = '494.68,290.91 515.26,290.91 515.26,288.23 494.68,288.23 '/>
+		<polygon fill = 'rgb(227, 130,  28)' points = '494.68,288.24 515.26,288.24 515.26,285.56 494.68,285.56 '/>
+		<polygon fill = 'rgb(228, 134,  29)' points = '494.68,285.57 515.26,285.57 515.26,282.88 494.68,282.88 '/>
+		<polygon fill = 'rgb(229, 139,  29)' points = '494.68,282.89 515.26,282.89 515.26,280.21 494.68,280.21 '/>
+		<polygon fill = 'rgb(230, 143,  29)' points = '494.68,280.22 515.26,280.22 515.26,277.53 494.68,277.53 '/>
+		<polygon fill = 'rgb(231, 148,  30)' points = '494.68,277.54 515.26,277.54 515.26,274.86 494.68,274.86 '/>
+		<polygon fill = 'rgb(232, 152,  30)' points = '494.68,274.87 515.26,274.87 515.26,272.18 494.68,272.18 '/>
+		<polygon fill = 'rgb(232, 156,  30)' points = '494.68,272.19 515.26,272.19 515.26,269.51 494.68,269.51 '/>
+		<polygon fill = 'rgb(233, 161,  31)' points = '494.68,269.52 515.26,269.52 515.26,266.84 494.68,266.84 '/>
+		<polygon fill = 'rgb(234, 165,  31)' points = '494.68,266.85 515.26,266.85 515.26,264.16 494.68,264.16 '/>
+		<polygon fill = 'rgb(235, 170,  31)' points = '494.68,264.17 515.26,264.17 515.26,261.49 494.68,261.49 '/>
+		<polygon fill = 'rgb(236, 174,  32)' points = '494.68,261.50 515.26,261.50 515.26,258.81 494.68,258.81 '/>
+		<polygon fill = 'rgb(235, 175,  34)' points = '494.68,258.82 515.26,258.82 515.26,256.14 494.68,256.14 '/>
+		<polygon fill = 'rgb(230, 169,  39)' points = '494.68,256.15 515.26,256.15 515.26,253.47 494.68,253.47 '/>
+		<polygon fill = 'rgb(225, 163,  44)' points = '494.68,253.48 515.26,253.48 515.26,250.79 494.68,250.79 '/>
+		<polygon fill = 'rgb(220, 157,  49)' points = '494.68,250.80 515.26,250.80 515.26,248.12 494.68,248.12 '/>
+		<polygon fill = 'rgb(214, 151,  54)' points = '494.68,248.13 515.26,248.13 515.26,245.44 494.68,245.44 '/>
+		<polygon fill = 'rgb(209, 144,  59)' points = '494.68,245.45 515.26,245.45 515.26,242.77 494.68,242.77 '/>
+		<polygon fill = 'rgb(204, 138,  65)' points = '494.68,242.78 515.26,242.78 515.26,240.09 494.68,240.09 '/>
+		<polygon fill = 'rgb(199, 132,  70)' points = '494.68,240.10 515.26,240.10 515.26,237.42 494.68,237.42 '/>
+		<polygon fill = 'rgb(194, 126,  75)' points = '494.68,237.43 515.26,237.43 515.26,234.75 494.68,234.75 '/>
+		<polygon fill = 'rgb(188, 120,  80)' points = '494.68,234.76 515.26,234.76 515.26,232.07 494.68,232.07 '/>
+		<polygon fill = 'rgb(183, 114,  85)' points = '494.68,232.08 515.26,232.08 515.26,229.40 494.68,229.40 '/>
+		<polygon fill = 'rgb(178, 108,  90)' points = '494.68,229.41 515.26,229.41 515.26,226.72 494.68,226.72 '/>
+		<polygon fill = 'rgb(173, 102,  95)' points = '494.68,226.73 515.26,226.73 515.26,224.05 494.68,224.05 '/>
+		<polygon fill = 'rgb(168,  96, 101)' points = '494.68,224.06 515.26,224.06 515.26,221.37 494.68,221.37 '/>
+		<polygon fill = 'rgb(162,  90, 106)' points = '494.68,221.38 515.26,221.38 515.26,218.70 494.68,218.70 '/>
+		<polygon fill = 'rgb(157,  83, 111)' points = '494.68,218.71 515.26,218.71 515.26,216.03 494.68,216.03 '/>
+		<polygon fill = 'rgb(152,  77, 116)' points = '494.68,216.04 515.26,216.04 515.26,213.35 494.68,213.35 '/>
+		<polygon fill = 'rgb(147,  71, 121)' points = '494.68,213.36 515.26,213.36 515.26,210.68 494.68,210.68 '/>
+		<polygon fill = 'rgb(142,  65, 126)' points = '494.68,210.69 515.26,210.69 515.26,208.00 494.68,208.00 '/>
+		<polygon fill = 'rgb(136,  59, 131)' points = '494.68,208.01 515.26,208.01 515.26,205.33 494.68,205.33 '/>
+		<polygon fill = 'rgb(131,  53, 137)' points = '494.68,205.34 515.26,205.34 515.26,202.65 494.68,202.65 '/>
+		<polygon fill = 'rgb(126,  47, 142)' points = '494.68,202.66 515.26,202.66 515.26,199.98 494.68,199.98 '/>
+		<polygon fill = 'rgb(126,  53, 137)' points = '494.68,199.99 515.26,199.99 515.26,197.31 494.68,197.31 '/>
+		<polygon fill = 'rgb(125,  59, 133)' points = '494.68,197.32 515.26,197.32 515.26,194.63 494.68,194.63 '/>
+		<polygon fill = 'rgb(125,  64, 129)' points = '494.68,194.64 515.26,194.64 515.26,191.96 494.68,191.96 '/>
+		<polygon fill = 'rgb(125,  70, 124)' points = '494.68,191.97 515.26,191.97 515.26,189.28 494.68,189.28 '/>
+		<polygon fill = 'rgb(124,  76, 120)' points = '494.68,189.29 515.26,189.29 515.26,186.61 494.68,186.61 '/>
+		<polygon fill = 'rgb(124,  82, 115)' points = '494.68,186.62 515.26,186.62 515.26,183.94 494.68,183.94 '/>
+		<polygon fill = 'rgb(124,  88, 111)' points = '494.68,183.95 515.26,183.95 515.26,181.26 494.68,181.26 '/>
+		<polygon fill = 'rgb(123,  94, 107)' points = '494.68,181.27 515.26,181.27 515.26,178.59 494.68,178.59 '/>
+		<polygon fill = 'rgb(123, 100, 102)' points = '494.68,178.60 515.26,178.60 515.26,175.91 494.68,175.91 '/>
+		<polygon fill = 'rgb(123, 105,  98)' points = '494.68,175.92 515.26,175.92 515.26,173.24 494.68,173.24 '/>
+		<polygon fill = 'rgb(122, 111,  93)' points = '494.68,173.25 515.26,173.25 515.26,170.56 494.68,170.56 '/>
+		<polygon fill = 'rgb(122, 117,  89)' points = '494.68,170.57 515.26,170.57 515.26,167.89 494.68,167.89 '/>
+		<polygon fill = 'rgb(122, 123,  85)' points = '494.68,167.90 515.26,167.90 515.26,165.22 494.68,165.22 '/>
+		<polygon fill = 'rgb(121, 129,  80)' points = '494.68,165.23 515.26,165.23 515.26,162.54 494.68,162.54 '/>
+		<polygon fill = 'rgb(121, 135,  76)' points = '494.68,162.55 515.26,162.55 515.26,159.87 494.68,159.87 '/>
+		<polygon fill = 'rgb(121, 141,  71)' points = '494.68,159.88 515.26,159.88 515.26,157.19 494.68,157.19 '/>
+		<polygon fill = 'rgb(120, 146,  67)' points = '494.68,157.20 515.26,157.20 515.26,154.52 494.68,154.52 '/>
+		<polygon fill = 'rgb(120, 152,  63)' points = '494.68,154.53 515.26,154.53 515.26,151.84 494.68,151.84 '/>
+		<polygon fill = 'rgb(120, 158,  58)' points = '494.68,151.85 515.26,151.85 515.26,149.17 494.68,149.17 '/>
+		<polygon fill = 'rgb(119, 164,  54)' points = '494.68,149.18 515.26,149.18 515.26,146.50 494.68,146.50 '/>
+		<polygon fill = 'rgb(119, 170,  49)' points = '494.68,146.51 515.26,146.51 515.26,143.82 494.68,143.82 '/>
+		<polygon fill = 'rgb(118, 172,  54)' points = '494.68,143.83 515.26,143.83 515.26,141.15 494.68,141.15 '/>
+		<polygon fill = 'rgb(116, 173,  63)' points = '494.68,141.16 515.26,141.16 515.26,138.47 494.68,138.47 '/>
+		<polygon fill = 'rgb(114, 174,  72)' points = '494.68,138.48 515.26,138.48 515.26,135.80 494.68,135.80 '/>
+		<polygon fill = 'rgb(112, 175,  81)' points = '494.68,135.81 515.26,135.81 515.26,133.13 494.68,133.13 '/>
+		<polygon fill = 'rgb(110, 176,  89)' points = '494.68,133.14 515.26,133.14 515.26,130.45 494.68,130.45 '/>
+		<polygon fill = 'rgb(108, 177,  98)' points = '494.68,130.46 515.26,130.46 515.26,127.78 494.68,127.78 '/>
+		<polygon fill = 'rgb(106, 178, 107)' points = '494.68,127.79 515.26,127.79 515.26,125.10 494.68,125.10 '/>
+		<polygon fill = 'rgb(104, 178, 116)' points = '494.68,125.11 515.26,125.11 515.26,122.43 494.68,122.43 '/>
+		<polygon fill = 'rgb(102, 179, 125)' points = '494.68,122.44 515.26,122.44 515.26,119.75 494.68,119.75 '/>
+		<polygon fill = 'rgb(100, 180, 134)' points = '494.68,119.76 515.26,119.76 515.26,117.08 494.68,117.08 '/>
+		<polygon fill = 'rgb( 98, 181, 143)' points = '494.68,117.09 515.26,117.09 515.26,114.41 494.68,114.41 '/>
+		<polygon fill = 'rgb( 96, 182, 152)' points = '494.68,114.42 515.26,114.42 515.26,111.73 494.68,111.73 '/>
+		<polygon fill = 'rgb( 94, 183, 161)' points = '494.68,111.74 515.26,111.74 515.26,109.06 494.68,109.06 '/>
+		<polygon fill = 'rgb( 92, 183, 170)' points = '494.68,109.07 515.26,109.07 515.26,106.38 494.68,106.38 '/>
+		<polygon fill = 'rgb( 90, 184, 179)' points = '494.68,106.39 515.26,106.39 515.26,103.71 494.68,103.71 '/>
+		<polygon fill = 'rgb( 88, 185, 187)' points = '494.68,103.72 515.26,103.72 515.26,101.03 494.68,101.03 '/>
+		<polygon fill = 'rgb( 86, 186, 196)' points = '494.68,101.04 515.26,101.04 515.26,98.36 494.68,98.36 '/>
+		<polygon fill = 'rgb( 84, 187, 205)' points = '494.68,98.37 515.26,98.37 515.26,95.69 494.68,95.69 '/>
+		<polygon fill = 'rgb( 82, 188, 214)' points = '494.68,95.70 515.26,95.70 515.26,93.01 494.68,93.01 '/>
+		<polygon fill = 'rgb( 80, 189, 223)' points = '494.68,93.02 515.26,93.02 515.26,90.34 494.68,90.34 '/>
+		<polygon fill = 'rgb( 78, 189, 232)' points = '494.68,90.35 515.26,90.35 515.26,87.66 494.68,87.66 '/>
+		<polygon fill = 'rgb( 78, 187, 235)' points = '494.68,87.67 515.26,87.67 515.26,84.99 494.68,84.99 '/>
+		<polygon fill = 'rgb( 82, 179, 226)' points = '494.68,85.00 515.26,85.00 515.26,82.32 494.68,82.32 '/>
+		<polygon fill = 'rgb( 86, 171, 217)' points = '494.68,82.33 515.26,82.33 515.26,79.64 494.68,79.64 '/>
+		<polygon fill = 'rgb( 90, 163, 208)' points = '494.68,79.65 515.26,79.65 515.26,76.97 494.68,76.97 '/>
+		<polygon fill = 'rgb( 94, 155, 199)' points = '494.68,76.98 515.26,76.98 515.26,74.29 494.68,74.29 '/>
+		<polygon fill = 'rgb( 98, 147, 190)' points = '494.68,74.30 515.26,74.30 515.26,71.62 494.68,71.62 '/>
+		<polygon fill = 'rgb(102, 139, 181)' points = '494.68,71.63 515.26,71.63 515.26,68.94 494.68,68.94 '/>
+		<polygon fill = 'rgb(106, 132, 172)' points = '494.68,68.95 515.26,68.95 515.26,66.27 494.68,66.27 '/>
+		<polygon fill = 'rgb(110, 124, 163)' points = '494.68,66.28 515.26,66.28 515.26,63.60 494.68,63.60 '/>
+		<polygon fill = 'rgb(114, 116, 154)' points = '494.68,63.61 515.26,63.61 515.26,60.92 494.68,60.92 '/>
+		<polygon fill = 'rgb(118, 108, 145)' points = '494.68,60.93 515.26,60.93 515.26,58.25 494.68,58.25 '/>
+		<polygon fill = 'rgb(122, 100, 136)' points = '494.68,58.26 515.26,58.26 515.26,55.57 494.68,55.57 '/>
+		<polygon fill = 'rgb(126,  92, 127)' points = '494.68,55.58 515.26,55.58 515.26,52.90 494.68,52.90 '/>
+		<polygon fill = 'rgb(130,  84, 119)' points = '494.68,52.91 515.26,52.91 515.26,50.22 494.68,50.22 '/>
+		<polygon fill = 'rgb(134,  76, 110)' points = '494.68,50.23 515.26,50.23 515.26,47.55 494.68,47.55 '/>
+		<polygon fill = 'rgb(138,  68, 101)' points = '494.68,47.56 515.26,47.56 515.26,44.88 494.68,44.88 '/>
+		<polygon fill = 'rgb(142,  60,  92)' points = '494.68,44.89 515.26,44.89 515.26,42.20 494.68,42.20 '/>
+		<polygon fill = 'rgb(146,  52,  83)' points = '494.68,42.21 515.26,42.21 515.26,39.53 494.68,39.53 '/>
+		<polygon fill = 'rgb(150,  44,  74)' points = '494.68,39.54 515.26,39.54 515.26,36.85 494.68,36.85 '/>
+		<polygon fill = 'rgb(154,  36,  65)' points = '494.68,36.86 515.26,36.86 515.26,34.18 494.68,34.18 '/>
+		<polygon fill = 'rgb(158,  28,  56)' points = '494.68,34.19 515.26,34.19 515.26,31.51 494.68,31.51 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="rgb(158,  28,  56)" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M494.68,373.81 L515.26,373.81 L515.26,31.51 L494.68,31.51 L494.68,373.81 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,373.81 L509.64,373.81  '/>	<g transform="translate(522.26,377.06)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,339.58 L509.64,339.58  '/>	<g transform="translate(522.26,342.83)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >20</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,305.35 L509.64,305.35  '/>	<g transform="translate(522.26,308.60)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >40</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,271.12 L509.64,271.12  '/>	<g transform="translate(522.26,274.37)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >60</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,236.89 L509.64,236.89  '/>	<g transform="translate(522.26,240.14)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >80</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,202.66 L509.64,202.66  '/>	<g transform="translate(522.26,205.91)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >100</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,168.43 L509.64,168.43  '/>	<g transform="translate(522.26,171.68)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >120</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,134.20 L509.64,134.20  '/>	<g transform="translate(522.26,137.45)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >140</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,99.97 L509.64,99.97  '/>	<g transform="translate(522.26,103.22)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >160</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,65.74 L509.64,65.74  '/>	<g transform="translate(522.26,68.99)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >180</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)'  d='M515.26,31.51 L509.64,31.51  '/>	<g transform="translate(522.26,34.76)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="start">
+		<text><tspan font-family="Helvetica" >200</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(278.59,11.09)" stroke="none" fill="rgb(0,0,0)" font-family="Helvetica" font-size="11.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica"  font-weight="bold" >Shakespeare's sonnets</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

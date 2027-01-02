@@ -1,0 +1,574 @@
+/* Links and buttons use the blue of the icon, which is brighter in the dark mode */
+:root {
+  --md-primary-fg-color: #0072bd;
+  --md-primary-fg-color--light: #3d9fe6;
+  --md-primary-fg-color--dark: #00598f;
+  --md-text-font: "Archivo";
+  --md-code-font: "Red Hat Mono";
+}
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: #0072bd;
+  --md-accent-fg-color: #00598f;
+  --md-accent-fg-color--transparent: #0072bd1a;
+  --md-typeset-color: #16203a;
+  --brand-ink: #16203a;
+  --brand-line: #d5dfea;
+  --brand-line--light: #edf2f7;
+  --brand-plusplus: url(../img/plusplus.svg);
+}
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #3d9fe6;
+  --md-accent-fg-color: #7cc0f2;
+  --md-accent-fg-color--transparent: #3d9fe61a;
+  --color-background: 18 21 29;
+  --md-default-bg-color: #12151d;
+  --md-code-bg-color: #1b1f2a;
+  --brand-ink: #eceff5;
+  --brand-line: #2a3040;
+  --brand-line--light: #1b1f2a;
+  --brand-plusplus: url(../img/plusplus-dark.svg);
+}
+
+/* Only the name and the page titles use the wide and heavy letters */
+.md-header__topic:first-child,
+.md-typeset h1 {
+  font-stretch: 125%;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+.md-header__topic:first-child,
+.md-typeset :is(h1, h2) {
+  color: var(--brand-ink);
+}
+.md-typeset h2 {
+  font-weight: 700;
+}
+.md-typeset h3 {
+  font-weight: 700;
+}
+
+/* The plots are transparent and their text is dark, so they need a light background */
+[data-md-color-scheme="slate"] .md-typeset img[src*="examples/"],
+[data-md-color-scheme="slate"] .md-typeset img[src*="img/"]:not([src$="#only-dark"]) {
+  background-color: #fff;
+  border-radius: 0.2rem;
+  filter: brightness(0.8);
+}
+
+/* The header shows every logo unless this rule is more specific than the one of the theme */
+[data-md-color-scheme="default"] .md-logo img[src$="#only-dark"],
+[data-md-color-scheme="slate"] .md-logo img[src$="#only-light"] {
+  display: none;
+}
+
+/* Graph paper: the banner of the home page, the titles of the guides and the footer */
+.md-typeset .home-intro::before,
+.md-content__inner:not(:has(.home-intro)) > h1,
+.md-footer {
+  background-color: var(--md-default-bg-color);
+  background-image:
+    linear-gradient(var(--brand-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--brand-line) 1px, transparent 1px),
+    linear-gradient(var(--brand-line--light) 1px, transparent 1px),
+    linear-gradient(90deg, var(--brand-line--light) 1px, transparent 1px);
+  background-size: 5rem 5rem, 5rem 5rem, 1rem 1rem, 1rem 1rem;
+}
+.md-typeset .home-intro::before,
+.md-footer {
+  background-position: 50% 0;
+}
+.md-content__inner:not(:has(.home-intro)) > h1 {
+  margin-bottom: 1.4rem;
+  padding: 1.4rem 1rem;
+  border: 1px solid var(--brand-line);
+}
+.md-footer {
+  border-top: 1px solid var(--brand-line);
+}
+.md-footer__inner,
+.md-footer-meta {
+  background: none;
+}
+
+/* Buttons */
+.md-typeset .md-button {
+  border: 0.1rem solid var(--md-typeset-a-color);
+  border-radius: 0.2rem;
+  color: var(--md-typeset-a-color);
+  background-color: var(--md-default-bg-color);
+}
+.md-typeset .md-button--primary {
+  color: var(--md-default-bg-color);
+  background-color: var(--md-typeset-a-color);
+}
+.md-typeset .md-button:is(:hover, :focus) {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-default-bg-color);
+  background-color: var(--md-accent-fg-color);
+}
+
+/* Home page */
+.md-container {
+  overflow-x: clip;
+}
+.md-typeset .home-intro {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 2.4rem;
+  padding: 0 0 1.8rem;
+}
+/* From one side of the window to the other */
+.md-typeset .home-intro::before {
+  position: absolute;
+  z-index: -1;
+  inset: -2.6rem calc(50% - 50vw) 0;
+  content: "";
+  border-bottom: 1px solid var(--brand-line);
+}
+.md-typeset .home-intro h1 {
+  flex: 1 0 100%;
+  margin: 0 0 0 -0.045em;
+  font-size: min(14.4vw, 9.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+/* The text stays in the page for search and screen readers */
+.md-typeset .home-intro .plusplus {
+  display: inline-block;
+  width: 1.3em;
+  height: 1em;
+  margin-left: -0.02em;
+  overflow: hidden;
+  vertical-align: -0.12em;
+  color: transparent;
+  background: var(--brand-plusplus) center / contain no-repeat;
+}
+.md-typeset .home-intro > p {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  color: var(--brand-ink);
+}
+.md-typeset .home-buttons p {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+}
+.md-typeset .home-intro .headerlink {
+  display: none;
+}
+
+/* An example: the code and its plot side by side */
+.md-typeset .home-example {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.md-typeset .home-example > * {
+  min-width: 0;
+  margin: 0;
+}
+.md-typeset .home-example img {
+  display: block;
+  max-height: 21rem;
+  margin: 0 auto;
+}
+.md-typeset .home-example .linenos {
+  display: none;
+}
+@media screen and (min-width: 60em) {
+  .md-typeset .home-example {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    min-height: 22rem;
+  }
+}
+
+/* A pale contour behind the reasons, and solid cards so that their text is easy to read */
+.md-typeset .home-why {
+  position: relative;
+  isolation: isolate;
+  margin: 1.6rem 0;
+  padding: 1.6rem 0;
+}
+.md-typeset .home-why::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  content: "";
+  background: url(../img/contour.svg) center / cover;
+  opacity: 0.17;
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+.md-typeset .home-why > h2 {
+  margin-top: 0;
+}
+.md-typeset .home-why .home-cards > ul > li {
+  background-color: var(--md-default-bg-color);
+}
+
+/* Two cards per row */
+.md-typeset .home-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+/* Pictures of the plot types */
+.md-typeset .home-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.md-typeset .home-plots p {
+  margin: 0;
+}
+.md-typeset .home-plots a {
+  display: block;
+  padding: 0.5rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  color: inherit;
+  text-align: center;
+}
+.md-typeset .home-plots a:is(:hover, :focus-visible) {
+  border-color: var(--md-accent-fg-color);
+}
+.md-typeset .home-plots img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+@media screen and (min-width: 45em) {
+  .md-typeset .home-plots {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* A picture alone in its paragraph, and a diagram, are centered. Cards of pictures and tables are not paragraphs. */
+.md-typeset p > img:only-child,
+.md-typeset p > a:only-child > img:only-child {
+  display: block;
+  margin-inline: auto;
+}
+.md-typeset .mermaid {
+  display: flex;
+  justify-content: center;
+}
+
+/* Pictures of the gallery */
+.md-typeset .gallery > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 1.2rem 0.8rem;
+  margin: 0;
+  list-style: none;
+}
+.md-typeset .gallery > ul > li {
+  margin: 0;
+}
+.md-typeset .gallery a {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* The color is enough to show these links, because they are not inside a sentence */
+.md-typeset .gallery a,
+.md-typeset h2 > a:not(.headerlink) {
+  text-decoration: none;
+}
+.md-typeset .gallery a:is(:hover, :focus-visible),
+.md-typeset h2 > a:not(.headerlink):is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+.md-typeset .gallery a:is(:hover, :focus-visible) img {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 2px;
+}
+.md-typeset .gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.4rem;
+  object-fit: contain;
+}
+
+/* The notes of a release are the HTML of GitHub. Long words, code and tables stay inside the page. */
+.md-typeset .release {
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .release pre,
+.md-typeset .release markdown-accessiblity-table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.md-typeset .release table {
+  overflow-wrap: normal;
+}
+
+/* The boxes with the design rationale of a decision, in the orange of the second plus */
+:root {
+  --md-admonition-icon--design: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 19.88V22l-1.8-1.17-4.79-9c.66-.21 1.26-.55 1.78-1zM15 7a3 3 0 0 1-3 3h-.44L5.8 20.83 4 22v-2.12L9.79 9c-1.1-1.23-1-3.13.24-4.24C10.57 4.28 11.27 4 12 4V2a1 1 0 0 1 1 1v1.18c1.2.42 2 1.55 2 2.82m-2 0a1 1 0 0 0-1-1 1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1"/></svg>');
+  --brand-design: #d95319;
+}
+[data-md-color-scheme="slate"] {
+  --brand-design: #f0703a;
+}
+.md-typeset details.design {
+  border: 0.05rem solid var(--brand-design);
+  background-color: color-mix(in srgb, var(--brand-design) 7%, var(--md-default-bg-color));
+}
+.md-typeset details.design:focus-within {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--brand-design) 15%, transparent);
+}
+.md-typeset details.design > summary {
+  background-color: transparent;
+}
+.md-typeset details.design > summary::before {
+  background-color: var(--brand-design);
+  mask-image: var(--md-admonition-icon--design);
+}
+.md-typeset details.design > summary::after {
+  color: var(--brand-design);
+}
+
+/* Long lines of code wrap. The number and a deeper indent tell a new line from a wrapped one. */
+.md-typeset pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* The theme puts the lines in a grid, which is as wide as the longest line */
+.md-typeset pre > code.md-code__content {
+  grid-template-columns: minmax(0, 1fr);
+}
+.md-typeset .highlight code > [id^="__span-"] {
+  display: block;
+  padding-left: 7ch;
+  text-indent: -7ch;
+}
+/* The number is out of the flow, so the line cannot break between it and a long first word */
+.md-typeset .highlight code > [id^="__span-"]:has(> [data-linenos]) {
+  position: relative;
+  text-indent: -2ch;
+}
+.md-typeset .highlight [data-linenos]::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  float: none;
+  box-sizing: border-box;
+  width: 5ch;
+  margin: 0;
+  padding: 0 1.5ch 0 0;
+  text-align: right;
+  text-indent: 0;
+  box-shadow: none;
+}
+/* Declarations of the API reference have no numbers. Only some browsers can indent their wrapped lines. */
+@supports (text-indent: 8ch hanging each-line) {
+  .md-typeset pre.highlight > code {
+    text-indent: 8ch hanging each-line;
+  }
+}
+/* Drawings made of text keep their lines. The code of the home page has no numbers, so it does not wrap either. */
+.md-typeset .home-example .highlight code > [id^="__span-"] {
+  padding-left: 0;
+  text-indent: 0;
+}
+.md-typeset .home-example pre > code,
+.md-typeset .language-text pre > code {
+  grid-template-columns: none;
+  overflow-wrap: normal;
+  white-space: pre;
+}
+/* Or the copy button of the theme adds an empty line after each line */
+.md-typeset .highlight code[data-md-copying] > [id^="__span-"] {
+  display: contents;
+}
+
+/* The content of a tab has a border, so it does not look like part of the text around it */
+.md-typeset .tabbed-set > .tabbed-labels {
+  box-shadow: 0 -0.05rem var(--brand-line) inset;
+}
+.md-typeset .tabbed-set > .tabbed-content {
+  border: 0.05rem solid var(--brand-line);
+  border-top: 0;
+}
+.md-typeset .tabbed-block {
+  padding: 0 0.8rem;
+}
+/* A tab with only code or only a picture has no space around it, or it looks like a box in a box */
+.md-typeset .tabbed-block:has(> .highlight:only-child),
+.md-typeset .tabbed-block:has(> p:only-child > img:only-child),
+.md-typeset .tabbed-block:has(> p:only-child > a:only-child > img:only-child) {
+  padding: 0;
+}
+.md-typeset .tabbed-block > .highlight:only-child,
+.md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) {
+  margin: 0;
+}
+.md-typeset .tabbed-block > .highlight:only-child > pre > code,
+.md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) img {
+  display: block;
+  margin-inline: auto;
+  border-radius: 0;
+}
+/* Code at the start of a tab with more text keeps some space from the line of the labels */
+.md-typeset .tabbed-block > .highlight:first-child:not(:only-child) > pre {
+  margin-top: 0.8rem;
+}
+.md-typeset .tabbed-block > .highlight:first-child:not(:only-child) > pre > code {
+  border-radius: 0.4rem;
+}
+/* In the dark mode, the light background of a picture fills its tab, for the same reason */
+[data-md-color-scheme="slate"] .md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) {
+  background-color: #fff;
+  filter: brightness(0.8);
+}
+[data-md-color-scheme="slate"] .md-typeset .tabbed-block > p:only-child:has(> img:only-child, > a:only-child > img:only-child) img {
+  background: none;
+  filter: none;
+}
+
+/* The contributors, whose table wraps to the width of the page */
+.md-typeset .contributors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 0.4rem;
+}
+.md-typeset .contributors .md-typeset__scrollwrap,
+.md-typeset .contributors .md-typeset__table,
+.md-typeset .contributors table:not([class]),
+.md-typeset .contributors tbody,
+.md-typeset .contributors tr {
+  display: contents;
+}
+.md-typeset .contributors table:not([class]) td {
+  display: block;
+  width: 7rem;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.md-typeset .contributors img {
+  border-radius: 50%;
+}
+/* Only the pictures */
+.md-typeset .contributors--short {
+  gap: 0.4rem;
+}
+.md-typeset .contributors--short table:not([class]) td {
+  width: 2.4rem;
+}
+.md-typeset .contributors--short :is(br, sub) {
+  display: none;
+}
+/* Next Steps: the end of a page. A sheet of contour lines with one solid card for each case. */
+.md-typeset .next-steps {
+  position: relative;
+  isolation: isolate;
+  margin: 3.2rem 0 1rem;
+  padding: 0 0.8rem 0.8rem;
+  border-top: 1px solid var(--brand-line);
+}
+.md-typeset .next-steps::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: url(../img/contour.svg) center / cover;
+  opacity: 0.1;
+}
+.md-typeset .next-steps > h2 {
+  margin: 1rem 0 0;
+}
+.md-typeset .next-steps .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin: 0.8rem 0 0;
+}
+.md-typeset .next-steps .grid.cards > ul > li {
+  position: relative;
+  padding: 0.8rem 0.8rem 0.8rem 2.6rem;
+  border: 1px solid var(--brand-line);
+  border-radius: 0.2rem;
+  background-color: var(--md-default-bg-color);
+  box-shadow: none;
+}
+.md-typeset .next-steps .grid.cards > ul > li:is(:hover, :focus-within) {
+  border-color: var(--md-typeset-a-color);
+}
+.md-typeset .next-steps li > p {
+  margin: 0;
+}
+.md-typeset .next-steps li > p + p {
+  margin-top: 0.3rem;
+}
+.md-typeset .next-steps li .twemoji {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--md-typeset-a-color);
+}
+.md-typeset .next-steps li .twemoji svg {
+  width: 100%;
+  height: 100%;
+}
+.md-typeset .next-steps a:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 2px;
+}
+/* A guide page has two cards per row at most, so a last card alone takes the whole row */
+.md-typeset:not(:has(.home-intro)) .next-steps .grid.cards > ul > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.md-typeset .next-steps:not(:has(> h2)) {
+  margin-top: 1.6rem;
+}
+/* The home page has no sidebar, so there the sheet spans the window, as its other bands do */
+.md-typeset:has(.home-intro) .next-steps {
+  padding: 1rem 0 0.8rem;
+  border: 0;
+}
+.md-typeset:has(.home-intro) .next-steps::before {
+  inset: 0 calc(50% - 50vw);
+}
+.md-typeset:has(.home-intro) .next-steps::after {
+  position: absolute;
+  inset: 0 calc(50% - 50vw) auto;
+  height: 1px;
+  content: "";
+  background-color: var(--brand-line);
+}
+/* The boxes that name the check of an invariant, in the blue of the first plus */
+:root {
+  --md-admonition-icon--guard: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg>');
+  --brand-guard: #0072bd;
+}
+[data-md-color-scheme="slate"] {
+  --brand-guard: #3d9fe6;
+}
+.md-typeset .admonition.guard {
+  border: 0.05rem solid var(--brand-guard);
+  background-color: color-mix(in srgb, var(--brand-guard) 7%, var(--md-default-bg-color));
+}
+.md-typeset .admonition.guard:focus-within {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--brand-guard) 15%, transparent);
+}
+.md-typeset .admonition.guard > .admonition-title {
+  color: var(--brand-guard);
+  background-color: transparent;
+}
+.md-typeset .admonition.guard > .admonition-title::before {
+  background-color: var(--brand-guard);
+  mask-image: var(--md-admonition-icon--guard);
+}

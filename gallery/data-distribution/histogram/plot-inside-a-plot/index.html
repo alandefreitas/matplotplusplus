@@ -1,0 +1,3421 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The C++ graphics library for data visualization">
+      
+      
+      
+        <link rel="canonical" href="https://alandefreitas.github.io/matplotplusplus/gallery/data-distribution/histogram/plot-inside-a-plot/">
+      
+      
+      
+      
+        <link rel="prev" href="../bootstrap-samples/">
+      
+      
+        <link rel="next" href="../../boxplot/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../img/favicon.svg">
+      <meta name="generator" content="zensical-0.1.9">
+    
+    
+      
+        <title>Plot inside a plot - Matplot++</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100,400..700&amp;family=Red+Hat+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap">
+
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  <!-- Versions and their hashes: https://www.goatcounter.com/help/countjs-versions -->
+<script data-goatcounter="https://matplotplusplus.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Plot inside a plot - Matplot++">
+  <meta property="og:description" content="The C++ graphics library for data visualization">
+  <meta property="og:image" content="https://alandefreitas.github.io/matplotplusplus/img/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Matplot++" class="md-header__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Matplot++
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plot inside a plot
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../" class="md-tabs__link">
+          
+  
+  Gallery
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../user/getting-started/" class="md-tabs__link">
+          
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../contributor/getting-started/contribution-steps/" class="md-tabs__link">
+          
+  
+  Contributor Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../../reference/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Matplot++" class="md-nav__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    Matplot++
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gallery
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Gallery
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../line-plots/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Line Plots
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Distribution
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Data Distribution
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Histogram
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_2" id="__nav_2_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Histogram
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automatic-bins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automatic bins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binning-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binning algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Normalization
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../number-of-bins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Number of bins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changing-the-number-of-bins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changing the number of bins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bin-edges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bin edges
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../categories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Categories
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Probability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../two-histograms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two histograms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../colors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Colors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../density-function/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Density function
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../updating-the-bins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Updating the bins
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bootstrap-samples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bootstrap samples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plot inside a plot
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../boxplot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Boxplot
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../scatter-plot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scatter Plot
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../scatter-plot-3d/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scatter Plot 3D
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../binned-scatter-plots/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binned Scatter Plots
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../plot-matrix/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plot Matrix
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../parallel-coordinates/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parallel Coordinates
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../pie-chart/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pie Chart
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../heatmap/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Heatmap
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../word-cloud/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word Cloud
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../discrete-data/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Discrete Data
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../geography/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Geography
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../polar-plots/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polar Plots
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../contour-plots/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contour Plots
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../vector-fields/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vector Fields
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../surfaces/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Surfaces
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../graphs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Graphs
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../images/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Images
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../annotations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Annotations
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../appearance/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../exporting/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exporting
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../../../user/getting-started/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../../../contributor/getting-started/contribution-steps/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributor Guide
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../../../reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Gallery
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Data Distribution
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Histogram
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="plot-inside-a-plot">Plot inside a plot<a class="headerlink" href="#plot-inside-a-plot" title="Permanent link">&para;</a></h1>
+<p>Create a second, smaller <a href="../../../../reference/matplot/axes_type/"><code>axes</code></a> over the first one to put an inset histogram inside the figure. Call <a href="../../../../reference/matplot/axes/"><code>axes(ax)</code></a> to choose where to draw.</p>
+<p><img alt="Plot inside a plot" src="../../../../user/examples/data_distribution/histogram/histogram_15.svg" /></p>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/data_distribution/histogram/histogram_15.cpp</span><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos="  1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos="  2 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-0-3"><span class="linenos" data-linenos="  3 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+</span><span id="__span-0-4"><span class="linenos" data-linenos="  4 "></span>
+</span><span id="__span-0-5"><span class="linenos" data-linenos="  5 "></span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">n_stars</span><span class="p">();</span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos="  6 "></span>
+</span><span id="__span-0-7"><span class="linenos" data-linenos="  7 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-8"><span class="linenos" data-linenos="  8 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-0-9"><span class="linenos" data-linenos="  9 "></span>
+</span><span id="__span-0-10"><span class="linenos" data-linenos=" 10 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">ax_1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">axes</span><span class="p">();</span>
+</span><span id="__span-0-11"><span class="linenos" data-linenos=" 11 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">ax_2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">axes</span><span class="p">({</span><span class="mf">0.4f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.45f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.45f</span><span class="p">});</span>
+</span><span id="__span-0-12"><span class="linenos" data-linenos=" 12 "></span>
+</span><span id="__span-0-13"><span class="linenos" data-linenos=" 13 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">stars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n_stars</span><span class="p">();</span>
+</span><span id="__span-0-14"><span class="linenos" data-linenos=" 14 "></span>
+</span><span id="__span-0-15"><span class="linenos" data-linenos=" 15 "></span><span class="w">    </span><span class="n">axes</span><span class="p">(</span><span class="n">ax_1</span><span class="p">);</span>
+</span><span id="__span-0-16"><span class="linenos" data-linenos=" 16 "></span><span class="w">    </span><span class="n">hist</span><span class="p">(</span><span class="n">stars</span><span class="p">);</span>
+</span><span id="__span-0-17"><span class="linenos" data-linenos=" 17 "></span><span class="w">    </span><span class="n">xlabel</span><span class="p">(</span><span class="s">"Stars"</span><span class="p">);</span>
+</span><span id="__span-0-18"><span class="linenos" data-linenos=" 18 "></span><span class="w">    </span><span class="n">ylabel</span><span class="p">(</span><span class="s">"Repositories"</span><span class="p">);</span>
+</span><span id="__span-0-19"><span class="linenos" data-linenos=" 19 "></span><span class="w">    </span><span class="n">title</span><span class="p">(</span><span class="n">num2str</span><span class="p">(</span><span class="n">stars</span><span class="p">.</span><span class="n">size</span><span class="p">())</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" Most Popular C++ Repositories"</span><span class="p">);</span>
+</span><span id="__span-0-20"><span class="linenos" data-linenos=" 20 "></span>
+</span><span id="__span-0-21"><span class="linenos" data-linenos=" 21 "></span><span class="w">    </span><span class="n">axes</span><span class="p">(</span><span class="n">ax_2</span><span class="p">);</span>
+</span><span id="__span-0-22"><span class="linenos" data-linenos=" 22 "></span><span class="w">    </span><span class="n">title</span><span class="p">(</span><span class="n">num2str</span><span class="p">(</span><span class="kt">size_t</span><span class="p">(</span><span class="n">stars</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="p">))</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" to "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">num2str</span><span class="p">(</span><span class="n">stars</span><span class="p">.</span><span class="n">size</span><span class="p">())</span><span class="w"> </span><span class="o">+</span>
+</span><span id="__span-0-23"><span class="linenos" data-linenos=" 23 "></span><span class="w">          </span><span class="s">" Most Popular C++ Repositories"</span><span class="p">);</span>
+</span><span id="__span-0-24"><span class="linenos" data-linenos=" 24 "></span><span class="w">    </span><span class="n">stars</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">stars</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">stars</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">stars</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.1</span><span class="p">));</span>
+</span><span id="__span-0-25"><span class="linenos" data-linenos=" 25 "></span><span class="w">    </span><span class="n">hist</span><span class="p">(</span><span class="n">stars</span><span class="p">);</span>
+</span><span id="__span-0-26"><span class="linenos" data-linenos=" 26 "></span>
+</span><span id="__span-0-27"><span class="linenos" data-linenos=" 27 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-0-28"><span class="linenos" data-linenos=" 28 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-0-29"><span class="linenos" data-linenos=" 29 "></span><span class="p">}</span>
+</span><span id="__span-0-30"><span class="linenos" data-linenos=" 30 "></span>
+</span><span id="__span-0-31"><span class="linenos" data-linenos=" 31 "></span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">n_stars</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-32"><span class="linenos" data-linenos=" 32 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">{</span>
+</span><span id="__span-0-33"><span class="linenos" data-linenos=" 33 "></span><span class="w">        </span><span class="mi">148679</span><span class="p">,</span><span class="w"> </span><span class="mi">85962</span><span class="p">,</span><span class="w"> </span><span class="mi">68056</span><span class="p">,</span><span class="w"> </span><span class="mi">53565</span><span class="p">,</span><span class="w"> </span><span class="mi">48484</span><span class="p">,</span><span class="w"> </span><span class="mi">45219</span><span class="p">,</span><span class="w"> </span><span class="mi">43848</span><span class="p">,</span><span class="w"> </span><span class="mi">42440</span><span class="p">,</span><span class="w"> </span><span class="mi">37433</span><span class="p">,</span><span class="w"> </span><span class="mi">35587</span><span class="p">,</span>
+</span><span id="__span-0-34"><span class="linenos" data-linenos=" 34 "></span><span class="w">        </span><span class="mi">33400</span><span class="p">,</span><span class="w">  </span><span class="mi">30872</span><span class="p">,</span><span class="w"> </span><span class="mi">27882</span><span class="p">,</span><span class="w"> </span><span class="mi">27641</span><span class="p">,</span><span class="w"> </span><span class="mi">24055</span><span class="p">,</span><span class="w"> </span><span class="mi">21753</span><span class="p">,</span><span class="w"> </span><span class="mi">21510</span><span class="p">,</span><span class="w"> </span><span class="mi">20971</span><span class="p">,</span><span class="w"> </span><span class="mi">20384</span><span class="p">,</span><span class="w"> </span><span class="mi">20216</span><span class="p">,</span>
+</span><span id="__span-0-35"><span class="linenos" data-linenos=" 35 "></span><span class="w">        </span><span class="mi">19824</span><span class="p">,</span><span class="w">  </span><span class="mi">19637</span><span class="p">,</span><span class="w"> </span><span class="mi">18628</span><span class="p">,</span><span class="w"> </span><span class="mi">17791</span><span class="p">,</span><span class="w"> </span><span class="mi">17724</span><span class="p">,</span><span class="w"> </span><span class="mi">17202</span><span class="p">,</span><span class="w"> </span><span class="mi">17182</span><span class="p">,</span><span class="w"> </span><span class="mi">17058</span><span class="p">,</span><span class="w"> </span><span class="mi">16665</span><span class="p">,</span><span class="w"> </span><span class="mi">16660</span><span class="p">,</span>
+</span><span id="__span-0-36"><span class="linenos" data-linenos=" 36 "></span><span class="w">        </span><span class="mi">16067</span><span class="p">,</span><span class="w">  </span><span class="mi">16032</span><span class="p">,</span><span class="w"> </span><span class="mi">15632</span><span class="p">,</span><span class="w"> </span><span class="mi">15211</span><span class="p">,</span><span class="w"> </span><span class="mi">15088</span><span class="p">,</span><span class="w"> </span><span class="mi">14824</span><span class="p">,</span><span class="w"> </span><span class="mi">14822</span><span class="p">,</span><span class="w"> </span><span class="mi">14728</span><span class="p">,</span><span class="w"> </span><span class="mi">14674</span><span class="p">,</span><span class="w"> </span><span class="mi">14620</span><span class="p">,</span>
+</span><span id="__span-0-37"><span class="linenos" data-linenos=" 37 "></span><span class="w">        </span><span class="mi">14273</span><span class="p">,</span><span class="w">  </span><span class="mi">13844</span><span class="p">,</span><span class="w"> </span><span class="mi">13780</span><span class="p">,</span><span class="w"> </span><span class="mi">13724</span><span class="p">,</span><span class="w"> </span><span class="mi">13597</span><span class="p">,</span><span class="w"> </span><span class="mi">13150</span><span class="p">,</span><span class="w"> </span><span class="mi">13076</span><span class="p">,</span><span class="w"> </span><span class="mi">13014</span><span class="p">,</span><span class="w"> </span><span class="mi">12822</span><span class="p">,</span><span class="w"> </span><span class="mi">12649</span><span class="p">,</span>
+</span><span id="__span-0-38"><span class="linenos" data-linenos=" 38 "></span><span class="w">        </span><span class="mi">12428</span><span class="p">,</span><span class="w">  </span><span class="mi">12335</span><span class="p">,</span><span class="w"> </span><span class="mi">12242</span><span class="p">,</span><span class="w"> </span><span class="mi">12160</span><span class="p">,</span><span class="w"> </span><span class="mi">12110</span><span class="p">,</span><span class="w"> </span><span class="mi">11872</span><span class="p">,</span><span class="w"> </span><span class="mi">11864</span><span class="p">,</span><span class="w"> </span><span class="mi">11838</span><span class="p">,</span><span class="w"> </span><span class="mi">11787</span><span class="p">,</span><span class="w"> </span><span class="mi">11561</span><span class="p">,</span>
+</span><span id="__span-0-39"><span class="linenos" data-linenos=" 39 "></span><span class="w">        </span><span class="mi">11497</span><span class="p">,</span><span class="w">  </span><span class="mi">11260</span><span class="p">,</span><span class="w"> </span><span class="mi">11199</span><span class="p">,</span><span class="w"> </span><span class="mi">10993</span><span class="p">,</span><span class="w"> </span><span class="mi">10697</span><span class="p">,</span><span class="w"> </span><span class="mi">10585</span><span class="p">,</span><span class="w"> </span><span class="mi">10397</span><span class="p">,</span><span class="w"> </span><span class="mi">10311</span><span class="p">,</span><span class="w"> </span><span class="mi">10231</span><span class="p">,</span><span class="w"> </span><span class="mi">10180</span><span class="p">,</span>
+</span><span id="__span-0-40"><span class="linenos" data-linenos=" 40 "></span><span class="w">        </span><span class="mi">10085</span><span class="p">,</span><span class="w">  </span><span class="mi">10038</span><span class="p">,</span><span class="w"> </span><span class="mi">9877</span><span class="p">,</span><span class="w">  </span><span class="mi">9738</span><span class="p">,</span><span class="w">  </span><span class="mi">9690</span><span class="p">,</span><span class="w">  </span><span class="mi">9611</span><span class="p">,</span><span class="w">  </span><span class="mi">9466</span><span class="p">,</span><span class="w">  </span><span class="mi">9447</span><span class="p">,</span><span class="w">  </span><span class="mi">9434</span><span class="p">,</span><span class="w">  </span><span class="mi">9357</span><span class="p">,</span>
+</span><span id="__span-0-41"><span class="linenos" data-linenos=" 41 "></span><span class="w">        </span><span class="mi">9328</span><span class="p">,</span><span class="w">   </span><span class="mi">9290</span><span class="p">,</span><span class="w">  </span><span class="mi">9247</span><span class="p">,</span><span class="w">  </span><span class="mi">9141</span><span class="p">,</span><span class="w">  </span><span class="mi">8889</span><span class="p">,</span><span class="w">  </span><span class="mi">8868</span><span class="p">,</span><span class="w">  </span><span class="mi">8675</span><span class="p">,</span><span class="w">  </span><span class="mi">8656</span><span class="p">,</span><span class="w">  </span><span class="mi">8501</span><span class="p">,</span><span class="w">  </span><span class="mi">8474</span><span class="p">,</span>
+</span><span id="__span-0-42"><span class="linenos" data-linenos=" 42 "></span><span class="w">        </span><span class="mi">8371</span><span class="p">,</span><span class="w">   </span><span class="mi">8333</span><span class="p">,</span><span class="w">  </span><span class="mi">8327</span><span class="p">,</span><span class="w">  </span><span class="mi">8312</span><span class="p">,</span><span class="w">  </span><span class="mi">8250</span><span class="p">,</span><span class="w">  </span><span class="mi">8190</span><span class="p">,</span><span class="w">  </span><span class="mi">8188</span><span class="p">,</span><span class="w">  </span><span class="mi">8154</span><span class="p">,</span><span class="w">  </span><span class="mi">8033</span><span class="p">,</span><span class="w">  </span><span class="mi">7984</span><span class="p">,</span>
+</span><span id="__span-0-43"><span class="linenos" data-linenos=" 43 "></span><span class="w">        </span><span class="mi">8868</span><span class="p">,</span><span class="w">   </span><span class="mi">8703</span><span class="p">,</span><span class="w">  </span><span class="mi">8675</span><span class="p">,</span><span class="w">  </span><span class="mi">8656</span><span class="p">,</span><span class="w">  </span><span class="mi">8501</span><span class="p">,</span><span class="w">  </span><span class="mi">8474</span><span class="p">,</span><span class="w">  </span><span class="mi">8371</span><span class="p">,</span><span class="w">  </span><span class="mi">8364</span><span class="p">,</span><span class="w">  </span><span class="mi">8333</span><span class="p">,</span><span class="w">  </span><span class="mi">8327</span><span class="p">,</span>
+</span><span id="__span-0-44"><span class="linenos" data-linenos=" 44 "></span><span class="w">        </span><span class="mi">8312</span><span class="p">,</span><span class="w">   </span><span class="mi">8250</span><span class="p">,</span><span class="w">  </span><span class="mi">8211</span><span class="p">,</span><span class="w">  </span><span class="mi">8190</span><span class="p">,</span><span class="w">  </span><span class="mi">8188</span><span class="p">,</span><span class="w">  </span><span class="mi">8154</span><span class="p">,</span><span class="w">  </span><span class="mi">8033</span><span class="p">,</span><span class="w">  </span><span class="mi">7984</span><span class="p">,</span><span class="w">  </span><span class="mi">7967</span><span class="p">,</span><span class="w">  </span><span class="mi">7928</span><span class="p">,</span>
+</span><span id="__span-0-45"><span class="linenos" data-linenos=" 45 "></span><span class="w">        </span><span class="mi">7859</span><span class="p">,</span><span class="w">   </span><span class="mi">7830</span><span class="p">,</span><span class="w">  </span><span class="mi">7773</span><span class="p">,</span><span class="w">  </span><span class="mi">7745</span><span class="p">,</span><span class="w">  </span><span class="mi">7665</span><span class="p">,</span><span class="w">  </span><span class="mi">7663</span><span class="p">,</span><span class="w">  </span><span class="mi">7585</span><span class="p">,</span><span class="w">  </span><span class="mi">7523</span><span class="p">,</span><span class="w">  </span><span class="mi">7506</span><span class="p">,</span><span class="w">  </span><span class="mi">7427</span><span class="p">,</span>
+</span><span id="__span-0-46"><span class="linenos" data-linenos=" 46 "></span><span class="w">        </span><span class="mi">7401</span><span class="p">,</span><span class="w">   </span><span class="mi">7388</span><span class="p">,</span><span class="w">  </span><span class="mi">7376</span><span class="p">,</span><span class="w">  </span><span class="mi">7372</span><span class="p">,</span><span class="w">  </span><span class="mi">7280</span><span class="p">,</span><span class="w">  </span><span class="mi">7232</span><span class="p">,</span><span class="w">  </span><span class="mi">7227</span><span class="p">,</span><span class="w">  </span><span class="mi">7104</span><span class="p">,</span><span class="w">  </span><span class="mi">7060</span><span class="p">,</span><span class="w">  </span><span class="mi">7002</span><span class="p">,</span>
+</span><span id="__span-0-47"><span class="linenos" data-linenos=" 47 "></span><span class="w">        </span><span class="mi">6939</span><span class="p">,</span><span class="w">   </span><span class="mi">6922</span><span class="p">,</span><span class="w">  </span><span class="mi">6900</span><span class="p">,</span><span class="w">  </span><span class="mi">6899</span><span class="p">,</span><span class="w">  </span><span class="mi">6810</span><span class="p">,</span><span class="w">  </span><span class="mi">6805</span><span class="p">,</span><span class="w">  </span><span class="mi">6757</span><span class="p">,</span><span class="w">  </span><span class="mi">6711</span><span class="p">,</span><span class="w">  </span><span class="mi">6672</span><span class="p">,</span><span class="w">  </span><span class="mi">6653</span><span class="p">,</span>
+</span><span id="__span-0-48"><span class="linenos" data-linenos=" 48 "></span><span class="w">        </span><span class="mi">6411</span><span class="p">,</span><span class="w">   </span><span class="mi">6406</span><span class="p">,</span><span class="w">  </span><span class="mi">6354</span><span class="p">,</span><span class="w">  </span><span class="mi">6305</span><span class="p">,</span><span class="w">  </span><span class="mi">6294</span><span class="p">,</span><span class="w">  </span><span class="mi">6229</span><span class="p">,</span><span class="w">  </span><span class="mi">6225</span><span class="p">,</span><span class="w">  </span><span class="mi">6216</span><span class="p">,</span><span class="w">  </span><span class="mi">6160</span><span class="p">,</span><span class="w">  </span><span class="mi">6069</span><span class="p">,</span>
+</span><span id="__span-0-49"><span class="linenos" data-linenos=" 49 "></span><span class="w">        </span><span class="mi">6066</span><span class="p">,</span><span class="w">   </span><span class="mi">6039</span><span class="p">,</span><span class="w">  </span><span class="mi">6033</span><span class="p">,</span><span class="w">  </span><span class="mi">6023</span><span class="p">,</span><span class="w">  </span><span class="mi">5981</span><span class="p">,</span><span class="w">  </span><span class="mi">5980</span><span class="p">,</span><span class="w">  </span><span class="mi">5962</span><span class="p">,</span><span class="w">  </span><span class="mi">5857</span><span class="p">,</span><span class="w">  </span><span class="mi">5838</span><span class="p">,</span><span class="w">  </span><span class="mi">5833</span><span class="p">,</span>
+</span><span id="__span-0-50"><span class="linenos" data-linenos=" 50 "></span><span class="w">        </span><span class="mi">5800</span><span class="p">,</span><span class="w">   </span><span class="mi">5769</span><span class="p">,</span><span class="w">  </span><span class="mi">5736</span><span class="p">,</span><span class="w">  </span><span class="mi">5725</span><span class="p">,</span><span class="w">  </span><span class="mi">5697</span><span class="p">,</span><span class="w">  </span><span class="mi">5676</span><span class="p">,</span><span class="w">  </span><span class="mi">5663</span><span class="p">,</span><span class="w">  </span><span class="mi">5642</span><span class="p">,</span><span class="w">  </span><span class="mi">5625</span><span class="p">,</span><span class="w">  </span><span class="mi">5580</span><span class="p">,</span>
+</span><span id="__span-0-51"><span class="linenos" data-linenos=" 51 "></span><span class="w">        </span><span class="mi">5542</span><span class="p">,</span><span class="w">   </span><span class="mi">5522</span><span class="p">,</span><span class="w">  </span><span class="mi">5512</span><span class="p">,</span><span class="w">  </span><span class="mi">5503</span><span class="p">,</span><span class="w">  </span><span class="mi">5485</span><span class="p">,</span><span class="w">  </span><span class="mi">5480</span><span class="p">,</span><span class="w">  </span><span class="mi">5478</span><span class="p">,</span><span class="w">  </span><span class="mi">5473</span><span class="p">,</span><span class="w">  </span><span class="mi">5468</span><span class="p">,</span><span class="w">  </span><span class="mi">5444</span><span class="p">,</span>
+</span><span id="__span-0-52"><span class="linenos" data-linenos=" 52 "></span><span class="w">        </span><span class="mi">5395</span><span class="p">,</span><span class="w">   </span><span class="mi">5390</span><span class="p">,</span><span class="w">  </span><span class="mi">5327</span><span class="p">,</span><span class="w">  </span><span class="mi">5255</span><span class="p">,</span><span class="w">  </span><span class="mi">5250</span><span class="p">,</span><span class="w">  </span><span class="mi">5227</span><span class="p">,</span><span class="w">  </span><span class="mi">5203</span><span class="p">,</span><span class="w">  </span><span class="mi">5176</span><span class="p">,</span><span class="w">  </span><span class="mi">5156</span><span class="p">,</span><span class="w">  </span><span class="mi">5151</span><span class="p">,</span>
+</span><span id="__span-0-53"><span class="linenos" data-linenos=" 53 "></span><span class="w">        </span><span class="mi">4975</span><span class="p">,</span><span class="w">   </span><span class="mi">4949</span><span class="p">,</span><span class="w">  </span><span class="mi">4945</span><span class="p">,</span><span class="w">  </span><span class="mi">4897</span><span class="p">,</span><span class="w">  </span><span class="mi">4884</span><span class="p">,</span><span class="w">  </span><span class="mi">4859</span><span class="p">,</span><span class="w">  </span><span class="mi">4841</span><span class="p">,</span><span class="w">  </span><span class="mi">4834</span><span class="p">,</span><span class="w">  </span><span class="mi">4776</span><span class="p">,</span><span class="w">  </span><span class="mi">4767</span><span class="p">,</span>
+</span><span id="__span-0-54"><span class="linenos" data-linenos=" 54 "></span><span class="w">        </span><span class="mi">4765</span><span class="p">,</span><span class="w">   </span><span class="mi">4756</span><span class="p">,</span><span class="w">  </span><span class="mi">4739</span><span class="p">,</span><span class="w">  </span><span class="mi">4736</span><span class="p">,</span><span class="w">  </span><span class="mi">4727</span><span class="p">,</span><span class="w">  </span><span class="mi">4704</span><span class="p">,</span><span class="w">  </span><span class="mi">4686</span><span class="p">,</span><span class="w">  </span><span class="mi">4668</span><span class="p">,</span><span class="w">  </span><span class="mi">4666</span><span class="p">,</span><span class="w">  </span><span class="mi">4644</span><span class="p">,</span>
+</span><span id="__span-0-55"><span class="linenos" data-linenos=" 55 "></span><span class="w">        </span><span class="mi">4623</span><span class="p">,</span><span class="w">   </span><span class="mi">4609</span><span class="p">,</span><span class="w">  </span><span class="mi">4579</span><span class="p">,</span><span class="w">  </span><span class="mi">4540</span><span class="p">,</span><span class="w">  </span><span class="mi">4478</span><span class="p">,</span><span class="w">  </span><span class="mi">4474</span><span class="p">,</span><span class="w">  </span><span class="mi">4442</span><span class="p">,</span><span class="w">  </span><span class="mi">4413</span><span class="p">,</span><span class="w">  </span><span class="mi">4409</span><span class="p">,</span><span class="w">  </span><span class="mi">4398</span><span class="p">,</span>
+</span><span id="__span-0-56"><span class="linenos" data-linenos=" 56 "></span><span class="w">        </span><span class="mi">4382</span><span class="p">,</span><span class="w">   </span><span class="mi">4367</span><span class="p">,</span><span class="w">  </span><span class="mi">4315</span><span class="p">,</span><span class="w">  </span><span class="mi">4276</span><span class="p">,</span><span class="w">  </span><span class="mi">4271</span><span class="p">,</span><span class="w">  </span><span class="mi">4257</span><span class="p">,</span><span class="w">  </span><span class="mi">4238</span><span class="p">,</span><span class="w">  </span><span class="mi">4228</span><span class="p">,</span><span class="w">  </span><span class="mi">4224</span><span class="p">,</span><span class="w">  </span><span class="mi">4220</span><span class="p">,</span>
+</span><span id="__span-0-57"><span class="linenos" data-linenos=" 57 "></span><span class="w">        </span><span class="mi">4169</span><span class="p">,</span><span class="w">   </span><span class="mi">4162</span><span class="p">,</span><span class="w">  </span><span class="mi">4151</span><span class="p">,</span><span class="w">  </span><span class="mi">4150</span><span class="p">,</span><span class="w">  </span><span class="mi">4150</span><span class="p">,</span><span class="w">  </span><span class="mi">4150</span><span class="p">,</span><span class="w">  </span><span class="mi">4144</span><span class="p">,</span><span class="w">  </span><span class="mi">4143</span><span class="p">,</span><span class="w">  </span><span class="mi">4126</span><span class="p">,</span><span class="w">  </span><span class="mi">4114</span><span class="p">,</span>
+</span><span id="__span-0-58"><span class="linenos" data-linenos=" 58 "></span><span class="w">        </span><span class="mi">4088</span><span class="p">,</span><span class="w">   </span><span class="mi">4085</span><span class="p">,</span><span class="w">  </span><span class="mi">4077</span><span class="p">,</span><span class="w">  </span><span class="mi">4043</span><span class="p">,</span><span class="w">  </span><span class="mi">4028</span><span class="p">,</span><span class="w">  </span><span class="mi">4017</span><span class="p">,</span><span class="w">  </span><span class="mi">4013</span><span class="p">,</span><span class="w">  </span><span class="mi">4011</span><span class="p">,</span><span class="w">  </span><span class="mi">4008</span><span class="p">,</span><span class="w">  </span><span class="mi">3997</span><span class="p">,</span>
+</span><span id="__span-0-59"><span class="linenos" data-linenos=" 59 "></span><span class="w">        </span><span class="mi">3979</span><span class="p">,</span><span class="w">   </span><span class="mi">3963</span><span class="p">,</span><span class="w">  </span><span class="mi">3955</span><span class="p">,</span><span class="w">  </span><span class="mi">3936</span><span class="p">,</span><span class="w">  </span><span class="mi">3934</span><span class="p">,</span><span class="w">  </span><span class="mi">3925</span><span class="p">,</span><span class="w">  </span><span class="mi">3923</span><span class="p">,</span><span class="w">  </span><span class="mi">3889</span><span class="p">,</span><span class="w">  </span><span class="mi">3883</span><span class="p">,</span><span class="w">  </span><span class="mi">3871</span><span class="p">,</span>
+</span><span id="__span-0-60"><span class="linenos" data-linenos=" 60 "></span><span class="w">        </span><span class="mi">3859</span><span class="p">,</span><span class="w">   </span><span class="mi">3831</span><span class="p">,</span><span class="w">  </span><span class="mi">3824</span><span class="p">,</span><span class="w">  </span><span class="mi">3814</span><span class="p">,</span><span class="w">  </span><span class="mi">3809</span><span class="p">,</span><span class="w">  </span><span class="mi">3805</span><span class="p">,</span><span class="w">  </span><span class="mi">3754</span><span class="p">,</span><span class="w">  </span><span class="mi">3717</span><span class="p">,</span><span class="w">  </span><span class="mi">3709</span><span class="p">,</span><span class="w">  </span><span class="mi">3704</span><span class="p">,</span>
+</span><span id="__span-0-61"><span class="linenos" data-linenos=" 61 "></span><span class="w">        </span><span class="mi">3701</span><span class="p">,</span><span class="w">   </span><span class="mi">3701</span><span class="p">,</span><span class="w">  </span><span class="mi">3696</span><span class="p">,</span><span class="w">  </span><span class="mi">3686</span><span class="p">,</span><span class="w">  </span><span class="mi">3682</span><span class="p">,</span><span class="w">  </span><span class="mi">3644</span><span class="p">,</span><span class="w">  </span><span class="mi">3640</span><span class="p">,</span><span class="w">  </span><span class="mi">3636</span><span class="p">,</span><span class="w">  </span><span class="mi">3628</span><span class="p">,</span><span class="w">  </span><span class="mi">3625</span><span class="p">,</span>
+</span><span id="__span-0-62"><span class="linenos" data-linenos=" 62 "></span><span class="w">        </span><span class="mi">3601</span><span class="p">,</span><span class="w">   </span><span class="mi">3587</span><span class="p">,</span><span class="w">  </span><span class="mi">3558</span><span class="p">,</span><span class="w">  </span><span class="mi">3531</span><span class="p">,</span><span class="w">  </span><span class="mi">3523</span><span class="p">,</span><span class="w">  </span><span class="mi">3516</span><span class="p">,</span><span class="w">  </span><span class="mi">3508</span><span class="p">,</span><span class="w">  </span><span class="mi">3508</span><span class="p">,</span><span class="w">  </span><span class="mi">3508</span><span class="p">,</span><span class="w">  </span><span class="mi">3503</span><span class="p">,</span>
+</span><span id="__span-0-63"><span class="linenos" data-linenos=" 63 "></span><span class="w">        </span><span class="mi">3705</span><span class="p">,</span><span class="w">   </span><span class="mi">3701</span><span class="p">,</span><span class="w">  </span><span class="mi">3696</span><span class="p">,</span><span class="w">  </span><span class="mi">3686</span><span class="p">,</span><span class="w">  </span><span class="mi">3682</span><span class="p">,</span><span class="w">  </span><span class="mi">3644</span><span class="p">,</span><span class="w">  </span><span class="mi">3641</span><span class="p">,</span><span class="w">  </span><span class="mi">3636</span><span class="p">,</span><span class="w">  </span><span class="mi">3628</span><span class="p">,</span><span class="w">  </span><span class="mi">3625</span><span class="p">,</span>
+</span><span id="__span-0-64"><span class="linenos" data-linenos=" 64 "></span><span class="w">        </span><span class="mi">3601</span><span class="p">,</span><span class="w">   </span><span class="mi">3587</span><span class="p">,</span><span class="w">  </span><span class="mi">3558</span><span class="p">,</span><span class="w">  </span><span class="mi">3531</span><span class="p">,</span><span class="w">  </span><span class="mi">3528</span><span class="p">,</span><span class="w">  </span><span class="mi">3523</span><span class="p">,</span><span class="w">  </span><span class="mi">3516</span><span class="p">,</span><span class="w">  </span><span class="mi">3508</span><span class="p">,</span><span class="w">  </span><span class="mi">3508</span><span class="p">,</span><span class="w">  </span><span class="mi">3508</span><span class="p">,</span>
+</span><span id="__span-0-65"><span class="linenos" data-linenos=" 65 "></span><span class="w">        </span><span class="mi">3503</span><span class="p">,</span><span class="w">   </span><span class="mi">3493</span><span class="p">,</span><span class="w">  </span><span class="mi">3487</span><span class="p">,</span><span class="w">  </span><span class="mi">3469</span><span class="p">,</span><span class="w">  </span><span class="mi">3466</span><span class="p">,</span><span class="w">  </span><span class="mi">3464</span><span class="p">,</span><span class="w">  </span><span class="mi">3443</span><span class="p">,</span><span class="w">  </span><span class="mi">3437</span><span class="p">,</span><span class="w">  </span><span class="mi">3431</span><span class="p">,</span><span class="w">  </span><span class="mi">3426</span><span class="p">,</span>
+</span><span id="__span-0-66"><span class="linenos" data-linenos=" 66 "></span><span class="w">        </span><span class="mi">3417</span><span class="p">,</span><span class="w">   </span><span class="mi">3393</span><span class="p">,</span><span class="w">  </span><span class="mi">3389</span><span class="p">,</span><span class="w">  </span><span class="mi">3364</span><span class="p">,</span><span class="w">  </span><span class="mi">3364</span><span class="p">,</span><span class="w">  </span><span class="mi">3361</span><span class="p">,</span><span class="w">  </span><span class="mi">3359</span><span class="p">,</span><span class="w">  </span><span class="mi">3350</span><span class="p">,</span><span class="w">  </span><span class="mi">3342</span><span class="p">,</span><span class="w">  </span><span class="mi">3332</span><span class="p">,</span>
+</span><span id="__span-0-67"><span class="linenos" data-linenos=" 67 "></span><span class="w">        </span><span class="mi">3330</span><span class="p">,</span><span class="w">   </span><span class="mi">3324</span><span class="p">,</span><span class="w">  </span><span class="mi">3319</span><span class="p">,</span><span class="w">  </span><span class="mi">3313</span><span class="p">,</span><span class="w">  </span><span class="mi">3305</span><span class="p">,</span><span class="w">  </span><span class="mi">3288</span><span class="p">,</span><span class="w">  </span><span class="mi">3288</span><span class="p">,</span><span class="w">  </span><span class="mi">3268</span><span class="p">,</span><span class="w">  </span><span class="mi">3261</span><span class="p">,</span><span class="w">  </span><span class="mi">3259</span><span class="p">,</span>
+</span><span id="__span-0-68"><span class="linenos" data-linenos=" 68 "></span><span class="w">        </span><span class="mi">3239</span><span class="p">,</span><span class="w">   </span><span class="mi">3228</span><span class="p">,</span><span class="w">  </span><span class="mi">3224</span><span class="p">,</span><span class="w">  </span><span class="mi">3221</span><span class="p">,</span><span class="w">  </span><span class="mi">3203</span><span class="p">,</span><span class="w">  </span><span class="mi">3200</span><span class="p">,</span><span class="w">  </span><span class="mi">3189</span><span class="p">,</span><span class="w">  </span><span class="mi">3187</span><span class="p">,</span><span class="w">  </span><span class="mi">3183</span><span class="p">,</span><span class="w">  </span><span class="mi">3180</span><span class="p">,</span>
+</span><span id="__span-0-69"><span class="linenos" data-linenos=" 69 "></span><span class="w">        </span><span class="mi">3176</span><span class="p">,</span><span class="w">   </span><span class="mi">3168</span><span class="p">,</span><span class="w">  </span><span class="mi">3163</span><span class="p">,</span><span class="w">  </span><span class="mi">3150</span><span class="p">,</span><span class="w">  </span><span class="mi">3134</span><span class="p">,</span><span class="w">  </span><span class="mi">3127</span><span class="p">,</span><span class="w">  </span><span class="mi">3123</span><span class="p">,</span><span class="w">  </span><span class="mi">3122</span><span class="p">,</span><span class="w">  </span><span class="mi">3099</span><span class="p">,</span><span class="w">  </span><span class="mi">3088</span><span class="p">,</span>
+</span><span id="__span-0-70"><span class="linenos" data-linenos=" 70 "></span><span class="w">        </span><span class="mi">3080</span><span class="p">,</span><span class="w">   </span><span class="mi">3079</span><span class="p">,</span><span class="w">  </span><span class="mi">3076</span><span class="p">,</span><span class="w">  </span><span class="mi">3072</span><span class="p">,</span><span class="w">  </span><span class="mi">3068</span><span class="p">,</span><span class="w">  </span><span class="mi">3039</span><span class="p">,</span><span class="w">  </span><span class="mi">3036</span><span class="p">,</span><span class="w">  </span><span class="mi">3019</span><span class="p">,</span><span class="w">  </span><span class="mi">3017</span><span class="p">,</span><span class="w">  </span><span class="mi">3010</span><span class="p">,</span>
+</span><span id="__span-0-71"><span class="linenos" data-linenos=" 71 "></span><span class="w">        </span><span class="mi">2996</span><span class="p">,</span><span class="w">   </span><span class="mi">2996</span><span class="p">,</span><span class="w">  </span><span class="mi">2988</span><span class="p">,</span><span class="w">  </span><span class="mi">2984</span><span class="p">,</span><span class="w">  </span><span class="mi">2975</span><span class="p">,</span><span class="w">  </span><span class="mi">2965</span><span class="p">,</span><span class="w">  </span><span class="mi">2958</span><span class="p">,</span><span class="w">  </span><span class="mi">2943</span><span class="p">,</span><span class="w">  </span><span class="mi">2937</span><span class="p">,</span><span class="w">  </span><span class="mi">2937</span><span class="p">,</span>
+</span><span id="__span-0-72"><span class="linenos" data-linenos=" 72 "></span><span class="w">        </span><span class="mi">2926</span><span class="p">,</span><span class="w">   </span><span class="mi">2920</span><span class="p">,</span><span class="w">  </span><span class="mi">2913</span><span class="p">,</span><span class="w">  </span><span class="mi">2896</span><span class="p">,</span><span class="w">  </span><span class="mi">2884</span><span class="p">,</span><span class="w">  </span><span class="mi">2882</span><span class="p">,</span><span class="w">  </span><span class="mi">2871</span><span class="p">,</span><span class="w">  </span><span class="mi">2867</span><span class="p">,</span><span class="w">  </span><span class="mi">2867</span><span class="p">,</span><span class="w">  </span><span class="mi">2849</span><span class="p">,</span>
+</span><span id="__span-0-73"><span class="linenos" data-linenos=" 73 "></span><span class="w">        </span><span class="mi">2844</span><span class="p">,</span><span class="w">   </span><span class="mi">2841</span><span class="p">,</span><span class="w">  </span><span class="mi">2836</span><span class="p">,</span><span class="w">  </span><span class="mi">2835</span><span class="p">,</span><span class="w">  </span><span class="mi">2828</span><span class="p">,</span><span class="w">  </span><span class="mi">2822</span><span class="p">,</span><span class="w">  </span><span class="mi">2819</span><span class="p">,</span><span class="w">  </span><span class="mi">2814</span><span class="p">,</span><span class="w">  </span><span class="mi">2809</span><span class="p">,</span><span class="w">  </span><span class="mi">2808</span><span class="p">,</span>
+</span><span id="__span-0-74"><span class="linenos" data-linenos=" 74 "></span><span class="w">        </span><span class="mi">2795</span><span class="p">,</span><span class="w">   </span><span class="mi">2792</span><span class="p">,</span><span class="w">  </span><span class="mi">2787</span><span class="p">,</span><span class="w">  </span><span class="mi">2784</span><span class="p">,</span><span class="w">  </span><span class="mi">2778</span><span class="p">,</span><span class="w">  </span><span class="mi">2774</span><span class="p">,</span><span class="w">  </span><span class="mi">2773</span><span class="p">,</span><span class="w">  </span><span class="mi">2772</span><span class="p">,</span><span class="w">  </span><span class="mi">2770</span><span class="p">,</span><span class="w">  </span><span class="mi">2762</span><span class="p">,</span>
+</span><span id="__span-0-75"><span class="linenos" data-linenos=" 75 "></span><span class="w">        </span><span class="mi">2763</span><span class="p">,</span><span class="w">   </span><span class="mi">2760</span><span class="p">,</span><span class="w">  </span><span class="mi">2758</span><span class="p">,</span><span class="w">  </span><span class="mi">2750</span><span class="p">,</span><span class="w">  </span><span class="mi">2748</span><span class="p">,</span><span class="w">  </span><span class="mi">2747</span><span class="p">,</span><span class="w">  </span><span class="mi">2745</span><span class="p">,</span><span class="w">  </span><span class="mi">2726</span><span class="p">,</span><span class="w">  </span><span class="mi">2720</span><span class="p">,</span><span class="w">  </span><span class="mi">2719</span><span class="p">,</span>
+</span><span id="__span-0-76"><span class="linenos" data-linenos=" 76 "></span><span class="w">        </span><span class="mi">2699</span><span class="p">,</span><span class="w">   </span><span class="mi">2693</span><span class="p">,</span><span class="w">  </span><span class="mi">2690</span><span class="p">,</span><span class="w">  </span><span class="mi">2673</span><span class="p">,</span><span class="w">  </span><span class="mi">2671</span><span class="p">,</span><span class="w">  </span><span class="mi">2668</span><span class="p">,</span><span class="w">  </span><span class="mi">2652</span><span class="p">,</span><span class="w">  </span><span class="mi">2651</span><span class="p">,</span><span class="w">  </span><span class="mi">2649</span><span class="p">,</span><span class="w">  </span><span class="mi">2647</span><span class="p">,</span>
+</span><span id="__span-0-77"><span class="linenos" data-linenos=" 77 "></span><span class="w">        </span><span class="mi">2646</span><span class="p">,</span><span class="w">   </span><span class="mi">2637</span><span class="p">,</span><span class="w">  </span><span class="mi">2636</span><span class="p">,</span><span class="w">  </span><span class="mi">2629</span><span class="p">,</span><span class="w">  </span><span class="mi">2626</span><span class="p">,</span><span class="w">  </span><span class="mi">2619</span><span class="p">,</span><span class="w">  </span><span class="mi">2618</span><span class="p">,</span><span class="w">  </span><span class="mi">2618</span><span class="p">,</span><span class="w">  </span><span class="mi">2618</span><span class="p">,</span><span class="w">  </span><span class="mi">2603</span><span class="p">,</span>
+</span><span id="__span-0-78"><span class="linenos" data-linenos=" 78 "></span><span class="w">        </span><span class="mi">2600</span><span class="p">,</span><span class="w">   </span><span class="mi">2588</span><span class="p">,</span><span class="w">  </span><span class="mi">2563</span><span class="p">,</span><span class="w">  </span><span class="mi">2560</span><span class="p">,</span><span class="w">  </span><span class="mi">2558</span><span class="p">,</span><span class="w">  </span><span class="mi">2542</span><span class="p">,</span><span class="w">  </span><span class="mi">2538</span><span class="p">,</span><span class="w">  </span><span class="mi">2538</span><span class="p">,</span><span class="w">  </span><span class="mi">2529</span><span class="p">,</span><span class="w">  </span><span class="mi">2528</span><span class="p">,</span>
+</span><span id="__span-0-79"><span class="linenos" data-linenos=" 79 "></span><span class="w">        </span><span class="mi">2519</span><span class="p">,</span><span class="w">   </span><span class="mi">2517</span><span class="p">,</span><span class="w">  </span><span class="mi">2516</span><span class="p">,</span><span class="w">  </span><span class="mi">2514</span><span class="p">,</span><span class="w">  </span><span class="mi">2506</span><span class="p">,</span><span class="w">  </span><span class="mi">2501</span><span class="p">,</span><span class="w">  </span><span class="mi">2500</span><span class="p">,</span><span class="w">  </span><span class="mi">2499</span><span class="p">,</span><span class="w">  </span><span class="mi">2499</span><span class="p">,</span><span class="w">  </span><span class="mi">2497</span><span class="p">,</span>
+</span><span id="__span-0-80"><span class="linenos" data-linenos=" 80 "></span><span class="w">        </span><span class="mi">2488</span><span class="p">,</span><span class="w">   </span><span class="mi">2485</span><span class="p">,</span><span class="w">  </span><span class="mi">2483</span><span class="p">,</span><span class="w">  </span><span class="mi">2482</span><span class="p">,</span><span class="w">  </span><span class="mi">2473</span><span class="p">,</span><span class="w">  </span><span class="mi">2446</span><span class="p">,</span><span class="w">  </span><span class="mi">2437</span><span class="p">,</span><span class="w">  </span><span class="mi">2427</span><span class="p">,</span><span class="w">  </span><span class="mi">2424</span><span class="p">,</span><span class="w">  </span><span class="mi">2413</span><span class="p">,</span>
+</span><span id="__span-0-81"><span class="linenos" data-linenos=" 81 "></span><span class="w">        </span><span class="mi">2405</span><span class="p">,</span><span class="w">   </span><span class="mi">2404</span><span class="p">,</span><span class="w">  </span><span class="mi">2403</span><span class="p">,</span><span class="w">  </span><span class="mi">2402</span><span class="p">,</span><span class="w">  </span><span class="mi">2395</span><span class="p">,</span><span class="w">  </span><span class="mi">2386</span><span class="p">,</span><span class="w">  </span><span class="mi">2379</span><span class="p">,</span><span class="w">  </span><span class="mi">2377</span><span class="p">,</span><span class="w">  </span><span class="mi">2374</span><span class="p">,</span><span class="w">  </span><span class="mi">2369</span><span class="p">,</span>
+</span><span id="__span-0-82"><span class="linenos" data-linenos=" 82 "></span><span class="w">        </span><span class="mi">2367</span><span class="p">,</span><span class="w">   </span><span class="mi">2362</span><span class="p">,</span><span class="w">  </span><span class="mi">2360</span><span class="p">,</span><span class="w">  </span><span class="mi">2358</span><span class="p">,</span><span class="w">  </span><span class="mi">2355</span><span class="p">,</span><span class="w">  </span><span class="mi">2355</span><span class="p">,</span><span class="w">  </span><span class="mi">2353</span><span class="p">,</span><span class="w">  </span><span class="mi">2347</span><span class="p">,</span><span class="w">  </span><span class="mi">2341</span><span class="p">,</span><span class="w">  </span><span class="mi">2338</span><span class="p">,</span>
+</span><span id="__span-0-83"><span class="linenos" data-linenos=" 83 "></span><span class="w">        </span><span class="mi">2198</span><span class="p">,</span><span class="w">   </span><span class="mi">2197</span><span class="p">,</span><span class="w">  </span><span class="mi">2196</span><span class="p">,</span><span class="w">  </span><span class="mi">2190</span><span class="p">,</span><span class="w">  </span><span class="mi">2190</span><span class="p">,</span><span class="w">  </span><span class="mi">2190</span><span class="p">,</span><span class="w">  </span><span class="mi">2189</span><span class="p">,</span><span class="w">  </span><span class="mi">2188</span><span class="p">,</span><span class="w">  </span><span class="mi">2186</span><span class="p">,</span><span class="w">  </span><span class="mi">2185</span><span class="p">,</span>
+</span><span id="__span-0-84"><span class="linenos" data-linenos=" 84 "></span><span class="w">        </span><span class="mi">2182</span><span class="p">,</span><span class="w">   </span><span class="mi">2178</span><span class="p">,</span><span class="w">  </span><span class="mi">2176</span><span class="p">,</span><span class="w">  </span><span class="mi">2172</span><span class="p">,</span><span class="w">  </span><span class="mi">2169</span><span class="p">,</span><span class="w">  </span><span class="mi">2166</span><span class="p">,</span><span class="w">  </span><span class="mi">2162</span><span class="p">,</span><span class="w">  </span><span class="mi">2161</span><span class="p">,</span><span class="w">  </span><span class="mi">2154</span><span class="p">,</span><span class="w">  </span><span class="mi">2153</span><span class="p">,</span>
+</span><span id="__span-0-85"><span class="linenos" data-linenos=" 85 "></span><span class="w">        </span><span class="mi">2149</span><span class="p">,</span><span class="w">   </span><span class="mi">2149</span><span class="p">,</span><span class="w">  </span><span class="mi">2146</span><span class="p">,</span><span class="w">  </span><span class="mi">2137</span><span class="p">,</span><span class="w">  </span><span class="mi">2136</span><span class="p">,</span><span class="w">  </span><span class="mi">2121</span><span class="p">,</span><span class="w">  </span><span class="mi">2117</span><span class="p">,</span><span class="w">  </span><span class="mi">2116</span><span class="p">,</span><span class="w">  </span><span class="mi">2111</span><span class="p">,</span><span class="w">  </span><span class="mi">2106</span><span class="p">,</span>
+</span><span id="__span-0-86"><span class="linenos" data-linenos=" 86 "></span><span class="w">        </span><span class="mi">2106</span><span class="p">,</span><span class="w">   </span><span class="mi">2104</span><span class="p">,</span><span class="w">  </span><span class="mi">2103</span><span class="p">,</span><span class="w">  </span><span class="mi">2100</span><span class="p">,</span><span class="w">  </span><span class="mi">2099</span><span class="p">,</span><span class="w">  </span><span class="mi">2098</span><span class="p">,</span><span class="w">  </span><span class="mi">2094</span><span class="p">,</span><span class="w">  </span><span class="mi">2093</span><span class="p">,</span><span class="w">  </span><span class="mi">2087</span><span class="p">,</span><span class="w">  </span><span class="mi">2084</span><span class="p">,</span>
+</span><span id="__span-0-87"><span class="linenos" data-linenos=" 87 "></span><span class="w">        </span><span class="mi">2081</span><span class="p">,</span><span class="w">   </span><span class="mi">2078</span><span class="p">,</span><span class="w">  </span><span class="mi">2078</span><span class="p">,</span><span class="w">  </span><span class="mi">2065</span><span class="p">,</span><span class="w">  </span><span class="mi">2065</span><span class="p">,</span><span class="w">  </span><span class="mi">2065</span><span class="p">,</span><span class="w">  </span><span class="mi">2064</span><span class="p">,</span><span class="w">  </span><span class="mi">2064</span><span class="p">,</span><span class="w">  </span><span class="mi">2056</span><span class="p">,</span><span class="w">  </span><span class="mi">2054</span><span class="p">,</span>
+</span><span id="__span-0-88"><span class="linenos" data-linenos=" 88 "></span><span class="w">        </span><span class="mi">2050</span><span class="p">,</span><span class="w">   </span><span class="mi">2043</span><span class="p">,</span><span class="w">  </span><span class="mi">2042</span><span class="p">,</span><span class="w">  </span><span class="mi">2038</span><span class="p">,</span><span class="w">  </span><span class="mi">2024</span><span class="p">,</span><span class="w">  </span><span class="mi">2018</span><span class="p">,</span><span class="w">  </span><span class="mi">2010</span><span class="p">,</span><span class="w">  </span><span class="mi">2008</span><span class="p">,</span><span class="w">  </span><span class="mi">2006</span><span class="p">,</span><span class="w">  </span><span class="mi">2001</span><span class="p">,</span>
+</span><span id="__span-0-89"><span class="linenos" data-linenos=" 89 "></span><span class="w">        </span><span class="mi">1993</span><span class="p">,</span><span class="w">   </span><span class="mi">1992</span><span class="p">,</span><span class="w">  </span><span class="mi">1989</span><span class="p">,</span><span class="w">  </span><span class="mi">1986</span><span class="p">,</span><span class="w">  </span><span class="mi">1980</span><span class="p">,</span><span class="w">  </span><span class="mi">1978</span><span class="p">,</span><span class="w">  </span><span class="mi">1975</span><span class="p">,</span><span class="w">  </span><span class="mi">1963</span><span class="p">,</span><span class="w">  </span><span class="mi">1960</span><span class="p">,</span><span class="w">  </span><span class="mi">1956</span><span class="p">,</span>
+</span><span id="__span-0-90"><span class="linenos" data-linenos=" 90 "></span><span class="w">        </span><span class="mi">1951</span><span class="p">,</span><span class="w">   </span><span class="mi">1950</span><span class="p">,</span><span class="w">  </span><span class="mi">1948</span><span class="p">,</span><span class="w">  </span><span class="mi">1946</span><span class="p">,</span><span class="w">  </span><span class="mi">1940</span><span class="p">,</span><span class="w">  </span><span class="mi">1937</span><span class="p">,</span><span class="w">  </span><span class="mi">1935</span><span class="p">,</span><span class="w">  </span><span class="mi">1932</span><span class="p">,</span><span class="w">  </span><span class="mi">1929</span><span class="p">,</span><span class="w">  </span><span class="mi">1927</span><span class="p">,</span>
+</span><span id="__span-0-91"><span class="linenos" data-linenos=" 91 "></span><span class="w">        </span><span class="mi">1914</span><span class="p">,</span><span class="w">   </span><span class="mi">1914</span><span class="p">,</span><span class="w">  </span><span class="mi">1913</span><span class="p">,</span><span class="w">  </span><span class="mi">1910</span><span class="p">,</span><span class="w">  </span><span class="mi">1909</span><span class="p">,</span><span class="w">  </span><span class="mi">1904</span><span class="p">,</span><span class="w">  </span><span class="mi">1899</span><span class="p">,</span><span class="w">  </span><span class="mi">1898</span><span class="p">,</span><span class="w">  </span><span class="mi">1897</span><span class="p">,</span><span class="w">  </span><span class="mi">1889</span><span class="p">,</span>
+</span><span id="__span-0-92"><span class="linenos" data-linenos=" 92 "></span><span class="w">        </span><span class="mi">1886</span><span class="p">,</span><span class="w">   </span><span class="mi">1880</span><span class="p">,</span><span class="w">  </span><span class="mi">1874</span><span class="p">,</span><span class="w">  </span><span class="mi">1874</span><span class="p">,</span><span class="w">  </span><span class="mi">1866</span><span class="p">,</span><span class="w">  </span><span class="mi">1865</span><span class="p">,</span><span class="w">  </span><span class="mi">1862</span><span class="p">,</span><span class="w">  </span><span class="mi">1860</span><span class="p">,</span><span class="w">  </span><span class="mi">1858</span><span class="p">,</span><span class="w">  </span><span class="mi">1854</span><span class="p">,</span>
+</span><span id="__span-0-93"><span class="linenos" data-linenos=" 93 "></span><span class="w">        </span><span class="mi">1956</span><span class="p">,</span><span class="w">   </span><span class="mi">1956</span><span class="p">,</span><span class="w">  </span><span class="mi">1951</span><span class="p">,</span><span class="w">  </span><span class="mi">1950</span><span class="p">,</span><span class="w">  </span><span class="mi">1948</span><span class="p">,</span><span class="w">  </span><span class="mi">1946</span><span class="p">,</span><span class="w">  </span><span class="mi">1940</span><span class="p">,</span><span class="w">  </span><span class="mi">1936</span><span class="p">,</span><span class="w">  </span><span class="mi">1937</span><span class="p">,</span><span class="w">  </span><span class="mi">1935</span><span class="p">,</span>
+</span><span id="__span-0-94"><span class="linenos" data-linenos=" 94 "></span><span class="w">        </span><span class="mi">1932</span><span class="p">,</span><span class="w">   </span><span class="mi">1929</span><span class="p">,</span><span class="w">  </span><span class="mi">1927</span><span class="p">,</span><span class="w">  </span><span class="mi">1914</span><span class="p">,</span><span class="w">  </span><span class="mi">1914</span><span class="p">,</span><span class="w">  </span><span class="mi">1913</span><span class="p">,</span><span class="w">  </span><span class="mi">1910</span><span class="p">,</span><span class="w">  </span><span class="mi">1909</span><span class="p">,</span><span class="w">  </span><span class="mi">1904</span><span class="p">,</span><span class="w">  </span><span class="mi">1899</span><span class="p">,</span>
+</span><span id="__span-0-95"><span class="linenos" data-linenos=" 95 "></span><span class="w">        </span><span class="mi">1898</span><span class="p">,</span><span class="w">   </span><span class="mi">1897</span><span class="p">,</span><span class="w">  </span><span class="mi">1892</span><span class="p">,</span><span class="w">  </span><span class="mi">1889</span><span class="p">,</span><span class="w">  </span><span class="mi">1886</span><span class="p">,</span><span class="w">  </span><span class="mi">1886</span><span class="p">,</span><span class="w">  </span><span class="mi">1880</span><span class="p">,</span><span class="w">  </span><span class="mi">1874</span><span class="p">,</span><span class="w">  </span><span class="mi">1874</span><span class="p">,</span><span class="w">  </span><span class="mi">1866</span><span class="p">,</span>
+</span><span id="__span-0-96"><span class="linenos" data-linenos=" 96 "></span><span class="w">        </span><span class="mi">1865</span><span class="p">,</span><span class="w">   </span><span class="mi">1862</span><span class="p">,</span><span class="w">  </span><span class="mi">1860</span><span class="p">,</span><span class="w">  </span><span class="mi">1858</span><span class="p">,</span><span class="w">  </span><span class="mi">1854</span><span class="p">,</span><span class="w">  </span><span class="mi">1851</span><span class="p">,</span><span class="w">  </span><span class="mi">1848</span><span class="p">,</span><span class="w">  </span><span class="mi">1847</span><span class="p">,</span><span class="w">  </span><span class="mi">1847</span><span class="p">,</span><span class="w">  </span><span class="mi">1844</span><span class="p">,</span>
+</span><span id="__span-0-97"><span class="linenos" data-linenos=" 97 "></span><span class="w">        </span><span class="mi">1844</span><span class="p">,</span><span class="w">   </span><span class="mi">1842</span><span class="p">,</span><span class="w">  </span><span class="mi">1840</span><span class="p">,</span><span class="w">  </span><span class="mi">1839</span><span class="p">,</span><span class="w">  </span><span class="mi">1839</span><span class="p">,</span><span class="w">  </span><span class="mi">1826</span><span class="p">,</span><span class="w">  </span><span class="mi">1823</span><span class="p">,</span><span class="w">  </span><span class="mi">1821</span><span class="p">,</span><span class="w">  </span><span class="mi">1821</span><span class="p">,</span><span class="w">  </span><span class="mi">1815</span><span class="p">,</span>
+</span><span id="__span-0-98"><span class="linenos" data-linenos=" 98 "></span><span class="w">        </span><span class="mi">1813</span><span class="p">,</span><span class="w">   </span><span class="mi">1805</span><span class="p">,</span><span class="w">  </span><span class="mi">1801</span><span class="p">,</span><span class="w">  </span><span class="mi">1798</span><span class="p">,</span><span class="w">  </span><span class="mi">1797</span><span class="p">,</span><span class="w">  </span><span class="mi">1796</span><span class="p">,</span><span class="w">  </span><span class="mi">1788</span><span class="p">,</span><span class="w">  </span><span class="mi">1786</span><span class="p">,</span><span class="w">  </span><span class="mi">1784</span><span class="p">,</span><span class="w">  </span><span class="mi">1783</span><span class="p">,</span>
+</span><span id="__span-0-99"><span class="linenos" data-linenos=" 99 "></span><span class="w">        </span><span class="mi">1781</span><span class="p">,</span><span class="w">   </span><span class="mi">1779</span><span class="p">,</span><span class="w">  </span><span class="mi">1779</span><span class="p">,</span><span class="w">  </span><span class="mi">1775</span><span class="p">,</span><span class="w">  </span><span class="mi">1772</span><span class="p">,</span><span class="w">  </span><span class="mi">1771</span><span class="p">,</span><span class="w">  </span><span class="mi">1768</span><span class="p">,</span><span class="w">  </span><span class="mi">1767</span><span class="p">,</span><span class="w">  </span><span class="mi">1761</span><span class="p">,</span><span class="w">  </span><span class="mi">1748</span><span class="p">,</span>
+</span><span id="__span-0-100"><span class="linenos" data-linenos="100 "></span><span class="w">        </span><span class="mi">1745</span><span class="p">,</span><span class="w">   </span><span class="mi">1746</span><span class="p">,</span><span class="w">  </span><span class="mi">1739</span><span class="p">,</span><span class="w">  </span><span class="mi">1739</span><span class="p">,</span><span class="w">  </span><span class="mi">1736</span><span class="p">,</span><span class="w">  </span><span class="mi">1736</span><span class="p">,</span><span class="w">  </span><span class="mi">1732</span><span class="p">,</span><span class="w">  </span><span class="mi">1730</span><span class="p">,</span><span class="w">  </span><span class="mi">1724</span><span class="p">,</span><span class="w">  </span><span class="mi">1724</span><span class="p">,</span>
+</span><span id="__span-0-101"><span class="linenos" data-linenos="101 "></span><span class="w">        </span><span class="mi">1723</span><span class="p">,</span><span class="w">   </span><span class="mi">1720</span><span class="p">,</span><span class="w">  </span><span class="mi">1720</span><span class="p">,</span><span class="w">  </span><span class="mi">1716</span><span class="p">,</span><span class="w">  </span><span class="mi">1706</span><span class="p">,</span><span class="w">  </span><span class="mi">1705</span><span class="p">,</span><span class="w">  </span><span class="mi">1704</span><span class="p">,</span><span class="w">  </span><span class="mi">1704</span><span class="p">,</span><span class="w">  </span><span class="mi">1703</span><span class="p">,</span><span class="w">  </span><span class="mi">1701</span><span class="p">,</span>
+</span><span id="__span-0-102"><span class="linenos" data-linenos="102 "></span><span class="w">        </span><span class="mi">1700</span><span class="p">,</span><span class="w">   </span><span class="mi">1695</span><span class="p">,</span><span class="w">  </span><span class="mi">1694</span><span class="p">,</span><span class="w">  </span><span class="mi">1693</span><span class="p">,</span><span class="w">  </span><span class="mi">1687</span><span class="p">,</span><span class="w">  </span><span class="mi">1684</span><span class="p">,</span><span class="w">  </span><span class="mi">1683</span><span class="p">,</span><span class="w">  </span><span class="mi">1683</span><span class="p">,</span><span class="w">  </span><span class="mi">1683</span><span class="p">,</span><span class="w">  </span><span class="mi">1682</span><span class="p">,</span>
+</span><span id="__span-0-103"><span class="linenos" data-linenos="103 "></span><span class="w">        </span><span class="mi">1682</span><span class="p">,</span><span class="w">   </span><span class="mi">1680</span><span class="p">,</span><span class="w">  </span><span class="mi">1675</span><span class="p">,</span><span class="w">  </span><span class="mi">1675</span><span class="p">,</span><span class="w">  </span><span class="mi">1675</span><span class="p">,</span><span class="w">  </span><span class="mi">1675</span><span class="p">,</span><span class="w">  </span><span class="mi">1674</span><span class="p">,</span><span class="w">  </span><span class="mi">1674</span><span class="p">,</span><span class="w">  </span><span class="mi">1674</span><span class="p">,</span><span class="w">  </span><span class="mi">1670</span><span class="p">,</span>
+</span><span id="__span-0-104"><span class="linenos" data-linenos="104 "></span><span class="w">        </span><span class="mi">1669</span><span class="p">,</span><span class="w">   </span><span class="mi">1665</span><span class="p">,</span><span class="w">  </span><span class="mi">1664</span><span class="p">,</span><span class="w">  </span><span class="mi">1658</span><span class="p">,</span><span class="w">  </span><span class="mi">1658</span><span class="p">,</span><span class="w">  </span><span class="mi">1657</span><span class="p">,</span><span class="w">  </span><span class="mi">1655</span><span class="p">,</span><span class="w">  </span><span class="mi">1651</span><span class="p">,</span><span class="w">  </span><span class="mi">1650</span><span class="p">,</span><span class="w">  </span><span class="mi">1649</span><span class="p">,</span>
+</span><span id="__span-0-105"><span class="linenos" data-linenos="105 "></span><span class="w">        </span><span class="mi">1648</span><span class="p">,</span><span class="w">   </span><span class="mi">1648</span><span class="p">,</span><span class="w">  </span><span class="mi">1647</span><span class="p">,</span><span class="w">  </span><span class="mi">1647</span><span class="p">,</span><span class="w">  </span><span class="mi">1647</span><span class="p">,</span><span class="w">  </span><span class="mi">1645</span><span class="p">,</span><span class="w">  </span><span class="mi">1640</span><span class="p">,</span><span class="w">  </span><span class="mi">1640</span><span class="p">,</span><span class="w">  </span><span class="mi">1639</span><span class="p">,</span><span class="w">  </span><span class="mi">1637</span><span class="p">,</span>
+</span><span id="__span-0-106"><span class="linenos" data-linenos="106 "></span><span class="w">        </span><span class="mi">1632</span><span class="p">,</span><span class="w">   </span><span class="mi">1630</span><span class="p">,</span><span class="w">  </span><span class="mi">1630</span><span class="p">,</span><span class="w">  </span><span class="mi">1627</span><span class="p">,</span><span class="w">  </span><span class="mi">1624</span><span class="p">,</span><span class="w">  </span><span class="mi">1624</span><span class="p">,</span><span class="w">  </span><span class="mi">1620</span><span class="p">,</span><span class="w">  </span><span class="mi">1620</span><span class="p">,</span><span class="w">  </span><span class="mi">1616</span><span class="p">,</span><span class="w">  </span><span class="mi">1614</span><span class="p">,</span>
+</span><span id="__span-0-107"><span class="linenos" data-linenos="107 "></span><span class="w">        </span><span class="mi">1613</span><span class="p">,</span><span class="w">   </span><span class="mi">1613</span><span class="p">,</span><span class="w">  </span><span class="mi">1612</span><span class="p">,</span><span class="w">  </span><span class="mi">1612</span><span class="p">,</span><span class="w">  </span><span class="mi">1611</span><span class="p">,</span><span class="w">  </span><span class="mi">1610</span><span class="p">,</span><span class="w">  </span><span class="mi">1610</span><span class="p">,</span><span class="w">  </span><span class="mi">1609</span><span class="p">,</span><span class="w">  </span><span class="mi">1608</span><span class="p">,</span><span class="w">  </span><span class="mi">1607</span><span class="p">,</span>
+</span><span id="__span-0-108"><span class="linenos" data-linenos="108 "></span><span class="w">        </span><span class="mi">1606</span><span class="p">,</span><span class="w">   </span><span class="mi">1606</span><span class="p">,</span><span class="w">  </span><span class="mi">1604</span><span class="p">,</span><span class="w">  </span><span class="mi">1604</span><span class="p">,</span><span class="w">  </span><span class="mi">1602</span><span class="p">,</span><span class="w">  </span><span class="mi">1602</span><span class="p">,</span><span class="w">  </span><span class="mi">1601</span><span class="p">,</span><span class="w">  </span><span class="mi">1599</span><span class="p">,</span><span class="w">  </span><span class="mi">1598</span><span class="p">,</span><span class="w">  </span><span class="mi">1597</span><span class="p">,</span>
+</span><span id="__span-0-109"><span class="linenos" data-linenos="109 "></span><span class="w">        </span><span class="mi">1595</span><span class="p">,</span><span class="w">   </span><span class="mi">1594</span><span class="p">,</span><span class="w">  </span><span class="mi">1592</span><span class="p">,</span><span class="w">  </span><span class="mi">1591</span><span class="p">,</span><span class="w">  </span><span class="mi">1589</span><span class="p">,</span><span class="w">  </span><span class="mi">1585</span><span class="p">,</span><span class="w">  </span><span class="mi">1578</span><span class="p">,</span><span class="w">  </span><span class="mi">1576</span><span class="p">,</span><span class="w">  </span><span class="mi">1575</span><span class="p">,</span><span class="w">  </span><span class="mi">1574</span><span class="p">,</span>
+</span><span id="__span-0-110"><span class="linenos" data-linenos="110 "></span><span class="w">        </span><span class="mi">1574</span><span class="p">,</span><span class="w">   </span><span class="mi">1569</span><span class="p">,</span><span class="w">  </span><span class="mi">1569</span><span class="p">,</span><span class="w">  </span><span class="mi">1568</span><span class="p">,</span><span class="w">  </span><span class="mi">1567</span><span class="p">,</span><span class="w">  </span><span class="mi">1567</span><span class="p">,</span><span class="w">  </span><span class="mi">1567</span><span class="p">,</span><span class="w">  </span><span class="mi">1566</span><span class="p">,</span><span class="w">  </span><span class="mi">1565</span><span class="p">,</span><span class="w">  </span><span class="mi">1563</span><span class="p">,</span>
+</span><span id="__span-0-111"><span class="linenos" data-linenos="111 "></span><span class="w">        </span><span class="mi">1557</span><span class="p">,</span><span class="w">   </span><span class="mi">1555</span><span class="p">,</span><span class="w">  </span><span class="mi">1555</span><span class="p">,</span><span class="w">  </span><span class="mi">1553</span><span class="p">,</span><span class="w">  </span><span class="mi">1547</span><span class="p">,</span><span class="w">  </span><span class="mi">1544</span><span class="p">,</span><span class="w">  </span><span class="mi">1543</span><span class="p">,</span><span class="w">  </span><span class="mi">1542</span><span class="p">,</span><span class="w">  </span><span class="mi">1541</span><span class="p">,</span><span class="w">  </span><span class="mi">1532</span><span class="p">,</span>
+</span><span id="__span-0-112"><span class="linenos" data-linenos="112 "></span><span class="w">        </span><span class="mi">1530</span><span class="p">,</span><span class="w">   </span><span class="mi">1529</span><span class="p">,</span><span class="w">  </span><span class="mi">1528</span><span class="p">,</span><span class="w">  </span><span class="mi">1527</span><span class="p">,</span><span class="w">  </span><span class="mi">1525</span><span class="p">,</span><span class="w">  </span><span class="mi">1523</span><span class="p">,</span><span class="w">  </span><span class="mi">1519</span><span class="p">,</span><span class="w">  </span><span class="mi">1515</span><span class="p">,</span><span class="w">  </span><span class="mi">1515</span><span class="p">,</span><span class="w">  </span><span class="mi">1514</span><span class="p">,</span>
+</span><span id="__span-0-113"><span class="linenos" data-linenos="113 "></span><span class="w">        </span><span class="mi">1351</span><span class="p">,</span><span class="w">   </span><span class="mi">1350</span><span class="p">,</span><span class="w">  </span><span class="mi">1349</span><span class="p">,</span><span class="w">  </span><span class="mi">1349</span><span class="p">,</span><span class="w">  </span><span class="mi">1348</span><span class="p">,</span><span class="w">  </span><span class="mi">1347</span><span class="p">,</span><span class="w">  </span><span class="mi">1345</span><span class="p">,</span><span class="w">  </span><span class="mi">1332</span><span class="p">,</span><span class="w">  </span><span class="mi">1327</span><span class="p">,</span><span class="w">  </span><span class="mi">1326</span><span class="p">,</span>
+</span><span id="__span-0-114"><span class="linenos" data-linenos="114 "></span><span class="w">        </span><span class="mi">1323</span><span class="p">,</span><span class="w">   </span><span class="mi">1323</span><span class="p">,</span><span class="w">  </span><span class="mi">1322</span><span class="p">,</span><span class="w">  </span><span class="mi">1321</span><span class="p">,</span><span class="w">  </span><span class="mi">1319</span><span class="p">,</span><span class="w">  </span><span class="mi">1319</span><span class="p">,</span><span class="w">  </span><span class="mi">1317</span><span class="p">,</span><span class="w">  </span><span class="mi">1317</span><span class="p">,</span><span class="w">  </span><span class="mi">1315</span><span class="p">,</span><span class="w">  </span><span class="mi">1314</span><span class="p">,</span>
+</span><span id="__span-0-115"><span class="linenos" data-linenos="115 "></span><span class="w">        </span><span class="mi">1314</span><span class="p">,</span><span class="w">   </span><span class="mi">1313</span><span class="p">,</span><span class="w">  </span><span class="mi">1312</span><span class="p">,</span><span class="w">  </span><span class="mi">1312</span><span class="p">,</span><span class="w">  </span><span class="mi">1309</span><span class="p">,</span><span class="w">  </span><span class="mi">1309</span><span class="p">,</span><span class="w">  </span><span class="mi">1309</span><span class="p">,</span><span class="w">  </span><span class="mi">1307</span><span class="p">,</span><span class="w">  </span><span class="mi">1306</span><span class="p">,</span><span class="w">  </span><span class="mi">1305</span><span class="p">,</span>
+</span><span id="__span-0-116"><span class="linenos" data-linenos="116 "></span><span class="w">        </span><span class="mi">1305</span><span class="p">,</span><span class="w">   </span><span class="mi">1304</span><span class="p">,</span><span class="w">  </span><span class="mi">1303</span><span class="p">,</span><span class="w">  </span><span class="mi">1303</span><span class="p">,</span><span class="w">  </span><span class="mi">1302</span><span class="p">,</span><span class="w">  </span><span class="mi">1300</span><span class="p">,</span><span class="w">  </span><span class="mi">1299</span><span class="p">,</span><span class="w">  </span><span class="mi">1299</span><span class="p">,</span><span class="w">  </span><span class="mi">1299</span><span class="p">,</span><span class="w">  </span><span class="mi">1297</span><span class="p">,</span>
+</span><span id="__span-0-117"><span class="linenos" data-linenos="117 "></span><span class="w">        </span><span class="mi">1297</span><span class="p">,</span><span class="w">   </span><span class="mi">1296</span><span class="p">,</span><span class="w">  </span><span class="mi">1292</span><span class="p">,</span><span class="w">  </span><span class="mi">1292</span><span class="p">,</span><span class="w">  </span><span class="mi">1291</span><span class="p">,</span><span class="w">  </span><span class="mi">1286</span><span class="p">,</span><span class="w">  </span><span class="mi">1284</span><span class="p">,</span><span class="w">  </span><span class="mi">1284</span><span class="p">,</span><span class="w">  </span><span class="mi">1283</span><span class="p">,</span><span class="w">  </span><span class="mi">1280</span><span class="p">,</span>
+</span><span id="__span-0-118"><span class="linenos" data-linenos="118 "></span><span class="w">        </span><span class="mi">1279</span><span class="p">,</span><span class="w">   </span><span class="mi">1278</span><span class="p">,</span><span class="w">  </span><span class="mi">1278</span><span class="p">,</span><span class="w">  </span><span class="mi">1277</span><span class="p">,</span><span class="w">  </span><span class="mi">1276</span><span class="p">,</span><span class="w">  </span><span class="mi">1276</span><span class="p">,</span><span class="w">  </span><span class="mi">1273</span><span class="p">,</span><span class="w">  </span><span class="mi">1273</span><span class="p">,</span><span class="w">  </span><span class="mi">1267</span><span class="p">,</span><span class="w">  </span><span class="mi">1266</span><span class="p">,</span>
+</span><span id="__span-0-119"><span class="linenos" data-linenos="119 "></span><span class="w">        </span><span class="mi">1265</span><span class="p">,</span><span class="w">   </span><span class="mi">1264</span><span class="p">,</span><span class="w">  </span><span class="mi">1264</span><span class="p">,</span><span class="w">  </span><span class="mi">1263</span><span class="p">,</span><span class="w">  </span><span class="mi">1260</span><span class="p">,</span><span class="w">  </span><span class="mi">1259</span><span class="p">,</span><span class="w">  </span><span class="mi">1259</span><span class="p">,</span><span class="w">  </span><span class="mi">1259</span><span class="p">,</span><span class="w">  </span><span class="mi">1258</span><span class="p">,</span><span class="w">  </span><span class="mi">1254</span><span class="p">,</span>
+</span><span id="__span-0-120"><span class="linenos" data-linenos="120 "></span><span class="w">        </span><span class="mi">1253</span><span class="p">,</span><span class="w">   </span><span class="mi">1250</span><span class="p">,</span><span class="w">  </span><span class="mi">1250</span><span class="p">,</span><span class="w">  </span><span class="mi">1248</span><span class="p">,</span><span class="w">  </span><span class="mi">1247</span><span class="p">,</span><span class="w">  </span><span class="mi">1246</span><span class="p">,</span><span class="w">  </span><span class="mi">1244</span><span class="p">,</span><span class="w">  </span><span class="mi">1241</span><span class="p">,</span><span class="w">  </span><span class="mi">1240</span><span class="p">,</span><span class="w">  </span><span class="mi">1240</span><span class="p">,</span>
+</span><span id="__span-0-121"><span class="linenos" data-linenos="121 "></span><span class="w">        </span><span class="mi">1239</span><span class="p">,</span><span class="w">   </span><span class="mi">1239</span><span class="p">,</span><span class="w">  </span><span class="mi">1239</span><span class="p">,</span><span class="w">  </span><span class="mi">1238</span><span class="p">,</span><span class="w">  </span><span class="mi">1238</span><span class="p">,</span><span class="w">  </span><span class="mi">1235</span><span class="p">,</span><span class="w">  </span><span class="mi">1235</span><span class="p">,</span><span class="w">  </span><span class="mi">1234</span><span class="p">,</span><span class="w">  </span><span class="mi">1234</span><span class="p">,</span><span class="w">  </span><span class="mi">1233</span><span class="p">,</span>
+</span><span id="__span-0-122"><span class="linenos" data-linenos="122 "></span><span class="w">        </span><span class="mi">1232</span><span class="p">,</span><span class="w">   </span><span class="mi">1232</span><span class="p">,</span><span class="w">  </span><span class="mi">1229</span><span class="p">,</span><span class="w">  </span><span class="mi">1228</span><span class="p">,</span><span class="w">  </span><span class="mi">1228</span><span class="p">,</span><span class="w">  </span><span class="mi">1225</span><span class="p">,</span><span class="w">  </span><span class="mi">1220</span><span class="p">,</span><span class="w">  </span><span class="mi">1218</span><span class="p">,</span><span class="w">  </span><span class="mi">1217</span><span class="p">,</span><span class="w">  </span><span class="mi">1211</span><span class="p">,</span>
+</span><span id="__span-0-123"><span class="linenos" data-linenos="123 "></span><span class="w">        </span><span class="mi">1348</span><span class="p">,</span><span class="w">   </span><span class="mi">1347</span><span class="p">,</span><span class="w">  </span><span class="mi">1345</span><span class="p">,</span><span class="w">  </span><span class="mi">1336</span><span class="p">,</span><span class="w">  </span><span class="mi">1332</span><span class="p">,</span><span class="w">  </span><span class="mi">1327</span><span class="p">,</span><span class="w">  </span><span class="mi">1327</span><span class="p">,</span><span class="w">  </span><span class="mi">1326</span><span class="p">,</span><span class="w">  </span><span class="mi">1324</span><span class="p">,</span><span class="w">  </span><span class="mi">1323</span><span class="p">,</span>
+</span><span id="__span-0-124"><span class="linenos" data-linenos="124 "></span><span class="w">        </span><span class="mi">1323</span><span class="p">,</span><span class="w">   </span><span class="mi">1322</span><span class="p">,</span><span class="w">  </span><span class="mi">1321</span><span class="p">,</span><span class="w">  </span><span class="mi">1319</span><span class="p">,</span><span class="w">  </span><span class="mi">1319</span><span class="p">,</span><span class="w">  </span><span class="mi">1317</span><span class="p">,</span><span class="w">  </span><span class="mi">1317</span><span class="p">,</span><span class="w">  </span><span class="mi">1315</span><span class="p">,</span><span class="w">  </span><span class="mi">1315</span><span class="p">,</span><span class="w">  </span><span class="mi">1314</span><span class="p">,</span>
+</span><span id="__span-0-125"><span class="linenos" data-linenos="125 "></span><span class="w">        </span><span class="mi">1313</span><span class="p">,</span><span class="w">   </span><span class="mi">1312</span><span class="p">,</span><span class="w">  </span><span class="mi">1312</span><span class="p">,</span><span class="w">  </span><span class="mi">1309</span><span class="p">,</span><span class="w">  </span><span class="mi">1309</span><span class="p">,</span><span class="w">  </span><span class="mi">1309</span><span class="p">,</span><span class="w">  </span><span class="mi">1307</span><span class="p">,</span><span class="w">  </span><span class="mi">1306</span><span class="p">,</span><span class="w">  </span><span class="mi">1306</span><span class="p">,</span><span class="w">  </span><span class="mi">1305</span><span class="p">,</span>
+</span><span id="__span-0-126"><span class="linenos" data-linenos="126 "></span><span class="w">        </span><span class="mi">1305</span><span class="p">,</span><span class="w">   </span><span class="mi">1304</span><span class="p">,</span><span class="w">  </span><span class="mi">1303</span><span class="p">,</span><span class="w">  </span><span class="mi">1303</span><span class="p">,</span><span class="w">  </span><span class="mi">1302</span><span class="p">,</span><span class="w">  </span><span class="mi">1301</span><span class="p">,</span><span class="w">  </span><span class="mi">1299</span><span class="p">,</span><span class="w">  </span><span class="mi">1299</span><span class="p">,</span><span class="w">  </span><span class="mi">1299</span><span class="p">,</span><span class="w">  </span><span class="mi">1298</span><span class="p">,</span>
+</span><span id="__span-0-127"><span class="linenos" data-linenos="127 "></span><span class="w">        </span><span class="mi">1297</span><span class="p">,</span><span class="w">   </span><span class="mi">1297</span><span class="p">,</span><span class="w">  </span><span class="mi">1296</span><span class="p">,</span><span class="w">  </span><span class="mi">1292</span><span class="p">,</span><span class="w">  </span><span class="mi">1292</span><span class="p">,</span><span class="w">  </span><span class="mi">1291</span><span class="p">,</span><span class="w">  </span><span class="mi">1287</span><span class="p">,</span><span class="w">  </span><span class="mi">1284</span><span class="p">,</span><span class="w">  </span><span class="mi">1284</span><span class="p">,</span><span class="w">  </span><span class="mi">1283</span><span class="p">,</span>
+</span><span id="__span-0-128"><span class="linenos" data-linenos="128 "></span><span class="w">        </span><span class="mi">1281</span><span class="p">,</span><span class="w">   </span><span class="mi">1280</span><span class="p">,</span><span class="w">  </span><span class="mi">1280</span><span class="p">,</span><span class="w">  </span><span class="mi">1280</span><span class="p">,</span><span class="w">  </span><span class="mi">1278</span><span class="p">,</span><span class="w">  </span><span class="mi">1278</span><span class="p">,</span><span class="w">  </span><span class="mi">1278</span><span class="p">,</span><span class="w">  </span><span class="mi">1276</span><span class="p">,</span><span class="w">  </span><span class="mi">1276</span><span class="p">,</span><span class="w">  </span><span class="mi">1273</span><span class="p">,</span>
+</span><span id="__span-0-129"><span class="linenos" data-linenos="129 "></span><span class="w">        </span><span class="mi">1273</span><span class="p">,</span><span class="w">   </span><span class="mi">1267</span><span class="p">,</span><span class="w">  </span><span class="mi">1267</span><span class="p">,</span><span class="w">  </span><span class="mi">1265</span><span class="p">,</span><span class="w">  </span><span class="mi">1264</span><span class="p">,</span><span class="w">  </span><span class="mi">1264</span><span class="p">,</span><span class="w">  </span><span class="mi">1263</span><span class="p">,</span><span class="w">  </span><span class="mi">1260</span><span class="p">,</span><span class="w">  </span><span class="mi">1259</span><span class="p">,</span><span class="w">  </span><span class="mi">1259</span><span class="p">,</span>
+</span><span id="__span-0-130"><span class="linenos" data-linenos="130 "></span><span class="w">        </span><span class="mi">1259</span><span class="p">,</span><span class="w">   </span><span class="mi">1258</span><span class="p">,</span><span class="w">  </span><span class="mi">1254</span><span class="p">,</span><span class="w">  </span><span class="mi">1253</span><span class="p">,</span><span class="w">  </span><span class="mi">1251</span><span class="p">,</span><span class="w">  </span><span class="mi">1251</span><span class="p">,</span><span class="w">  </span><span class="mi">1250</span><span class="p">,</span><span class="w">  </span><span class="mi">1248</span><span class="p">,</span><span class="w">  </span><span class="mi">1247</span><span class="p">,</span><span class="w">  </span><span class="mi">1246</span><span class="p">,</span>
+</span><span id="__span-0-131"><span class="linenos" data-linenos="131 "></span><span class="w">        </span><span class="mi">1244</span><span class="p">,</span><span class="w">   </span><span class="mi">1241</span><span class="p">,</span><span class="w">  </span><span class="mi">1240</span><span class="p">,</span><span class="w">  </span><span class="mi">1240</span><span class="p">,</span><span class="w">  </span><span class="mi">1239</span><span class="p">,</span><span class="w">  </span><span class="mi">1239</span><span class="p">,</span><span class="w">  </span><span class="mi">1239</span><span class="p">,</span><span class="w">  </span><span class="mi">1238</span><span class="p">,</span><span class="w">  </span><span class="mi">1238</span><span class="p">,</span><span class="w">  </span><span class="mi">1236</span><span class="p">,</span>
+</span><span id="__span-0-132"><span class="linenos" data-linenos="132 "></span><span class="w">        </span><span class="mi">1235</span><span class="p">,</span><span class="w">   </span><span class="mi">1235</span><span class="p">,</span><span class="w">  </span><span class="mi">1234</span><span class="p">,</span><span class="w">  </span><span class="mi">1234</span><span class="p">,</span><span class="w">  </span><span class="mi">1234</span><span class="p">,</span><span class="w">  </span><span class="mi">1233</span><span class="p">,</span><span class="w">  </span><span class="mi">1232</span><span class="p">,</span><span class="w">  </span><span class="mi">1232</span><span class="p">,</span><span class="w">  </span><span class="mi">1229</span><span class="p">};</span>
+</span><span id="__span-0-133"><span class="linenos" data-linenos="133 "></span><span class="p">}</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bootstrap-samples/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Bootstrap samples">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Bootstrap samples
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../boxplot/" class="md-footer__link md-footer__link--next" aria-label="Next: Boxplot">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Boxplot
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Alan de Freitas
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["content.code.annotate","content.code.copy","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.prune","navigation.tabs","navigation.top","search.highlight","toc.follow"],"redirect":"../../../../redirect.json","search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.7ed7bb52.min.js"></script>
+      
+      
+        <script src="../../../../javascripts/title.js"></script>
+      
+        <script src="../../../../javascripts/reference.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

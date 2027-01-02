@@ -1,0 +1,2454 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The C++ graphics library for data visualization">
+      
+      
+      
+        <link rel="canonical" href="https://alandefreitas.github.io/matplotplusplus/contributor/project-invariants/documentation/">
+      
+      
+      
+      
+        <link rel="prev" href="../layout/">
+      
+      
+        <link rel="next" href="../cpp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../img/favicon.svg">
+      <meta name="generator" content="zensical-0.1.9">
+    
+    
+      
+        <title>Documentation - Matplot++</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100,400..700&amp;family=Red+Hat+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap">
+
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  <!-- Versions and their hashes: https://www.goatcounter.com/help/countjs-versions -->
+<script data-goatcounter="https://matplotplusplus.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Documentation - Matplot++">
+  <meta property="og:description" content="The C++ graphics library for data visualization">
+  <meta property="og:image" content="https://alandefreitas.github.io/matplotplusplus/img/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Matplot++" class="md-header__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Matplot++
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Documentation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../gallery/" class="md-tabs__link">
+          
+  
+  Gallery
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../user/getting-started/" class="md-tabs__link">
+          
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../getting-started/contribution-steps/" class="md-tabs__link">
+          
+  
+  Contributor Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Matplot++" class="md-nav__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    Matplot++
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../gallery/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gallery
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../../user/getting-started/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributor Guide
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Contributor Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../getting-started/contribution-steps/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../how-to/new-plot-type/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How To
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developer-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer Workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../codebase-layout/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codebase Layout
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../concepts/architecture/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Concepts
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../documentation/organization/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Project Invariants
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Project Invariants
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Layout
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Every Page in the Menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markdown-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Links to Existing Files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-in-the-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C++ From Tested Files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#literature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cited References
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Glossary Terms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Parts of a Design Rationale
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Text Rules
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Text Rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question Words
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Questions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verb-title" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Titles With Verbs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wall-of-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Walls of Text
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parentheses-title" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parentheses in Titles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exceptions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Page for Each Gallery Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comments of the Public API
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Addresses of the Reference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#website" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Website With No Warning
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  C++ Conventions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Build
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formatting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Formatting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git Repository
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pull-requests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pull Requests
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../../reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Every Page in the Menu
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#markdown-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Links to Existing Files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code-in-the-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C++ From Tested Files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#literature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cited References
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Glossary Terms
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Parts of a Design Rationale
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Text Rules
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Text Rules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question Words
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Questions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verb-title" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Titles With Verbs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wall-of-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Walls of Text
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parentheses-title" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parentheses in Titles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exceptions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gallery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Page for Each Gallery Example
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comments of the Public API
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Addresses of the Reference
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#website" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Website With No Warning
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../getting-started/contribution-steps/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Contributor Guide
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Project Invariants
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="documentation">Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h1>
+<h2 id="menu">Every Page in the Menu<a class="headerlink" href="#menu" title="Permanent link">&para;</a></h2>
+<p>A page that no menu entry names is found only by a search. CI checks that each page under <code>docs/src</code> is in the <code>nav</code> list of <code>docs/mkdocs.yml</code>.</p>
+<p>A page that stays out on purpose goes in <code>not_in_nav</code> of the same file:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos="1 "></span><span class="nt">not_in_nav</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos="2 "></span><span class="w">  </span><span class="no">/user/some-page.md</span>
+</span></code></pre></div>
+<p>A new page in neither list fails:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos="1 "></span>menu: docs/src/contributor/example.md is not in the menu; add it to `nav` in docs/mkdocs.yml, or to `not_in_nav` to leave it out
+</span></code></pre></div>
+<p>The fix is a line in <code>nav</code>, or in <code>not_in_nav</code> when readers should not find the page.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_menu.py</code>, the <code>menu</code> guard of <code>lint.py</code>, names each page outside the menu. It compares whole files, so it runs only when the change touched a page or <code>docs/mkdocs.yml</code>, and it does not check the order of the menu.</p>
+</div>
+<h2 id="markdown-links">Links to Existing Files<a class="headerlink" href="#markdown-links" title="Permanent link">&para;</a></h2>
+<p>A link to a file that does not exist is a dead end. CI checks the links and the pictures of the Markdown files a change touched. A target is valid when it exists relative to the Markdown file, for a link or a picture, or relative to the repository, for a file included with <code>--8&lt;--</code>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span>markdown-links: docs/src/contributor/example.md:5: link to a file that does not exist: no-such-page.md
+</span></code></pre></div>
+<p>The fix is the address of the file, or the file itself.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_markdown_links.py</code>, the <code>markdown-links</code> guard of <code>lint.py</code>, compares the targets with the files git knows, so a link to an ignored file, or one with the wrong case, fails too. Web addresses and the <code>#section</code> of a link are not checked, and a link inside code is not a link. With <code>--all</code> it also finds the links of pages the change did not touch, such as a link to a file that moved.</p>
+</div>
+<h2 id="code-in-the-pages">C++ From Tested Files<a class="headerlink" href="#code-in-the-pages" title="Permanent link">&para;</a></h2>
+<p>The C++ of the guides is compiled and run, so a page cannot show code that stopped working. The blocks of the User Guide, the Contributor Guide and the pages of <code>docs/src/reference/design-rationale</code> and <code>docs/src/reference/research</code> live in <code>tests/documentation</code>, and a page includes them by name:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos="1 "></span><span class="sb">```cpp</span>
+</span><span id="__span-3-2"><span class="linenos" data-linenos="2 "></span><span class="o">-</span><span class="mi">-8</span><span class="o">&lt;--</span><span class="w"> </span><span class="s">"tests/documentation/data_arguments.cpp:range"</span>
+</span><span id="__span-3-3"><span class="linenos" data-linenos="3 "></span><span class="sb">```</span>
+</span></code></pre></div>
+<p>A block of C++ written in the page fails:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos="1 "></span>code-in-the-pages: docs/src/contributor/example.md:17: C++ written by hand; include it from tests/documentation, or write &lt;!-- not tested: &lt;reason&gt; --&gt; in the line before the block
+</span></code></pre></div>
+<p>Move the code to a file of <code>tests/documentation</code>, mark the part the page shows, and include that name. The indentation of the section is removed:</p>
+<!-- not tested: the marks around a section -->
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><span class="linenos" data-linenos="1 "></span><span class="c1">// --8&lt;-- [start:range]</span>
+</span><span id="__span-5-2"><span class="linenos" data-linenos="2 "></span><span class="n">deque</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">6</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">};</span>
+</span><span id="__span-5-3"><span class="linenos" data-linenos="3 "></span><span class="n">plot</span><span class="p">(</span><span class="n">y</span><span class="p">);</span>
+</span><span id="__span-5-4"><span class="linenos" data-linenos="4 "></span><span class="c1">// --8&lt;-- [end:range]</span>
+</span></code></pre></div>
+<p>A block that is not meant to compile, such as a signature or the wrong way to do something, says why in the line before its fence:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-6-1"><span class="linenos" data-linenos="1 "></span>&lt;!-- not tested: a signature --&gt;
+</span><span id="__span-6-2"><span class="linenos" data-linenos="2 "></span><span class="sb">```cpp</span>
+</span><span id="__span-6-3"><span class="linenos" data-linenos="3 "></span><span class="n">line_handle</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">y</span><span class="p">);</span>
+</span><span id="__span-6-4"><span class="linenos" data-linenos="4 "></span><span class="sb">```</span>
+</span></code></pre></div>
+<p>A new <code>.cpp</code> file of that directory becomes a test on its own. It opens no window and needs no gnuplot, so it starts with <a href="../../../reference/matplot/figure_no_backend/"><code>figure_no_backend(true)</code></a>, outside the marked sections. Code that shows, saves or resizes a figure goes in a function that <code>main</code> does not call.</p>
+<p>A page can also include a whole program of <code>examples/gallery</code>, of <code>examples/scenarios</code>, which the examples build, or of <code>tests/integration</code>, which CI builds against the installed library.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_snippets.py</code>, the <code>code-in-the-pages</code> guard of <code>lint.py</code>, judges the blocks the change touched, or every block with <code>--all</code>. It does not run the code: the tests <code>documentation_*</code> compile and run the files of <code>tests/documentation</code>.</p>
+</div>
+<h2 id="literature">Cited References<a class="headerlink" href="#literature" title="Permanent link">&para;</a></h2>
+<p>A reference that no page cites is a leftover, and a citation of a key that no entry defines is a broken link. The entries are in <code>docs/literature.bib</code>, and a page cites one by its key:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-7-1"><span class="linenos" data-linenos="1 "></span>Matplotlib [@hunter2007] had that philosophy. Two works [@barrett2005; <span class="ni">@zakai2011</span>].
+</span></code></pre></div>
+<p>The key shows as a link to <a href="../../../reference/literature/">Literature</a>, with the whole citation as its tooltip.</p>
+<p>A key that is not in the file fails, as it does in the build of the website:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><span class="linenos" data-linenos="1 "></span>literature: docs/src/contributor/example.md:15: @nosuchkey2099 is not in docs/literature.bib
+</span></code></pre></div>
+<p>The fix is the key of the entry, or a new entry. A reference that stays without a citation on purpose says why:</p>
+<div class="language-bibtex highlight"><pre><span></span><code><span id="__span-9-1"><span class="linenos" data-linenos="1 "></span><span class="w">  </span><span class="c">uncited = {why this reference stays without a citation}</span>
+</span></code></pre></div>
+<p>No reference needs this field today.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_literature.py</code>, the <code>literature</code> guard of <code>lint.py</code>, checks that each entry is cited and that no key is repeated. It compares whole files, so it runs only when the change touched a page or <code>docs/literature.bib</code>. Citations in code and in HTML comments do not count.</p>
+</div>
+<h2 id="glossary">Glossary Terms<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h2>
+<p>A term links to its definition, so a reader sees the same definition in every page. The terms and their other names are in <code>docs/glossary.yml</code>:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><span class="linenos" data-linenos="1 "></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">term</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">quiet mode</span>
+</span><span id="__span-10-2"><span class="linenos" data-linenos="2 "></span><span class="w">  </span><span class="nt">also</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">non-reactive mode</span><span class="p p-Indicator">]</span>
+</span><span id="__span-10-3"><span class="linenos" data-linenos="3 "></span><span class="w">  </span><span class="nt">definition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Figures in quiet mode are updated by calling the functions draw() or show().</span>
+</span></code></pre></div>
+<p>A page links to a term where it first matters:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-11-1"><span class="linenos" data-linenos="1 "></span>Figures in [<span class="nt">quiet mode</span>][<span class="nl">glossary</span>] are updated by calling <span class="sb">`draw()`</span>.
+</span></code></pre></div>
+<p>A term shows with its definition as the tooltip. A term that is not in the file stops the build of the website:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><span class="linenos" data-linenos="1 "></span>ValueError: user/term-example.md: "quiet mod" is not in docs/glossary.yml
+</span></code></pre></div>
+<p>Write the term of the file, or add the new term to <code>docs/glossary.yml</code> with its other names and its definition.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p>The build of the website makes the link of each term from the file. No linter checks that a page links to a term where a reader needs it.</p>
+</div>
+<h2 id="rationale">The Parts of a Design Rationale<a class="headerlink" href="#rationale" title="Permanent link">&para;</a></h2>
+<p>An important decision has a page in <a href="../../../reference/design-rationale/">Design Rationale</a> with its reasons, so the reason is written once and every guide shows the parts it needs. The page has three parts in this order: the decision and its reasons, in free sections, then <code>## For contributors</code> and <code>## For users</code>. The last two end the page, and each one holds all its text between marks:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-13-1"><span class="linenos" data-linenos="1 "></span><span class="gu">## For contributors</span>
+</span><span id="__span-13-2"><span class="linenos" data-linenos="2 "></span>
+</span><span id="__span-13-3"><span class="linenos" data-linenos="3 "></span>&lt;!-- --8&lt;-- [start:contributors] --&gt;
+</span><span id="__span-13-4"><span class="linenos" data-linenos="4 "></span>The rule to keep in the code.
+</span><span id="__span-13-5"><span class="linenos" data-linenos="5 "></span>
+</span><span id="__span-13-6"><span class="linenos" data-linenos="6 "></span><span class="gs">**Checked by:**</span> review.
+</span><span id="__span-13-7"><span class="linenos" data-linenos="7 "></span>&lt;!-- --8&lt;-- [end:contributors] --&gt;
+</span></code></pre></div>
+<p>The part for contributors also says what checks the rule, after <code>**Checked by:**</code>: a linter, a test, or <code>review</code> when only a code review does. Nothing comes after the part for users. A part that is missing, out of place or without its marks fails:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><span class="linenos" data-linenos="1 "></span>rationale: docs/src/reference/design-rationale/example.md:1: needs exactly one `## For users`
+</span></code></pre></div>
+<p>A guide includes a part by name:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-15-1"><span class="linenos" data-linenos="1 "></span>--8&lt;-- "docs/src/reference/design-rationale/reactive-figures.md:contributors"
+</span></code></pre></div>
+<p>The Contributor Guide includes each part for contributors as it is, in <a href="../cpp/">C++ Conventions</a>. A page of the User Guide shows a part for users in a box, with a link to the full page below it:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-16-1"><span class="linenos" data-linenos="1 "></span>??? design "Design rationale: two modes"
+</span><span id="__span-16-2"><span class="linenos" data-linenos="2 "></span>
+</span><span id="__span-16-3"><span class="linenos" data-linenos="3 "></span>    --8&lt;-- "docs/src/reference/design-rationale/reactive-figures.md:users"
+</span><span id="__span-16-4"><span class="linenos" data-linenos="4 "></span>
+</span><span id="__span-16-5"><span class="linenos" data-linenos="5 "></span>    [<span class="nt">The full design rationale</span>](<span class="na">../../reference/design-rationale/reactive-figures.md</span>)
+</span></code></pre></div>
+<p>A shared part has no relative link, which would break in another folder. Link by name, such as <code>[quiet mode][glossary]</code> and <code>[@key]</code>, or write the full address. The studies of other work go to <a href="../../../reference/research/">Research</a>. A rationale page holds the decision of Matplot++ and its reasons, and names a finding it rests on in one sentence with a link to the research.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_rationale.py</code>, the <code>rationale</code> guard of <code>lint.py</code>, checks the three parts, their order, their marks, the line <code>**Checked by:**</code> and the relative links. It also checks that a page of the Contributor Guide includes the part for contributors, that a page of the User Guide includes the part for users, and that <code>index.md</code> of the folder links to every page. It compares whole files, so it runs only when the change touched a page. It does not read the reasons.</p>
+</div>
+<h2 id="text-rules">Text Rules<a class="headerlink" href="#text-rules" title="Permanent link">&para;</a></h2>
+<p>The pages read the same way throughout, in short sentences with a visible structure. <code>python3 -I utils/lint/check_prose.py --all</code> lists every error of the pages the check reads.</p>
+<h3 id="question-word">Question Words<a class="headerlink" href="#question-word" title="Permanent link">&para;</a></h3>
+<p>No heading, sentence, list item, table cell or fragment after a colon starts with "what", "how", "why", "which", "who", "whose" or "where", and the same holds for the text after a bold text or a link that starts a list item. The word "when" is an error in a title or a fragment, and a warning at the start of a sentence.</p>
+<p>A title that breaks it fails:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><span class="linenos" data-linenos="1 "></span>question-word: docs/src/contributor/example.md:3: a title starts with "what": "What Goes Wrong"
+</span></code></pre></div>
+<p>Write the name of the concept instead, so a reader scans the title and knows the subject:</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>## What Can Go Wrong</code></td>
+<td><code>## Common Errors</code></td>
+</tr>
+<tr>
+<td><code>[Backends](backends.md): how figures are drawn</code></td>
+<td><code>[Backends](backends.md): the drawing of figures</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="question">Questions<a class="headerlink" href="#question" title="Permanent link">&para;</a></h3>
+<p>No sentence, heading or alternative text of a picture ends with a question mark. A question in a page promises an answer the page does not give.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><span class="linenos" data-linenos="1 "></span>question: docs/src/contributor/example.md:9: a question: "Is this a real question?"
+</span></code></pre></div>
+<p>Write the statement the question asks for: the heading <code>## No Window Opens?</code> becomes <code>## Missing Window</code>.</p>
+<h3 id="verb-title">Titles With Verbs<a class="headerlink" href="#verb-title" title="Permanent link">&para;</a></h3>
+<p>A heading of level 1 to 3, and a title of the menu, is a noun phrase. The pages of the How To section follow the same rule, as in <code>New Plot Type</code>.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><span class="linenos" data-linenos="1 "></span>verb-title: docs/src/contributor/example.md:11: a title starts with the verb "Use", use a noun: "Use a Second Y Axis"
+</span></code></pre></div>
+<p>The fix is the noun of the concept, as in <code>## Secondary Y-Axis</code>. The linter knows a list of verbs, <code>VERBS</code> in <code>utils/lint/check_prose.py</code>, and no grammar, so a title such as <code>Color Order</code> passes and <code>Color the Background</code> fails.</p>
+<h3 id="wall-of-text">Walls of Text<a class="headerlink" href="#wall-of-text" title="Permanent link">&para;</a></h3>
+<p>Text has a visible structure: at most 2 paragraphs in a row, and at most 80 words in a paragraph. A list, table, picture, diagram, code block, box or heading ends the run.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><span class="linenos" data-linenos="1 "></span>wall-of-text: docs/src/contributor/example.md:23: a paragraph of 90 words, at most 80
+</span></code></pre></div>
+<p>The fix is a shorter paragraph, or a list, a table or a heading for the parts of it.</p>
+<h3 id="parentheses-title">Parentheses in Titles<a class="headerlink" href="#parentheses-title" title="Permanent link">&para;</a></h3>
+<p>A heading has no plain word in parentheses. Code, such as <a href="../../../reference/matplot/cla/"><code>cla()</code></a>, and acronyms are fine.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><span class="linenos" data-linenos="1 "></span>parentheses-title: docs/src/contributor/example.md:13: a title has words in parentheses: "Saving (Manually)"
+</span></code></pre></div>
+<p>The fix is the word on its own, as in <code>## Manual Saving</code>.</p>
+<h3 id="text-exceptions">Exceptions<a class="headerlink" href="#text-exceptions" title="Permanent link">&para;</a></h3>
+<p>No line is silenced with a marker: a real case that a rule gets wrong needs a new narrow rule in the code of the linter. One exception is in place, the name of the How To section of this guide, as a whole title, table cell or link.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_prose.py</code>, the <code>prose</code> guard of <code>lint.py</code>, reports the five rules on the lines the change touched, and on every page with <code>--all</code>. It reads the pages, the glossary and the titles of the menu, except the gallery, the titles of the Gallery menu, and the pages that the build generates, such as the reference of the API. A warning never fails the run.</p>
+</div>
+<h2 id="gallery">A Page for Each Gallery Example<a class="headerlink" href="#gallery" title="Permanent link">&para;</a></h2>
+<p>The gallery is the quick reference of the plot types, so every example has a page. A page of <code>docs/src/gallery</code> shows an example of <code>examples/gallery</code> and includes its code:</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-22-1"><span class="linenos" data-linenos="1 "></span><span class="sb">```cpp</span>
+</span><span id="__span-22-2"><span class="linenos" data-linenos="2 "></span><span class="o">-</span><span class="mi">-8</span><span class="o">&lt;--</span><span class="w"> </span><span class="s">"examples/gallery/line_plot/plot/plot_4.cpp"</span>
+</span><span id="__span-22-3"><span class="linenos" data-linenos="3 "></span><span class="sb">```</span>
+</span></code></pre></div>
+<p>An example with no page fails:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><span class="linenos" data-linenos="1 "></span>gallery: examples/gallery/line_plot/plot/plot_4.cpp has no page in docs/src/gallery/; add one, or move the example out of examples/gallery/ if it is not for the gallery
+</span></code></pre></div>
+<p>The fix is a page that includes the code. An example that is not for the gallery belongs in another directory of <code>examples/</code>.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_gallery.py</code>, the <code>gallery</code> guard of <code>lint.py</code>, looks for an include of each <code>.cpp</code> of <code>examples/gallery</code>. It compares whole files, so it runs only when the change touched an example or a page of the gallery.</p>
+</div>
+<h2 id="reference">Comments of the Public API<a class="headerlink" href="#reference" title="Permanent link">&para;</a></h2>
+<p>Every public symbol has a comment with a summary, its parameters and its return value, so the reference answers for the library without reading its code. The comment goes on the declaration:</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-24-1"><span class="linenos" data-linenos="1 "></span><span class="cm">/** Set the width of the line</span>
+</span><span id="__span-24-2"><span class="linenos" data-linenos="2 "></span>
+</span><span id="__span-24-3"><span class="linenos" data-linenos="3 "></span><span class="cm">    The value is the gnuplot linewidth of the line element. The</span>
+</span><span id="__span-24-4"><span class="linenos" data-linenos="4 "></span><span class="cm">    figure is redrawn.</span>
+</span><span id="__span-24-5"><span class="linenos" data-linenos="5 "></span>
+</span><span id="__span-24-6"><span class="linenos" data-linenos="6 "></span><span class="cm">    @param line_width Width of the line (default 0.5)</span>
+</span><span id="__span-24-7"><span class="linenos" data-linenos="7 "></span><span class="cm">    @return Reference to this object, so calls can be chained</span>
+</span><span id="__span-24-8"><span class="linenos" data-linenos="8 "></span><span class="cm">*/</span>
+</span><span id="__span-24-9"><span class="linenos" data-linenos="9 "></span><span class="n">line</span><span class="w"> </span><span class="o">&amp;</span><span class="nf">line_width</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">line_width</span><span class="p">);</span>
+</span></code></pre></div>
+<p>A symbol without one, or with a comment written in another form, fails:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><span class="linenos" data-linenos="1 "></span>reference: some comments are missing or do not follow the rules
+</span></code></pre></div>
+<p>The fix is a comment in the form of the example. An overloaded function has one page, whose summary comes from the comments of the overloads when they say the same thing, or from <code>docs/mrdocs/extensions/overloads.js</code> otherwise. A name that users do not need is listed in <code>docs/mrdocs.yml</code>: a name in <code>implementation-defined</code>, such as <code>matplot::detail</code>, has no page, and a signature shows it as <code>/* implementation-defined */</code>. A name in <code>see-below</code>, such as <a href="../../../reference/matplot/NotAxesHandle/"><code>matplot::NotAxesHandle</code></a>, keeps its page and its comment, without the implementation.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>utils/lint/check_reference.py</code>, run by the <code>docs</code> job, and not by <code>lint.py</code>, because it needs MrDocs. MrDocs finds what is missing, with the settings in <code>docs/mrdocs.yml</code> and our rules in <code>docs/mrdocs/extensions/documentation.js</code>. It reads the headers, so it cannot tell whether a comment is true.</p>
+</div>
+<h2 id="reference-addresses">Addresses of the Reference<a class="headerlink" href="#reference-addresses" title="Permanent link">&para;</a></h2>
+<p>The address of a page of the reference depends on the headers and not on the system that ran the generator, so a link from another website keeps working. The function <a href="../../../reference/matplot/plot/"><code>plot</code></a> has its page at <code>reference/matplot/plot/</code>. The page of a single overload, such as <code>reference/matplot/plot-1/</code>, carries the number of the overload in the order of the headers, so it moves when an overload is added. Link to the page of the function. The criteria are in <code>docs/mrdocs/extensions/pretty-anchors.js</code>.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p>The build of the website stops when two pages of the reference get the same address. MrDocs writes the names of our reference to <code>docs/src/reference/reference.tag.xml</code>, which the links of the pages use.</p>
+</div>
+<h2 id="website">A Website With No Warning<a class="headerlink" href="#website" title="Permanent link">&para;</a></h2>
+<p>The website builds with no warning, so a link to a page that does not exist, an include with no file or a term with no definition stops the build of the website instead of reaching a reader.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-26-1"><span class="linenos" data-linenos="1 "></span>.venv/bin/python<span class="w"> </span>docs/build.py
+</span></code></pre></div>
+<p>The build replaces <code>docs/site</code> and the pages it generates under <code>docs/src/reference</code>, so an edit there is lost.</p>
+<div class="admonition guard">
+<p class="admonition-title">Guard</p>
+<p><code>docs/build.py</code>, which builds the website with <code>--strict</code> and runs in the <code>docs</code> job and in your checkout. The <code>--serve</code> preview shows the warnings and keeps going. The build also runs the generator of the reference, which needs CMake, a compiler and the image libraries that the job installs.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../layout/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Layout">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Layout
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cpp/" class="md-footer__link md-footer__link--next" aria-label="Next: C++ Conventions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                C++ Conventions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Alan de Freitas
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.code.annotate","content.code.copy","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.prune","navigation.tabs","navigation.top","search.highlight","toc.follow"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.7ed7bb52.min.js"></script>
+      
+      
+        <script src="../../../javascripts/title.js"></script>
+      
+        <script src="../../../javascripts/reference.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

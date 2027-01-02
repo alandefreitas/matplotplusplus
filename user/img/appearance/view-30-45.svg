@@ -1,0 +1,2136 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="450" height="400"
+ viewBox="0 0 450 400"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 6 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="450" height="400" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.267' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.267' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.267' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.267' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.267' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.267' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.267' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.267' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="white" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,308.50 L181.12,170.93  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M388.75,250.36 L181.12,170.93  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,308.50 L61.24,149.65  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M181.12,170.93 L181.12,12.09  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M388.75,250.36 L388.75,91.51  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,149.65 L181.12,12.09  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M388.75,91.51 L181.12,12.09  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,308.50 L181.12,170.93  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,170.93 L181.12,12.09  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,308.50 L64.14,305.16  '/>	<g transform="translate(57.63,320.63)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M95.84,321.73 L215.72,184.17  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M215.72,184.17 L215.72,25.33  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M95.84,321.73 L98.75,318.40  '/>	<g transform="translate(92.24,333.87)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M130.45,334.97 L250.33,197.41  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M250.33,197.41 L250.33,38.56  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M130.45,334.97 L133.35,331.64  '/>	<g transform="translate(126.84,347.10)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M165.06,348.21 L284.94,210.65  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M284.94,210.65 L284.94,51.80  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M165.06,348.21 L167.96,344.87  '/>	<g transform="translate(161.45,360.34)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M199.66,361.45 L319.54,223.88  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M319.54,223.88 L319.54,65.04  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M199.66,361.45 L202.57,358.11  '/>	<g transform="translate(196.06,373.58)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M234.27,374.68 L354.15,237.12  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M354.15,237.12 L354.15,78.28  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M234.27,374.68 L237.17,371.35  '/>	<g transform="translate(230.65,386.81)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M268.87,387.92 L388.75,250.36  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M388.75,250.36 L388.75,91.51  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M268.87,387.92 L271.78,384.59  '/>	<g transform="translate(265.26,400.05)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M268.87,387.92 L61.24,308.50  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,308.50 L61.24,149.65  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M268.87,387.92 L263.84,386.00  '/>	<g transform="translate(275.14,396.29)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M288.85,364.99 L81.22,285.57  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M81.22,285.57 L81.22,126.73  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M288.85,364.99 L283.82,363.07  '/>	<g transform="translate(295.12,373.37)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M308.83,342.07 L101.20,262.64  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M101.20,262.64 L101.20,103.80  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M308.83,342.07 L303.80,340.14  '/>	<g transform="translate(315.10,350.44)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >-1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M328.81,319.14 L121.18,239.72  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M121.18,239.72 L121.18,80.87  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M328.81,319.14 L323.78,317.21  '/>	<g transform="translate(335.08,327.51)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M348.79,296.21 L141.16,216.79  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M141.16,216.79 L141.16,57.94  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M348.79,296.21 L343.76,294.29  '/>	<g transform="translate(355.06,304.58)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >1</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M368.77,273.28 L161.14,193.86  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M161.14,193.86 L161.14,35.02  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M368.77,273.28 L363.74,271.36  '/>	<g transform="translate(375.04,281.66)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M388.75,250.36 L181.12,170.93  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,170.93 L181.12,12.09  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M388.75,250.36 L383.72,248.43  '/>	<g transform="translate(395.02,258.73)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="middle">
+		<text><tspan font-family="Helvetica" >3</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,308.50 L181.12,170.93  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,170.93 L388.75,250.36  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,308.50 L66.86,308.50  '/>	<g transform="translate(46.25,311.74)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,288.64 L181.12,151.08  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,151.08 L388.75,230.50  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,288.64 L66.86,288.64  '/>	<g transform="translate(46.25,291.88)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,268.79 L181.12,131.22  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,131.22 L388.75,210.65  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,268.79 L66.86,268.79  '/>	<g transform="translate(46.25,272.03)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,248.93 L181.12,111.37  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,111.37 L388.75,190.79  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,248.93 L66.86,248.93  '/>	<g transform="translate(46.25,252.17)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >-2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,229.08 L181.12,91.51  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,91.51 L388.75,170.93  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,229.08 L66.86,229.08  '/>	<g transform="translate(46.25,232.32)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,209.22 L181.12,71.66  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,71.66 L388.75,151.08  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,209.22 L66.86,209.22  '/>	<g transform="translate(46.25,212.46)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >2</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,189.36 L181.12,51.80  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,51.80 L388.75,131.22  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,189.36 L66.86,189.36  '/>	<g transform="translate(46.25,192.61)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >4</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,169.51 L181.12,31.95  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,31.95 L388.75,111.37  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,169.51 L66.86,169.51  '/>	<g transform="translate(46.25,172.76)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >6</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M61.24,149.65 L181.12,12.09  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 38,  38,  38)' opacity='0.15' class="gridline"  d='M181.12,12.09 L388.75,91.51  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,149.65 L66.86,149.65  '/>	<g transform="translate(46.25,152.90)" stroke="none" fill="rgb(38,38,38)" font-family="Helvetica" font-size="10.00"  text-anchor="end">
+		<text><tspan font-family="Helvetica" >8</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1a"  fill="none"><title>gnuplot_plot_1a</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '181.13,91.51 174.82,98.75 185.74,102.93 192.05,95.69 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="rgb( 18, 190, 185)" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M181.13,91.51 L192.05,95.69 L185.74,102.93 L174.82,98.75 L181.13,91.51  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '192.05,95.69 185.74,102.93 196.67,107.08 202.98,99.86 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M192.05,95.69 L202.98,99.86 L196.67,107.08 L185.74,102.93 L192.05,95.69  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '202.98,99.86 196.67,107.08 207.60,111.15 213.91,104.01 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M202.98,99.86 L213.91,104.01 L207.60,111.15 L196.67,107.08 L202.98,99.86  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '213.91,104.01 207.60,111.15 218.53,114.99 224.84,108.09 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M213.91,104.01 L224.84,108.09 L218.53,114.99 L207.60,111.15 L213.91,104.01  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 183)' fill-opacity = '0.950000' points = '224.84,108.09 218.53,114.99 229.45,118.32 235.76,112.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M224.84,108.09 L235.76,112.02 L229.45,118.32 L218.53,114.99 L224.84,108.09  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 191, 181)' fill-opacity = '0.950000' points = '235.76,112.02 229.45,118.32 240.38,120.83 246.69,115.72 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M235.76,112.02 L246.69,115.72 L240.38,120.83 L229.45,118.32 L235.76,112.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 193, 177)' fill-opacity = '0.950000' points = '246.69,115.72 240.38,120.83 251.30,122.52 257.61,119.18 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M246.69,115.72 L257.61,119.18 L251.30,122.52 L240.38,120.83 L246.69,115.72  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 38, 194, 173)' fill-opacity = '0.950000' points = '257.61,119.18 251.30,122.52 262.23,123.98 268.54,122.57 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M257.61,119.18 L268.54,122.57 L262.23,123.98 L251.30,122.52 L257.61,119.18  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 42, 195, 168)' fill-opacity = '0.950000' points = '268.54,122.57 262.23,123.98 273.16,126.35 279.47,126.23 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M268.54,122.57 L279.47,126.23 L273.16,126.35 L262.23,123.98 L268.54,122.57  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 44, 196, 167)' fill-opacity = '0.950000' points = '279.47,126.23 273.16,126.35 284.09,130.53 290.40,130.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M279.47,126.23 L290.40,130.41 L284.09,130.53 L273.16,126.35 L279.47,126.23  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 42, 195, 168)' fill-opacity = '0.950000' points = '290.40,130.41 284.09,130.53 295.02,136.52 301.33,135.11 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M290.40,130.41 L301.33,135.11 L295.02,136.52 L284.09,130.53 L290.40,130.41  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 38, 194, 173)' fill-opacity = '0.950000' points = '301.33,135.11 295.02,136.52 305.95,143.39 312.26,140.08 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M301.33,135.11 L312.26,140.08 L305.95,143.39 L295.02,136.52 L301.33,135.11  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 193, 177)' fill-opacity = '0.950000' points = '312.26,140.08 305.95,143.39 316.87,150.04 323.18,144.97 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M312.26,140.08 L323.18,144.97 L316.87,150.04 L305.95,143.39 L312.26,140.08  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 191, 181)' fill-opacity = '0.950000' points = '323.18,144.97 316.87,150.04 327.80,155.88 334.11,149.63 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M323.18,144.97 L334.11,149.63 L327.80,155.88 L316.87,150.04 L323.18,144.97  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 183)' fill-opacity = '0.950000' points = '334.11,149.63 327.80,155.88 338.73,160.93 345.04,154.07 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M334.11,149.63 L345.04,154.07 L338.73,160.93 L327.80,155.88 L334.11,149.63  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '345.04,154.07 338.73,160.93 349.66,165.47 355.97,158.35 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M345.04,154.07 L355.97,158.35 L349.66,165.47 L338.73,160.93 L345.04,154.07  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '355.97,158.35 349.66,165.47 360.59,169.77 366.90,162.56 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M355.97,158.35 L366.90,162.56 L360.59,169.77 L349.66,165.47 L355.97,158.35  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '366.90,162.56 360.59,169.77 371.52,173.99 377.83,166.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M366.90,162.56 L377.83,166.75 L371.52,173.99 L360.59,169.77 L366.90,162.56  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '377.83,166.75 371.52,173.99 382.44,178.17 388.75,170.93 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M377.83,166.75 L388.75,170.93 L382.44,178.17 L371.52,173.99 L377.83,166.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '174.82,98.75 168.51,105.99 179.44,110.16 185.74,102.93 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M174.82,98.75 L185.74,102.93 L179.44,110.16 L168.51,105.99 L174.82,98.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '185.74,102.93 179.44,110.16 190.36,114.27 196.67,107.08 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M185.74,102.93 L196.67,107.08 L190.36,114.27 L179.44,110.16 L185.74,102.93  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 185)' fill-opacity = '0.950000' points = '196.67,107.08 190.36,114.27 201.29,118.18 207.60,111.15 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M196.67,107.08 L207.60,111.15 L201.29,118.18 L190.36,114.27 L196.67,107.08  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 184)' fill-opacity = '0.950000' points = '207.60,111.15 201.29,118.18 212.22,121.48 218.53,114.99 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M207.60,111.15 L218.53,114.99 L212.22,121.48 L201.29,118.18 L207.60,111.15  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 26, 192, 181)' fill-opacity = '0.950000' points = '218.53,114.99 212.22,121.48 223.15,123.43 229.45,118.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M218.53,114.99 L229.45,118.32 L223.15,123.43 L212.22,121.48 L218.53,114.99  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 36, 194, 174)' fill-opacity = '0.950000' points = '229.45,118.32 223.15,123.43 234.07,123.22 240.38,120.83 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M229.45,118.32 L240.38,120.83 L234.07,123.22 L223.15,123.43 L229.45,118.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 47, 197, 163)' fill-opacity = '0.950000' points = '240.38,120.83 234.07,123.22 245.00,120.80 251.30,122.52 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M240.38,120.83 L251.30,122.52 L245.00,120.80 L234.07,123.22 L240.38,120.83  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 59, 201, 147)' fill-opacity = '0.950000' points = '251.30,122.52 245.00,120.80 255.92,117.79 262.23,123.98 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M251.30,122.52 L262.23,123.98 L255.92,117.79 L245.00,120.80 L251.30,122.52  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 75, 203, 132)' fill-opacity = '0.950000' points = '262.23,123.98 255.92,117.79 266.85,117.17 273.16,126.35 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M262.23,123.98 L273.16,126.35 L266.85,117.17 L255.92,117.79 L262.23,123.98  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 83, 204, 125)' fill-opacity = '0.950000' points = '273.16,126.35 266.85,117.17 277.78,121.37 284.09,130.53 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M273.16,126.35 L284.09,130.53 L277.78,121.37 L266.85,117.17 L273.16,126.35  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 75, 203, 132)' fill-opacity = '0.950000' points = '284.09,130.53 277.78,121.37 288.71,130.32 295.02,136.52 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M284.09,130.53 L295.02,136.52 L288.71,130.32 L277.78,121.37 L284.09,130.53  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 59, 201, 147)' fill-opacity = '0.950000' points = '295.02,136.52 288.71,130.32 299.64,141.56 305.95,143.39 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M295.02,136.52 L305.95,143.39 L299.64,141.56 L288.71,130.32 L295.02,136.52  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 47, 197, 162)' fill-opacity = '0.950000' points = '305.95,143.39 299.64,141.56 310.57,152.22 316.87,150.04 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M305.95,143.39 L316.87,150.04 L310.57,152.22 L299.64,141.56 L305.95,143.39  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 37, 194, 174)' fill-opacity = '0.950000' points = '316.87,150.04 310.57,152.22 321.49,160.79 327.80,155.88 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M316.87,150.04 L327.80,155.88 L321.49,160.79 L310.57,152.22 L316.87,150.04  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 27, 192, 180)' fill-opacity = '0.950000' points = '327.80,155.88 321.49,160.79 332.42,167.28 338.73,160.93 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M327.80,155.88 L338.73,160.93 L332.42,167.28 L321.49,160.79 L327.80,155.88  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 183)' fill-opacity = '0.950000' points = '338.73,160.93 332.42,167.28 343.35,172.43 349.66,165.47 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M338.73,160.93 L349.66,165.47 L343.35,172.43 L332.42,167.28 L338.73,160.93  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 185)' fill-opacity = '0.950000' points = '349.66,165.47 343.35,172.43 354.28,176.94 360.59,169.77 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M349.66,165.47 L360.59,169.77 L354.28,176.94 L343.35,172.43 L349.66,165.47  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '360.59,169.77 354.28,176.94 365.21,181.21 371.52,173.99 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M360.59,169.77 L371.52,173.99 L365.21,181.21 L354.28,176.94 L360.59,169.77  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '371.52,173.99 365.21,181.21 376.14,185.41 382.44,178.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M371.52,173.99 L382.44,178.17 L376.14,185.41 L365.21,181.21 L371.52,173.99  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '168.51,105.99 162.20,113.23 173.13,117.40 179.44,110.16 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M168.51,105.99 L179.44,110.16 L173.13,117.40 L162.20,113.23 L168.51,105.99  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '179.44,110.16 173.13,117.40 184.05,121.47 190.36,114.27 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M179.44,110.16 L190.36,114.27 L184.05,121.47 L173.13,117.40 L179.44,110.16  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '190.36,114.27 184.05,121.47 194.98,125.18 201.29,118.18 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M190.36,114.27 L201.29,118.18 L194.98,125.18 L184.05,121.47 L190.36,114.27  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 24, 191, 182)' fill-opacity = '0.950000' points = '201.29,118.18 194.98,125.18 205.91,127.71 212.22,121.48 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M201.29,118.18 L212.22,121.48 L205.91,127.71 L194.98,125.18 L201.29,118.18  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 34, 193, 176)' fill-opacity = '0.950000' points = '212.22,121.48 205.91,127.71 216.84,127.57 223.15,123.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M212.22,121.48 L223.15,123.43 L216.84,127.57 L205.91,127.71 L212.22,121.48  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 197, 161)' fill-opacity = '0.950000' points = '223.15,123.43 216.84,127.57 227.76,123.07 234.07,123.22 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M223.15,123.43 L234.07,123.22 L227.76,123.07 L216.84,127.57 L223.15,123.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 75, 203, 132)' fill-opacity = '0.950000' points = '234.07,123.22 227.76,123.07 238.69,114.10 245.00,120.80 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M234.07,123.22 L245.00,120.80 L238.69,114.10 L227.76,123.07 L234.07,123.22  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(131, 204,  87)' fill-opacity = '0.950000' points = '245.00,120.80 238.69,114.10 249.61,103.95 255.92,117.79 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M245.00,120.80 L255.92,117.79 L249.61,103.95 L238.69,114.10 L245.00,120.80  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(180, 197,  51)' fill-opacity = '0.950000' points = '255.92,117.79 249.61,103.95 260.54,98.62 266.85,117.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M255.92,117.79 L266.85,117.17 L260.54,98.62 L249.61,103.95 L255.92,117.79  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(198, 194,  42)' fill-opacity = '0.950000' points = '266.85,117.17 260.54,98.62 271.47,102.87 277.78,121.37 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M266.85,117.17 L277.78,121.37 L271.47,102.87 L260.54,98.62 L266.85,117.17  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(180, 197,  51)' fill-opacity = '0.950000' points = '277.78,121.37 271.47,102.87 282.40,116.43 288.71,130.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M277.78,121.37 L288.71,130.32 L282.40,116.43 L271.47,102.87 L277.78,121.37  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(132, 204,  86)' fill-opacity = '0.950000' points = '288.71,130.32 282.40,116.43 293.33,134.43 299.64,141.56 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M288.71,130.32 L299.64,141.56 L293.33,134.43 L282.40,116.43 L288.71,130.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 77, 204, 130)' fill-opacity = '0.950000' points = '299.64,141.56 293.33,134.43 304.26,151.31 310.57,152.22 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M299.64,141.56 L310.57,152.22 L304.26,151.31 L293.33,134.43 L299.64,141.56  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 50, 198, 159)' fill-opacity = '0.950000' points = '310.57,152.22 304.26,151.31 315.18,164.14 321.49,160.79 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M310.57,152.22 L321.49,160.79 L315.18,164.14 L304.26,151.31 L310.57,152.22  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 36, 194, 174)' fill-opacity = '0.950000' points = '321.49,160.79 315.18,164.14 326.11,172.96 332.42,167.28 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M321.49,160.79 L332.42,167.28 L326.11,172.96 L315.18,164.14 L321.49,160.79  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 191, 181)' fill-opacity = '0.950000' points = '332.42,167.28 326.11,172.96 337.04,179.14 343.35,172.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M332.42,167.28 L343.35,172.43 L337.04,179.14 L326.11,172.96 L332.42,167.28  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 191, 184)' fill-opacity = '0.950000' points = '343.35,172.43 337.04,179.14 347.97,184.03 354.28,176.94 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M343.35,172.43 L354.28,176.94 L347.97,184.03 L337.04,179.14 L343.35,172.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '354.28,176.94 347.97,184.03 358.90,188.41 365.21,181.21 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M354.28,176.94 L365.21,181.21 L358.90,188.41 L347.97,184.03 L354.28,176.94  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '365.21,181.21 358.90,188.41 369.83,192.64 376.14,185.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M365.21,181.21 L376.14,185.41 L369.83,192.64 L358.90,188.41 L365.21,181.21  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '162.20,113.23 155.89,120.48 166.82,124.67 173.13,117.40 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M162.20,113.23 L173.13,117.40 L166.82,124.67 L155.89,120.48 L162.20,113.23  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '173.13,117.40 166.82,124.67 177.74,128.80 184.05,121.47 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M173.13,117.40 L184.05,121.47 L177.74,128.80 L166.82,124.67 L173.13,117.40  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '184.05,121.47 177.74,128.80 188.67,132.52 194.98,125.18 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M184.05,121.47 L194.98,125.18 L188.67,132.52 L177.74,128.80 L184.05,121.47  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 191, 181)' fill-opacity = '0.950000' points = '194.98,125.18 188.67,132.52 199.60,134.68 205.91,127.71 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M194.98,125.18 L205.91,127.71 L199.60,134.68 L188.67,132.52 L194.98,125.18  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 39, 194, 171)' fill-opacity = '0.950000' points = '205.91,127.71 199.60,134.68 210.53,132.97 216.84,127.57 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M205.91,127.71 L216.84,127.57 L210.53,132.97 L199.60,134.68 L205.91,127.71  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 60, 201, 146)' fill-opacity = '0.950000' points = '216.84,127.57 210.53,132.97 221.46,124.66 227.76,123.07 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M216.84,127.57 L227.76,123.07 L221.46,124.66 L210.53,132.97 L216.84,127.57  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(127, 204,  90)' fill-opacity = '0.950000' points = '227.76,123.07 221.46,124.66 232.38,109.53 238.69,114.10 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M227.76,123.07 L238.69,114.10 L232.38,109.53 L221.46,124.66 L227.76,123.07  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(216, 190,  40)' fill-opacity = '0.950000' points = '238.69,114.10 232.38,109.53 243.30,92.66 249.61,103.95 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M238.69,114.10 L249.61,103.95 L243.30,92.66 L232.38,109.53 L238.69,114.10  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 198,  54)' fill-opacity = '0.950000' points = '249.61,103.95 243.30,92.66 254.23,83.08 260.54,98.62 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M249.61,103.95 L260.54,98.62 L254.23,83.08 L243.30,92.66 L249.61,103.95  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(250, 212,  46)' fill-opacity = '0.950000' points = '260.54,98.62 254.23,83.08 265.16,87.49 271.47,102.87 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M260.54,98.62 L271.47,102.87 L265.16,87.49 L254.23,83.08 L260.54,98.62  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 198,  54)' fill-opacity = '0.950000' points = '271.47,102.87 265.16,87.49 276.09,105.03 282.40,116.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M271.47,102.87 L282.40,116.43 L276.09,105.03 L265.16,87.49 L271.47,102.87  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(219, 189,  41)' fill-opacity = '0.950000' points = '282.40,116.43 276.09,105.03 287.02,128.57 293.33,134.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M282.40,116.43 L293.33,134.43 L287.02,128.57 L276.09,105.03 L282.40,116.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(137, 203,  83)' fill-opacity = '0.950000' points = '293.33,134.43 287.02,128.57 297.95,150.55 304.26,151.31 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M293.33,134.43 L304.26,151.31 L297.95,150.55 L287.02,128.57 L293.33,134.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 68, 203, 138)' fill-opacity = '0.950000' points = '304.26,151.31 297.95,150.55 308.87,167.13 315.18,164.14 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M304.26,151.31 L315.18,164.14 L308.87,167.13 L297.95,150.55 L304.26,151.31  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 45, 196, 165)' fill-opacity = '0.950000' points = '315.18,164.14 308.87,167.13 319.80,178.25 326.11,172.96 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M315.18,164.14 L326.11,172.96 L319.80,178.25 L308.87,167.13 L315.18,164.14  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 192, 178)' fill-opacity = '0.950000' points = '326.11,172.96 319.80,178.25 330.73,185.63 337.04,179.14 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M326.11,172.96 L337.04,179.14 L330.73,185.63 L319.80,178.25 L326.11,172.96  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '337.04,179.14 330.73,185.63 341.66,191.03 347.97,184.03 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M337.04,179.14 L347.97,184.03 L341.66,191.03 L330.73,185.63 L337.04,179.14  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '347.97,184.03 341.66,191.03 352.59,195.59 358.90,188.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M347.97,184.03 L358.90,188.41 L352.59,195.59 L341.66,191.03 L347.97,184.03  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '358.90,188.41 352.59,195.59 363.52,199.87 369.83,192.64 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M358.90,188.41 L369.83,192.64 L363.52,199.87 L352.59,195.59 L358.90,188.41  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '155.89,120.48 149.58,127.75 160.51,132.05 166.82,124.67 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M155.89,120.48 L166.82,124.67 L160.51,132.05 L149.58,127.75 L155.89,120.48  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 185)' fill-opacity = '0.950000' points = '166.82,124.67 160.51,132.05 171.44,136.48 177.74,128.80 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M166.82,124.67 L177.74,128.80 L171.44,136.48 L160.51,132.05 L166.82,124.67  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 185)' fill-opacity = '0.950000' points = '177.74,128.80 171.44,136.48 182.36,140.86 188.67,132.52 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M177.74,128.80 L188.67,132.52 L182.36,140.86 L171.44,136.48 L177.74,128.80  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '188.67,132.52 182.36,140.86 193.29,144.08 199.60,134.68 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M188.67,132.52 L199.60,134.68 L193.29,144.08 L182.36,140.86 L188.67,132.52  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 37, 194, 173)' fill-opacity = '0.950000' points = '199.60,134.68 193.29,144.08 204.22,143.30 210.53,132.97 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M199.60,134.68 L210.53,132.97 L204.22,143.30 L193.29,144.08 L199.60,134.68  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 61, 201, 145)' fill-opacity = '0.950000' points = '210.53,132.97 204.22,143.30 215.15,134.99 221.46,124.66 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M210.53,132.97 L221.46,124.66 L215.15,134.99 L204.22,143.30 L210.53,132.97  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(145, 202,  76)' fill-opacity = '0.950000' points = '221.46,124.66 215.15,134.99 226.07,118.66 232.38,109.53 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M221.46,124.66 L232.38,109.53 L226.07,118.66 L215.15,134.99 L221.46,124.66  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(243, 186,  56)' fill-opacity = '0.950000' points = '232.38,109.53 226.07,118.66 237.00,100.44 243.30,92.66 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M232.38,109.53 L243.30,92.66 L237.00,100.44 L226.07,118.66 L232.38,109.53  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(246, 223,  41)' fill-opacity = '0.950000' points = '243.30,92.66 237.00,100.44 247.92,90.60 254.23,83.08 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M243.30,92.66 L254.23,83.08 L247.92,90.60 L237.00,100.44 L243.30,92.66  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(246, 240,  32)' fill-opacity = '0.950000' points = '254.23,83.08 247.92,90.60 258.85,95.44 265.16,87.49 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M254.23,83.08 L265.16,87.49 L258.85,95.44 L247.92,90.60 L254.23,83.08  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(246, 223,  41)' fill-opacity = '0.950000' points = '265.16,87.49 258.85,95.44 269.78,112.59 276.09,105.03 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M265.16,87.49 L276.09,105.03 L269.78,112.59 L258.85,95.44 L265.16,87.49  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(249, 186,  61)' fill-opacity = '0.950000' points = '276.09,105.03 269.78,112.59 280.71,134.58 287.02,128.57 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M276.09,105.03 L287.02,128.57 L280.71,134.58 L269.78,112.59 L276.09,105.03  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(172, 199,  57)' fill-opacity = '0.950000' points = '287.02,128.57 280.71,134.58 291.64,155.16 297.95,150.55 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M287.02,128.57 L297.95,150.55 L291.64,155.16 L280.71,134.58 L287.02,128.57  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 89, 204, 120)' fill-opacity = '0.950000' points = '297.95,150.55 291.64,155.16 302.57,171.58 308.87,167.13 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M297.95,150.55 L308.87,167.13 L302.57,171.58 L291.64,155.16 L297.95,150.55  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 51, 198, 157)' fill-opacity = '0.950000' points = '308.87,167.13 302.57,171.58 313.49,183.52 319.80,178.25 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M308.87,167.13 L319.80,178.25 L313.49,183.52 L302.57,171.58 L308.87,167.13  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 37, 194, 174)' fill-opacity = '0.950000' points = '319.80,178.25 313.49,183.52 324.42,191.86 330.73,185.63 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M319.80,178.25 L330.73,185.63 L324.42,191.86 L313.49,183.52 L319.80,178.25  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 26, 191, 181)' fill-opacity = '0.950000' points = '330.73,185.63 324.42,191.86 335.35,197.88 341.66,191.03 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M330.73,185.63 L341.66,191.03 L335.35,197.88 L324.42,191.86 L330.73,185.63  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 191, 184)' fill-opacity = '0.950000' points = '341.66,191.03 335.35,197.88 346.28,202.70 352.59,195.59 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M341.66,191.03 L352.59,195.59 L346.28,202.70 L335.35,197.88 L341.66,191.03  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '352.59,195.59 346.28,202.70 357.21,207.07 363.52,199.87 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M352.59,195.59 L363.52,199.87 L357.21,207.07 L346.28,202.70 L352.59,195.59  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 186)' fill-opacity = '0.950000' points = '149.58,127.75 143.27,135.06 154.20,139.56 160.51,132.05 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M149.58,127.75 L160.51,132.05 L154.20,139.56 L143.27,135.06 L149.58,127.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 15, 190, 187)' fill-opacity = '0.950000' points = '160.51,132.05 154.20,139.56 165.13,144.65 171.44,136.48 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.51,132.05 L171.44,136.48 L165.13,144.65 L154.20,139.56 L160.51,132.05  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11, 189, 189)' fill-opacity = '0.950000' points = '171.44,136.48 165.13,144.65 176.05,150.62 182.36,140.86 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M171.44,136.48 L182.36,140.86 L176.05,150.62 L165.13,144.65 L171.44,136.48  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  8, 188, 191)' fill-opacity = '0.950000' points = '182.36,140.86 176.05,150.62 186.98,156.76 193.29,144.08 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M182.36,140.86 L193.29,144.08 L186.98,156.76 L176.05,150.62 L182.36,140.86  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13, 189, 188)' fill-opacity = '0.950000' points = '193.29,144.08 186.98,156.76 197.91,160.03 204.22,143.30 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M193.29,144.08 L204.22,143.30 L197.91,160.03 L186.98,156.76 L193.29,144.08  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 42, 195, 169)' fill-opacity = '0.950000' points = '204.22,143.30 197.91,160.03 208.84,156.05 215.15,134.99 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M204.22,143.30 L215.15,134.99 L208.84,156.05 L197.91,160.03 L204.22,143.30  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 93, 204, 117)' fill-opacity = '0.950000' points = '215.15,134.99 208.84,156.05 219.77,143.90 226.07,118.66 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M215.15,134.99 L226.07,118.66 L219.77,143.90 L208.84,156.05 L215.15,134.99  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(199, 193,  42)' fill-opacity = '0.950000' points = '226.07,118.66 219.77,143.90 230.69,130.22 237.00,100.44 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M226.07,118.66 L237.00,100.44 L230.69,130.22 L219.77,143.90 L226.07,118.66  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 192,  58)' fill-opacity = '0.950000' points = '237.00,100.44 230.69,130.22 241.61,124.72 247.92,90.60 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M237.00,100.44 L247.92,90.60 L241.61,124.72 L230.69,130.22 L237.00,100.44  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(253, 205,  50)' fill-opacity = '0.950000' points = '247.92,90.60 241.61,124.72 252.54,130.48 258.85,95.44 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M247.92,90.60 L258.85,95.44 L252.54,130.48 L241.61,124.72 L247.92,90.60  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(254, 192,  59)' fill-opacity = '0.950000' points = '258.85,95.44 252.54,130.48 263.47,142.13 269.78,112.59 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M258.85,95.44 L269.78,112.59 L263.47,142.13 L252.54,130.48 L258.85,95.44  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(218, 189,  40)' fill-opacity = '0.950000' points = '269.78,112.59 263.47,142.13 274.40,154.02 280.71,134.58 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M269.78,112.59 L280.71,134.58 L274.40,154.02 L263.47,142.13 L269.78,112.59  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(156, 201,  68)' fill-opacity = '0.950000' points = '280.71,134.58 274.40,154.02 285.33,165.34 291.64,155.16 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M280.71,134.58 L291.64,155.16 L285.33,165.34 L274.40,154.02 L280.71,134.58  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 95, 205, 115)' fill-opacity = '0.950000' points = '291.64,155.16 285.33,165.34 296.26,177.02 302.57,171.58 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M291.64,155.16 L302.57,171.58 L296.26,177.02 L285.33,165.34 L291.64,155.16  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 57, 200, 149)' fill-opacity = '0.950000' points = '302.57,171.58 296.26,177.02 307.18,188.27 313.49,183.52 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M302.57,171.58 L313.49,183.52 L307.18,188.27 L296.26,177.02 L302.57,171.58  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 42, 195, 169)' fill-opacity = '0.950000' points = '313.49,183.52 307.18,188.27 318.11,197.55 324.42,191.86 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M313.49,183.52 L324.42,191.86 L318.11,197.55 L307.18,188.27 L313.49,183.52  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 30, 192, 178)' fill-opacity = '0.950000' points = '324.42,191.86 318.11,197.55 329.04,204.45 335.35,197.88 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M324.42,191.86 L335.35,197.88 L329.04,204.45 L318.11,197.55 L324.42,191.86  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '335.35,197.88 329.04,204.45 339.97,209.74 346.28,202.70 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M335.35,197.88 L346.28,202.70 L339.97,209.74 L329.04,204.45 L335.35,197.88  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '346.28,202.70 339.97,209.74 350.90,214.26 357.21,207.07 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M346.28,202.70 L357.21,207.07 L350.90,214.26 L339.97,209.74 L346.28,202.70  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 16, 190, 186)' fill-opacity = '0.950000' points = '143.27,135.06 136.96,142.39 147.89,147.20 154.20,139.56 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M143.27,135.06 L154.20,139.56 L147.89,147.20 L136.96,142.39 L143.27,135.06  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11, 189, 189)' fill-opacity = '0.950000' points = '154.20,139.56 147.89,147.20 158.82,153.21 165.13,144.65 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M154.20,139.56 L165.13,144.65 L158.82,153.21 L147.89,147.20 L154.20,139.56  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  3, 187, 194)' fill-opacity = '0.950000' points = '165.13,144.65 158.82,153.21 169.74,161.40 176.05,150.62 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M165.13,144.65 L176.05,150.62 L169.74,161.40 L158.82,153.21 L165.13,144.65  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 183, 203)' fill-opacity = '0.950000' points = '176.05,150.62 169.74,161.40 180.67,171.45 186.98,156.76 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M176.05,150.62 L186.98,156.76 L180.67,171.45 L169.74,161.40 L176.05,150.62  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11, 180, 210)' fill-opacity = '0.950000' points = '186.98,156.76 180.67,171.45 191.60,179.74 197.91,160.03 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M186.98,156.76 L197.91,160.03 L191.60,179.74 L180.67,171.45 L186.98,156.76  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  4, 182, 205)' fill-opacity = '0.950000' points = '197.91,160.03 191.60,179.74 202.53,180.35 208.84,156.05 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M197.91,160.03 L208.84,156.05 L202.53,180.35 L191.60,179.74 L197.91,160.03  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 192, 177)' fill-opacity = '0.950000' points = '208.84,156.05 202.53,180.35 213.46,171.86 219.77,143.90 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M208.84,156.05 L219.77,143.90 L213.46,171.86 L202.53,180.35 L208.84,156.05  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 81, 204, 126)' fill-opacity = '0.950000' points = '219.77,143.90 213.46,171.86 224.39,162.32 230.69,130.22 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M219.77,143.90 L230.69,130.22 L224.39,162.32 L213.46,171.86 L219.77,143.90  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(145, 202,  76)' fill-opacity = '0.950000' points = '230.69,130.22 224.39,162.32 235.30,161.75 241.61,124.72 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M230.69,130.22 L241.61,124.72 L235.30,161.75 L224.39,162.32 L230.69,130.22  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(159, 201,  66)' fill-opacity = '0.950000' points = '241.61,124.72 235.30,161.75 246.23,169.13 252.54,130.48 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M241.61,124.72 L252.54,130.48 L246.23,169.13 L235.30,161.75 L241.61,124.72  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(140, 203,  80)' fill-opacity = '0.950000' points = '252.54,130.48 246.23,169.13 257.16,174.57 263.47,142.13 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M252.54,130.48 L263.47,142.13 L257.16,174.57 L246.23,169.13 L252.54,130.48  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(122, 204,  93)' fill-opacity = '0.950000' points = '263.47,142.13 257.16,174.57 268.09,174.11 274.40,154.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M263.47,142.13 L274.40,154.02 L268.09,174.11 L257.16,174.57 L263.47,142.13  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(114, 205, 100)' fill-opacity = '0.950000' points = '274.40,154.02 268.09,174.11 279.02,174.02 285.33,165.34 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M274.40,154.02 L285.33,165.34 L279.02,174.02 L268.09,174.11 L274.40,154.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 97, 205, 114)' fill-opacity = '0.950000' points = '285.33,165.34 279.02,174.02 289.95,180.26 296.26,177.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M285.33,165.34 L296.26,177.02 L289.95,180.26 L279.02,174.02 L285.33,165.34  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 68, 203, 138)' fill-opacity = '0.950000' points = '296.26,177.02 289.95,180.26 300.87,191.31 307.18,188.27 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M296.26,177.02 L307.18,188.27 L300.87,191.31 L289.95,180.26 L296.26,177.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 49, 198, 160)' fill-opacity = '0.950000' points = '307.18,188.27 300.87,191.31 311.80,202.32 318.11,197.55 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M307.18,188.27 L318.11,197.55 L311.80,202.32 L300.87,191.31 L307.18,188.27  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 36, 193, 174)' fill-opacity = '0.950000' points = '318.11,197.55 311.80,202.32 322.73,210.68 329.04,204.45 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M318.11,197.55 L329.04,204.45 L322.73,210.68 L311.80,202.32 L318.11,197.55  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 191, 181)' fill-opacity = '0.950000' points = '329.04,204.45 322.73,210.68 333.66,216.67 339.97,209.74 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M329.04,204.45 L339.97,209.74 L333.66,216.67 L322.73,210.68 L329.04,204.45  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 190, 184)' fill-opacity = '0.950000' points = '339.97,209.74 333.66,216.67 344.59,221.43 350.90,214.26 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M339.97,209.74 L350.90,214.26 L344.59,221.43 L333.66,216.67 L339.97,209.74  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 14, 190, 187)' fill-opacity = '0.950000' points = '136.96,142.39 130.65,149.73 141.58,154.84 147.89,147.20 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M136.96,142.39 L147.89,147.20 L141.58,154.84 L130.65,149.73 L136.96,142.39  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  8, 188, 191)' fill-opacity = '0.950000' points = '147.89,147.20 141.58,154.84 152.51,161.78 158.82,153.21 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M147.89,147.20 L158.82,153.21 L152.51,161.78 L141.58,154.84 L147.89,147.20  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  1, 184, 201)' fill-opacity = '0.950000' points = '158.82,153.21 152.51,161.78 163.44,172.02 169.74,161.40 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M158.82,153.21 L169.74,161.40 L163.44,172.02 L152.51,161.78 L158.82,153.21  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 176, 216)' fill-opacity = '0.950000' points = '169.74,161.40 163.44,172.02 174.36,185.35 180.67,171.45 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M169.74,161.40 L180.67,171.45 L174.36,185.35 L163.44,172.02 L169.74,161.40  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 32, 165, 226)' fill-opacity = '0.950000' points = '180.67,171.45 174.36,185.35 185.29,196.88 191.60,179.74 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M180.67,171.45 L191.60,179.74 L185.29,196.88 L174.36,185.35 L180.67,171.45  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 33, 163, 228)' fill-opacity = '0.950000' points = '191.60,179.74 185.29,196.88 196.22,198.54 202.53,180.35 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M191.60,179.74 L202.53,180.35 L196.22,198.54 L185.29,196.88 L191.60,179.74  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 176, 215)' fill-opacity = '0.950000' points = '202.53,180.35 196.22,198.54 207.15,188.59 213.46,171.86 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M202.53,180.35 L213.46,171.86 L207.15,188.59 L196.22,198.54 L202.53,180.35  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 28, 192, 180)' fill-opacity = '0.950000' points = '213.46,171.86 207.15,188.59 218.08,178.21 224.39,162.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M213.46,171.86 L224.39,162.32 L218.08,178.21 L207.15,188.59 L213.46,171.86  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 54, 200, 153)' fill-opacity = '0.950000' points = '224.39,162.32 218.08,178.21 229.00,179.93 235.30,161.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M224.39,162.32 L235.30,161.75 L229.00,179.93 L218.08,178.21 L224.39,162.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 53, 199, 154)' fill-opacity = '0.950000' points = '235.30,161.75 229.00,179.93 239.92,189.87 246.23,169.13 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M235.30,161.75 L246.23,169.13 L239.92,189.87 L229.00,179.93 L235.30,161.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 197, 162)' fill-opacity = '0.950000' points = '246.23,169.13 239.92,189.87 250.85,192.72 257.16,174.57 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M246.23,169.13 L257.16,174.57 L250.85,192.72 L239.92,189.87 L246.23,169.13  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 59, 201, 147)' fill-opacity = '0.950000' points = '257.16,174.57 250.85,192.72 261.78,184.39 268.09,174.11 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M257.16,174.57 L268.09,174.11 L261.78,184.39 L250.85,192.72 L257.16,174.57  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 96, 205, 114)' fill-opacity = '0.950000' points = '268.09,174.11 261.78,184.39 272.71,176.84 279.02,174.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M268.09,174.11 L279.02,174.02 L272.71,176.84 L261.78,184.39 L268.09,174.11  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(116, 204,  98)' fill-opacity = '0.950000' points = '279.02,174.02 272.71,176.84 283.64,180.41 289.95,180.26 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M279.02,174.02 L289.95,180.26 L283.64,180.41 L272.71,176.84 L279.02,174.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 93, 204, 116)' fill-opacity = '0.950000' points = '289.95,180.26 283.64,180.41 294.57,192.95 300.87,191.31 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M289.95,180.26 L300.87,191.31 L294.57,192.95 L283.64,180.41 L289.95,180.26  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 58, 201, 148)' fill-opacity = '0.950000' points = '300.87,191.31 294.57,192.95 305.49,206.55 311.80,202.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M300.87,191.31 L311.80,202.32 L305.49,206.55 L294.57,192.95 L300.87,191.31  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 42, 195, 169)' fill-opacity = '0.950000' points = '311.80,202.32 305.49,206.55 316.42,216.73 322.73,210.68 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M311.80,202.32 L322.73,210.68 L316.42,216.73 L305.49,206.55 L311.80,202.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 28, 192, 179)' fill-opacity = '0.950000' points = '322.73,210.68 316.42,216.73 327.35,223.55 333.66,216.67 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M322.73,210.68 L333.66,216.67 L327.35,223.55 L316.42,216.73 L322.73,210.68  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 183)' fill-opacity = '0.950000' points = '333.66,216.67 327.35,223.55 338.28,228.59 344.59,221.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M333.66,216.67 L344.59,221.43 L338.28,228.59 L327.35,223.55 L333.66,216.67  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13, 189, 187)' fill-opacity = '0.950000' points = '130.65,149.73 124.34,157.03 135.27,162.32 141.58,154.84 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M130.65,149.73 L141.58,154.84 L135.27,162.32 L124.34,157.03 L130.65,149.73  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  5, 187, 193)' fill-opacity = '0.950000' points = '141.58,154.84 135.27,162.32 146.20,169.75 152.51,161.78 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M141.58,154.84 L152.51,161.78 L146.20,169.75 L135.27,162.32 L141.58,154.84  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  4, 182, 205)' fill-opacity = '0.950000' points = '152.51,161.78 146.20,169.75 157.13,181.01 163.44,172.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M152.51,161.78 L163.44,172.02 L157.13,181.01 L146.20,169.75 L152.51,161.78  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 27, 170, 222)' fill-opacity = '0.950000' points = '163.44,172.02 157.13,181.01 168.05,195.61 174.36,185.35 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M163.44,172.02 L174.36,185.35 L168.05,195.61 L157.13,181.01 L163.44,172.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 38, 154, 232)' fill-opacity = '0.950000' points = '174.36,185.35 168.05,195.61 178.98,207.43 185.29,196.88 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M174.36,185.35 L185.29,196.88 L178.98,207.43 L168.05,195.61 L174.36,185.35  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 39, 151, 235)' fill-opacity = '0.950000' points = '185.29,196.88 178.98,207.43 189.91,206.98 196.22,198.54 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M185.29,196.88 L196.22,198.54 L189.91,206.98 L178.98,207.43 L185.29,196.88  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29, 169, 224)' fill-opacity = '0.950000' points = '196.22,198.54 189.91,206.98 200.84,192.99 207.15,188.59 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M196.22,198.54 L207.15,188.59 L200.84,192.99 L189.91,206.98 L196.22,198.54  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 15, 190, 187)' fill-opacity = '0.950000' points = '207.15,188.59 200.84,192.99 211.77,179.92 218.08,178.21 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M207.15,188.59 L218.08,178.21 L211.77,179.92 L200.84,192.99 L207.15,188.59  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 197, 161)' fill-opacity = '0.950000' points = '218.08,178.21 211.77,179.92 222.70,183.07 229.00,179.93 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M218.08,178.21 L229.00,179.93 L222.70,183.07 L211.77,179.92 L218.08,178.21  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 41, 195, 170)' fill-opacity = '0.950000' points = '229.00,179.93 222.70,183.07 233.61,196.53 239.92,189.87 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M229.00,179.93 L239.92,189.87 L233.61,196.53 L222.70,183.07 L229.00,179.93  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 28, 192, 179)' fill-opacity = '0.950000' points = '239.92,189.87 233.61,196.53 244.54,200.39 250.85,192.72 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M239.92,189.87 L250.85,192.72 L244.54,200.39 L233.61,196.53 L239.92,189.87  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 51, 198, 158)' fill-opacity = '0.950000' points = '250.85,192.72 244.54,200.39 255.47,189.43 261.78,184.39 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M250.85,192.72 L261.78,184.39 L255.47,189.43 L244.54,200.39 L250.85,192.72  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(108, 205, 104)' fill-opacity = '0.950000' points = '261.78,184.39 255.47,189.43 266.40,178.80 272.71,176.84 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M261.78,184.39 L272.71,176.84 L266.40,178.80 L255.47,189.43 L261.78,184.39  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(149, 202,  73)' fill-opacity = '0.950000' points = '272.71,176.84 266.40,178.80 277.33,181.79 283.64,180.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M272.71,176.84 L283.64,180.41 L277.33,181.79 L266.40,178.80 L272.71,176.84  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(125, 204,  91)' fill-opacity = '0.950000' points = '283.64,180.41 277.33,181.79 288.26,195.97 294.57,192.95 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M283.64,180.41 L294.57,192.95 L288.26,195.97 L277.33,181.79 L283.64,180.41  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 73, 203, 134)' fill-opacity = '0.950000' points = '294.57,192.95 288.26,195.97 299.18,211.61 305.49,206.55 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M294.57,192.95 L305.49,206.55 L299.18,211.61 L288.26,195.97 L294.57,192.95  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 46, 197, 163)' fill-opacity = '0.950000' points = '305.49,206.55 299.18,211.61 310.11,223.13 316.42,216.73 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M305.49,206.55 L316.42,216.73 L310.11,223.13 L299.18,211.61 L305.49,206.55  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 192, 177)' fill-opacity = '0.950000' points = '316.42,216.73 310.11,223.13 321.04,230.54 327.35,223.55 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M316.42,216.73 L327.35,223.55 L321.04,230.54 L310.11,223.13 L316.42,216.73  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '327.35,223.55 321.04,230.54 331.97,235.77 338.28,228.59 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M327.35,223.55 L338.28,228.59 L331.97,235.77 L321.04,230.54 L327.35,223.55  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13, 189, 188)' fill-opacity = '0.950000' points = '124.34,157.03 118.03,164.26 128.96,169.49 135.27,162.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M124.34,157.03 L135.27,162.32 L128.96,169.49 L118.03,164.26 L124.34,157.03  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  5, 187, 193)' fill-opacity = '0.950000' points = '135.27,162.32 128.96,169.49 139.89,176.71 146.20,169.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M135.27,162.32 L146.20,169.75 L139.89,176.71 L128.96,169.49 L135.27,162.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  5, 182, 206)' fill-opacity = '0.950000' points = '146.20,169.75 139.89,176.71 150.82,187.30 157.13,181.01 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M146.20,169.75 L157.13,181.01 L150.82,187.30 L139.89,176.71 L146.20,169.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 28, 170, 223)' fill-opacity = '0.950000' points = '157.13,181.01 150.82,187.30 161.74,200.32 168.05,195.61 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M157.13,181.01 L168.05,195.61 L161.74,200.32 L150.82,187.30 L157.13,181.01  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 37, 155, 232)' fill-opacity = '0.950000' points = '168.05,195.61 161.74,200.32 172.67,209.34 178.98,207.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M168.05,195.61 L178.98,207.43 L172.67,209.34 L161.74,200.32 L168.05,195.61  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 37, 155, 232)' fill-opacity = '0.950000' points = '178.98,207.43 172.67,209.34 183.60,205.26 189.91,206.98 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M178.98,207.43 L189.91,206.98 L183.60,205.26 L172.67,209.34 L178.98,207.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 16, 178, 213)' fill-opacity = '0.950000' points = '189.91,206.98 183.60,205.26 194.53,188.45 200.84,192.99 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M189.91,206.98 L200.84,192.99 L194.53,188.45 L183.60,205.26 L189.91,206.98  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 46, 197, 164)' fill-opacity = '0.950000' points = '200.84,192.99 194.53,188.45 205.46,175.27 211.77,179.92 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M200.84,192.99 L211.77,179.92 L205.46,175.27 L194.53,188.45 L200.84,192.99  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 72, 203, 134)' fill-opacity = '0.950000' points = '211.77,179.92 205.46,175.27 216.39,181.36 222.70,183.07 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M211.77,179.92 L222.70,183.07 L216.39,181.36 L205.46,175.27 L211.77,179.92  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 52, 199, 155)' fill-opacity = '0.950000' points = '222.70,183.07 216.39,181.36 227.30,199.04 233.61,196.53 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M222.70,183.07 L233.61,196.53 L227.30,199.04 L216.39,181.36 L222.70,183.07  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 35, 193, 175)' fill-opacity = '0.950000' points = '233.61,196.53 227.30,199.04 238.23,206.12 244.54,200.39 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M233.61,196.53 L244.54,200.39 L238.23,206.12 L227.30,199.04 L233.61,196.53  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 53, 199, 155)' fill-opacity = '0.950000' points = '244.54,200.39 238.23,206.12 249.16,196.51 255.47,189.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M244.54,200.39 L255.47,189.43 L249.16,196.51 L238.23,206.12 L244.54,200.39  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(119, 204,  96)' fill-opacity = '0.950000' points = '255.47,189.43 249.16,196.51 260.09,186.02 266.40,178.80 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M255.47,189.43 L266.40,178.80 L260.09,186.02 L249.16,196.51 L255.47,189.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(165, 200,  61)' fill-opacity = '0.950000' points = '266.40,178.80 260.09,186.02 271.02,188.87 277.33,181.79 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M266.40,178.80 L277.33,181.79 L271.02,188.87 L260.09,186.02 L266.40,178.80  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(140, 203,  80)' fill-opacity = '0.950000' points = '277.33,181.79 271.02,188.87 281.95,203.02 288.26,195.97 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M277.33,181.79 L288.26,195.97 L281.95,203.02 L271.02,188.87 L277.33,181.79  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 81, 204, 127)' fill-opacity = '0.950000' points = '288.26,195.97 281.95,203.02 292.87,218.74 299.18,211.61 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M288.26,195.97 L299.18,211.61 L292.87,218.74 L281.95,203.02 L288.26,195.97  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 197, 161)' fill-opacity = '0.950000' points = '299.18,211.61 292.87,218.74 303.80,230.32 310.11,223.13 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M299.18,211.61 L310.11,223.13 L303.80,230.32 L292.87,218.74 L299.18,211.61  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 32, 193, 177)' fill-opacity = '0.950000' points = '310.11,223.13 303.80,230.32 314.73,237.76 321.04,230.54 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M310.11,223.13 L321.04,230.54 L314.73,237.76 L303.80,230.32 L310.11,223.13  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '321.04,230.54 314.73,237.76 325.66,243.00 331.97,235.77 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M321.04,230.54 L331.97,235.77 L325.66,243.00 L314.73,237.76 L321.04,230.54  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 14, 189, 187)' fill-opacity = '0.950000' points = '118.03,164.26 111.72,171.42 122.65,176.37 128.96,169.49 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M118.03,164.26 L128.96,169.49 L122.65,176.37 L111.72,171.42 L118.03,164.26  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  6, 188, 192)' fill-opacity = '0.950000' points = '128.96,169.49 122.65,176.37 133.58,182.71 139.89,176.71 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M128.96,169.49 L139.89,176.71 L133.58,182.71 L122.65,176.37 L128.96,169.49  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  1, 183, 202)' fill-opacity = '0.950000' points = '139.89,176.71 133.58,182.71 144.51,191.15 150.82,187.30 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M139.89,176.71 L150.82,187.30 L144.51,191.15 L133.58,182.71 L139.89,176.71  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 175, 217)' fill-opacity = '0.950000' points = '150.82,187.30 144.51,191.15 155.43,200.21 161.74,200.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M150.82,187.30 L161.74,200.32 L155.43,200.21 L144.51,191.15 L150.82,187.30  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29, 168, 224)' fill-opacity = '0.950000' points = '161.74,200.32 155.43,200.21 166.36,204.17 172.67,209.34 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M161.74,200.32 L172.67,209.34 L166.36,204.17 L155.43,200.21 L161.74,200.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 23, 174, 218)' fill-opacity = '0.950000' points = '172.67,209.34 166.36,204.17 177.29,196.31 183.60,205.26 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M172.67,209.34 L183.60,205.26 L177.29,196.31 L166.36,204.17 L172.67,209.34  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29, 192, 179)' fill-opacity = '0.950000' points = '183.60,205.26 177.29,196.31 188.22,179.41 194.53,188.45 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M183.60,205.26 L194.53,188.45 L188.22,179.41 L177.29,196.31 L183.60,205.26  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 96, 205, 114)' fill-opacity = '0.950000' points = '194.53,188.45 188.22,179.41 199.15,169.67 205.46,175.27 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M194.53,188.45 L205.46,175.27 L199.15,169.67 L188.22,179.41 L194.53,188.45  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(128, 204,  89)' fill-opacity = '0.950000' points = '205.46,175.27 199.15,169.67 210.08,180.26 216.39,181.36 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M205.46,175.27 L216.39,181.36 L210.08,180.26 L199.15,169.67 L205.46,175.27  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 75, 203, 132)' fill-opacity = '0.950000' points = '216.39,181.36 210.08,180.26 221.00,202.00 227.30,199.04 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M216.39,181.36 L227.30,199.04 L221.00,202.00 L210.08,180.26 L216.39,181.36  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 44, 196, 167)' fill-opacity = '0.950000' points = '227.30,199.04 221.00,202.00 231.92,213.21 238.23,206.12 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M227.30,199.04 L238.23,206.12 L231.92,213.21 L221.00,202.00 L227.30,199.04  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 51, 199, 156)' fill-opacity = '0.950000' points = '238.23,206.12 231.92,213.21 242.85,207.68 249.16,196.51 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M238.23,206.12 L249.16,196.51 L242.85,207.68 L231.92,213.21 L238.23,206.12  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(105, 205, 107)' fill-opacity = '0.950000' points = '249.16,196.51 242.85,207.68 253.78,199.61 260.09,186.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M249.16,196.51 L260.09,186.02 L253.78,199.61 L242.85,207.68 L249.16,196.51  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(148, 202,  74)' fill-opacity = '0.950000' points = '260.09,186.02 253.78,199.61 264.71,202.17 271.02,188.87 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M260.09,186.02 L271.02,188.87 L264.71,202.17 L253.78,199.61 L260.09,186.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(126, 204,  91)' fill-opacity = '0.950000' points = '271.02,188.87 264.71,202.17 275.64,214.34 281.95,203.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M271.02,188.87 L281.95,203.02 L275.64,214.34 L264.71,202.17 L271.02,188.87  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 74, 203, 133)' fill-opacity = '0.950000' points = '281.95,203.02 275.64,214.34 286.56,228.01 292.87,218.74 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M281.95,203.02 L292.87,218.74 L286.56,228.01 L275.64,214.34 L281.95,203.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 47, 197, 163)' fill-opacity = '0.950000' points = '292.87,218.74 286.56,228.01 297.49,238.34 303.80,230.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M292.87,218.74 L303.80,230.32 L297.49,238.34 L286.56,228.01 L292.87,218.74  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 193, 177)' fill-opacity = '0.950000' points = '303.80,230.32 297.49,238.34 308.42,245.23 314.73,237.76 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M303.80,230.32 L314.73,237.76 L308.42,245.23 L297.49,238.34 L303.80,230.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '314.73,237.76 308.42,245.23 319.35,250.30 325.66,243.00 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M314.73,237.76 L325.66,243.00 L319.35,250.30 L308.42,245.23 L314.73,237.76  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 15, 190, 186)' fill-opacity = '0.950000' points = '111.72,171.42 105.41,178.55 116.34,183.15 122.65,176.37 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M111.72,171.42 L122.65,176.37 L116.34,183.15 L105.41,178.55 L111.72,171.42  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 10, 189, 189)' fill-opacity = '0.950000' points = '122.65,176.37 116.34,183.15 127.27,188.40 133.58,182.71 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M122.65,176.37 L133.58,182.71 L127.27,188.40 L116.34,183.15 L122.65,176.37  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 186, 196)' fill-opacity = '0.950000' points = '133.58,182.71 127.27,188.40 138.20,194.32 144.51,191.15 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M133.58,182.71 L144.51,191.15 L138.20,194.32 L127.27,188.40 L133.58,182.71  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 183, 203)' fill-opacity = '0.950000' points = '144.51,191.15 138.20,194.32 149.13,199.25 155.43,200.21 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M144.51,191.15 L155.43,200.21 L149.13,199.25 L138.20,194.32 L144.51,191.15  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  3, 183, 204)' fill-opacity = '0.950000' points = '155.43,200.21 149.13,199.25 160.05,199.05 166.36,204.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M155.43,200.21 L166.36,204.17 L160.05,199.05 L149.13,199.25 L155.43,200.21  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '166.36,204.17 160.05,199.05 170.98,190.54 177.29,196.31 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M166.36,204.17 L177.29,196.31 L170.98,190.54 L160.05,199.05 L166.36,204.17  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 71, 203, 135)' fill-opacity = '0.950000' points = '177.29,196.31 170.98,190.54 181.91,178.72 188.22,179.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M177.29,196.31 L188.22,179.41 L181.91,178.72 L170.98,190.54 L177.29,196.31  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(148, 202,  74)' fill-opacity = '0.950000' points = '188.22,179.41 181.91,178.72 192.84,177.27 199.15,169.67 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M188.22,179.41 L199.15,169.67 L192.84,177.27 L181.91,178.72 L188.22,179.41  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(149, 202,  73)' fill-opacity = '0.950000' points = '199.15,169.67 192.84,177.27 203.77,194.12 210.08,180.26 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M199.15,169.67 L210.08,180.26 L203.77,194.12 L192.84,177.27 L199.15,169.67  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 72, 203, 135)' fill-opacity = '0.950000' points = '210.08,180.26 203.77,194.12 214.70,218.30 221.00,202.00 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M210.08,180.26 L221.00,202.00 L214.70,218.30 L203.77,194.12 L210.08,180.26  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 30, 192, 178)' fill-opacity = '0.950000' points = '221.00,202.00 214.70,218.30 225.61,230.81 231.92,213.21 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M221.00,202.00 L231.92,213.21 L225.61,230.81 L214.70,218.30 L221.00,202.00  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 33, 193, 176)' fill-opacity = '0.950000' points = '231.92,213.21 225.61,230.81 236.54,227.16 242.85,207.68 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M231.92,213.21 L242.85,207.68 L236.54,227.16 L225.61,230.81 L231.92,213.21  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 62, 202, 143)' fill-opacity = '0.950000' points = '242.85,207.68 236.54,227.16 247.47,219.75 253.78,199.61 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M242.85,207.68 L253.78,199.61 L247.47,219.75 L236.54,227.16 L242.85,207.68  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 96, 205, 114)' fill-opacity = '0.950000' points = '253.78,199.61 247.47,219.75 258.40,220.14 264.71,202.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M253.78,199.61 L264.71,202.17 L258.40,220.14 L247.47,219.75 L253.78,199.61  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 88, 204, 121)' fill-opacity = '0.950000' points = '264.71,202.17 258.40,220.14 269.33,228.38 275.64,214.34 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M264.71,202.17 L275.64,214.34 L269.33,228.38 L258.40,220.14 L264.71,202.17  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 58, 201, 148)' fill-opacity = '0.950000' points = '275.64,214.34 269.33,228.38 280.26,238.55 286.56,228.01 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M275.64,214.34 L286.56,228.01 L280.26,238.55 L269.33,228.38 L275.64,214.34  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 42, 195, 169)' fill-opacity = '0.950000' points = '286.56,228.01 280.26,238.55 291.18,246.81 297.49,238.34 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M286.56,228.01 L297.49,238.34 L291.18,246.81 L280.26,238.55 L286.56,228.01  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 28, 192, 179)' fill-opacity = '0.950000' points = '297.49,238.34 291.18,246.81 302.11,252.83 308.42,245.23 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M297.49,238.34 L308.42,245.23 L302.11,252.83 L291.18,246.81 L297.49,238.34  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 183)' fill-opacity = '0.950000' points = '308.42,245.23 302.11,252.83 313.04,257.62 319.35,250.30 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M308.42,245.23 L319.35,250.30 L313.04,257.62 L302.11,252.83 L308.42,245.23  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 16, 190, 186)' fill-opacity = '0.950000' points = '105.41,178.55 99.10,185.70 110.03,190.02 116.34,183.15 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M105.41,178.55 L116.34,183.15 L110.03,190.02 L99.10,185.70 L105.41,178.55  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 14, 189, 187)' fill-opacity = '0.950000' points = '116.34,183.15 110.03,190.02 120.96,194.47 127.27,188.40 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M116.34,183.15 L127.27,188.40 L120.96,194.47 L110.03,190.02 L116.34,183.15  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 10, 189, 189)' fill-opacity = '0.950000' points = '127.27,188.40 120.96,194.47 131.89,198.72 138.20,194.32 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M127.27,188.40 L138.20,194.32 L131.89,198.72 L120.96,194.47 L127.27,188.40  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  9, 188, 190)' fill-opacity = '0.950000' points = '138.20,194.32 131.89,198.72 142.82,201.48 149.13,199.25 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M138.20,194.32 L149.13,199.25 L142.82,201.48 L131.89,198.72 L138.20,194.32  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 183)' fill-opacity = '0.950000' points = '149.13,199.25 142.82,201.48 153.74,200.87 160.05,199.05 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M149.13,199.25 L160.05,199.05 L153.74,200.87 L142.82,201.48 L149.13,199.25  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 197, 162)' fill-opacity = '0.950000' points = '160.05,199.05 153.74,200.87 164.67,197.17 170.98,190.54 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M160.05,199.05 L170.98,190.54 L164.67,197.17 L153.74,200.87 L160.05,199.05  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 85, 204, 124)' fill-opacity = '0.950000' points = '170.98,190.54 164.67,197.17 175.60,196.38 181.91,178.72 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M170.98,190.54 L181.91,178.72 L175.60,196.38 L164.67,197.17 L170.98,190.54  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(111, 205, 102)' fill-opacity = '0.950000' points = '181.91,178.72 175.60,196.38 186.53,207.53 192.84,177.27 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M181.91,178.72 L192.84,177.27 L186.53,207.53 L175.60,196.38 L181.91,178.72  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 68, 203, 138)' fill-opacity = '0.950000' points = '192.84,177.27 186.53,207.53 197.46,231.50 203.77,194.12 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M192.84,177.27 L203.77,194.12 L197.46,231.50 L186.53,207.53 L192.84,177.27  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  4, 187, 193)' fill-opacity = '0.950000' points = '203.77,194.12 197.46,231.50 208.39,255.17 214.70,218.30 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M203.77,194.12 L214.70,218.30 L208.39,255.17 L197.46,231.50 L203.77,194.12  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 28, 170, 223)' fill-opacity = '0.950000' points = '214.70,218.30 208.39,255.17 219.31,263.49 225.61,230.81 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M214.70,218.30 L225.61,230.81 L219.31,263.49 L208.39,255.17 L214.70,218.30  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 173, 220)' fill-opacity = '0.950000' points = '225.61,230.81 219.31,263.49 230.23,255.76 236.54,227.16 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M225.61,230.81 L236.54,227.16 L230.23,255.76 L219.31,263.49 L225.61,230.81  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  6, 188, 192)' fill-opacity = '0.950000' points = '236.54,227.16 230.23,255.76 241.16,244.37 247.47,219.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M236.54,227.16 L247.47,219.75 L241.16,244.37 L230.23,255.76 L236.54,227.16  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 46, 197, 164)' fill-opacity = '0.950000' points = '247.47,219.75 241.16,244.37 252.09,239.82 258.40,220.14 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M247.47,219.75 L258.40,220.14 L252.09,239.82 L241.16,244.37 L247.47,219.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 52, 199, 156)' fill-opacity = '0.950000' points = '258.40,220.14 252.09,239.82 263.02,242.90 269.33,228.38 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M258.40,220.14 L269.33,228.38 L263.02,242.90 L252.09,239.82 L258.40,220.14  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 45, 196, 165)' fill-opacity = '0.950000' points = '269.33,228.38 263.02,242.90 273.95,249.17 280.26,238.55 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M269.33,228.38 L280.26,238.55 L273.95,249.17 L263.02,242.90 L269.33,228.38  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 35, 193, 175)' fill-opacity = '0.950000' points = '280.26,238.55 273.95,249.17 284.87,255.29 291.18,246.81 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M280.26,238.55 L291.18,246.81 L284.87,255.29 L273.95,249.17 L280.26,238.55  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 191, 181)' fill-opacity = '0.950000' points = '291.18,246.81 284.87,255.29 295.80,260.43 302.11,252.83 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M291.18,246.81 L302.11,252.83 L295.80,260.43 L284.87,255.29 L291.18,246.81  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 190, 184)' fill-opacity = '0.950000' points = '302.11,252.83 295.80,260.43 306.73,264.94 313.04,257.62 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M302.11,252.83 L313.04,257.62 L306.73,264.94 L295.80,260.43 L302.11,252.83  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 185)' fill-opacity = '0.950000' points = '99.10,185.70 92.79,192.89 103.72,197.07 110.03,190.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M99.10,185.70 L110.03,190.02 L103.72,197.07 L92.79,192.89 L99.10,185.70  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 185)' fill-opacity = '0.950000' points = '110.03,190.02 103.72,197.07 114.65,201.15 120.96,194.47 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M110.03,190.02 L120.96,194.47 L114.65,201.15 L103.72,197.07 L110.03,190.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 185)' fill-opacity = '0.950000' points = '120.96,194.47 114.65,201.15 125.58,204.85 131.89,198.72 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M120.96,194.47 L131.89,198.72 L125.58,204.85 L114.65,201.15 L120.96,194.47  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '131.89,198.72 125.58,204.85 136.51,207.59 142.82,201.48 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M131.89,198.72 L142.82,201.48 L136.51,207.59 L125.58,204.85 L131.89,198.72  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 33, 193, 176)' fill-opacity = '0.950000' points = '142.82,201.48 136.51,207.59 147.43,209.38 153.74,200.87 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M142.82,201.48 L153.74,200.87 L147.43,209.38 L136.51,207.59 L142.82,201.48  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 46, 196, 164)' fill-opacity = '0.950000' points = '153.74,200.87 147.43,209.38 158.36,212.69 164.67,197.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M153.74,200.87 L164.67,197.17 L158.36,212.69 L147.43,209.38 L153.74,200.87  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 50, 198, 158)' fill-opacity = '0.950000' points = '164.67,197.17 158.36,212.69 169.29,223.02 175.60,196.38 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M164.67,197.17 L175.60,196.38 L169.29,223.02 L158.36,212.69 L164.67,197.17  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 31, 193, 177)' fill-opacity = '0.950000' points = '175.60,196.38 169.29,223.02 180.22,244.49 186.53,207.53 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M175.60,196.38 L186.53,207.53 L180.22,244.49 L169.29,223.02 L175.60,196.38  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 173, 220)' fill-opacity = '0.950000' points = '186.53,207.53 180.22,244.49 191.15,272.21 197.46,231.50 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M186.53,207.53 L197.46,231.50 L191.15,272.21 L180.22,244.49 L186.53,207.53  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 46, 135, 247)' fill-opacity = '0.950000' points = '197.46,231.50 191.15,272.21 202.08,292.37 208.39,255.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M197.46,231.50 L208.39,255.17 L202.08,292.37 L191.15,272.21 L197.46,231.50  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 60, 113, 255)' fill-opacity = '0.950000' points = '208.39,255.17 202.08,292.37 213.00,294.27 219.31,263.49 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M208.39,255.17 L219.31,263.49 L213.00,294.27 L202.08,292.37 L208.39,255.17  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 47, 130, 250)' fill-opacity = '0.950000' points = '219.31,263.49 213.00,294.27 223.93,281.04 230.23,255.76 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M219.31,263.49 L230.23,255.76 L223.93,281.04 L213.00,294.27 L219.31,263.49  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 33, 162, 228)' fill-opacity = '0.950000' points = '230.23,255.76 223.93,281.04 234.85,265.25 241.16,244.37 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M230.23,255.76 L241.16,244.37 L234.85,265.25 L223.93,281.04 L230.23,255.76  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  1, 184, 201)' fill-opacity = '0.950000' points = '241.16,244.37 234.85,265.25 245.78,256.41 252.09,239.82 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M241.16,244.37 L252.09,239.82 L245.78,256.41 L234.85,265.25 L241.16,244.37  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 24, 191, 182)' fill-opacity = '0.950000' points = '252.09,239.82 245.78,256.41 256.71,255.49 263.02,242.90 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M252.09,239.82 L263.02,242.90 L256.71,255.49 L245.78,256.41 L252.09,239.82  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 30, 192, 178)' fill-opacity = '0.950000' points = '263.02,242.90 256.71,255.49 267.64,258.86 273.95,249.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M263.02,242.90 L273.95,249.17 L267.64,258.86 L256.71,255.49 L263.02,242.90  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 26, 191, 181)' fill-opacity = '0.950000' points = '273.95,249.17 267.64,258.86 278.56,263.42 284.87,255.29 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M273.95,249.17 L284.87,255.29 L278.56,263.42 L267.64,258.86 L273.95,249.17  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 191, 183)' fill-opacity = '0.950000' points = '284.87,255.29 278.56,263.42 289.49,267.93 295.80,260.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M284.87,255.29 L295.80,260.43 L289.49,267.93 L278.56,263.42 L284.87,255.29  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 185)' fill-opacity = '0.950000' points = '295.80,260.43 289.49,267.93 300.42,272.24 306.73,264.94 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M295.80,260.43 L306.73,264.94 L300.42,272.24 L289.49,267.93 L295.80,260.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '92.79,192.89 86.48,200.10 97.41,204.24 103.72,197.07 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M92.79,192.89 L103.72,197.07 L97.41,204.24 L86.48,200.10 L92.79,192.89  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '103.72,197.07 97.41,204.24 108.34,208.28 114.65,201.15 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M103.72,197.07 L114.65,201.15 L108.34,208.28 L97.41,204.24 L103.72,197.07  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 190, 184)' fill-opacity = '0.950000' points = '114.65,201.15 108.34,208.28 119.27,212.04 125.58,204.85 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M114.65,201.15 L125.58,204.85 L119.27,212.04 L108.34,208.28 L114.65,201.15  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 24, 191, 182)' fill-opacity = '0.950000' points = '125.58,204.85 119.27,212.04 130.20,215.50 136.51,207.59 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M125.58,204.85 L136.51,207.59 L130.20,215.50 L119.27,212.04 L125.58,204.85  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29, 192, 179)' fill-opacity = '0.950000' points = '136.51,207.59 130.20,215.50 141.13,219.54 147.43,209.38 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M136.51,207.59 L147.43,209.38 L141.13,219.54 L130.20,215.50 L136.51,207.59  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 29, 192, 179)' fill-opacity = '0.950000' points = '147.43,209.38 141.13,219.54 152.05,227.00 158.36,212.69 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M147.43,209.38 L158.36,212.69 L152.05,227.00 L141.13,219.54 L147.43,209.38  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  6, 188, 192)' fill-opacity = '0.950000' points = '158.36,212.69 152.05,227.00 162.98,241.88 169.29,223.02 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M158.36,212.69 L169.29,223.02 L162.98,241.88 L152.05,227.00 L158.36,212.69  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 27, 170, 222)' fill-opacity = '0.950000' points = '169.29,223.02 162.98,241.88 173.91,265.08 180.22,244.49 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M169.29,223.02 L180.22,244.49 L173.91,265.08 L162.98,241.88 L169.29,223.02  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 46, 131, 249)' fill-opacity = '0.950000' points = '180.22,244.49 173.91,265.08 184.84,289.99 191.15,272.21 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M180.22,244.49 L191.15,272.21 L184.84,289.99 L173.91,265.08 L180.22,244.49  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 71,  89, 248)' fill-opacity = '0.950000' points = '191.15,272.21 184.84,289.99 195.77,305.05 202.08,292.37 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M191.15,272.21 L202.08,292.37 L195.77,305.05 L184.84,289.99 L191.15,272.21  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 72,  78, 241)' fill-opacity = '0.950000' points = '202.08,292.37 195.77,305.05 206.70,303.62 213.00,294.27 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M202.08,292.37 L213.00,294.27 L206.70,303.62 L195.77,305.05 L202.08,292.37  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 67, 103, 253)' fill-opacity = '0.950000' points = '213.00,294.27 206.70,303.62 217.62,290.19 223.93,281.04 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M213.00,294.27 L223.93,281.04 L217.62,290.19 L206.70,303.62 L213.00,294.27  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 43, 145, 239)' fill-opacity = '0.950000' points = '223.93,281.04 217.62,290.19 228.54,275.42 234.85,265.25 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M223.93,281.04 L234.85,265.25 L228.54,275.42 L217.62,290.19 L223.93,281.04  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 175, 218)' fill-opacity = '0.950000' points = '234.85,265.25 228.54,275.42 239.47,266.75 245.78,256.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M234.85,265.25 L245.78,256.41 L239.47,266.75 L228.54,275.42 L234.85,265.25  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 186, 195)' fill-opacity = '0.950000' points = '245.78,256.41 239.47,266.75 250.40,264.94 256.71,255.49 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M245.78,256.41 L256.71,255.49 L250.40,264.94 L239.47,266.75 L245.78,256.41  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 16, 190, 186)' fill-opacity = '0.950000' points = '256.71,255.49 250.40,264.94 261.33,267.25 267.64,258.86 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M256.71,255.49 L267.64,258.86 L261.33,267.25 L250.40,264.94 L256.71,255.49  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 184)' fill-opacity = '0.950000' points = '267.64,258.86 261.33,267.25 272.26,271.10 278.56,263.42 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M267.64,258.86 L278.56,263.42 L272.26,271.10 L261.33,267.25 L267.64,258.86  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 185)' fill-opacity = '0.950000' points = '278.56,263.42 272.26,271.10 283.18,275.30 289.49,267.93 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M278.56,263.42 L289.49,267.93 L283.18,275.30 L272.26,271.10 L278.56,263.42  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '289.49,267.93 283.18,275.30 294.11,279.51 300.42,272.24 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M289.49,267.93 L300.42,272.24 L294.11,279.51 L283.18,275.30 L289.49,267.93  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '86.48,200.10 80.17,207.34 91.10,211.49 97.41,204.24 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M86.48,200.10 L97.41,204.24 L91.10,211.49 L80.17,207.34 L86.48,200.10  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '97.41,204.24 91.10,211.49 102.03,215.57 108.34,208.28 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M97.41,204.24 L108.34,208.28 L102.03,215.57 L91.10,211.49 L97.41,204.24  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 190, 184)' fill-opacity = '0.950000' points = '108.34,208.28 102.03,215.57 112.96,219.52 119.27,212.04 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M108.34,208.28 L119.27,212.04 L112.96,219.52 L102.03,215.57 L108.34,208.28  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '119.27,212.04 112.96,219.52 123.89,223.46 130.20,215.50 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M119.27,212.04 L130.20,215.50 L123.89,223.46 L112.96,219.52 L119.27,212.04  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 22, 191, 183)' fill-opacity = '0.950000' points = '130.20,215.50 123.89,223.46 134.82,228.24 141.13,219.54 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M130.20,215.50 L141.13,219.54 L134.82,228.24 L123.89,223.46 L130.20,215.50  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13, 189, 188)' fill-opacity = '0.950000' points = '141.13,219.54 134.82,228.24 145.74,235.89 152.05,227.00 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M141.13,219.54 L152.05,227.00 L145.74,235.89 L134.82,228.24 L141.13,219.54  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  4, 182, 205)' fill-opacity = '0.950000' points = '152.05,227.00 145.74,235.89 156.67,248.73 162.98,241.88 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M152.05,227.00 L162.98,241.88 L156.67,248.73 L145.74,235.89 L152.05,227.00  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 34, 162, 228)' fill-opacity = '0.950000' points = '162.98,241.88 156.67,248.73 167.60,266.54 173.91,265.08 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M162.98,241.88 L173.91,265.08 L167.60,266.54 L156.67,248.73 L162.98,241.88  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 48, 128, 250)' fill-opacity = '0.950000' points = '173.91,265.08 167.60,266.54 178.53,284.30 184.84,289.99 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M173.91,265.08 L184.84,289.99 L178.53,284.30 L167.60,266.54 L173.91,265.08  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 69,  97, 252)' fill-opacity = '0.950000' points = '184.84,289.99 178.53,284.30 189.46,294.61 195.77,305.05 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M184.84,289.99 L195.77,305.05 L189.46,294.61 L178.53,284.30 L184.84,289.99  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 70,  94, 251)' fill-opacity = '0.950000' points = '195.77,305.05 189.46,294.61 200.39,293.91 206.70,303.62 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M195.77,305.05 L206.70,303.62 L200.39,293.91 L189.46,294.61 L195.77,305.05  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 56, 117, 254)' fill-opacity = '0.950000' points = '206.70,303.62 200.39,293.91 211.31,285.71 217.62,290.19 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M206.70,303.62 L217.62,290.19 L211.31,285.71 L200.39,293.91 L206.70,303.62  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 39, 151, 235)' fill-opacity = '0.950000' points = '217.62,290.19 211.31,285.71 222.24,276.94 228.54,275.42 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M217.62,290.19 L228.54,275.42 L222.24,276.94 L211.31,285.71 L217.62,290.19  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 21, 175, 217)' fill-opacity = '0.950000' points = '228.54,275.42 222.24,276.94 233.16,272.24 239.47,266.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M228.54,275.42 L239.47,266.75 L233.16,272.24 L222.24,276.94 L228.54,275.42  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  1, 185, 198)' fill-opacity = '0.950000' points = '239.47,266.75 233.16,272.24 244.09,272.05 250.40,264.94 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M239.47,266.75 L250.40,264.94 L244.09,272.05 L233.16,272.24 L239.47,266.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11, 189, 188)' fill-opacity = '0.950000' points = '250.40,264.94 244.09,272.05 255.02,274.68 261.33,267.25 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M250.40,264.94 L261.33,267.25 L255.02,274.68 L244.09,272.05 L250.40,264.94  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 186)' fill-opacity = '0.950000' points = '261.33,267.25 255.02,274.68 265.95,278.47 272.26,271.10 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M261.33,267.25 L272.26,271.10 L265.95,278.47 L255.02,274.68 L261.33,267.25  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '272.26,271.10 265.95,278.47 276.87,282.59 283.18,275.30 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M272.26,271.10 L283.18,275.30 L276.87,282.59 L265.95,278.47 L272.26,271.10  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '283.18,275.30 276.87,282.59 287.80,286.76 294.11,279.51 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M283.18,275.30 L294.11,279.51 L287.80,286.76 L276.87,282.59 L283.18,275.30  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '80.17,207.34 73.86,214.58 84.79,218.75 91.10,211.49 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M80.17,207.34 L91.10,211.49 L84.79,218.75 L73.86,214.58 L80.17,207.34  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '91.10,211.49 84.79,218.75 95.72,222.87 102.03,215.57 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M91.10,211.49 L102.03,215.57 L95.72,222.87 L84.79,218.75 L91.10,211.49  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 185)' fill-opacity = '0.950000' points = '102.03,215.57 95.72,222.87 106.65,226.94 112.96,219.52 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M102.03,215.57 L112.96,219.52 L106.65,226.94 L95.72,222.87 L102.03,215.57  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 20, 190, 184)' fill-opacity = '0.950000' points = '112.96,219.52 106.65,226.94 117.58,231.05 123.89,223.46 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M112.96,219.52 L123.89,223.46 L117.58,231.05 L106.65,226.94 L112.96,219.52  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 185)' fill-opacity = '0.950000' points = '123.89,223.46 117.58,231.05 128.51,235.66 134.82,228.24 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M123.89,223.46 L134.82,228.24 L128.51,235.66 L117.58,231.05 L123.89,223.46  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 10, 189, 189)' fill-opacity = '0.950000' points = '134.82,228.24 128.51,235.66 139.43,241.81 145.74,235.89 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M134.82,228.24 L145.74,235.89 L139.43,241.81 L128.51,235.66 L134.82,228.24  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  1, 184, 201)' fill-opacity = '0.950000' points = '145.74,235.89 139.43,241.81 150.36,250.59 156.67,248.73 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M145.74,235.89 L156.67,248.73 L150.36,250.59 L139.43,241.81 L145.74,235.89  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 25, 172, 220)' fill-opacity = '0.950000' points = '156.67,248.73 150.36,250.59 161.29,261.75 167.60,266.54 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M156.67,248.73 L167.60,266.54 L161.29,261.75 L150.36,250.59 L156.67,248.73  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 38, 154, 233)' fill-opacity = '0.950000' points = '167.60,266.54 161.29,261.75 172.22,272.65 178.53,284.30 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M167.60,266.54 L178.53,284.30 L172.22,272.65 L161.29,261.75 L167.60,266.54  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 45, 139, 244)' fill-opacity = '0.950000' points = '178.53,284.30 172.22,272.65 183.15,279.67 189.46,294.61 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M178.53,284.30 L189.46,294.61 L183.15,279.67 L172.22,272.65 L178.53,284.30  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 45, 138, 244)' fill-opacity = '0.950000' points = '189.46,294.61 183.15,279.67 194.08,281.21 200.39,293.91 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M189.46,294.61 L200.39,293.91 L194.08,281.21 L183.15,279.67 L189.46,294.61  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 39, 152, 234)' fill-opacity = '0.950000' points = '200.39,293.91 194.08,281.21 205.00,279.11 211.31,285.71 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M200.39,293.91 L211.31,285.71 L205.00,279.11 L194.08,281.21 L200.39,293.91  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 28, 169, 223)' fill-opacity = '0.950000' points = '211.31,285.71 205.00,279.11 215.93,276.78 222.24,276.94 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M211.31,285.71 L222.24,276.94 L215.93,276.78 L205.00,279.11 L211.31,285.71  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  6, 181, 207)' fill-opacity = '0.950000' points = '222.24,276.94 215.93,276.78 226.85,276.47 233.16,272.24 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M222.24,276.94 L233.16,272.24 L226.85,276.47 L215.93,276.78 L222.24,276.94  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  4, 187, 194)' fill-opacity = '0.950000' points = '233.16,272.24 226.85,276.47 237.78,278.41 244.09,272.05 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M233.16,272.24 L244.09,272.05 L237.78,278.41 L226.85,276.47 L233.16,272.24  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 13, 189, 188)' fill-opacity = '0.950000' points = '244.09,272.05 237.78,278.41 248.71,281.75 255.02,274.68 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M244.09,272.05 L255.02,274.68 L248.71,281.75 L237.78,278.41 L244.09,272.05  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 186)' fill-opacity = '0.950000' points = '255.02,274.68 248.71,281.75 259.64,285.70 265.95,278.47 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M255.02,274.68 L265.95,278.47 L259.64,285.70 L248.71,281.75 L255.02,274.68  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '265.95,278.47 259.64,285.70 270.56,289.83 276.87,282.59 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M265.95,278.47 L276.87,282.59 L270.56,289.83 L259.64,285.70 L265.95,278.47  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '276.87,282.59 270.56,289.83 281.49,294.01 287.80,286.76 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M276.87,282.59 L287.80,286.76 L281.49,294.01 L270.56,289.83 L276.87,282.59  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '73.86,214.58 67.56,221.82 78.48,226.00 84.79,218.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M73.86,214.58 L84.79,218.75 L78.48,226.00 L67.56,221.82 L73.86,214.58  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '84.79,218.75 78.48,226.00 89.41,230.15 95.72,222.87 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M84.79,218.75 L95.72,222.87 L89.41,230.15 L78.48,226.00 L84.79,218.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '95.72,222.87 89.41,230.15 100.34,234.29 106.65,226.94 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M95.72,222.87 L106.65,226.94 L100.34,234.29 L89.41,230.15 L95.72,222.87  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 190, 185)' fill-opacity = '0.950000' points = '106.65,226.94 100.34,234.29 111.27,238.43 117.58,231.05 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M106.65,226.94 L117.58,231.05 L111.27,238.43 L100.34,234.29 L106.65,226.94  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '117.58,231.05 111.27,238.43 122.20,242.76 128.51,235.66 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M117.58,231.05 L128.51,235.66 L122.20,242.76 L111.27,238.43 L117.58,231.05  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 14, 189, 187)' fill-opacity = '0.950000' points = '128.51,235.66 122.20,242.76 133.13,247.68 139.43,241.81 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M128.51,235.66 L139.43,241.81 L133.13,247.68 L122.20,242.76 L128.51,235.66  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  4, 187, 193)' fill-opacity = '0.950000' points = '139.43,241.81 133.13,247.68 144.05,253.61 150.36,250.59 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M139.43,241.81 L150.36,250.59 L144.05,253.61 L133.13,247.68 L139.43,241.81  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  3, 183, 204)' fill-opacity = '0.950000' points = '150.36,250.59 144.05,253.61 154.98,260.45 161.29,261.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M150.36,250.59 L161.29,261.75 L154.98,260.45 L144.05,253.61 L150.36,250.59  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 177, 215)' fill-opacity = '0.950000' points = '161.29,261.75 154.98,260.45 165.91,267.19 172.22,272.65 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M161.29,261.75 L172.22,272.65 L165.91,267.19 L154.98,260.45 L161.29,261.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 26, 171, 221)' fill-opacity = '0.950000' points = '172.22,272.65 165.91,267.19 176.84,272.45 183.15,279.67 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M172.22,272.65 L183.15,279.67 L176.84,272.45 L165.91,267.19 L172.22,272.65  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 26, 171, 221)' fill-opacity = '0.950000' points = '183.15,279.67 176.84,272.45 187.77,275.63 194.08,281.21 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M183.15,279.67 L194.08,281.21 L187.77,275.63 L176.84,272.45 L183.15,279.67  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 19, 176, 216)' fill-opacity = '0.950000' points = '194.08,281.21 187.77,275.63 198.70,277.44 205.00,279.11 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M194.08,281.21 L205.00,279.11 L198.70,277.44 L187.77,275.63 L194.08,281.21  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  5, 182, 205)' fill-opacity = '0.950000' points = '205.00,279.11 198.70,277.44 209.62,279.17 215.93,276.78 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M205.00,279.11 L215.93,276.78 L209.62,279.17 L198.70,277.44 L205.00,279.11  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 186, 196)' fill-opacity = '0.950000' points = '215.93,276.78 209.62,279.17 220.55,281.64 226.85,276.47 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M215.93,276.78 L226.85,276.47 L220.55,281.64 L209.62,279.17 L215.93,276.78  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 10, 189, 189)' fill-opacity = '0.950000' points = '226.85,276.47 220.55,281.64 231.47,284.97 237.78,278.41 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M226.85,276.47 L237.78,278.41 L231.47,284.97 L220.55,281.64 L226.85,276.47  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 15, 190, 186)' fill-opacity = '0.950000' points = '237.78,278.41 231.47,284.97 242.40,288.82 248.71,281.75 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M237.78,278.41 L248.71,281.75 L242.40,288.82 L231.47,284.97 L237.78,278.41  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 185)' fill-opacity = '0.950000' points = '248.71,281.75 242.40,288.82 253.33,292.91 259.64,285.70 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M248.71,281.75 L259.64,285.70 L253.33,292.91 L242.40,288.82 L248.71,281.75  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '259.64,285.70 253.33,292.91 264.26,297.07 270.56,289.83 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M259.64,285.70 L270.56,289.83 L264.26,297.07 L253.33,292.91 L259.64,285.70  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '270.56,289.83 264.26,297.07 275.18,301.25 281.49,294.01 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M270.56,289.83 L281.49,294.01 L275.18,301.25 L264.26,297.07 L270.56,289.83  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '67.56,221.82 61.25,229.06 72.17,233.24 78.48,226.00 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M67.56,221.82 L78.48,226.00 L72.17,233.24 L61.25,229.06 L67.56,221.82  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '78.48,226.00 72.17,233.24 83.10,237.41 89.41,230.15 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M78.48,226.00 L89.41,230.15 L83.10,237.41 L72.17,233.24 L78.48,226.00  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '89.41,230.15 83.10,237.41 94.03,241.58 100.34,234.29 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M89.41,230.15 L100.34,234.29 L94.03,241.58 L83.10,237.41 L89.41,230.15  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '100.34,234.29 94.03,241.58 104.96,245.73 111.27,238.43 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M100.34,234.29 L111.27,238.43 L104.96,245.73 L94.03,241.58 L100.34,234.29  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '111.27,238.43 104.96,245.73 115.89,249.94 122.20,242.76 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M111.27,238.43 L122.20,242.76 L115.89,249.94 L104.96,245.73 L111.27,238.43  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 186)' fill-opacity = '0.950000' points = '122.20,242.76 115.89,249.94 126.82,254.32 133.13,247.68 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M122.20,242.76 L133.13,247.68 L126.82,254.32 L115.89,249.94 L122.20,242.76  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 12, 189, 188)' fill-opacity = '0.950000' points = '133.13,247.68 126.82,254.32 137.74,258.99 144.05,253.61 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M133.13,247.68 L144.05,253.61 L137.74,258.99 L126.82,254.32 L133.13,247.68  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  7, 188, 192)' fill-opacity = '0.950000' points = '144.05,253.61 137.74,258.99 148.67,263.94 154.98,260.45 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M144.05,253.61 L154.98,260.45 L148.67,263.94 L137.74,258.99 L144.05,253.61  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 186, 196)' fill-opacity = '0.950000' points = '154.98,260.45 148.67,263.94 159.60,268.88 165.91,267.19 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M154.98,260.45 L165.91,267.19 L159.60,268.88 L148.67,263.94 L154.98,260.45  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  1, 185, 199)' fill-opacity = '0.950000' points = '165.91,267.19 159.60,268.88 170.53,273.39 176.84,272.45 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M165.91,267.19 L176.84,272.45 L170.53,273.39 L159.60,268.88 L165.91,267.19  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  1, 185, 199)' fill-opacity = '0.950000' points = '176.84,272.45 170.53,273.39 181.46,277.30 187.77,275.63 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M176.84,272.45 L187.77,275.63 L181.46,277.30 L170.53,273.39 L176.84,272.45  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  2, 186, 197)' fill-opacity = '0.950000' points = '187.77,275.63 181.46,277.30 192.39,280.81 198.70,277.44 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M187.77,275.63 L198.70,277.44 L192.39,280.81 L181.46,277.30 L187.77,275.63  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb(  6, 188, 192)' fill-opacity = '0.950000' points = '198.70,277.44 192.39,280.81 203.31,284.28 209.62,279.17 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M198.70,277.44 L209.62,279.17 L203.31,284.28 L192.39,280.81 L198.70,277.44  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 11, 189, 189)' fill-opacity = '0.950000' points = '209.62,279.17 203.31,284.28 214.24,287.97 220.55,281.64 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M209.62,279.17 L220.55,281.64 L214.24,287.97 L203.31,284.28 L209.62,279.17  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 15, 190, 187)' fill-opacity = '0.950000' points = '220.55,281.64 214.24,287.97 225.16,291.90 231.47,284.97 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M220.55,281.64 L231.47,284.97 L225.16,291.90 L214.24,287.97 L220.55,281.64  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 17, 190, 186)' fill-opacity = '0.950000' points = '231.47,284.97 225.16,291.90 236.09,295.98 242.40,288.82 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M231.47,284.97 L242.40,288.82 L236.09,295.98 L225.16,291.90 L231.47,284.97  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '242.40,288.82 236.09,295.98 247.02,300.13 253.33,292.91 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M242.40,288.82 L253.33,292.91 L247.02,300.13 L236.09,295.98 L242.40,288.82  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '253.33,292.91 247.02,300.13 257.95,304.31 264.26,297.07 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M253.33,292.91 L264.26,297.07 L257.95,304.31 L247.02,300.13 L253.33,292.91  '/>	<g stroke='none' shape-rendering='crispEdges'>
+		<polygon fill = 'rgb( 18, 190, 185)' fill-opacity = '0.950000' points = '264.26,297.07 257.95,304.31 268.87,308.49 275.18,301.25 '/>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M264.26,297.07 L275.18,301.25 L268.87,308.49 L257.95,304.31 L264.26,297.07  '/></g>
+	</g>
+<g fill="none" color="white" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M388.75,250.36 L268.87,387.92  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M61.24,308.50 L268.87,387.92  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0,   0,   0)'  d='M268.87,387.92 L268.87,308.50  '/></g>
+</g>
+</svg>
+

@@ -1,0 +1,2938 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The C++ graphics library for data visualization">
+      
+      
+      
+        <link rel="canonical" href="https://alandefreitas.github.io/matplotplusplus/user/data/plot-types/">
+      
+      
+      
+      
+        <link rel="prev" href="../plot-updates/">
+      
+      
+        <link rel="next" href="../polar-and-3d-coordinates/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../img/favicon.svg">
+      <meta name="generator" content="zensical-0.1.9">
+    
+    
+      
+        <title>Plot Types - Matplot++</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100,400..700&amp;family=Red+Hat+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap">
+
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  <!-- Versions and their hashes: https://www.goatcounter.com/help/countjs-versions -->
+<script data-goatcounter="https://matplotplusplus.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Plot Types - Matplot++">
+  <meta property="og:description" content="The C++ graphics library for data visualization">
+  <meta property="og:image" content="https://alandefreitas.github.io/matplotplusplus/img/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Matplot++" class="md-header__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Matplot++
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plot Types
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../gallery/" class="md-tabs__link">
+          
+  
+  Gallery
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../getting-started/" class="md-tabs__link">
+          
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../contributor/getting-started/contribution-steps/" class="md-tabs__link">
+          
+  
+  Contributor Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Matplot++" class="md-nav__button md-logo" aria-label="Matplot++" data-md-component="logo">
+      <img src="../../../img/logo.svg#only-light" alt="Matplot++">
+<img src="../../../img/logo-dark.svg#only-dark" alt="Matplot++">
+    </a>
+    Matplot++
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/alandefreitas/matplotplusplus" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    alandefreitas/matplotplusplus
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../../gallery/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gallery
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../getting-started/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../common-scenarios/benchmarks/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Common Scenarios
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../advanced-scenarios/finance/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Advanced Scenarios
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../figures/first-figure/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Figures
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../subplots/subplot-objects/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Subplots
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Data
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-arguments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Arguments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plot-updates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plot Updates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plot Types
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plot Types
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#line-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Line Plots
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Line Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#area" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Area
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function Plot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Distribution
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Distribution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Histogram
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Heatmap
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parallel Coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Word Cloud
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Discrete Data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discrete Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#candlestick-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Candlestick Chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pareto-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pareto Chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geography" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geography
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Geography">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#geoplot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geoplot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contour Plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vector Fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Graphs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polar-and-3d-coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polar and 3D Coordinates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../appearance/lines-and-markers/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Appearance
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../annotations/text/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Annotations
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Backends
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../community/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Community
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../../contributor/getting-started/contribution-steps/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributor Guide
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../../reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#line-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Line Plots
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Line Plots">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#area" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Area
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function Plot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-distribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Distribution
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Distribution">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Histogram
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Heatmap
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parallel-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parallel Coordinates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#word-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Word Cloud
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Discrete Data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discrete Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#candlestick-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Candlestick Chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pareto-chart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Pareto Chart
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geography" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geography
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Geography">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#geoplot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Geoplot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour-plots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contour Plots
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vector-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Vector Fields
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graphs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Graphs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Images
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../getting-started/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    User Guide
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../data-arguments/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Data
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="plot-types">Plot Types<a class="headerlink" href="#plot-types" title="Permanent link">&para;</a></h1>
+<p>The <a href="../../../gallery/">gallery</a> has hundreds of examples, which cover all plot categories. <a href="../polar-and-3d-coordinates/">Polar and 3D Coordinates</a> has the polar plots, the 3D plots and the surfaces.</p>
+<p>A subplot can hold plots in many categories. Find yours by what you want to show:</p>
+<table>
+<thead>
+<tr>
+<th>You want to show</th>
+<th>Category</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes of a value, or a function</td>
+<td><a href="#line-plots">Line Plots</a></td>
+<td><a href="../../../reference/matplot/plot/"><code>plot</code></a>, <a href="../../../reference/matplot/fplot/"><code>fplot</code></a></td>
+</tr>
+<tr>
+<td>Spread of values, or the relation of two</td>
+<td><a href="#data-distribution">Data Distribution</a></td>
+<td><a href="../../../reference/matplot/hist/"><code>hist</code></a>, <a href="../../../reference/matplot/scatter/"><code>scatter</code></a>, <a href="../../../reference/matplot/boxplot/"><code>boxplot</code></a></td>
+</tr>
+<tr>
+<td>Amounts of separate items</td>
+<td><a href="#discrete-data">Discrete Data</a></td>
+<td><a href="../../../reference/matplot/bar/"><code>bar</code></a>, <a href="../../../reference/matplot/candle/"><code>candle</code></a>, <a href="../../../reference/matplot/stem/"><code>stem</code></a></td>
+</tr>
+<tr>
+<td>Values that depend on an angle</td>
+<td><a href="../polar-and-3d-coordinates/#polar-plots">Polar Plots</a></td>
+<td><a href="../../../reference/matplot/polarplot/"><code>polarplot</code></a></td>
+</tr>
+<tr>
+<td>Places on a map</td>
+<td><a href="#geography">Geography</a></td>
+<td><a href="../../../reference/matplot/geoplot/"><code>geoplot</code></a>, <a href="../../../reference/matplot/geoscatter/"><code>geoscatter</code></a></td>
+</tr>
+<tr>
+<td>Level lines of a value over an area</td>
+<td><a href="#contour-plots">Contour Plots</a></td>
+<td><a href="../../../reference/matplot/contour/"><code>contour</code></a>, <a href="../../../reference/matplot/contourf/"><code>contourf</code></a></td>
+</tr>
+<tr>
+<td>A direction and a size at each point</td>
+<td><a href="#vector-fields">Vector Fields</a></td>
+<td><a href="../../../reference/matplot/quiver/"><code>quiver</code></a></td>
+</tr>
+<tr>
+<td>A value over an area, as a surface</td>
+<td><a href="../polar-and-3d-coordinates/#surfaces">Surfaces</a></td>
+<td><a href="../../../reference/matplot/surf/"><code>surf</code></a>, <a href="../../../reference/matplot/mesh/"><code>mesh</code></a></td>
+</tr>
+<tr>
+<td>Points or a path in space</td>
+<td><a href="../polar-and-3d-coordinates/#3d-plots">3D Plots</a></td>
+<td><a href="../../../reference/matplot/plot3/"><code>plot3</code></a>, <a href="../../../reference/matplot/scatter3/"><code>scatter3</code></a></td>
+</tr>
+<tr>
+<td>Things and the links between them</td>
+<td><a href="#graphs">Graphs</a></td>
+<td><a href="../../../reference/matplot/graph/"><code>graph</code></a>, <a href="../../../reference/matplot/digraph/"><code>digraph</code></a></td>
+</tr>
+<tr>
+<td>A picture, or a matrix as colors</td>
+<td><a href="#images">Images</a></td>
+<td><a href="../../../reference/matplot/imshow/"><code>imshow</code></a>, <a href="../../../reference/matplot/imagesc/"><code>imagesc</code></a></td>
+</tr>
+<tr>
+<td>Text, arrows and shapes on a plot</td>
+<td><a href="../../annotations/text/">Annotations</a></td>
+<td><a href="../../../reference/matplot/text/"><code>text</code></a>, <a href="../../../reference/matplot/arrow/"><code>arrow</code></a></td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Plot objects</summary>
+<p>Plots are made of objects that inherit from <a href="../../../reference/matplot/axes_object/"><code>axes_object</code></a>, an abstract class that represents what should be drawn in the subplot. For instance, a pie chart depends on <a href="../../../reference/matplot/circles/"><code>circles</code></a> and <a href="../../../reference/matplot/labels/"><code>labels</code></a>. The <a href="../../../contributor/concepts/architecture/#plot-objects">class diagram</a> shows these objects and how they compose plots.</p>
+<ul>
+<li><strong>Line plots</strong> depend on the <a href="../../../reference/matplot/line/"><code>line</code></a> object. This object stores data for two or three-dimensional lines. The <a href="../../../reference/matplot/stair/"><code>stair</code></a> object renders the line with stairs between data points to denote discrete data. The <code>error bar</code> object includes extra lines to represent error around data points.</li>
+<li><strong>Data distribution</strong> plots depend on the object types <a href="../../../reference/matplot/histogram/"><code>histogram</code></a>, <code>box chart</code>, <a href="../../../reference/matplot/line/"><code>line</code></a>, <a href="../../../reference/matplot/matrix/"><code>matrix</code></a>, <code>parallel lines</code>, <a href="../../../reference/matplot/circles/"><code>circles</code></a>, and <a href="../../../reference/matplot/labels/"><code>labels</code></a>. Scatter plots also depend on the <a href="../../../reference/matplot/line/"><code>line</code></a> object. As the line object can represent lines with markers, the <a href="../../../reference/matplot/scatter/"><code>scatter</code></a> function simply creates markers without the lines.</li>
+<li><strong>Discrete data</strong> plots depend on the object types <a href="../../../reference/matplot/bars/"><code>bars</code></a> and <a href="../../../reference/matplot/line/"><code>line</code></a>. Bar Plots depend on the <a href="../../../reference/matplot/bars/"><code>bars</code></a> object, and Candlestick Charts on the <a href="../../../reference/matplot/candlesticks/"><code>candlesticks</code></a> object. Pareto Charts emplace a combination of <a href="../../../reference/matplot/bars/"><code>bars</code></a> and <a href="../../../reference/matplot/line/"><code>line</code></a>. Stem plots rely on the <a href="../../../reference/matplot/line/"><code>line</code></a> object.</li>
+<li><strong>Geography</strong> plots use the <a href="../../../reference/matplot/line/"><code>line</code></a> object to draw the world map. Geoplot, Geoscatter, and Geodensity also draw the data over the map with it, while Geobubble draws <a href="../../../reference/matplot/circles/"><code>circles</code></a>.</li>
+<li><strong>Contour plots</strong> depend on the <a href="../../../reference/matplot/contours/"><code>contours</code></a> type. They also depend on lazy evaluation for generating the contour lines. A call to <a href="../../../reference/matplot/figure_type/draw/"><code>draw</code></a> in the <a href="../../../reference/matplot/contours/"><code>contours</code></a> class preprocesses all contour lines for a three-dimensional function.</li>
+<li><strong>Vector fields</strong> depend on the <a href="../../../reference/matplot/vectors/"><code>vectors</code></a> object type.</li>
+<li><strong>Graphs</strong> depend on the <a href="../../../reference/matplot/network/"><code>network</code></a> class.</li>
+<li><strong>Images</strong> depend on the <a href="../../../reference/matplot/matrix/"><code>matrix</code></a> class.</li>
+<li><strong>Polar plots</strong> depend on the object types <a href="../../../reference/matplot/line/"><code>line</code></a>, <a href="../../../reference/matplot/histogram/"><code>histogram</code></a>, <a href="../../../reference/matplot/vectors/"><code>vectors</code></a>, <code>string function</code>, and <code>function line</code>.</li>
+<li><strong>Surfaces</strong> depend on the <a href="../../../reference/matplot/surface/"><code>surface</code></a> class.</li>
+</ul>
+</details>
+<h2 id="line-plots">Line Plots<a class="headerlink" href="#line-plots" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/plot/"><code>plot</code></a> for values in an order, such as over time, <a href="../../../reference/matplot/fplot/"><code>fplot</code></a> when you have a formula, <a href="../../../reference/matplot/stairs/"><code>stairs</code></a> for values that hold until the next one, <a href="../../../reference/matplot/errorbar/"><code>errorbar</code></a> when each value has an uncertainty, <a href="../../../reference/matplot/area/"><code>area</code></a> to show parts of a total, and <a href="../../../reference/matplot/loglog/"><code>loglog</code></a>, <a href="../../../reference/matplot/semilogx/"><code>semilogx</code></a>, or <a href="../../../reference/matplot/semilogy/"><code>semilogy</code></a> when values span many orders of magnitude.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/line-plots/line-plot/"><img alt="" loading="lazy" src="../../examples/line_plot/plot/plot_1.svg" /> Line Plot</a> <a href="../../../reference/matplot/plot/"><code>plot(x, y)</code></a></li>
+<li><a href="../../../gallery/line-plots/stairs/"><img alt="" loading="lazy" src="../../examples/line_plot/stairs/stairs_2.svg" /> Stairs</a> <a href="../../../reference/matplot/stairs/"><code>stairs(x, y)</code></a></li>
+<li><a href="../../../gallery/line-plots/error-bars/"><img alt="" loading="lazy" src="../../examples/line_plot/errorbar/errorbar_1.svg" /> Error Bars</a> <a href="../../../reference/matplot/errorbar/"><code>errorbar(x, y, err)</code></a></li>
+<li><a href="../../../gallery/line-plots/area/"><img alt="" loading="lazy" src="../../examples/line_plot/area/area_1.svg" /> Area</a> <a href="../../../reference/matplot/area/"><code>area(Y)</code></a></li>
+<li><a href="../../../gallery/line-plots/loglog-plot/"><img alt="" loading="lazy" src="../../examples/line_plot/loglog/loglog_1.svg" /> Loglog Plot</a> <a href="../../../reference/matplot/loglog/"><code>loglog(x, y)</code></a></li>
+<li><a href="../../../gallery/line-plots/semilogx-plot/"><img alt="" loading="lazy" src="../../examples/line_plot/semilogx/semilogx_1.svg" /> Semilogx Plot</a> <a href="../../../reference/matplot/semilogx/"><code>semilogx(x, y)</code></a></li>
+<li><a href="../../../gallery/line-plots/semilogy-plot/"><img alt="" loading="lazy" src="../../examples/line_plot/semilogy/semilogy_1.svg" /> Semilogy Plot</a> <a href="../../../reference/matplot/semilogy/"><code>semilogy(x, y)</code></a></li>
+<li><a href="../../../gallery/line-plots/function-plot/"><img alt="" loading="lazy" src="../../examples/line_plot/fplot/fplot_1.svg" /> Function Plot</a> <a href="../../../reference/matplot/fplot/"><code>fplot(fx)</code></a></li>
+<li><a href="../../../gallery/line-plots/implicit-function/"><img alt="" loading="lazy" src="../../examples/line_plot/fimplicit/fimplicit_1.svg" /> Implicit function</a> <a href="../../../reference/matplot/fimplicit/"><code>fimplicit(fxy)</code></a></li>
+</ul>
+</div>
+<p>In <a href="../../../reference/matplot/plot/"><code>plot(x, y)</code></a>, <code>x</code> and <code>y</code> are <a href="../data-arguments/">any value ranges</a>.</p>
+<p>Log plots are utility functions that adjust the x or y axes to a <a href="../../subplots/logarithmic-scales/">logarithmic scale</a>.</p>
+<h3 id="area">Area<a class="headerlink" href="#area" title="Permanent link">&para;</a></h3>
+<p>The <a href="../../../reference/matplot/filled_area/"><code>filled area</code></a> object creates a polygon filling the area between each line and a base value, which is the <span class="arithmatex">\(x\)</span> axis by default. For instance, <a href="../../../reference/matplot/area/"><code>area(Y, -4.)</code></a> fills from <code>-4</code>, and a third boolean parameter tells whether the lines in <code>Y</code> should be stacked. They are stacked by default.</p>
+<p><a href="../../../gallery/line-plots/area/saved-to-a-file/"><img alt="Stacked and not stacked areas" loading="lazy" src="../../examples/line_plot/area/area_4.svg" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/line_plot/area/area_4.cpp</span><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-0-3"><span class="linenos" data-linenos=" 3 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-0-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">}};</span>
+</span><span id="__span-0-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-0-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gcf</span><span class="p">();</span>
+</span><span id="__span-0-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="n">f</span><span class="o">-&gt;</span><span class="n">width</span><span class="p">(</span><span class="n">f</span><span class="o">-&gt;</span><span class="n">width</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</span><span id="__span-0-11"><span class="linenos" data-linenos="11 "></span>
+</span><span id="__span-0-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-0-13"><span class="linenos" data-linenos="13 "></span><span class="w">    </span><span class="n">area</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="mf">-4.</span><span class="p">);</span>
+</span><span id="__span-0-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="n">title</span><span class="p">(</span><span class="s">"Stacked"</span><span class="p">);</span>
+</span><span id="__span-0-15"><span class="linenos" data-linenos="15 "></span>
+</span><span id="__span-0-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-0-17"><span class="linenos" data-linenos="17 "></span><span class="w">    </span><span class="n">area</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span><span class="w"> </span><span class="mi">-4</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+</span><span id="__span-0-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="n">title</span><span class="p">(</span><span class="s">"Not stacked"</span><span class="p">);</span>
+</span><span id="__span-0-19"><span class="linenos" data-linenos="19 "></span>
+</span><span id="__span-0-20"><span class="linenos" data-linenos="20 "></span><span class="w">    </span><span class="n">save</span><span class="p">(</span><span class="s">"area_4.svg"</span><span class="p">);</span>
+</span><span id="__span-0-21"><span class="linenos" data-linenos="21 "></span>
+</span><span id="__span-0-22"><span class="linenos" data-linenos="22 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-0-23"><span class="linenos" data-linenos="23 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-0-24"><span class="linenos" data-linenos="24 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h3 id="function-plot">Function Plot<a class="headerlink" href="#function-plot" title="Permanent link">&para;</a></h3>
+<p>Instead of storing data points, the objects <a href="../../../reference/matplot/function_line/"><code>function line</code></a> and <a href="../../../reference/matplot/string_function/"><code>string function</code></a> store a function as a lambda function or as a string with an expression. These objects use <a href="../../../reference/glossary/#lazy-evaluation" title="The data is generated only when the draw function is called.">lazy evaluation</a> to generate absolute data points. The data is generated only when the <code>draw</code> function is called.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos="1 "></span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-1-2"><span class="linenos" data-linenos="2 "></span><span class="n">fplot</span><span class="p">([](</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w"> </span><span class="p">});</span><span class="w"> </span><span class="c1">// a lambda function</span>
+</span><span id="__span-1-3"><span class="linenos" data-linenos="3 "></span><span class="n">title</span><span class="p">(</span><span class="s">"A Lambda Function"</span><span class="p">);</span>
+</span><span id="__span-1-4"><span class="linenos" data-linenos="4 "></span>
+</span><span id="__span-1-5"><span class="linenos" data-linenos="5 "></span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-1-6"><span class="linenos" data-linenos="6 "></span><span class="n">fplot</span><span class="p">(</span><span class="s">"cos(x)"</span><span class="p">);</span><span class="w"> </span><span class="c1">// a string with an expression</span>
+</span><span id="__span-1-7"><span class="linenos" data-linenos="7 "></span><span class="n">title</span><span class="p">(</span><span class="s">"A String With An Expression"</span><span class="p">);</span>
+</span></code></pre></div>
+<p><img alt="A sine from a lambda function beside a cosine from a string expression" src="../../img/data/function-plot.svg" /></p>
+<h2 id="data-distribution">Data Distribution<a class="headerlink" href="#data-distribution" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/hist/"><code>hist</code></a> for the shape of one variable, <a href="../../../reference/matplot/boxplot/"><code>boxplot</code></a> to compare groups, <a href="../../../reference/matplot/scatter/"><code>scatter</code></a> for how two variables relate, <a href="../../../reference/matplot/binscatter/"><code>binscatter</code></a> when there are too many points for that, <a href="../../../reference/matplot/plotmatrix/"><code>plotmatrix</code></a> or <a href="../../../reference/matplot/parallelplot/"><code>parallelplot</code></a> for more than two variables, <a href="../../../reference/matplot/pie/"><code>pie</code></a> for shares of a whole, <a href="../../../reference/matplot/heatmap/"><code>heatmap</code></a> for a table of values, and <a href="../../../reference/matplot/wordcloud/"><code>wordcloud</code></a> for how often words appear.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/data-distribution/histogram/"><img alt="" loading="lazy" src="../../examples/data_distribution/histogram/histogram_1.png" /> Histogram</a> <a href="../../../reference/matplot/hist/"><code>hist(data)</code></a></li>
+<li><a href="../../../gallery/data-distribution/boxplot/"><img alt="" loading="lazy" src="../../examples/data_distribution/boxplot/boxplot_1.svg" /> Boxplot</a> <a href="../../../reference/matplot/boxplot/"><code>boxplot(data)</code></a></li>
+<li><a href="../../../gallery/data-distribution/scatter-plot/"><img alt="" loading="lazy" src="../../examples/data_distribution/scatter/scatter_1.svg" /> Scatter Plot</a> <a href="../../../reference/matplot/scatter/"><code>scatter(x, y)</code></a></li>
+<li><a href="../../../gallery/data-distribution/binned-scatter-plots/"><img alt="" loading="lazy" src="../../examples/data_distribution/binscatter/binscatter_1.png" /> Binned Scatter Plots</a> <a href="../../../reference/matplot/binscatter/"><code>binscatter(x, y)</code></a></li>
+<li><a href="../../../gallery/data-distribution/plot-matrix/"><img alt="" loading="lazy" src="../../examples/data_distribution/plotmatrix/plotmatrix_1.svg" /> Plot Matrix</a> <a href="../../../reference/matplot/plotmatrix/"><code>plotmatrix(X)</code></a></li>
+<li><a href="../../../gallery/data-distribution/parallel-coordinates/"><img alt="" loading="lazy" src="../../examples/data_distribution/parallelplot/parallelplot_1.svg" /> Parallel Coordinates</a> <a href="../../../reference/matplot/parallelplot/"><code>parallelplot(X)</code></a></li>
+<li><a href="../../../gallery/data-distribution/pie-chart/"><img alt="" loading="lazy" src="../../examples/data_distribution/pie/pie_1.svg" /> Pie Chart</a> <a href="../../../reference/matplot/pie/"><code>pie(x)</code></a></li>
+<li><a href="../../../gallery/data-distribution/heatmap/"><img alt="" loading="lazy" src="../../examples/data_distribution/heatmap/heatmap_1.png" /> Heatmap</a> <a href="../../../reference/matplot/heatmap/"><code>heatmap(data)</code></a></li>
+<li><a href="../../../gallery/data-distribution/word-cloud/"><img alt="" loading="lazy" src="../../examples/data_distribution/wordcloud/wordcloud_1.png" /> Word Cloud</a> <a href="../../../reference/matplot/wordcloud/"><code>wordcloud(text, black_list)</code></a></li>
+</ul>
+</div>
+<ul>
+<li>Binned scatter plots use variations of the <a href="#histogram">histogram</a> algorithms as an extra step to place all the data into two-dimensional bins that can be represented with varying colors or sizes. This is useful when there are so many data points that a scatter plot would be impractical for visualizing the data.</li>
+<li>The Plot Matrix subcategory is a combination of histograms and scatter plots. It creates a matrix of subplots on the <a href="../../../reference/matplot/figure_type/"><code>figure</code></a> and creates a scatter plot for each pair of data sets.</li>
+</ul>
+<h3 id="histogram">Histogram<a class="headerlink" href="#histogram" title="Permanent link">&para;</a></h3>
+<details class="note">
+<summary>Calculation of histogram edges and bins</summary>
+<p>The <a href="../../../reference/matplot/histogram/"><code>histogram</code></a> object creates the histogram edges and bins when the <code>draw</code> function is called for the first time with lazy evaluation. Lazy evaluation avoids calculating edges unnecessarily in case the user changes the object parameters before calling <code>draw</code>.</p>
+</details>
+<p>The <a href="../../../reference/matplot/histogram/"><code>histogram</code></a> object has several algorithms to calculate the edges and bins. Some of them:</p>
+<p><a href="../../../gallery/data-distribution/histogram/binning-algorithms/"><img alt="Six binning algorithms on the same data" loading="lazy" src="../../img/histogram_2.png" /></a></p>
+<h3 id="heatmap">Heatmap<a class="headerlink" href="#heatmap" title="Permanent link">&para;</a></h3>
+<p>Each cell of a heatmap has its value, with 4 digits. As in MATLAB, this is automatic by default: a value that does not fit has a smaller font, and a heatmap with very small cells has only its colors. The <a href="../../../reference/matplot/matrix/"><code>matrix</code></a> object that <a href="../../../reference/matplot/heatmap/"><code>heatmap</code></a> returns changes this:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label_format</code></td>
+<td><code>h-&gt;label_format("%.2f")</code> draws 0.611382 as 0.61</td>
+</tr>
+<tr>
+<td><code>label_font_size</code></td>
+<td><code>h-&gt;label_font_size(5)</code> draws every number in this size, also in small cells</td>
+</tr>
+<tr>
+<td><code>always_show_labels</code></td>
+<td><code>h-&gt;always_show_labels(true)</code> draws the numbers in cells of any size</td>
+</tr>
+<tr>
+<td><code>always_hide_labels</code></td>
+<td><code>h-&gt;always_hide_labels(true)</code> draws only the colors</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parallel-coordinates">Parallel Coordinates<a class="headerlink" href="#parallel-coordinates" title="Permanent link">&para;</a></h3>
+<p>The function <a href="../../../reference/matplot/parallelplot/"><code>parallelplot</code></a> creates a plot with Parallel Coordinates. In this type of plot, a <a href="../../../reference/matplot/parallel_lines/"><code>parallel lines</code></a> object stores an arbitrary set of <a href="../../../reference/matplot/axis_type/"><code>axis</code></a> objects to represent multi-dimensional data. These axes are generated on top of a two-dimensional subplot.</p>
+<p>The second parameter of <a href="../../../reference/matplot/parallelplot/"><code>parallelplot</code></a> determines the color of each line. The next example uses <code>X[2]</code> for it. The functions <a href="../../../reference/matplot/randn/"><code>randn</code></a> and <a href="../../../reference/matplot/transform/"><code>transform</code></a> are shortcuts to generate random numbers with a normal distribution and to transform data.</p>
+<p><a href="../../../gallery/data-distribution/parallel-coordinates/line-colors/"><img alt="Parallel coordinates with line colors" loading="lazy" src="../../examples/data_distribution/parallelplot/parallelplot_3.svg" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/data_distribution/parallelplot/parallelplot_3.cpp</span><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-2-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-2-3"><span class="linenos" data-linenos=" 3 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-2-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-2-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">X</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+</span><span id="__span-2-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">randn</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">);</span>
+</span><span id="__span-2-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="n">X</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[](</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rand</span><span class="p">(</span><span class="mi">-30</span><span class="p">,</span><span class="w"> </span><span class="o">+</span><span class="mi">30</span><span class="p">);</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-2-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="n">X</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[](</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="o">+</span><span class="mf">1.</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">-1.</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-2-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="n">X</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">resize</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">size</span><span class="p">());</span>
+</span><span id="__span-2-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">generate</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">X</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">end</span><span class="p">(),</span>
+</span><span id="__span-2-12"><span class="linenos" data-linenos="12 "></span><span class="w">                  </span><span class="p">[]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">rand</span><span class="p">(</span><span class="mi">-30</span><span class="p">,</span><span class="w"> </span><span class="o">+</span><span class="mi">30</span><span class="p">));</span><span class="w"> </span><span class="p">});</span>
+</span><span id="__span-2-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-2-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">X</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+</span><span id="__span-2-15"><span class="linenos" data-linenos="15 "></span><span class="w">    </span><span class="n">parallelplot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">colors</span><span class="p">);</span>
+</span><span id="__span-2-16"><span class="linenos" data-linenos="16 "></span>
+</span><span id="__span-2-17"><span class="linenos" data-linenos="17 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-2-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-2-19"><span class="linenos" data-linenos="19 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h3 id="word-cloud">Word Cloud<a class="headerlink" href="#word-cloud" title="Permanent link">&para;</a></h3>
+<p>Word clouds are generated from text or pairs of words and their frequency.</p>
+<details class="note">
+<summary>Word placement</summary>
+<p>After attributing a size proportional to each word frequency, the algorithm to position the labels iterates words from the largest to the smallest. For each word, it spins the word in polar coordinates converted to Cartesian coordinates until it does not overlap with any other word.</p>
+</details>
+<p>For instance, <a href="../../../reference/matplot/wordcloud/"><code>wordcloud(tokens, count)</code></a> takes the words and their frequencies:</p>
+<p><a href="../../../gallery/data-distribution/word-cloud/words-and-counts/"><img alt="Word cloud of words and counts" loading="lazy" src="../../examples/data_distribution/wordcloud/wordcloud_2.svg" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/data_distribution/wordcloud/wordcloud_2.cpp</span><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-3-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-3-3"><span class="linenos" data-linenos=" 3 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-3-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-3-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fileread</span><span class="p">(</span><span class="s">"shakespeare_sonnets.txt"</span><span class="p">);</span>
+</span><span id="__span-3-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">transform</span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="p">[](</span><span class="kt">char</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">tolower</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">c</span><span class="p">)));</span>
+</span><span id="__span-3-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="p">});</span>
+</span><span id="__span-3-10"><span class="linenos" data-linenos="10 "></span>
+</span><span id="__span-3-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">black_list</span><span class="w"> </span><span class="o">=</span>
+</span><span id="__span-3-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="n">tokenize</span><span class="p">(</span><span class="n">fileread</span><span class="p">(</span><span class="s">"en_blacklist.txt"</span><span class="p">));</span>
+</span><span id="__span-3-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-3-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wordcount</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">black_list</span><span class="p">);</span>
+</span><span id="__span-3-15"><span class="linenos" data-linenos="15 "></span>
+</span><span id="__span-3-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="n">wordcloud</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">);</span>
+</span><span id="__span-3-17"><span class="linenos" data-linenos="17 "></span><span class="w">    </span><span class="n">title</span><span class="p">(</span><span class="s">"Shakespeare's sonnets"</span><span class="p">);</span>
+</span><span id="__span-3-18"><span class="linenos" data-linenos="18 "></span>
+</span><span id="__span-3-19"><span class="linenos" data-linenos="19 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-3-20"><span class="linenos" data-linenos="20 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-3-21"><span class="linenos" data-linenos="21 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<p>By default, the colors and the sizes depend on the word frequencies. We can customize the colors by passing a third parameter to the <a href="../../../reference/matplot/wordcloud/"><code>wordcloud</code></a> function.</p>
+<p><a href="../../../gallery/data-distribution/word-cloud/random-colors/"><img alt="Word cloud with custom colors" loading="lazy" src="../../examples/data_distribution/wordcloud/wordcloud_4.png" /></a></p>
+<h2 id="discrete-data">Discrete Data<a class="headerlink" href="#discrete-data" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/bar/"><code>bar</code></a> to compare the amounts of separate items, <a href="../../../reference/matplot/candle/"><code>candle</code></a> for the prices of each day, <a href="../../../reference/matplot/pareto/"><code>pareto</code></a> to find the few items that make most of the total, and <a href="../../../reference/matplot/stem/"><code>stem</code></a> for samples at separate points, such as a signal.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/discrete-data/bar-plot/"><img alt="" loading="lazy" src="../../examples/discrete_data/bar/bar_1.png" /> Bar Plot</a> <a href="../../../reference/matplot/bar/"><code>bar(y)</code></a></li>
+<li><a href="../../../gallery/discrete-data/candlestick-chart/"><img alt="" loading="lazy" src="../../examples/discrete_data/candle/candle_1.svg" /> Candlestick Chart</a> <a href="../../../reference/matplot/candle/"><code>candle(open, high, low, close)</code></a></li>
+<li><a href="../../../gallery/discrete-data/pareto-chart/"><img alt="" loading="lazy" src="../../examples/discrete_data/pareto/pareto_1.svg" /> Pareto Chart</a> <a href="../../../reference/matplot/pareto/"><code>pareto(y)</code></a></li>
+<li><a href="../../../gallery/discrete-data/stem-plot/"><img alt="" loading="lazy" src="../../examples/discrete_data/stem/stem_1.svg" /> Stem Plot</a> <a href="../../../reference/matplot/stem/"><code>stem(Y)</code></a></li>
+</ul>
+</div>
+<h3 id="candlestick-chart">Candlestick Chart<a class="headerlink" href="#candlestick-chart" title="Permanent link">&para;</a></h3>
+<p>The function <a href="../../../reference/matplot/candle/"><code>candle</code></a> takes four vectors of the same size: the open, high, low and close prices. Put a vector of <code>x</code> values before them for other positions than 1, 2, 3. A price that is <a href="../../../reference/matplot/NaN/"><code>NaN</code></a> leaves a gap. The <a href="../../../reference/matplot/candlesticks/"><code>candlesticks</code></a> object that it returns has the colors and the width of the bodies.</p>
+<p><a href="../../../gallery/discrete-data/candlestick-chart/days-and-colors/"><img alt="Candlestick chart with gaps" loading="lazy" src="../../examples/discrete_data/candle/candle_2.svg" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/discrete_data/candle/candle_2.cpp</span><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-4-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-4-3"><span class="linenos" data-linenos=" 3 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-4-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-4-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="mi">107</span><span class="p">,</span><span class="w"> </span><span class="mi">106</span><span class="p">,</span><span class="w"> </span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">105</span><span class="p">,</span>
+</span><span id="__span-4-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">                                </span><span class="mi">109</span><span class="p">,</span><span class="w"> </span><span class="mi">108</span><span class="p">,</span><span class="w"> </span><span class="mi">112</span><span class="p">,</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span><span class="w"> </span><span class="mi">111</span><span class="p">,</span><span class="w"> </span><span class="mi">115</span><span class="p">,</span><span class="w"> </span><span class="mi">113</span><span class="p">};</span>
+</span><span id="__span-4-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">105</span><span class="p">,</span><span class="w"> </span><span class="mi">106</span><span class="p">,</span><span class="w"> </span><span class="mi">108</span><span class="p">,</span><span class="w"> </span><span class="mi">109</span><span class="p">,</span><span class="w"> </span><span class="mi">107</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="mi">106</span><span class="p">,</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span>
+</span><span id="__span-4-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">                                </span><span class="mi">111</span><span class="p">,</span><span class="w"> </span><span class="mi">113</span><span class="p">,</span><span class="w"> </span><span class="mi">114</span><span class="p">,</span><span class="w"> </span><span class="mi">113</span><span class="p">,</span><span class="w"> </span><span class="mi">116</span><span class="p">,</span><span class="w"> </span><span class="mi">117</span><span class="p">,</span><span class="w"> </span><span class="mi">115</span><span class="p">};</span>
+</span><span id="__span-4-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">99</span><span class="p">,</span><span class="w">  </span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">105</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w">  </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">,</span>
+</span><span id="__span-4-11"><span class="linenos" data-linenos="11 "></span><span class="w">                               </span><span class="mi">106</span><span class="p">,</span><span class="w"> </span><span class="mi">107</span><span class="p">,</span><span class="w"> </span><span class="mi">109</span><span class="p">,</span><span class="w"> </span><span class="mi">108</span><span class="p">,</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span><span class="w"> </span><span class="mi">112</span><span class="p">,</span><span class="w"> </span><span class="mi">109</span><span class="p">};</span>
+</span><span id="__span-4-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">close</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">104</span><span class="p">,</span><span class="w"> </span><span class="mi">103</span><span class="p">,</span><span class="w"> </span><span class="mi">107</span><span class="p">,</span><span class="w"> </span><span class="mi">106</span><span class="p">,</span><span class="w"> </span><span class="mi">102</span><span class="p">,</span><span class="w"> </span><span class="mi">101</span><span class="p">,</span><span class="w"> </span><span class="mi">105</span><span class="p">,</span><span class="w"> </span><span class="mi">109</span><span class="p">,</span>
+</span><span id="__span-4-13"><span class="linenos" data-linenos="13 "></span><span class="w">                                 </span><span class="mi">108</span><span class="p">,</span><span class="w"> </span><span class="mi">112</span><span class="p">,</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span><span class="w"> </span><span class="mi">111</span><span class="p">,</span><span class="w"> </span><span class="mi">115</span><span class="p">,</span><span class="w"> </span><span class="mi">113</span><span class="p">,</span><span class="w"> </span><span class="mi">110</span><span class="p">};</span>
+</span><span id="__span-4-14"><span class="linenos" data-linenos="14 "></span>
+</span><span id="__span-4-15"><span class="linenos" data-linenos="15 "></span><span class="w">    </span><span class="c1">// Two weekends without prices</span>
+</span><span id="__span-4-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">2</span><span class="p">,</span><span class="w">  </span><span class="mi">3</span><span class="p">,</span><span class="w">  </span><span class="mi">4</span><span class="p">,</span><span class="w">  </span><span class="mi">5</span><span class="p">,</span><span class="w">  </span><span class="mi">8</span><span class="p">,</span><span class="w">  </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-4-17"><span class="linenos" data-linenos="17 "></span><span class="w">                               </span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">};</span>
+</span><span id="__span-4-18"><span class="linenos" data-linenos="18 "></span>
+</span><span id="__span-4-19"><span class="linenos" data-linenos="19 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">candle</span><span class="p">(</span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">open</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="p">,</span><span class="w"> </span><span class="n">low</span><span class="p">,</span><span class="w"> </span><span class="n">close</span><span class="p">);</span>
+</span><span id="__span-4-20"><span class="linenos" data-linenos="20 "></span><span class="w">    </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">rising_color</span><span class="p">(</span><span class="s">"w"</span><span class="p">);</span>
+</span><span id="__span-4-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">falling_color</span><span class="p">(</span><span class="s">"b"</span><span class="p">);</span>
+</span><span id="__span-4-22"><span class="linenos" data-linenos="22 "></span><span class="w">    </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">edge_color</span><span class="p">(</span><span class="s">"b"</span><span class="p">);</span>
+</span><span id="__span-4-23"><span class="linenos" data-linenos="23 "></span>
+</span><span id="__span-4-24"><span class="linenos" data-linenos="24 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-4-25"><span class="linenos" data-linenos="25 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-4-26"><span class="linenos" data-linenos="26 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h3 id="pareto-chart">Pareto Chart<a class="headerlink" href="#pareto-chart" title="Permanent link">&para;</a></h3>
+<p>Pareto Charts are a type of chart that uses both <span class="arithmatex">\(y\)</span> axes. The <span class="arithmatex">\(y_1\)</span> axis is used to represent bars with the data values in descending order. The <span class="arithmatex">\(y_2\)</span> axis is used to represent the cumulative distribution function of the data in the <span class="arithmatex">\(y_1\)</span> axis. By default, a Pareto Chart includes up to 10 items or as many items as needed to represent 95% of the cumulative distribution.</p>
+<p><a href="../../../gallery/discrete-data/pareto-chart/unsorted-values/"><img alt="Pareto chart of unsorted values" loading="lazy" src="../../examples/discrete_data/pareto/pareto_4.svg" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/discrete_data/pareto/pareto_4.cpp</span><pre><span></span><code><span id="__span-5-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+</span><span id="__span-5-2"><span class="linenos" data-linenos=" 2 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-5-3"><span class="linenos" data-linenos=" 3 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;random&gt;</span>
+</span><span id="__span-5-4"><span class="linenos" data-linenos=" 4 "></span>
+</span><span id="__span-5-5"><span class="linenos" data-linenos=" 5 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-5-7"><span class="linenos" data-linenos=" 7 "></span>
+</span><span id="__span-5-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span>
+</span><span id="__span-5-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="n">pareto</span><span class="p">(</span><span class="n">y</span><span class="p">);</span>
+</span><span id="__span-5-10"><span class="linenos" data-linenos="10 "></span>
+</span><span id="__span-5-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-5-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-5-13"><span class="linenos" data-linenos="13 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<p>If you need Pareto <em>fronts</em> rather than Pareto <em>charts</em>, we refer to <a href="../../../gallery/data-distribution/scatter-plot/">Scatter Plots</a> for two-dimensional fronts, <a href="../../../gallery/data-distribution/plot-matrix/">Plot matrices</a> for three-dimensional fronts, or <a href="../../../gallery/data-distribution/parallel-coordinates/">Parallel Coordinate Plots</a> for many-objective fronts. These plot subcategories are described in Section <a href="#data-distribution">Data Distribution</a>. If you also need a tool to calculate these fronts efficiently, we refer to the <a href="https://github.com/alandefreitas/pareto-front">Pareto Front Library</a> <span class="citation">(<a href="../../../reference/literature/#freitas2020" title="de Freitas A (2020). Pareto Front Library. URL: https://github.com/alandefreitas/pareto-front.">de Freitas, 2020</a>)</span>.</p>
+<h2 id="geography">Geography<a class="headerlink" href="#geography" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/geoplot/"><code>geoplot</code></a> for a route or a border, <a href="../../../reference/matplot/geoscatter/"><code>geoscatter</code></a> for places, <a href="../../../reference/matplot/geobubble/"><code>geobubble</code></a> when each place has an amount, and <a href="../../../reference/matplot/geodensityplot/"><code>geodensityplot</code></a> to see where places crowd together.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/geography/geoplot/"><img alt="" loading="lazy" src="../../examples/geography/geoplot/geoplot_1.png" /> Geoplot</a> <a href="../../../reference/matplot/geoplot/"><code>geoplot(lat, lon)</code></a></li>
+<li><a href="../../../gallery/geography/geoscatter-plot/"><img alt="" loading="lazy" src="../../examples/geography/geoscatter/geoscatter_1.png" /> Geoscatter Plot</a> <a href="../../../reference/matplot/geoscatter/"><code>geoscatter(lat, lon)</code></a></li>
+<li><a href="../../../gallery/geography/geobubble/"><img alt="" loading="lazy" src="../../examples/geography/geobubble/geobubble_1.png" /> Geobubble</a> <a href="../../../reference/matplot/geobubble/"><code>geobubble(lat, lon, sizes)</code></a></li>
+<li><a href="../../../gallery/geography/geodensity-plot/"><img alt="" loading="lazy" src="../../examples/geography/geodensityplot/geodensityplot_1.png" /> Geodensity Plot</a> <a href="../../../reference/matplot/geodensityplot/"><code>geodensityplot(lat, lon)</code></a></li>
+</ul>
+</div>
+<h3 id="geoplot">Geoplot<a class="headerlink" href="#geoplot" title="Permanent link">&para;</a></h3>
+<p>For the first geography plot, <strong>Matplot++</strong> calls <a href="../../../reference/matplot/geoplot/"><code>geoplot()</code></a>, which creates a filled polygon with the world map. This first plot receives the tag <code>"map"</code> so that subsequent geography plots recognize there is no need to recreate this world map.</p>
+<p>The data for the world map comes from <a href="https://www.naturalearthdata.com/">Natural Earth</a> <span class="citation">(<a href="../../../reference/literature/#naturalearth2018" title="Natural Earth (2018). &quot;Natural earth. Free vector and raster map data.&quot; URL: http://www.naturalearthdata.com/downloads/.">Natural Earth, 2018</a>)</span>. They provide data at 1:10m, 1:50m, and 1:110m scales.</p>
+<ul>
+<li><strong>First drawing.</strong> The <a href="../../../reference/matplot/geoplot/"><code>geoplot</code></a> function will initially use the data at the 1:110m scales.</li>
+<li><strong>New limits.</strong> The <a href="../../../reference/matplot/geolimits/"><code>geolimits</code></a> function can be used to update the axis limits for geography plots. The difference between the usual functions for adjusting axis limits (<a href="../../../reference/matplot/xlim/"><code>xlim</code></a> and <a href="../../../reference/matplot/ylim/"><code>ylim</code></a>) and <a href="../../../reference/matplot/geolimits/"><code>geolimits</code></a> is that the latter will also update the map resolution according to the new limits for the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> axis.</li>
+</ul>
+<details class="note">
+<summary>Updates and cropping of the world map</summary>
+<p>The <a href="../../../reference/matplot/geolimits/"><code>geolimits</code></a> function will query the <a href="../../../reference/matplot/figure_type/"><code>figure</code></a> size and, depending on the new limits for the axes, update the map to the 1:10m, or 1:50m scales if needed. Because it would be very inefficient to render the whole world map at a 1:10m or 1:50m scale only to display a region of this map, the <a href="../../../reference/matplot/geolimits/"><code>geolimits</code></a> function also crops the data pertinent to the new region being displayed.</p>
+<p>Note that this does not only involve removing data points outside the new limits but it also needs to create new data points on the correct borders to create new polygons coherent with the map entry points in the region. For this reason, the algorithm needs to track all submaps represented as closed polygons in the original world map:</p>
+<ul>
+<li><strong>Submaps completely inside the new ranges.</strong> We include the data points.</li>
+<li><strong>Submaps completely outside the new ranges.</strong> We dismiss the data points.</li>
+<li><strong>Submaps only partially inside the new limits.</strong> To generate the correct borders for the polygons, we track all points outside the limits to classify their directions. We do that by only including points that change quadrants around the new limits so that the map entry points create polygons that look like they would if the complete world map were still being rendered outside these new limits.</li>
+</ul>
+</details>
+<p>If you are not interested in geographic plots, the CMake option <code>MATPLOTPP_BUILD_HIGH_RESOLUTION_WORLD_MAP=OFF</code> removes the high-resolution maps at 1:10m and 1:50m scales from the library. In this case, the library will always use the map at a 1:110m scale no matter the axis limits.</p>
+<p>The function <a href="../../../reference/matplot/world_cities/"><code>world_cities</code></a> returns a list of major world cities. Its parameters define the minimum distances between cities in the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> axes. The <a href="../../../reference/matplot/greedy_tsp/"><code>greedy_tsp</code></a> function is a naive greedy algorithm to find a route between these cities as a Traveling Salesman Problem (TSP). We use the <a href="../../../reference/matplot/geoplot/"><code>geoplot</code></a> function to draw this route. Note that we use method chaining to define some further plot properties. Finally, the <a href="../../../reference/matplot/text/"><code>text</code></a> function includes the city names in the map.</p>
+<p><a href="../../../gallery/geography/geoplot/shortest-path/"><img alt="Shortest path between world cities" loading="lazy" src="../../examples/geography/geoplot/geoplot_3.png" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/geography/geoplot/geoplot_3.cpp</span><pre><span></span><code><span id="__span-6-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+</span><span id="__span-6-2"><span class="linenos" data-linenos=" 2 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-6-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-6-4"><span class="linenos" data-linenos=" 4 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-6-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-6-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">world_cities</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+</span><span id="__span-6-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">lon_star</span><span class="p">,</span><span class="w"> </span><span class="n">lat_star</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">greedy_tsp</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="p">);</span>
+</span><span id="__span-6-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="n">geoplot</span><span class="p">(</span><span class="n">lat_star</span><span class="p">,</span><span class="w"> </span><span class="n">lon_star</span><span class="p">)</span>
+</span><span id="__span-6-10"><span class="linenos" data-linenos="10 "></span><span class="w">        </span><span class="o">-&gt;</span><span class="n">marker</span><span class="p">(</span><span class="s">"o"</span><span class="p">)</span>
+</span><span id="__span-6-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="p">.</span><span class="n">marker_colors</span><span class="p">(</span><span class="n">iota</span><span class="p">(</span><span class="mf">1.</span><span class="p">,</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="n">names</span><span class="p">.</span><span class="n">size</span><span class="p">())));</span>
+</span><span id="__span-6-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="n">text</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span><span class="w"> </span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">);</span>
+</span><span id="__span-6-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-6-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-6-15"><span class="linenos" data-linenos="15 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-6-16"><span class="linenos" data-linenos="16 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h2 id="contour-plots">Contour Plots<a class="headerlink" href="#contour-plots" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/contour/"><code>contour</code></a> to follow the lines of each level, <a href="../../../reference/matplot/contourf/"><code>contourf</code></a> to see high and low regions at a glance, and <a href="../../../reference/matplot/fcontour/"><code>fcontour</code></a> when you have a formula.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/contour-plots/contour/"><img alt="" loading="lazy" src="../../examples/contour_plots/contour/contour_1.svg" /> Contour</a> <a href="../../../reference/matplot/contour/"><code>contour(X, Y, Z)</code></a></li>
+<li><a href="../../../gallery/contour-plots/filled-contour/"><img alt="" loading="lazy" src="../../examples/contour_plots/contourf/contourf_1.svg" /> Filled Contour</a> <a href="../../../reference/matplot/contourf/"><code>contourf(X, Y, Z)</code></a></li>
+<li><a href="../../../gallery/contour-plots/function-contour/"><img alt="" loading="lazy" src="../../examples/contour_plots/fcontour/fcontour_1.svg" /> Function Contour</a> <a href="../../../reference/matplot/fcontour/"><code>fcontour(f)</code></a></li>
+</ul>
+</div>
+<details class="note">
+<summary>Calculation of contour lines</summary>
+<p>Although it is relatively simple to show a heatmap with the values for the <span class="arithmatex">\(z\)</span>-axis, calculating contour lines relative to the <span class="arithmatex">\(z\)</span>-axis is more complex than it might seem at first. We provide the function <code>contourc</code> for calculating contour lines. This function uses an adaptation of the algorithm adopted by Matplotlib.</p>
+<ul>
+<li><strong>Grid.</strong> The algorithm creates a quad grid defined by the <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> values. It uses this grid to infer a contour line passing through positions with the same <span class="arithmatex">\(z\)</span> value.</li>
+<li><strong>Sweeps.</strong> The algorithm sweeps through the grid twice to generate these lines. The first sweep looks for lines that start on the boundaries. The second sweep looks for interior closed loops.</li>
+<li><strong>Filled contours.</strong> Filled contours are closed polygons for pairs of contour levels. Some polygons for filled contours might be holes inside other polygons. The algorithm needs to keep track of these relationships so that we can render the polygons in their accurate order. To avoid an extra step that identifies this relationship between the polygons, the sweeping algorithm already identifies which polygons are holes for each level.</li>
+<li><strong>Interpolation.</strong> Once we find the quads with the contour line, the line is generated by interpolating the <span class="arithmatex">\(z\)</span> values around that quad.</li>
+</ul>
+</details>
+<p>By default, the function <a href="../../../reference/matplot/fcontour/"><code>fcontour</code></a> will generate 9 contour lines from a lambda function. The functions <a href="../../../reference/matplot/contour/"><code>contour</code></a> and <a href="../../../reference/matplot/contourf/"><code>contourf</code></a>, on the other hand, plot contour lines and filled contour lines from a grid of data points for <span class="arithmatex">\(x\)</span>, <span class="arithmatex">\(y\)</span>, and <span class="arithmatex">\(z\)</span>.</p>
+<p>For instance, consider the Rastrigin function. <a href="../../../reference/matplot/fcontour/"><code>fcontour(rastrigin)-&gt;filled(true)</code></a> draws its filled contour lines:</p>
+<p><a href="../../../gallery/contour-plots/function-contour/rastrigin-function/"><img alt="Filled contour of the Rastrigin function" loading="lazy" src="../../examples/contour_plots/fcontour/fcontour_9.png" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/contour_plots/fcontour/fcontour_9.cpp</span><pre><span></span><code><span id="__span-7-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-7-2"><span class="linenos" data-linenos=" 2 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+</span><span id="__span-7-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-7-4"><span class="linenos" data-linenos=" 4 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-7-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-7-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">rastrigin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pow</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pow</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span>
+</span><span id="__span-7-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">               </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+</span><span id="__span-7-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="p">};</span>
+</span><span id="__span-7-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="n">fcontour</span><span class="p">(</span><span class="n">rastrigin</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">filled</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span>
+</span><span id="__span-7-12"><span class="linenos" data-linenos="12 "></span>
+</span><span id="__span-7-13"><span class="linenos" data-linenos="13 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-7-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-7-15"><span class="linenos" data-linenos="15 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h2 id="vector-fields">Vector Fields<a class="headerlink" href="#vector-fields" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/quiver/"><code>quiver</code></a> for a vector at each point of a plane, such as a wind field, and <a href="../../../reference/matplot/feather/"><code>feather</code></a> for a series of vectors along the <code>x</code> axis, such as the wind over time.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/vector-fields/quiver/"><img alt="" loading="lazy" src="../../examples/vector_fields/quiver/quiver_1.svg" /> Quiver</a> <a href="../../../reference/matplot/quiver/"><code>quiver(x, y, u, v)</code></a></li>
+<li><a href="../../../gallery/vector-fields/feather/"><img alt="" loading="lazy" src="../../examples/vector_fields/feather/feather_1.svg" /> Feather</a> <a href="../../../reference/matplot/feather/"><code>feather(u, v)</code></a></li>
+</ul>
+</div>
+<ul>
+<li>In a two-dimensional plot, for each value of <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> with the position of a vector, it also requires the value of <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> indicating its direction and magnitude. In a three-dimensional plot, the direction and magnitude are defined by <span class="arithmatex">\(u\)</span>, <span class="arithmatex">\(v\)</span>, and <span class="arithmatex">\(w\)</span>.</li>
+<li>A <a href="../../../reference/glossary/#quiver-plot" title="A quiver plot (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.">quiver plot</a> (or velocity plot) shows a grid of vectors whose direction and magnitude are scaled to prevent the overlap between vectors in subsequent quads.</li>
+</ul>
+<p>Still considering the Rastrigin function, we can generate a grid with its data values and its gradient with <a href="../../../reference/matplot/meshgrid/"><code>meshgrid</code></a>, <a href="../../../reference/matplot/transform/"><code>transform</code></a>, and <a href="../../../reference/matplot/gradient/"><code>gradient</code></a>, which are simple convenience functions. We can then present the contour lines and the gradient directions. In the results, the quiver vectors help us identify the directions in which the function is increasing in the contour plot.</p>
+<p><a href="../../../gallery/vector-fields/quiver/rastrigin-gradient/"><img alt="Gradient of the Rastrigin function over its contour lines" loading="lazy" src="../../examples/vector_fields/quiver/quiver_5.svg" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/vector_fields/quiver/quiver_5.cpp</span><pre><span></span><code><span id="__span-8-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+</span><span id="__span-8-2"><span class="linenos" data-linenos=" 2 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-8-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-8-4"><span class="linenos" data-linenos=" 4 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-8-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-8-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">rastrigin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pow</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">pow</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">-</span>
+</span><span id="__span-8-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">               </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+</span><span id="__span-8-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="p">};</span>
+</span><span id="__span-8-11"><span class="linenos" data-linenos="11 "></span>
+</span><span id="__span-8-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">meshgrid</span><span class="p">(</span><span class="n">iota</span><span class="p">(</span><span class="mi">-5</span><span class="p">,</span><span class="w"> </span><span class="mf">.2</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">));</span>
+</span><span id="__span-8-13"><span class="linenos" data-linenos="13 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transform</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">rastrigin</span><span class="p">);</span>
+</span><span id="__span-8-14"><span class="linenos" data-linenos="14 "></span>
+</span><span id="__span-8-15"><span class="linenos" data-linenos="15 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gradient</span><span class="p">(</span><span class="n">z</span><span class="p">,</span><span class="w"> </span><span class="mf">.2</span><span class="p">,</span><span class="w"> </span><span class="mf">.2</span><span class="p">);</span>
+</span><span id="__span-8-16"><span class="linenos" data-linenos="16 "></span>
+</span><span id="__span-8-17"><span class="linenos" data-linenos="17 "></span><span class="w">    </span><span class="n">contour</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">);</span>
+</span><span id="__span-8-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="n">on</span><span class="p">);</span>
+</span><span id="__span-8-19"><span class="linenos" data-linenos="19 "></span>
+</span><span id="__span-8-20"><span class="linenos" data-linenos="20 "></span><span class="w">    </span><span class="n">quiver</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="p">);</span>
+</span><span id="__span-8-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="n">hold</span><span class="p">(</span><span class="n">off</span><span class="p">);</span>
+</span><span id="__span-8-22"><span class="linenos" data-linenos="22 "></span>
+</span><span id="__span-8-23"><span class="linenos" data-linenos="23 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-8-24"><span class="linenos" data-linenos="24 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-8-25"><span class="linenos" data-linenos="25 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h2 id="graphs">Graphs<a class="headerlink" href="#graphs" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/graph/"><code>graph</code></a> when a link goes both ways, such as a road, and <a href="../../../reference/matplot/digraph/"><code>digraph</code></a> when it has a direction, such as a dependency.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/graphs/undirected-graph/"><img alt="" loading="lazy" src="../../examples/graphs/graph/graph_1.svg" /> Undirected Graph</a> <a href="../../../reference/matplot/graph/"><code>graph(edges)</code></a></li>
+<li><a href="../../../gallery/graphs/directed-graph/"><img alt="" loading="lazy" src="../../examples/graphs/digraph/digraph_1.svg" /> Directed Graph</a> <a href="../../../reference/matplot/digraph/"><code>digraph(edges)</code></a></li>
+</ul>
+</div>
+<p>Graphs are abstract structures that represent objects and relationships between these objects. The objects are represented as vertices and the relationships are depicted as edges.</p>
+<details class="note">
+<summary>Calculation of graph layouts</summary>
+<p>In an abstract graph, the vertices have no specific position in space. Mathematically, a graph does not depend on its layout. However, the graph layout has a large impact on its understandability. The <a href="../../../reference/matplot/network/"><code>network</code></a> class can calculate appropriate positions for graph vertices with several algorithms: Kamada Kawai algorithm <span class="citation">(<a href="../../../reference/literature/#kamada1989" title="Kamada T, Kawai S (1989). &quot;An algorithm for drawing general undirected graphs.&quot; Information Processing Letters, 31(1), 7-15.">Kamada &amp; Kawai, 1989</a>)</span>, Fruchterman-Reingold algorithm <span class="citation">(<a href="../../../reference/literature/#fruchterman1991" title="Fruchterman TMJ, Reingold EM (1991). &quot;Graph drawing by force-directed placement.&quot; Software: Practice and Experience, 21(11), 1129-1164.">Fruchterman &amp; Reingold, 1991</a>)</span>, circle layout, random layout, and automatic layout.</p>
+<p>The implementation of the Kamada Kawai and Fruchterman-Reingold algorithms depend on the NodeSoup library <span class="citation">(<a href="../../../reference/literature/#birot2020" title="Birot O (2020). nodesoup. URL: https://github.com/olvb/nodesoup.">Birot, 2020</a>)</span>. The automatic layout uses the Kamada Kawai algorithm for small graphs and the Fruchterman-Reingold algorithm for larger graphs.</p>
+</details>
+<p>For instance, this example uses <code>edge_labels</code> to write a weight as the label of each edge of an undirected graph:</p>
+<p><a href="../../../gallery/graphs/undirected-graph/edge-labels/"><img alt="Undirected graph with edge weights" loading="lazy" src="../../examples/graphs/graph/graph_6.svg" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/graphs/graph/graph_6.cpp</span><pre><span></span><code><span id="__span-9-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-9-2"><span class="linenos" data-linenos=" 2 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span>
+</span><span id="__span-9-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-9-4"><span class="linenos" data-linenos=" 4 "></span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">get_edges</span><span class="p">();</span>
+</span><span id="__span-9-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-9-6"><span class="linenos" data-linenos=" 6 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-9-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+</span><span id="__span-9-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-9-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">size_t</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">edges</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">},</span>
+</span><span id="__span-9-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">}};</span>
+</span><span id="__span-9-13"><span class="linenos" data-linenos="13 "></span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">weights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span>
+</span><span id="__span-9-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="n">graph</span><span class="p">(</span><span class="n">edges</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">edge_labels</span><span class="p">(</span><span class="n">weights</span><span class="p">);</span>
+</span><span id="__span-9-15"><span class="linenos" data-linenos="15 "></span>
+</span><span id="__span-9-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-9-17"><span class="linenos" data-linenos="17 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-9-18"><span class="linenos" data-linenos="18 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<h2 id="images">Images<a class="headerlink" href="#images" title="Permanent link">&para;</a></h2>
+<p>Use <a href="../../../reference/matplot/imshow/"><code>imshow</code></a> for a picture, <a href="../../../reference/matplot/image/"><code>image</code></a> for a matrix of color numbers, and <a href="../../../reference/matplot/imagesc/"><code>imagesc</code></a> to scale a matrix of values to the colormap.</p>
+<div class="gallery">
+<ul>
+<li><a href="../../../gallery/images/image-show/"><img alt="" loading="lazy" src="../../examples/images/imshow/imshow_1.png" /> Image Show</a> <a href="../../../reference/matplot/imshow/"><code>imshow(image)</code></a></li>
+<li><a href="../../../gallery/images/image-matrix/"><img alt="" loading="lazy" src="../../examples/images/image/image_1.png" /> Image Matrix</a> <a href="../../../reference/matplot/image/"><code>image(C)</code></a></li>
+<li><a href="../../../gallery/images/scaled-image/"><img alt="" loading="lazy" src="../../examples/images/imagesc/imagesc_1.png" /> Scaled Image</a> <a href="../../../reference/matplot/imagesc/"><code>imagesc(C)</code></a></li>
+</ul>
+</div>
+<p>An image can have up to four matrices. If it has only one matrix, it is represented with a colormap. If it has three matrices, they represent the red, green, and blue channels. If it has four matrices, the fourth matrix represents an alpha channel to control the transparency of each pixel.</p>
+<details class="note">
+<summary>Libraries for image formats</summary>
+<p>We use the CImg library <span class="citation">(<a href="../../../reference/literature/#tschumperle2020" title="Tschumperlé D (2020). CImg. URL: http://cimg.eu.">Tschumperlé, 2020</a>)</span> to load and save images. CImg can handle many common image formats as long as it has access to the appropriate libraries.</p>
+<ul>
+<li><strong>Linked libraries.</strong> The build needs the JPEG <span class="citation">(<a href="../../../reference/literature/#ijg2020" title="Independent JPEG Group (2020). Libjpeg. URL: http://libjpeg.sourceforge.net.">Independent JPEG Group, 2020</a>)</span>, TIFF <span class="citation">(<a href="../../../reference/literature/#leffler2020" title="Leffler S, Silicon Graphics, Inc (2020). Libtiff. URL: https://gitlab.com/libtiff/libtiff.">Leffler &amp; Silicon Graphics, Inc, 2020</a>)</span>, ZLIB <span class="citation">(<a href="../../../reference/literature/#gailly2020" title="Gailly JL, Adler M (2020). Zlib. URL: https://github.com/madler/zlib.">Gailly &amp; Adler, 2020</a>)</span>, and PNG <span class="citation">(<a href="../../../reference/literature/#schalnat2020" title="Schalnat GE, Dilger A, Randers-Pehrson G, et al. (2020). Libpng. URL: https://sourceforge.net/p/libpng/.">Schalnat et al., 2020</a>)</span> <a href="../../getting-started/installation/#dependencies">libraries</a>, and also links LAPACK <span class="citation">(<a href="../../../reference/literature/#angerson1990" title="Anderson E, Bai Z, Dongarra J, Greenbaum A, McKenney A, Du Croz J, Hammarling S, Demmel J, Bischof C, Sorensen D (1990). &quot;LAPACK: A portable linear algebra library for high-performance computers.&quot; In Supercomputing'90: Proceedings of the 1990 ACM/IEEE Conference on Supercomputing, pp. 2-11. IEEE.">Anderson et al., 1990</a>)</span>, BLAS <span class="citation">(<a href="../../../reference/literature/#kagstrom2020" title="Kågström B, Ling P, Van Loan C (2020). Basic Linear Algebra Subprograms (BLAS). URL: http://www.netlib.org/blas/.">Kågström et al., 2020</a>)</span>, and FFTW <span class="citation">(<a href="../../../reference/literature/#frigo1998" title="Frigo M, Johnson SG (1998). &quot;FFTW: An adaptive software architecture for the FFT.&quot; In Proceedings of the 1998 IEEE International Conference on Acoustics, Speech and Signal Processing, ICASSP'98 (Cat. No. 98CH36181), volume 3, pp. 1381-1384. IEEE.">Frigo &amp; Johnson, 1998</a>)</span> to <strong>Matplot++</strong> if it finds them.</li>
+<li><strong>Other libraries.</strong> CImg can also use OpenCV <span class="citation">(<a href="../../../reference/literature/#intel2020" title="Intel Corporation, Willow Garage, Inc (2020). Open Source Computer Vision Library (OpenCV). URL: https://opencv.org/.">Intel Corporation &amp; Willow Garage, Inc, 2020</a>)</span>, X11 <span class="citation">(<a href="../../../reference/literature/#xorg2020" title="X.Org Foundation (2020). X11. URL: https://www.x.org/.">X.Org Foundation, 2020</a>)</span>, OpenEXR <span class="citation">(<a href="../../../reference/literature/#kainz2003" title="Kainz F, Bogart R, Hess D (2003). &quot;The OpenEXR image file format.&quot; SIGGRAPH Technical Sketches.">Kainz et al., 2003</a>)</span>, and Magick++ <span class="citation">(<a href="../../../reference/literature/#imagemagick2020" title="ImageMagick Studio LLC (2020). Magick++. URL: https://imagemagick.org/Magick++/.">ImageMagick Studio LLC, 2020</a>)</span>, but <strong>Matplot++</strong> does not link them today.</li>
+</ul>
+</details>
+<p><strong>Matplot++</strong> includes a few convenience functions to manipulate matrices with images: <a href="../../../reference/matplot/imread/"><code>imread</code></a>, <a href="../../../reference/matplot/rgb2gray/"><code>rgb2gray</code></a>, <a href="../../../reference/matplot/gray2rgb/"><code>gray2rgb</code></a>, <a href="../../../reference/matplot/imresize/"><code>imresize</code></a>, and <a href="../../../reference/matplot/imwrite/"><code>imwrite</code></a>. All these functions work with lists of matrices.</p>
+<p>For instance, this example reads a gray image and shows it with a colormap:</p>
+<ul>
+<li><strong>Channels.</strong> Because <code class="no-link">image</code> is a list of matrices, <code>image[0]</code> is a matrix with the gray channel. If we used <a href="../../../reference/matplot/imread/"><code>imread</code></a> to load a colored image, <code>image[0]</code> would represent the red channel.</li>
+<li><strong>Colormap.</strong> Because the matrix has only one channel, it is drawn with a colormap. By default, the <a href="../../../reference/matplot/imshow/"><code>imshow</code></a> function sets the grayscale colormap as the colormap of the subplot. We use the <a href="../../../reference/matplot/colormap/"><code>colormap</code></a> function to change it to the default colormap and generate a colored image.</li>
+</ul>
+<p><a href="../../../gallery/images/image-show/default-colormap/"><img alt="Gray image with the default colormap" loading="lazy" src="../../examples/images/imshow/imshow_6.png" /></a></p>
+<details class="note">
+<summary>Code of this plot</summary>
+<div class="language-cpp highlight"><span class="filename">examples/gallery/images/imshow/imshow_6.cpp</span><pre><span></span><code><span id="__span-10-1"><span class="linenos" data-linenos=" 1 "></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;matplot/matplot.h&gt;</span>
+</span><span id="__span-10-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-10-3"><span class="linenos" data-linenos=" 3 "></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">matplot</span><span class="p">;</span>
+</span><span id="__span-10-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">imread</span><span class="p">(</span><span class="s">"lena_gray.tiff"</span><span class="p">);</span>
+</span><span id="__span-10-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</span><span id="__span-10-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="n">colormap</span><span class="p">(</span><span class="n">palette</span><span class="o">::</span><span class="n">default_map</span><span class="p">());</span>
+</span><span id="__span-10-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-10-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-10-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-10-11"><span class="linenos" data-linenos="11 "></span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<details class="design">
+<summary>Design rationale: design goals</summary>
+<p>Matplot++ has three design goals: interactive plots, which are refreshed as their figure changes, export in high-quality formats for scientific writing, and productivity. The most common plots take a single function call, so the development cost of including plots in a program is near zero.</p>
+<p><a href="../../../reference/design-rationale/design-goals/">The full design rationale</a></p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../plot-updates/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Plot Updates">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Plot Updates
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../polar-and-3d-coordinates/" class="md-footer__link md-footer__link--next" aria-label="Next: Polar and 3D Coordinates">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Polar and 3D Coordinates
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Alan de Freitas
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.code.annotate","content.code.copy","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.prune","navigation.tabs","navigation.top","search.highlight","toc.follow"],"redirect":"../../../redirect.json","search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.7ed7bb52.min.js"></script>
+      
+      
+        <script src="../../../javascripts/title.js"></script>
+      
+        <script src="../../../javascripts/reference.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
